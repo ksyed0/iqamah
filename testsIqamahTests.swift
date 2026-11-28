@@ -616,3 +616,30 @@ final class LocationServiceTests: XCTestCase {
         XCTAssertTrue(validStatuses.contains(status), "Should have valid authorization status")
     }
 }
+
+/// i18n Task 9b: the app String Catalog is compiled into the app bundle (tests are hosted
+/// in iqamah.app, so `Bundle.main` is the app) and AppKit/L10n strings resolve to the
+/// unchanged English text.
+final class AppCatalogBundleTests: XCTestCase {
+    func testCatalogCompiledIntoAppBundle() throws {
+        let path = try XCTUnwrap(Bundle.main.path(forResource: "Localizable", ofType: "strings",
+                                                  inDirectory: nil, forLocalization: "en"))
+        XCTAssertTrue(path.contains("en.lproj"))
+    }
+
+    func testMenuStringsResolveToEnglish() {
+        XCTAssertEqual(L10n.string("menu.openMainWindow", language: "en", bundle: .main, comment: "test"),
+                       "Open Main Window")
+        XCTAssertEqual(L10n.string("menu.moonSighting", language: "en", bundle: .main, comment: "test"),
+                       "Moon Sighting…")
+        XCTAssertEqual(L10n.string("banner.arc.maghribShort", language: "en", bundle: .main, comment: "test"),
+                       "Mghrb")
+    }
+
+    func testFormatKeysKeepEnglishOutput() {
+        let format = L10n.string("prayerRow.a11y.atTime", language: "en", bundle: .main, comment: "test")
+        XCTAssertEqual(String(format: format, "Fajr", "5:12 AM"), "Fajr at 5:12 AM")
+        let moon = L10n.string("moon.phase.a11y", language: "en", bundle: .main, comment: "test")
+        XCTAssertEqual(String(format: moon, "Full Moon", 14), "Full Moon, 14 days old")
+    }
+}
