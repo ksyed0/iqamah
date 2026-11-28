@@ -298,7 +298,24 @@ jobs:
           retention-days: 3
 
   # ──────────────────────────────────────────────────────────────────────────
-  # 5. PR TITLE — enforce Conventional Commits format
+  # 5. CATALOG GATES — i18n tooling tests + source-only String Catalog gates
+  #    (ENH-0019 spec §6.4). Pure Python, no Xcode: runs on Linux.
+  #    Per-language gates (--lang ar …) are added as languages ship.
+  # ──────────────────────────────────────────────────────────────────────────
+  catalog-gates:
+    name: Catalog gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run i18n script tests
+        run: python3 -m unittest discover scripts/tests
+
+      - name: Check String Catalogs (source gates)
+        run: python3 scripts/check_catalogs.py
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # 6. PR TITLE — enforce Conventional Commits format
   # ──────────────────────────────────────────────────────────────────────────
   pr-title:
     name: PR Title Convention
