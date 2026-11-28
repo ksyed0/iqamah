@@ -10,13 +10,14 @@
 #   ./scripts/smoke-test.sh                  # all platforms
 #   ./scripts/smoke-test.sh ios              # iPhone only
 #   ./scripts/smoke-test.sh ipad            # iPad only
+#   ./scripts/smoke-test.sh ipadmini        # iPad mini only (two-panel layout, spec §6.7)
 #   ./scripts/smoke-test.sh watch           # Apple Watch only
 #   ./scripts/smoke-test.sh macos           # macOS only
 #   ./scripts/smoke-test.sh ios ipad macos  # multiple
 #   SMOKE_DRY_RUN=1 ./scripts/smoke-test.sh # only resolve simulators; no build/launch
 #
 # Simulator selection (Python re.search against the device name) can be overridden:
-#   SMOKE_MODEL_IPHONE='^iPhone 17$'  SMOKE_MODEL_IPAD='^iPad Pro 11'
+#   SMOKE_MODEL_IPHONE='^iPhone 17$'  SMOKE_MODEL_IPAD='^iPad Pro 11'  SMOKE_MODEL_IPADMINI='^iPad mini'
 #   SMOKE_MODEL_WATCH='^Apple Watch Series (11|12) \(46mm\)$'
 # e.g. SMOKE_MODEL_IPAD='^iPad Pro 13' ./scripts/smoke-test.sh ipad
 #
@@ -45,6 +46,7 @@ SCHEME_MACOS="iqamah"
 # Anchored so "iPhone 17" does not also match "iPhone 17 Pro" / "iPhone 17e".
 MODEL_IPHONE="${SMOKE_MODEL_IPHONE:-^iPhone 17$}"
 MODEL_IPAD="${SMOKE_MODEL_IPAD:-^iPad Pro 11}"
+MODEL_IPADMINI="${SMOKE_MODEL_IPADMINI:-^iPad mini}"
 MODEL_WATCH="${SMOKE_MODEL_WATCH:-^Apple Watch Series (11|12) \\(46mm\\)$}"
 
 # ── Colours ───────────────────────────────────────────────────────────────────
@@ -322,9 +324,10 @@ dry_run_platform() {
     case "$p" in
         ios)   label="iPhone"; pattern="$MODEL_IPHONE" ;;
         ipad)  label="iPad";   pattern="$MODEL_IPAD"   ;;
+        ipadmini) label="iPad mini"; pattern="$MODEL_IPADMINI" ;;
         watch) label="Watch";  pattern="$MODEL_WATCH"  ;;
         macos) pass "macOS: no simulator needed"; PASSES+=("macOS"); return ;;
-        *)     fail "Unknown platform: $p (valid: ios ipad watch macos)"; FAILURES+=("$p (unknown platform)"); return ;;
+        *)     fail "Unknown platform: $p (valid: ios ipad ipadmini watch macos)"; FAILURES+=("$p (unknown platform)"); return ;;
     esac
     if udid=$(pick_sim "$pattern"); then
         pass "$label: simulator $udid matches $pattern"; PASSES+=("$label")
@@ -336,7 +339,7 @@ dry_run_platform() {
 # ── Main ──────────────────────────────────────────────────────────────────────
 main() {
     local platforms=("$@")
-    [[ ${#platforms[@]} -eq 0 ]] && platforms=(ios ipad watch macos)
+    [[ ${#platforms[@]} -eq 0 ]] && platforms=(ios ipad ipadmini watch macos)
 
     mkdir -p "$BUILD_ROOT"
 
@@ -347,9 +350,10 @@ main() {
         case "$p" in
             ios)   smoke_ios_sim "iPhone" "$MODEL_IPHONE" ;;
             ipad)  smoke_ios_sim "iPad"   "$MODEL_IPAD"   ;;
+            ipadmini) smoke_ios_sim "iPad mini" "$MODEL_IPADMINI" ;;
             watch) smoke_watch ;;
             macos) smoke_macos ;;
-            *)     fail "Unknown platform: $p (valid: ios ipad watch macos)"; FAILURES+=("$p (unknown platform)") ;;
+            *)     fail "Unknown platform: $p (valid: ios ipad ipadmini watch macos)"; FAILURES+=("$p (unknown platform)") ;;
         esac
     done
 
