@@ -190,3 +190,5 @@ Found while reviewing the implementation plan against the code; these override t
 **Duo runtime note (2026-11-27):** the iPhone Duo simulator requires an iOS **27.1+** runtime (`minRuntimeVersion 27.1`), so Duo work depends on the latest-SDK task and cannot run on 26.x runtimes.
 
 **Correction (2026-11-27):** the `IqamahWatch` link failure is a project-file regression (commit `3839704`), not an Xcode 27 issue; see plan Task 1.
+
+**Addendum (2026-11-28, Task 13 review):** the implemented `PanelArrangement.resolve` rule for side-by-side is "width ≥ 640 **and height ≥ 560** and width ≥ 1.1 × height" (the height floor keeps short Stage-Manager windows such as 900×450 on `single`, and matches the stacked floor; it affects no real device). Hysteresis is a 5% multiplicative slack on each threshold in favour of the previous arrangement. The Tomorrow table never shows a NEXT highlight in the two-panel layout (only Today's table marks the next prayer).
