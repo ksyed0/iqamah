@@ -8,6 +8,7 @@ struct IqamahWatchApp: App {
     @StateObject private var settings = SettingsManager.shared
     @StateObject private var locationSetup = WatchLocationSetup()
     @StateObject private var moveDetector = WatchMoveDetector()
+    @State private var languageCoordinator: WatchLanguageChangeCoordinator?
 
     init() {
         // Pre-seed Toronto / ISNA settings so XCUITests skip location setup (AC-0336, US-0068).
@@ -36,6 +37,13 @@ struct IqamahWatchApp: App {
             .appLaunchLanguageEnvironment(explicitUse24HourTime: settings.explicitUse24HourTime)
             .onAppear {
                 locationSetup.start(settings: settings)
+                if languageCoordinator == nil {
+                    languageCoordinator = WatchLanguageChangeCoordinator(
+                        settings: settings,
+                        scheduler: .shared,
+                        reloadWidgets: { WidgetCenter.shared.reloadAllTimelines() },
+                        requestFastingReschedule: { WatchNotificationScheduler.shared.requestFastingReschedule() })
+                }
                 WatchSessionManager.shared.activate(settings: settings)
                 WatchNotificationScheduler.shared.requestFastingReschedule()
                 // One-time (flag-guarded) rebuild under PrayerID identifiers; it clears all
@@ -72,16 +80,9 @@ struct IqamahWatchApp: App {
             .onChange(of: settings.fastingModeSettings) { _, _ in
                 WatchNotificationScheduler.shared.requestFastingReschedule()
             }
-            // i18n Task 10: a language change (arrives via WCSession, Task 11) reschedules the
-            // watch's own notifications in the new language and reloads the complications; the
+            // i18n Tasks 10/11: a language change (WCSession or KVS) is handled by
+            // `languageCoordinator` (guarded reschedule + complication reload, see onAppear); the
             // watch UI keeps its launch language until the app is relaunched.
-            .onChange(of: settings.appLanguage) { _, _ in
-                Task {
-                    await WatchNotificationScheduler.shared.rescheduleAll(settings: settings)
-                    WatchNotificationScheduler.shared.requestFastingReschedule()
-                    WidgetCenter.shared.reloadAllTimelines()
-                }
-            }
             .onChange(of: settings.hilalNotificationEnabled) { _, enabled in
                 Task {
                     if enabled {

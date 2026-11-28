@@ -1,3 +1,4 @@
+import Combine
 import IqamahCore
 import UserNotifications
 
@@ -101,6 +102,18 @@ final class WatchNotificationScheduler {
         if await rescheduleAll(settings: settings) {
             settings.didMigratePrayerIDs = true
         }
+    }
+
+    /// i18n Task 11: a language change rebuilds the watch prayer notifications only when they are
+    /// active - the prayer-notification toggle is on, or watch prayer requests are pending - so it
+    /// never causes a permission prompt or new notifications for a user who had none.
+    /// - Returns: `true` when the window was rebuilt.
+    @discardableResult
+    func rescheduleForLanguageChange(settings: SettingsManager) async -> Bool {
+        let hasPendingPrayerRequests = await center.pendingNotificationRequests()
+            .contains { $0.identifier.hasPrefix("watch.") }
+        guard settings.hilalNotificationEnabled || hasPendingPrayerRequests else { return false }
+        return await rescheduleAll(settings: settings)
     }
 
     func cancel() {
@@ -240,5 +253,35 @@ final class WatchNotificationScheduler {
         try? await center.add(
             UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
         )
+    }
+}
+
+/// i18n Task 11: reacts to every `appLanguage` change on the watch (WCSession, or KVS) by rebuilding
+/// the watch's own notifications in the new language - guarded, see
+/// `WatchNotificationScheduler.rescheduleForLanguageChange` - re-queuing fasting reminders (a
+/// rebuild clears every pending request) and reloading the complications.
+@MainActor
+final class WatchLanguageChangeCoordinator {
+    private var cancellable: AnyCancellable?
+    /// The most recent triggered rebuild; tests await it.
+    private(set) var lastReschedule: Task<Void, Never>?
+
+    init(
+        settings: SettingsManager,
+        scheduler: WatchNotificationScheduler,
+        reloadWidgets: @escaping @MainActor () -> Void,
+        requestFastingReschedule: @escaping @MainActor () -> Void
+    ) {
+        cancellable = settings.$appLanguage
+            .dropFirst()
+            .removeDuplicates()
+            .sink { [weak self] _ in
+                // `@Published` emits in willSet; the Task makes the scheduler read the new value.
+                self?.lastReschedule = Task { @MainActor in
+                    await scheduler.rescheduleForLanguageChange(settings: settings)
+                    requestFastingReschedule()
+                    reloadWidgets()
+                }
+            }
     }
 }
