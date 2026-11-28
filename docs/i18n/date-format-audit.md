@@ -30,11 +30,11 @@ with `// TODO(i18n Task 9): use selected app locale`. Line numbers are post-chan
 | Packages/IqamahCore/.../PrayerCalculator.swift | ~206 | hardcoded Hijri month array | display | kept + TODO (same reason; not in original brief list). **Task 15d: follows the given language** via `HijriMonthNames`/`HijriDateText` (English array unchanged) |
 | Packages/IqamahCore/.../MoonHijriHelpers.swift | ~24 | hardcoded Hijri month array | display | kept + TODO (same reason; not in original brief list). **Task 15d: follows the given language** via `HijriMonthNames`/`HijriDateText` (English array unchanged) |
 
-Note: pinned fixed-`dateFormat` display sites (e.g. `h:mm a`) change AM/PM casing and digit shapes for non-en_US regions; acceptable in Step 0 (English-only), to be revisited in Task 9.
+Note: pinned fixed-`dateFormat` display sites (e.g. `h:mm a`) keep `en_US` AM/PM casing and digit shapes for every user whose effective language is English, whatever their region (Step 0 behaviour, kept byte-identical by Tasks 15d/15e). A non-English effective language formats the same patterns in its own locale (Task 15d/15e outcome).
 
 Hijri month names from Foundation (`Calendar(identifier: .islamicUmmAlQura).monthSymbols`, en):
 Muharram, Safar, Rabiʻ I, Rabiʻ II, Jumada I, Jumada II, Rajab, Shaʻban, Ramadan, Shawwal, Dhuʻl-Qiʻdah, Dhuʻl-Hijjah.
-Switching to them is deferred to Task 9 because it changes English output.
+English keeps the app's own spellings (Task 15d outcome: `HijriMonthNames` English arrays unchanged); a non-English effective language uses Foundation's month names for its locale and never an English name (spec §6.3, Task 15e).
 
 Snapshot tests (`Tests/SnapshotTests.swift`): render helpers now inject `.environment(\.locale, en_US)`.
 
@@ -47,3 +47,12 @@ code keep the exact pre-15d output (the `en_US` pin for fixed patterns, the curr
 month names come from `HijriMonthNames` (English arrays unchanged; Foundation's Umm al-Qura
 symbols for explicit languages) and full Hijri dates from `HijriDateText`. All
 `TODO(i18n Task 9)` date markers are resolved.
+
+## Task 15e update (effective language for "system")
+
+`"system"` now resolves through `L10n.effectiveLanguage` (the shipped localization that best matches
+the OS preferences, the same rule as `LanguageEnvironment.resolve`) in `L10n.string`, `DisplayLocale`,
+`HijriMonthNames`, `HijriDateText` and `L10n.format`. A system user whose effective language is
+English (`["en-GB"]`, `["fr"]`, `[]`, …) gets exactly the output above; one whose effective language is
+Arabic (`["ar"]`, `["ur", "ar"]`, `["fr-FR", "ar"]`) gets the Arabic path, consistent with the
+Arabic strings and RTL the system already shows.

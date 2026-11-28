@@ -1,6 +1,6 @@
 # Arabic pilot: findings (Task 15a)
 
-These are findings from wiring and runtime-checking the Arabic (`ar`) pilot. F0 was fixed in Task 15a; F1, F2, F3 and F5 were fixed in Task 15d (1762890, b5d961e, 3f99e35); F1-F3 only for an explicit in-app `ar`, see Remaining. F4 and F6 stand as listed.
+These are findings from wiring and runtime-checking the Arabic (`ar`) pilot. F0 was fixed in Task 15a; F1, F2, F3 and F5 were fixed in Task 15d (1762890, b5d961e, 3f99e35) and extended to system-language users whose effective language is `ar` in Task 15e. F4 and F6 stand as listed.
 
 **Runtime setup:**
 - iPhone 17 (57093A00…) and iPad mini (ACFD06D4…).
@@ -69,14 +69,18 @@ These are findings from wiring and runtime-checking the Arabic (`ar`) pilot. F0 
 Removing `prayerRow.a11y.adjusted` from `plural-exempt.json` means ru, fr, es, it, pt-BR and bs must also supply plural forms for it in their waves. This is intended.
 
 ## Remaining after Task 15d
-- **System language on an Arabic device (open; needs an owner decision):** F1, F2 and F3 are fixed only for an explicit in-app `ar` (the picker, or `--uilanguage=ar` in tests). A user who leaves the picker on System Language on an Arabic device still gets Arabic UI text and RTL from the device, but English dates and times ("Saturday, November 28, 2026", "6:02 AM"), the English Hijri month ("18 Jumada al-Thani 14…", still truncated) and one/other-only VoiceOver plurals. F5 does apply to this user.
-  - I confirmed this at runtime on the iPhone 17 with `--uitesting -AppleLanguages (ar)` and no `--uilanguage`; that screenshot is not checked in.
-  - This follows from the Step 0 rule that `system` keeps today's output.
-  - The hook for changing it is `LanguageEnvironment.resolve(...).effectiveLanguage`, which is `ar` in this case. `DisplayLocale` could key off it instead of the raw launch language.
+- **System language on an Arabic device: FIXED in Task 15e.** `"system"` now resolves to the shipped localization that best matches the OS preferences (`L10n.effectiveLanguage`, the rule `LanguageEnvironment.resolve` and Foundation already used). `L10n.string`, dates, times, Hijri month names and plurals all follow it. Before the fix, `L10n.string` used the raw first preference, so `["ur-PK", "ar-SA"]` gave English strings next to the Arabic bundle text. Users whose effective language is English are byte-identical.
 - **Live Activity:** `shortHijri` splits the Hijri string on spaces, so the Arabic text breaks as «18 جمادى» / «الآخرة،». The LA and the inline widget times use `.formatted(.dateTime…)` with `Locale.current`, not the app language. Not checked at runtime.
 - **Hijri day offset:** English keeps the old unwrapped `day + offset` (it can show day 0 or 30/31). Arabic shifts the date, so it can cross a month boundary correctly. The two paths can therefore differ on boundary days with a non-zero offset.
 - **Not visually checked:** the macOS popover, status item and adhaan banner in Arabic. The visionOS ornament does not build and is unverified. The watch has no language source until WCSession carriage (Task 11); its header code is covered by the Core tests only.
 - **`moon.phase.a11y` in Arabic:** the locale-aware format adds U+2068/U+2069 isolates around the phase name. This is expected for Arabic VoiceOver and English is unaffected.
+
+## F7: Beta label for system-language Arabic users (owner decision, not changed)
+A user on System Language whose device is Arabic sees the Arabic UI. The Beta mark appears only on the picker rows («العربية · Beta»), because the badge is shown next to the selected value only when Arabic is chosen explicitly. Whether such users should see a Beta notice is an owner decision.
+
+## F8: Other follow-ups recorded in the 15a–15d review
+- **iPhone Qibla rotation:** `.rotationEffect(-heading)` in `QiblahView.swift` (~113 portrait, ~131 iPad landscape) is applied outside `QiblahCompassView`'s left-to-right pin. A rotation should not mirror, but this has not been verified with a real heading under `ar`. It needs a device pass.
+- **English plural bug kept on purpose:** `moon.phase.a11y` reads "Full, 1 days old" in English (the `one` form says "days"). It is preserved byte-identical for Step 0 and must be fixed deliberately later, together with its snapshot and VoiceOver check.
 
 ## Verified OK
 - Prayer rows mirror (also covered by `testArabicLaunchShowsArabicAndMirrors`).
