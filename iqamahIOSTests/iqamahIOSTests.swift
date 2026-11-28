@@ -195,3 +195,35 @@ struct PrayerActivityManagerTests {
         if let id = following?.id { #expect(valid.contains(id)) }
     }
 }
+
+// MARK: - i18n Task 9c: app catalog resolves in the hosted iOS app bundle
+
+/// Tests are hosted in iqamah-iOS.app, so `Bundle.main` is the app and the app String
+/// Catalog's compiled en.lproj must resolve the manual keys used by iOS views.
+struct IOSAppCatalogBundleTests {
+    @Test func catalogCompiledIntoIOSAppBundle() throws {
+        let path = try #require(Bundle.main.path(forResource: "Localizable", ofType: "strings",
+                                                 inDirectory: nil, forLocalization: "en"))
+        #expect(path.contains("en.lproj"))
+    }
+
+    @Test func noAdhaanAndNoAlertResolveToEnglish() {
+        #expect(L10n.string("adhaan.option.noAdhaan", language: "en", bundle: .main, comment: "test") == "No adhaan")
+        #expect(L10n.string("adhaan.option.noAlert", language: "en", bundle: .main, comment: "test") == "No alert")
+        #expect(L10n.string("main.hilalWatchTonight", language: "en", bundle: .main, comment: "test")
+            == "Hilal Watch tonight")
+    }
+
+    @Test func hilalShareTextKeepsEnglishOutput() {
+        let evening = L10n.string("hilal.evening.d29", language: "en", bundle: .main, comment: "test")
+        #expect(evening == "29th Evening")
+        let format = L10n.string("hilal.share.text", language: "en", bundle: .main, comment: "test")
+        #expect(String(format: format, evening, "42%")
+            == "Hilal Watch · 29th Evening · 42% of globe easily visible · via Iqamah")
+    }
+
+    @Test func chipSelectedLabelKeepsEnglishOutput() {
+        let format = L10n.string("adhaanChip.a11y.selected", language: "en", bundle: .main, comment: "test")
+        #expect(String(format: format, "Makkah") == "Makkah, selected")
+    }
+}
