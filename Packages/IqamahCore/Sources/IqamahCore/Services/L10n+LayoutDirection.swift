@@ -3,8 +3,9 @@ import SwiftUI
 /// The only SwiftUI dependency of `L10n`, isolated so `L10n.swift` stays Foundation-only.
 public extension L10n {
     /// RTL for `ar ur fa ps` (with any region/script suffix), LTR otherwise.
-    /// `"system"` resolves via the first preferred language (raw OS list) — so roots must not
-    /// call this for `"system"`; they go through `LanguageEnvironment.resolve`.
+    /// `"system"` resolves through `L10n.effectiveLanguage` against the host bundle's shipped
+    /// localizations (i18n Task 15e), never the raw first OS preference. Roots still go through
+    /// `LanguageEnvironment.resolve`, which injects nothing for `"system"`.
     static func layoutDirection(for language: String) -> LayoutDirection {
         isRightToLeft(language) ? .rightToLeft : .leftToRight
     }

@@ -317,7 +317,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             // The in-app banner handles the foreground case; this covers background.
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
-            let language = SettingsManager.shared.appLanguage
+            // Validated: a stale, unshipped code reads as "system".
+            let language = LanguageEnvironment.validate(SettingsManager.shared.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
             content.body = String(
                 format: L10n.string(
                     "notification.prayerTime.body", language: language, bundle: L10n.coreBundle,

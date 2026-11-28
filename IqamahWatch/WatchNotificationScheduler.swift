@@ -52,11 +52,13 @@ final class WatchNotificationScheduler {
                       prayer.time > now else { continue }
 
                 let content = UNMutableNotificationContent()
+                // Validated: a stale, unshipped code reads as "system".
+                let language = LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
                 content.title = String(
                     format: L10n.string(
-                        "notification.prayerTime.watchTitle", language: settings.appLanguage, bundle: L10n.coreBundle,
+                        "notification.prayerTime.watchTitle", language: language, bundle: L10n.coreBundle,
                         comment: "Watch prayer-time notification title; %@ is the localised prayer name, e.g. 'Time for Fajr'."),
-                    prayer.id.displayName(language: settings.appLanguage))
+                    prayer.id.displayName(language: language))
                 content.subtitle = settings.activeCityName
                 content.sound = .default
                 content.interruptionLevel = .timeSensitive
@@ -203,7 +205,7 @@ final class WatchNotificationScheduler {
         guard state.isActive, let times = try? ctx.calculator.calculate(for: day) else { return }
         let suhoor = FastingNotificationPlanner.suhoorFireDate(fajr: times.fajr, settings: ctx.fasting)
         let iftar = FastingNotificationPlanner.iftarFireDate(maghrib: times.maghrib, settings: ctx.fasting)
-        let language = SettingsManager.shared.appLanguage
+        let language = LanguageEnvironment.validate(SettingsManager.shared.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
         let suhoorText = FastingNotificationPlanner.suhoorReminder(
             trigger: state.trigger, leadMinutes: ctx.fasting.suhoorLeadMinutes, language: language)
         let iftarText = FastingNotificationPlanner.iftarReminder(
@@ -235,7 +237,7 @@ final class WatchNotificationScheduler {
         guard let plan = FastingNotificationPlanner.dayBefore(
             tomorrow: tomorrow, tomorrowState: tState, settings: ctx.fasting,
             hijriCalendar: ctx.hijriCalendar, timezone: ctx.timezone,
-            language: SettingsManager.shared.appLanguage
+            language: LanguageEnvironment.validate(SettingsManager.shared.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
         ), plan.fireDate > ctx.now else { return }
         await scheduleFasting(at: plan.fireDate, title: plan.title, body: plan.body, identifier: plan.identifier)
     }

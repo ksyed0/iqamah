@@ -121,11 +121,13 @@
 
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
+            // Validated like the Live Activity and fasting paths: a stale, unshipped code reads as "system".
+            let language = LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
             content.body = String(
                 format: L10n.string(
-                    "notification.prayerTime.body", language: settings.appLanguage, bundle: L10n.coreBundle,
+                    "notification.prayerTime.body", language: language, bundle: L10n.coreBundle,
                     comment: "Prayer-time notification body; %@ is the localised prayer name, e.g. 'It is time for Fajr'."),
-                prayer.displayName(language: settings.appLanguage))
+                prayer.displayName(language: language))
             content.sound = resolveSound(for: prayer, settings: settings)
             // userInfo keeps the legacy English name: the tap handler only checks presence,
             // and older builds / pending payloads on-device still carry this shape.
@@ -228,7 +230,7 @@
             guard state.isActive, let times = try? ctx.calculator.calculate(for: day) else { return }
             let suhoor = FastingNotificationPlanner.suhoorFireDate(fajr: times.fajr, settings: ctx.fasting)
             let iftar = FastingNotificationPlanner.iftarFireDate(maghrib: times.maghrib, settings: ctx.fasting)
-            let language = SettingsManager.shared.appLanguage
+            let language = LanguageEnvironment.validate(SettingsManager.shared.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
             let suhoorText = FastingNotificationPlanner.suhoorReminder(
                 trigger: state.trigger, leadMinutes: ctx.fasting.suhoorLeadMinutes, language: language)
             let iftarText = FastingNotificationPlanner.iftarReminder(
@@ -260,7 +262,7 @@
             guard let plan = FastingNotificationPlanner.dayBefore(
                 tomorrow: tomorrow, tomorrowState: tState, settings: ctx.fasting,
                 hijriCalendar: ctx.hijriCalendar, timezone: ctx.timezone,
-                language: SettingsManager.shared.appLanguage
+                language: LanguageEnvironment.validate(SettingsManager.shared.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
             ), plan.fireDate > ctx.now else { return }
             await scheduleFasting(at: plan.fireDate, title: plan.title, body: plan.body, identifier: plan.identifier)
         }

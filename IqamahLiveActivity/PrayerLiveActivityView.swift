@@ -173,9 +173,6 @@
 
     // MARK: - Widget entry point
 
-    /// `@main` designates this as the extension's binary entry point.
-    /// Without it the OS cannot locate the widget on iOS 16.2+ and will
-    /// immediately terminate the extension (and the host app) at load time.
     @main
     struct PrayerLiveActivityView: Widget {
         var body: some WidgetConfiguration {
