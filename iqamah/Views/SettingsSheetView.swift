@@ -30,6 +30,8 @@ struct SettingsSheetView: View {
     @State private var selectedAsrMethod: AsrJuristicMethod
     @State private var use24Hour: Bool
     @State private var selectedAppearance: AppAppearance
+    /// Draft in-app language (i18n Task 10); committed on Save, applies after restart.
+    @State private var selectedLanguage: String
     // Scale is applied live; originalUiScale lets Cancel restore it
     private let originalUiScale = SettingsManager.shared.uiScale
     @ObservedObject private var settings = SettingsManager.shared
@@ -76,6 +78,9 @@ struct SettingsSheetView: View {
         _selectedAsrMethod = State(initialValue: currentAsrMethod)
         _use24Hour = State(initialValue: SettingsManager.shared.use24HourTime)
         _selectedAppearance = State(initialValue: SettingsManager.shared.appearance)
+        let stored = SettingsManager.shared.appLanguage
+        let offered = LanguagePickerView.productionOptions.contains { $0.code == stored }
+        _selectedLanguage = State(initialValue: offered ? stored : LanguageOption.systemCode)
     }
 
     // MARK: - Body
@@ -127,7 +132,7 @@ struct SettingsSheetView: View {
             Picker("Country", selection: $selectedCountry) {
                 Text("Select a country").tag(nil as Country?)
                 ForEach(db.countries.sorted { $0.name < $1.name }) { c in
-                    Text(c.displayName(language: settings.appLanguage)).tag(c as Country?)
+                    Text(c.displayName(language: LaunchLanguage.current)).tag(c as Country?)
                 }
             }
             if selectedCountry != nil {
@@ -175,7 +180,7 @@ struct SettingsSheetView: View {
                         selectedCountry = db.country(forCode: nearestCity.countryCode)
                         if !userOverrodeMethod {
                             selectedMethod = CalculationMethod.suggested(forCountryCode: nearestCity.countryCode)
-                            recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: nearestCity.countryCode, language: SettingsManager.shared.appLanguage)
+                            recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: nearestCity.countryCode, language: LaunchLanguage.current)
                         }
                     }
                     // Create and cache GPS city so it appears in the dropdown
@@ -219,7 +224,7 @@ struct SettingsSheetView: View {
                 await MainActor.run {
                     isDetectingLocation = false
                     detectedLocationInfo = L10n.string(
-                        "settings.location.unavailable", language: SettingsManager.shared.appLanguage, bundle: .main,
+                        "settings.location.unavailable", language: LaunchLanguage.current, bundle: .main,
                         comment: "Settings > Location: inline status after GPS detection failed; the user should pick a city from the list.")
                 }
             }
@@ -230,7 +235,7 @@ struct SettingsSheetView: View {
         VStack(alignment: .leading, spacing: 4) {
             Picker("Method", selection: $selectedMethod) {
                 ForEach(CalculationMethod.allCases) { method in
-                    Text(method.displayName(language: settings.appLanguage)).tag(method)
+                    Text(method.displayName(language: LaunchLanguage.current)).tag(method)
                 }
             }
             .onChange(of: selectedMethod) { _, _ in userOverrodeMethod = true }
@@ -240,7 +245,7 @@ struct SettingsSheetView: View {
         }
         Picker("Asr Calculation", selection: $selectedAsrMethod) {
             ForEach(AsrJuristicMethod.allCases) { method in
-                Text(method.displayName(language: settings.appLanguage)).tag(method)
+                Text(method.displayName(language: LaunchLanguage.current)).tag(method)
             }
         }
         #if os(macOS)
@@ -282,7 +287,7 @@ struct SettingsSheetView: View {
         #endif
         Picker("Appearance", selection: $selectedAppearance) {
             ForEach(AppAppearance.allCases, id: \.self) { mode in
-                Text(mode.displayName(language: settings.appLanguage)).tag(mode)
+                Text(mode.displayName(language: LaunchLanguage.current)).tag(mode)
             }
         }
         .pickerStyle(.segmented)
@@ -365,6 +370,13 @@ struct SettingsSheetView: View {
             Section { locationSection } header: { Label("Location", systemImage: "location.fill") }
             Section { calculationSection } header: { Label("Calculation", systemImage: "function") }
             Section { displaySection } header: { Label("Display", systemImage: "display") }
+            Section {
+                LanguageSettingsSection(selection: $selectedLanguage, settings: settings)
+            } header: {
+                Label(L10n.string("settings.language.title", language: LaunchLanguage.current, bundle: L10n.coreBundle,
+                                  comment: "Settings: label of the in-app language picker."),
+                      systemImage: "globe")
+            }
             FastingModeSection(settings: SettingsManager.shared)
             Section { HilalWatchSettingsSection() } header: { Label("Hilal Watch", systemImage: "moon.haze.fill") }
             Section {
@@ -411,7 +423,7 @@ struct SettingsSheetView: View {
                     if !userOverrodeMethod {
                         selectedMethod = CalculationMethod.suggested(forCountryCode: country.code)
                     }
-                    recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: country.code, language: SettingsManager.shared.appLanguage)
+                    recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: country.code, language: LaunchLanguage.current)
                 }
         #else
             VStack(alignment: .leading, spacing: 0) {
@@ -467,7 +479,7 @@ struct SettingsSheetView: View {
                 if !userOverrodeMethod {
                     selectedMethod = CalculationMethod.suggested(forCountryCode: country.code)
                 }
-                recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: country.code, language: SettingsManager.shared.appLanguage)
+                recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: country.code, language: LaunchLanguage.current)
             }
             .modifier(LaunchAtLoginAlerts(
                 error: $loginItemError,
@@ -510,7 +522,7 @@ private extension SettingsSheetView {
         // Set recommendation label for current country (without treating it as override)
         recommendationLabel = CalculationMethod.recommendationLabel(
             forCountryCode: currentCity.countryCode,
-            language: SettingsManager.shared.appLanguage
+            language: LaunchLanguage.current
         )
         // If the current method matches the suggestion, don't mark as overridden
         let suggested = CalculationMethod.suggested(forCountryCode: currentCity.countryCode)
@@ -526,7 +538,7 @@ private extension SettingsSheetView {
                     // awaiting user confirmation in System Settings → Login Items.
                     if SMAppService.mainApp.status == .requiresApproval {
                         loginItemInfo = L10n.string(
-                            "settings.launchAtLogin.approvalInfo", language: SettingsManager.shared.appLanguage,
+                            "settings.launchAtLogin.approvalInfo", language: LaunchLanguage.current,
                             bundle: .main,
                             comment: "macOS Settings > Launch at Login: alert message when macOS needs the user to approve the login item. Keep the System Settings path as macOS names it.")
                     }
@@ -537,7 +549,7 @@ private extension SettingsSheetView {
             } catch {
                 print("SMAppService register failed: \(error)")
                 let format = L10n.string(
-                    "settings.launchAtLogin.error", language: SettingsManager.shared.appLanguage, bundle: .main,
+                    "settings.launchAtLogin.error", language: LaunchLanguage.current, bundle: .main,
                     comment: "macOS Settings > Launch at Login: alert message when registering the login item failed; %@ is the system error description.")
                 loginItemError = String(format: format, error.localizedDescription)
                 launchAtLogin = !enabled
@@ -549,7 +561,17 @@ private extension SettingsSheetView {
         guard let city = selectedCity else { return }
         SettingsManager.shared.use24HourTime = use24Hour
         SettingsManager.shared.appearance = selectedAppearance
+        let languageChanged = selectedLanguage != SettingsManager.shared.appLanguage
+        // Posts .settingsDidChange: notifications reschedule now, widgets reload; the UI keeps
+        // its launch language until restart (LaunchLanguage).
+        SettingsManager.shared.appLanguage = selectedLanguage
         onSave(city, selectedMethod, selectedAsrMethod)
+        #if os(macOS)
+            if languageChanged, selectedLanguage != LaunchLanguage.current {
+                // After the sheet is dismissed, so the alert is not tied to a closing window.
+                DispatchQueue.main.async { LanguageRestartPrompt.present() }
+            }
+        #endif
     }
 }
 
@@ -616,7 +638,7 @@ private struct SettingsAdjustmentRow: View {
     @ObservedObject private var settings = SettingsManager.shared
 
     /// Localised display text in the app language.
-    private var prayerName: String { prayerID.displayName(language: settings.appLanguage) }
+    private var prayerName: String { prayerID.displayName(language: LaunchLanguage.current) }
 
     /// `prayerAdjustments` is keyed by `storageKey` (persisted format).
     private var current: Int { settings.prayerAdjustments[prayerID.storageKey] ?? 0 }

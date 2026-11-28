@@ -503,3 +503,21 @@ Core catalog: no additions in 9c.
 | `complication.countdown.hoursMinutes` | %lldh %lldm | IqamahWatchWidget.swift | 9d |
 | `complication.countdown.minutes` | %lldm | IqamahWatchWidget.swift | 9d |
 | `complication.countdown.now` | Now | IqamahWatchWidget.swift | 9d |
+
+## 10 — Settings → Language (`iqamah/Localizable.xcstrings`)
+
+The picker label (`settings.language.title`) and System row (`settings.language.system`) reuse the Core catalog keys from Task 8. Language rows are endonyms from Foundation, not catalog strings.
+
+| key | English | file | sub-task |
+|---|---|---|---|
+| `settings.language.beta` | Beta | LanguagePickerView.swift | 10 |
+| `settings.language.betaRow` | %@ · Beta | LanguagePickerView.swift | 10 |
+| `settings.language.dismissNotice` | Dismiss | LanguagePickerView.swift | 10 |
+| `settings.language.fallbackNotice` | The language chosen on another device isn't available in this version, so Iqamah uses the system language. | LanguagePickerView.swift | 10 |
+| `settings.language.nextLaunchNote.iOS` | The new language is used the next time you open Iqamah. | LanguagePickerView.swift | 10 |
+| `settings.language.reportIssue` | Report a translation issue | LanguagePickerView.swift | 10 |
+| `settings.language.restartAlert.later` | Later | LanguagePickerView.swift | 10 |
+| `settings.language.restartAlert.message` | Iqamah uses the new language after it restarts. | LanguagePickerView.swift | 10 |
+| `settings.language.restartAlert.restartNow` | Restart Now | LanguagePickerView.swift | 10 |
+| `settings.language.restartAlert.title` | Restart to apply | LanguagePickerView.swift | 10 |
+| `settings.language.restartNote.macOS` | Restart Iqamah to use the new language. | LanguagePickerView.swift | 10 |

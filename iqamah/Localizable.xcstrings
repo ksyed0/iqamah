@@ -3331,6 +3331,138 @@
         }
       }
     },
+    "settings.language.beta" : {
+      "comment" : "Settings > Language: badge on a language whose translation has not had a native-speaker review yet. Keep very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beta"
+          }
+        }
+      }
+    },
+    "settings.language.betaRow" : {
+      "comment" : "Settings > Language menu row for a Beta (not yet natively reviewed) language; %@ is the language's own name, e.g. 'Türkçe · Beta'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Beta"
+          }
+        }
+      }
+    },
+    "settings.language.dismissNotice" : {
+      "comment" : "Settings > Language: accessibility label of the button that hides the language-fallback notice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss"
+          }
+        }
+      }
+    },
+    "settings.language.fallbackNotice" : {
+      "comment" : "Settings > Language: one-line notice when the language chosen on another device is not available in this version, so the app uses the system language.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The language chosen on another device isn't available in this version, so Iqamah uses the system language."
+          }
+        }
+      }
+    },
+    "settings.language.nextLaunchNote.iOS" : {
+      "comment" : "iOS Settings > Language: shown when a different language is picked; it takes effect the next time the app is opened.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new language is used the next time you open Iqamah."
+          }
+        }
+      }
+    },
+    "settings.language.reportIssue" : {
+      "comment" : "Settings > Language: opens a prefilled email to report a wrong or awkward translation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a translation issue"
+          }
+        }
+      }
+    },
+    "settings.language.restartAlert.later" : {
+      "comment" : "macOS restart-to-apply alert: button that keeps the current language until the next launch.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        }
+      }
+    },
+    "settings.language.restartAlert.message" : {
+      "comment" : "macOS alert body after the app language is changed: the new language is used once Iqamah restarts.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iqamah uses the new language after it restarts."
+          }
+        }
+      }
+    },
+    "settings.language.restartAlert.restartNow" : {
+      "comment" : "macOS restart-to-apply alert: button that quits and reopens Iqamah now.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart Now"
+          }
+        }
+      }
+    },
+    "settings.language.restartAlert.title" : {
+      "comment" : "macOS alert title after the app language is changed in Settings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart to apply"
+          }
+        }
+      }
+    },
+    "settings.language.restartNote.macOS" : {
+      "comment" : "macOS Settings > Language: shown when a different language is picked; it takes effect after Iqamah restarts.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart Iqamah to use the new language."
+          }
+        }
+      }
+    },
     "settings.launchAtLogin.approvalInfo" : {
       "comment" : "macOS Settings > Launch at Login: alert message when macOS needs the user to approve the login item. Keep the System Settings path as macOS names it.",
       "extractionState" : "manual",

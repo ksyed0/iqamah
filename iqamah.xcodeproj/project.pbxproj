@@ -63,6 +63,8 @@
 		EE0000000000000000009001 /* testsIqamahTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0D8E2F63478F00EC6A01 /* testsIqamahTests.swift */; };
 		EW000000000000000000001 /* IqamahWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 94594CE92FB2C01D00D1AD1C /* IqamahWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		FB000000000000000000001 /* FastingBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB000000000000000000001R /* FastingBanner.swift */; };
+		LG000000000000000000001 /* LanguagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LG000000000000000000001R /* LanguagePickerView.swift */; };
+		LG000000000000000000002 /* LanguagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LG000000000000000000001R /* LanguagePickerView.swift */; };
 		FB000000000000000000002 /* FastingBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB000000000000000000001R /* FastingBanner.swift */; };
 		FB000000000000000000003 /* FastingModeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB000000000000000000003R /* FastingModeSection.swift */; };
 		FB000000000000000000004 /* FastingModeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB000000000000000000003R /* FastingModeSection.swift */; };
@@ -344,6 +346,7 @@
 		EE0000000000000000004003 /* IqamahBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IqamahBackground.swift; sourceTree = "<group>"; };
 		EE0000000000000000006002 /* PrayerTimesComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesComponents.swift; sourceTree = "<group>"; };
 		FB000000000000000000001R /* FastingBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingBanner.swift; sourceTree = "<group>"; };
+		LG000000000000000000001R /* LanguagePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagePickerView.swift; sourceTree = "<group>"; };
 		FB000000000000000000003R /* FastingModeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingModeSection.swift; sourceTree = "<group>"; };
 		FN000000000000000000001R /* FastingNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingNotificationScheduler.swift; sourceTree = "<group>"; };
 		HC000000000000000000001 /* PrayerHeroCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerHeroCard.swift; sourceTree = "<group>"; };
@@ -688,6 +691,7 @@
 			children = (
 				FB000000000000000000001R /* FastingBanner.swift */,
 				FB000000000000000000003R /* FastingModeSection.swift */,
+				LG000000000000000000001R /* LanguagePickerView.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -1334,6 +1338,7 @@
 				AB000000000000000000BB01 /* AboutView.swift in Sources */,
 				MB000000000000000000BB02 /* MenuBarPopoverView.swift in Sources */,
 				FB000000000000000000001 /* FastingBanner.swift in Sources */,
+				LG000000000000000000001 /* LanguagePickerView.swift in Sources */,
 				FB000000000000000000003 /* FastingModeSection.swift in Sources */,
 				BN000000000000000000BB02 /* AdhaanBannerController.swift in Sources */,
 				AA0000000000000000000008 /* LocationSetupView.swift in Sources */,
@@ -1466,6 +1471,7 @@
 				HC000000000000000000002 /* PrayerHeroCard.swift in Sources */,
 				HC000000000000000000004 /* PrayerRowMobileView.swift in Sources */,
 				FB000000000000000000002 /* FastingBanner.swift in Sources */,
+				LG000000000000000000002 /* LanguagePickerView.swift in Sources */,
 				FB000000000000000000004 /* FastingModeSection.swift in Sources */,
 				iOS0000000000000000000002 /* iOSRootView.swift in Sources */,
 				iOS0000000000000000000003 /* PrayerTimesView.swift in Sources */,
