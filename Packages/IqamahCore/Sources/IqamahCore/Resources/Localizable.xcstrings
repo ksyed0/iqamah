@@ -1,6 +1,606 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "asr.method.hanafi" : {
+      "comment" : "Asr juristic method: Hanafi school (double shadow length).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanafi"
+          }
+        }
+      }
+    },
+    "asr.method.standard" : {
+      "comment" : "Asr juristic method: standard shadow factor (Shafi'i/Maliki/Hanbali schools).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard (Shafi'i/Maliki/Hanbali)"
+          }
+        }
+      }
+    },
+    "calc.method.egypt.name" : {
+      "comment" : "Calculation method full name: Egyptian General Authority of Survey.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egyptian General Authority of Survey"
+          }
+        }
+      }
+    },
+    "calc.method.egypt.short" : {
+      "comment" : "Calculation method abbreviated name (toolbar/status item) for Egyptian General Authority of Survey.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egyptian"
+          }
+        }
+      }
+    },
+    "calc.method.isna.name" : {
+      "comment" : "Calculation method full name: Islamic Society of North America (ISNA).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Islamic Society of North America (ISNA)"
+          }
+        }
+      }
+    },
+    "calc.method.isna.short" : {
+      "comment" : "Calculation method abbreviated name (toolbar/status item) for Islamic Society of North America (ISNA).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISNA"
+          }
+        }
+      }
+    },
+    "calc.method.jafari.name" : {
+      "comment" : "Calculation method full name: Ja'fari (Shia outside Iran).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja'fari (Shia outside Iran)"
+          }
+        }
+      }
+    },
+    "calc.method.jafari.short" : {
+      "comment" : "Calculation method abbreviated name (toolbar/status item) for Ja'fari (Shia outside Iran).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja'fari"
+          }
+        }
+      }
+    },
+    "calc.method.karachi.name" : {
+      "comment" : "Calculation method full name: University of Islamic Sciences, Karachi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "University of Islamic Sciences, Karachi"
+          }
+        }
+      }
+    },
+    "calc.method.karachi.short" : {
+      "comment" : "Calculation method abbreviated name (toolbar/status item) for University of Islamic Sciences, Karachi.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karachi"
+          }
+        }
+      }
+    },
+    "calc.method.mwl.name" : {
+      "comment" : "Calculation method full name: Muslim World League.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muslim World League"
+          }
+        }
+      }
+    },
+    "calc.method.mwl.short" : {
+      "comment" : "Calculation method abbreviated name (toolbar/status item) for Muslim World League.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MWL"
+          }
+        }
+      }
+    },
+    "calc.method.tehran.name" : {
+      "comment" : "Calculation method full name: Institute of Geophysics, University of Tehran.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Institute of Geophysics, University of Tehran"
+          }
+        }
+      }
+    },
+    "calc.method.tehran.short" : {
+      "comment" : "Calculation method abbreviated name (toolbar/status item) for Institute of Geophysics, University of Tehran.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tehran"
+          }
+        }
+      }
+    },
+    "calc.method.ummAlQura.name" : {
+      "comment" : "Calculation method full name: Umm Al-Qura University, Makkah.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umm Al-Qura University, Makkah"
+          }
+        }
+      }
+    },
+    "calc.method.ummAlQura.short" : {
+      "comment" : "Calculation method abbreviated name (toolbar/status item) for Umm Al-Qura University, Makkah.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umm Al-Qura"
+          }
+        }
+      }
+    },
+    "calc.recommendedFor" : {
+      "comment" : "Badge text in method settings; %@ is the localised country name, e.g. 'Recommended for Canada'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recommended for %@"
+          }
+        }
+      }
+    },
+    "fasting.label.iftar" : {
+      "comment" : "Short label replacing 'Maghrib' within 2h of it while fasting: the fast-breaking meal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iftar"
+          }
+        }
+      }
+    },
+    "fasting.label.suhoor" : {
+      "comment" : "Short label replacing 'Fajr' within 2h of it while fasting: the pre-dawn meal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suhoor"
+          }
+        }
+      }
+    },
+    "fasting.prohibited.eidAlAdha" : {
+      "comment" : "Day on which fasting is prohibited: Eid al-Adha (10 Dhul-Hijjah).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eid al-Adha"
+          }
+        }
+      }
+    },
+    "fasting.prohibited.eidAlFitr" : {
+      "comment" : "Day on which fasting is prohibited: Eid al-Fitr (1 Shawwal).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eid al-Fitr"
+          }
+        }
+      }
+    },
+    "fasting.prohibited.tashriq11" : {
+      "comment" : "Day on which fasting is prohibited: 11 Dhul-Hijjah, first Tashriq day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "11 Dhul-Hijjah (Tashriq)"
+          }
+        }
+      }
+    },
+    "fasting.prohibited.tashriq12" : {
+      "comment" : "Day on which fasting is prohibited: 12 Dhul-Hijjah, second Tashriq day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12 Dhul-Hijjah (Tashriq)"
+          }
+        }
+      }
+    },
+    "fasting.prohibited.tashriq13" : {
+      "comment" : "Day on which fasting is prohibited: 13 Dhul-Hijjah, third Tashriq day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "13 Dhul-Hijjah (Tashriq)"
+          }
+        }
+      }
+    },
+    "hilal.visibility.A" : {
+      "comment" : "Crescent visibility category A: visible to the naked eye with ease.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Easily visible"
+          }
+        }
+      }
+    },
+    "hilal.visibility.B" : {
+      "comment" : "Crescent visibility category B: visible under good atmospheric conditions.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visible under good conditions"
+          }
+        }
+      }
+    },
+    "hilal.visibility.C" : {
+      "comment" : "Crescent visibility category C: may need optical aid (binoculars/telescope).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "May need optical aid"
+          }
+        }
+      }
+    },
+    "hilal.visibility.D" : {
+      "comment" : "Crescent visibility category D: not visible.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not visible"
+          }
+        }
+      }
+    },
+    "notification.fasting.iftar.body" : {
+      "comment" : "Iftar reminder body; %lld is minutes until Iftar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iftar in %lld min"
+          }
+        }
+      }
+    },
+    "notification.fasting.iftar.bodyWithTime" : {
+      "comment" : "Iftar reminder body; %1$lld is minutes of lead time, %2$@ is the localised Maghrib time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iftar in %1$lld min — Maghrib at %2$@"
+          }
+        }
+      }
+    },
+    "notification.fasting.iftar.title" : {
+      "comment" : "Iftar reminder notification title; %@ is a moon/clock emoji.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Iftar approaches"
+          }
+        }
+      }
+    },
+    "notification.fasting.ramadanTomorrow.body" : {
+      "comment" : "Evening-before notification body when tomorrow is the first day of Ramadan.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First Suhoor begins tonight"
+          }
+        }
+      }
+    },
+    "notification.fasting.ramadanTomorrow.title" : {
+      "comment" : "Evening-before notification title when tomorrow is the first day of Ramadan. Keep the leading moon emoji.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🌙 Ramadan begins tomorrow"
+          }
+        }
+      }
+    },
+    "notification.fasting.suhoor.body" : {
+      "comment" : "Suhoor reminder body; %lld is minutes until Suhoor ends.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suhoor ends in %lld min"
+          }
+        }
+      }
+    },
+    "notification.fasting.suhoor.bodyWithTime" : {
+      "comment" : "Suhoor reminder body; %1$lld is minutes of lead time, %2$@ is the localised Fajr time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suhoor ends in %1$lld min — Fajr at %2$@"
+          }
+        }
+      }
+    },
+    "notification.fasting.suhoor.title" : {
+      "comment" : "Suhoor reminder notification title; %@ is a moon/clock emoji.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Suhoor reminder"
+          }
+        }
+      }
+    },
+    "notification.fasting.tomorrow.body" : {
+      "comment" : "Evening-before notification body: reminder to prepare the pre-dawn meal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suhoor preparations begin tonight"
+          }
+        }
+      }
+    },
+    "notification.fasting.tomorrow.title" : {
+      "comment" : "Evening-before notification title when tomorrow is a voluntary/scheduled fasting day. Keep the leading emoji.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🕗 Fasting tomorrow"
+          }
+        }
+      }
+    },
+    "notification.hilal.body" : {
+      "comment" : "Notification body: advice to look for the crescent roughly 30 minutes after sunset.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look for the crescent moon ~30 minutes after sunset."
+          }
+        }
+      }
+    },
+    "notification.hilal.title" : {
+      "comment" : "Notification title on the evening to look for the new crescent moon.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilal Watch Tonight"
+          }
+        }
+      }
+    },
+    "notification.prayerTime.body" : {
+      "comment" : "Prayer-time notification body; %@ is the localised prayer name, e.g. 'It is time for Fajr'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It is time for %@"
+          }
+        }
+      }
+    },
+    "notification.prayerTime.watchTitle" : {
+      "comment" : "Watch prayer-time notification title; %@ is the localised prayer name, e.g. 'Time for Fajr'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time for %@"
+          }
+        }
+      }
+    },
+    "prayer.asr" : {
+      "comment" : "Prayer name: Asr, the afternoon prayer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asr"
+          }
+        }
+      }
+    },
+    "prayer.dhuhr" : {
+      "comment" : "Prayer name: Dhuhr, the midday prayer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dhuhr"
+          }
+        }
+      }
+    },
+    "prayer.duha" : {
+      "comment" : "Optional mid-morning prayer name: Duha.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duha"
+          }
+        }
+      }
+    },
+    "prayer.fajr" : {
+      "comment" : "Prayer name: Fajr, the pre-dawn prayer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fajr"
+          }
+        }
+      }
+    },
+    "prayer.isha" : {
+      "comment" : "Prayer name: Isha, the night prayer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Isha"
+          }
+        }
+      }
+    },
+    "prayer.maghrib" : {
+      "comment" : "Prayer name: Maghrib, the sunset prayer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maghrib"
+          }
+        }
+      }
+    },
+    "prayer.sunrise" : {
+      "comment" : "Time marker: sunrise (not a prayer; the end of Fajr time).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunrise"
+          }
+        }
+      }
+    },
+    "prayer.tahajjud" : {
+      "comment" : "Optional night prayer name: Tahajjud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahajjud"
+          }
+        }
+      }
+    },
     "settings.language.system" : {
       "comment" : "Settings > Language picker: option that follows the device's system language.",
       "extractionState" : "manual",

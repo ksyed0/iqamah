@@ -35,8 +35,13 @@
                 guard notifyDate > Date() else { return } // already past
 
                 let content = UNMutableNotificationContent()
-                content.title = "Hilal Watch Tonight"
-                content.body = "Look for the crescent moon ~30 minutes after sunset."
+                let language = SettingsManager.shared.appLanguage
+                content.title = L10n.string(
+                    "notification.hilal.title", language: language, bundle: L10n.coreBundle,
+                    comment: "Notification title on the evening to look for the new crescent moon.")
+                content.body = L10n.string(
+                    "notification.hilal.body", language: language, bundle: L10n.coreBundle,
+                    comment: "Notification body: advice to look for the crescent roughly 30 minutes after sunset.")
                 content.sound = .default
                 content.userInfo = ["destination": "hilal-watch"]
 
