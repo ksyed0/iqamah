@@ -12,6 +12,7 @@ public struct FastingBanner: View {
     let fajrTime: Date?
     let maghribTime: Date?
     let isShiaMethod: Bool
+    @Environment(\.locale) private var locale
 
     public init(state: FastingDayState, fajrTime: Date?, maghribTime: Date?, isShiaMethod: Bool) {
         self.state = state
@@ -114,7 +115,9 @@ public struct FastingBanner: View {
     private func formatted(_ date: Date) -> String {
         let fmt = DateFormatter()
         fmt.timeStyle = .short
-        fmt.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
+        // Environment locale == current locale in the app; snapshot helpers inject en_US.
+        // TODO(i18n Task 9): environment locale will become the selected app locale.
+        fmt.locale = locale
         return fmt.string(from: date)
     }
 }

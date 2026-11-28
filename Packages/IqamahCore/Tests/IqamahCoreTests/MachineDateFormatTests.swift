@@ -27,6 +27,13 @@ final class MachineDateFormatTests: XCTestCase {
 
         let key = MachineDateFormat.dayKey(noonUTC, timeZone: utc)
         XCTAssertNotEqual(plain.string(from: noonUTC), key)
+
+        let posix = DateFormatter()
+        posix.locale = Locale(identifier: "en_US_POSIX")
+        posix.calendar = Calendar(identifier: .gregorian)
+        posix.timeZone = utc
+        posix.dateFormat = "yyyy-MM-dd"
+        XCTAssertEqual(key, posix.string(from: noonUTC))
         XCTAssertEqual(key, "2026-11-27")
     }
 }

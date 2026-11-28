@@ -15,20 +15,22 @@ with `// TODO(i18n Task 9): use selected app locale`. Line numbers are post-chan
 | Packages/IqamahCore/.../Location.swift | ~150 | `ISO8601DateFormatter` | machine | none needed (already locale-independent) |
 | Packages/IqamahCore/.../PrayerTimes.swift | ~40 | `HH:mm` / `h:mm a` | display | pinned en_US + TODO (template would change output) |
 | Packages/IqamahCore/.../PrayerCalculator.swift | ~223 | `EEEE, MMMM d, yyyy` | display | pinned en_US + TODO |
-| iqamah/FastingNotificationScheduler.swift | ~163 | `timeStyle = .short` | display | pinned en_US + TODO |
-| iqamah/Views/Shared/FastingBanner.swift | ~115 | `timeStyle = .short` | display | pinned en_US + TODO |
+| iqamah/FastingNotificationScheduler.swift | ~163 | `timeStyle = .short` | display | left on current locale + TODO (a pin would change 12h/24h for non-en_US regions) |
+| iqamah/Views/Shared/FastingBanner.swift | ~115 | `timeStyle = .short` | display | `fmt.locale = @Environment(\.locale)` (equals current locale in app; snapshots inject en_US) |
 | iqamah/Views/AdhaanBannerView.swift | ~151 | `HH:mm` / `h:mm a` | display | pinned en_US + TODO |
 | iqamah/Views/MenuBarPopoverView.swift | ~251, ~253 | `EEEE, d MMM yyyy`; Hijri `d MMMM yyyy` | display | pinned en_US + TODO |
 | iqamah/Views/HilalWatch/HilalWatchView.swift | ~136 | `MMMM yyyy` | display | pinned en_US + TODO |
 | iqamah/iOS/visionOS/NextPrayerOrnament.swift | ~77 | Hijri `d MMMM` | display | pinned en_US + TODO |
 | IqamahWatch/PrayerTimesTab.swift | ~64, ~158 | `HH:mm` / `h:mm` | display | pinned en_US + TODO |
 | IqamahWidget/IqamahWidget.swift | ~239 | `h:mm` | display | pinned en_US + TODO |
-| IqamahWatchWidget/IqamahWatchWidget.swift | ~95 | `timeStyle = .short` | display | pinned en_US + TODO |
+| IqamahWatchWidget/IqamahWatchWidget.swift | ~95 | `timeStyle = .short` | display | left on current locale + TODO |
 | IqamahWidget/InlineWidgetView.swift, IqamahLiveActivity/PrayerLiveActivityView.swift, IqamahWatch/PrayerTimesTab.swift (weekday) | various | `.formatted(.dateTime...)` | display | already FormatStyle; unchanged |
 | iqamah/Views/PrayerTimesView.swift | ~422 | hardcoded Hijri month array | display | kept + TODO: Foundation English names differ ("Rabiʻ I", "Dhuʻl-Hijjah") |
-| IqamahWatch/PrayerTimesTab.swift | ~91 | hardcoded Hijri month array (abbreviated, e.g. "Rabi' I") | display | kept + TODO (same reason) |
+| IqamahWatch/PrayerTimesTab.swift | ~94 | hardcoded Hijri month array (abbreviated, e.g. "Rabi' I") | display | kept + TODO (same reason) |
 | Packages/IqamahCore/.../PrayerCalculator.swift | ~206 | hardcoded Hijri month array | display | kept + TODO (same reason; not in original brief list) |
 | Packages/IqamahCore/.../MoonHijriHelpers.swift | ~24 | hardcoded Hijri month array | display | kept + TODO (same reason; not in original brief list) |
+
+Note: pinned fixed-`dateFormat` display sites (e.g. `h:mm a`) change AM/PM casing and digit shapes for non-en_US regions; acceptable in Step 0 (English-only), to be revisited in Task 9.
 
 Hijri month names from Foundation (`Calendar(identifier: .islamicUmmAlQura).monthSymbols`, en):
 Muharram, Safar, Rabiʻ I, Rabiʻ II, Jumada I, Jumada II, Rajab, Shaʻban, Ramadan, Shawwal, Dhuʻl-Qiʻdah, Dhuʻl-Hijjah.

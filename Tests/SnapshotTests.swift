@@ -219,7 +219,9 @@ final class PrayerTimesTableSnapshotTests: XCTestCase {
 // MARK: - Fasting helpers
 
 /// A fixed reference date used for Fasting banner snapshots so the formatted
-/// times in the rendered image are deterministic across machines / locales.
+/// times are deterministic. Note: `.environment(\.locale, ...)` only reaches formatters that read
+/// the SwiftUI environment (e.g. FastingBanner); bare `DateFormatter`s elsewhere use their own
+/// locale (pinned en_US in source where applicable).
 private func fastingFixedDate() -> Date {
     var cal = Calendar(identifier: .gregorian)
     cal.timeZone = toronto
