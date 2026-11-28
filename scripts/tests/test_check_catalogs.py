@@ -183,6 +183,17 @@ class GateFixtureTests(CatalogFixture):
             ar=plural({"one": "دقيقة واحدة", "other": "%lld دقيقة"}))})
         self.assertGate([cat], ["ar"], "minutes", "plural-categories")
 
+    def test_plain_arabic_for_english_plural_fails(self):
+        cat = self.catalog("App", {"minutes": entry(
+            plural({"one": "%lld minute", "other": "%lld minutes"}), ar="%lld دقيقة")})
+        self.assertGate([cat], ["ar"], "minutes", "plural-categories")
+
+    def test_plain_value_for_english_plural_is_fine_with_other_only_language(self):
+        cat = self.catalog("App", {"minutes": entry(
+            plural({"one": "%lld minute", "other": "%lld minutes"}), zh_Hans="%lld 分钟")})
+        code, _, lines = self.run_check([cat], ["zh-Hans"])
+        self.assertEqual((code, lines), (0, []))
+
     def test_plural_inside_substitution(self):
         def sub(forms):
             return {"stringUnit": {"state": "translated", "value": "%#@mins@"},

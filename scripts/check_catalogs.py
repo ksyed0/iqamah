@@ -36,7 +36,9 @@ Language gates (per --lang L; entries with shouldTranslate:false are skipped):
                        other than `other` the translation may omit specifiers (Arabic
                        zero/one/two) but may not add or retype one.
   plural-categories    a plural variation lacks a category required for L by
-                       docs/i18n/cldr-plurals.json (`zero` is always allowed as an extra)
+                       docs/i18n/cldr-plurals.json (`zero` is always allowed as an extra),
+                       or the `en` value has plural variations and L has none although L
+                       needs more than `other` (zh/ja/ko/id/ms may use a plain string)
   untranslated-english value equals the English value and is not allowlisted
   wrong-script         L uses a non-Latin script (SCRIPTS_BY_LANGUAGE) and the value has
                        letters but none in that script, and is not allowlisted
@@ -178,7 +180,9 @@ def counterpart(en_leaves: dict, path: str):
             return en_leaves[other]
     if "" in en_leaves:
         return en_leaves[""]
-    return en_leaves.get("plural.other")
+    if "plural.other" in en_leaves:
+        return en_leaves["plural.other"]
+    return en_leaves[min(en_leaves)] if en_leaves else None
 
 
 def base_language(code: str) -> str:
@@ -326,9 +330,13 @@ class Checker:
                           f"{where}: {len(p.mapping)} specifiers must be positional (%1$… %2$…): {value!r}")
         self.check_plurals(catalog, key, "en", en)
 
-    def check_plurals(self, catalog, key, lang, loc):
+    def check_plurals(self, catalog, key, lang, loc, en_loc=None):
         required = required_plurals(lang, self.plurals) or []
-        for path, present in plural_groups(loc):
+        groups = plural_groups(loc)
+        if en_loc is not None and not groups and plural_groups(en_loc) and required != ["other"]:
+            self.fail(catalog, key, "plural-categories",
+                      f"{lang}: en has plural variations but {lang} has none (needs {required})")
+        for path, present in groups:
             missing = [c for c in required if c not in present]
             unknown = sorted(c for c in present if c not in PLURAL_CATEGORIES)
             if missing or unknown:
@@ -362,7 +370,8 @@ class Checker:
             self.check_script(catalog, key, where, lang, en_text, value)
             for detail in glossary_failures(key, en_text, value, lang, self.terms):
                 self.fail(catalog, key, "glossary-term", f"{where}: {detail}")
-        self.check_plurals(catalog, key, lang, loc)
+        en = (entry.get("localizations") or {}).get("en")
+        self.check_plurals(catalog, key, lang, loc, en if isinstance(en, dict) else {})
 
     def check_placeholders(self, catalog, key, where, path, en_text, value):
         src, tr = parse(en_text), parse(value)

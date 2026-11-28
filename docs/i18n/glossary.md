@@ -90,7 +90,7 @@ that is the review pass's job.
 | `missing-key` | an entry (not `shouldTranslate: false`) has no localization for L |
 | `empty-value` | a localized leaf value is empty or whitespace |
 | `placeholder-mismatch` | specifiers differ from the English leaf (see script docstring) |
-| `plural-categories` | a plural variation lacks a category required by `cldr-plurals.json` |
+| `plural-categories` | a plural variation lacks a category required by `cldr-plurals.json`, or English is plural and L is a plain string although L needs more than `other` |
 | `untranslated-english` | value equals English and is not allowlisted |
 | `wrong-script` | non-Latin-script language and no letter of the expected script |
 | `glossary-term` | rule in §3 |
