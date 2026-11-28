@@ -73,5 +73,69 @@ class AnnotateAppCatalogTests(unittest.TestCase):
         self.assertEqual(self.catalog.read_text(), first, "second run must be byte-identical")
 
 
+WATCH_SWIFT = '''
+let n = L10n.string("watch.location.notSet", language: lang, bundle: .main,
+                    comment: "Watch: no location.")
+'''
+
+
+class ExtensionCatalogTests(unittest.TestCase):
+    """9d: each catalog only receives the `.main` keys of the sources its targets compile."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.tmp.name)
+        for sub, src in (("iqamah", SWIFT), ("IqamahWatch", WATCH_SWIFT)):
+            (self.root / sub).mkdir()
+            (self.root / sub / "Code.swift").write_text(src)
+            (self.root / sub / "Localizable.xcstrings").write_text(json.dumps(
+                {"sourceLanguage": "en", "version": "1.0", "strings": {}}))
+        # A catalog for an extension that has no sources here: must stay valid and empty.
+        (self.root / "IqamahWidget").mkdir()
+        (self.root / "IqamahWidget" / "Localizable.xcstrings").write_text(json.dumps(
+            {"sourceLanguage": "en", "version": "1.0", "strings": {}}))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_main(self, *args):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return annotate_app_catalog.main([str(self.root), *args])
+
+    def strings(self, sub):
+        return json.loads((self.root / sub / "Localizable.xcstrings").read_text())["strings"]
+
+    def test_keys_go_to_their_own_catalog(self):
+        self.assertEqual(self.run_main(), 0)
+        self.assertEqual(set(self.strings("iqamah")), {"menu.quit"})
+        watch = self.strings("IqamahWatch")
+        self.assertEqual(set(watch), {"watch.location.notSet"})
+        self.assertEqual(watch["watch.location.notSet"]["comment"], "Watch: no location.")
+        self.assertEqual(watch["watch.location.notSet"]["localizations"]["en"]["stringUnit"]["value"], "Not set")
+        self.assertEqual(self.strings("IqamahWidget"), {})
+
+    def test_catalog_option_limits_the_run(self):
+        self.assertEqual(self.run_main("--catalog", "IqamahWatch/Localizable.xcstrings"), 0)
+        self.assertEqual(self.strings("iqamah"), {})
+        self.assertIn("watch.location.notSet", self.strings("IqamahWatch"))
+        self.assertEqual(self.run_main("--catalog", "nope/Localizable.xcstrings"), 2)
+
+    def test_per_catalog_comment_override(self):
+        cat = self.root / "IqamahWatch" / "Localizable.xcstrings"
+        cat.write_text(json.dumps({"sourceLanguage": "en", "version": "1.0",
+                                   "strings": {"Location": {}, "IQAMAH": {}}}))
+        (self.root / "iqamah" / "Localizable.xcstrings").write_text(json.dumps(
+            {"sourceLanguage": "en", "version": "1.0", "strings": {"Location": {}}}))
+        self.run_main()
+        watch = self.strings("IqamahWatch")
+        self.assertTrue(watch["Location"]["comment"].startswith("Watch Settings tab"))
+        self.assertIs(watch["IQAMAH"].get("shouldTranslate"), False)
+        app_comment = self.strings("iqamah")["Location"]["comment"]
+        self.assertEqual(app_comment, annotate_app_catalog.COMMENTS["Location"])
+        first = cat.read_text()
+        self.run_main()
+        self.assertEqual(cat.read_text(), first, "second run must be byte-identical")
+
+
 if __name__ == "__main__":
     unittest.main()

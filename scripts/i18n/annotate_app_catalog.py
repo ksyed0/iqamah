@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""Annotate iqamah/Localizable.xcstrings (the app String Catalog) after `xcstringstool sync`.
+"""Annotate the app's String Catalogs after `xcstringstool sync`.
 
-ENH-0019 Step 0 (Task 9b). `xcodebuild` writes `.stringsdata` but never updates the source
-catalog, so the flow is:
+ENH-0019 Step 0 (Task 9b; extension catalogs added in 9d). Each catalog in CATALOGS is
+bundled by its own target(s) and is fed only by the sources those targets compile:
+
+  iqamah/Localizable.xcstrings              iqamah (macOS) + iqamah-iOS   ← iqamah/**
+  IqamahWidget/Localizable.xcstrings        IqamahWidget + IqamahWidgetMac ← IqamahWidget/**
+  IqamahLiveActivity/Localizable.xcstrings  IqamahLiveActivity             ← IqamahLiveActivity/**
+  IqamahWatch/Localizable.xcstrings         IqamahWatch                    ← IqamahWatch/**
+  IqamahWatchWidget/Localizable.xcstrings   IqamahWatchWidget              ← IqamahWatchWidget/**
+
+`xcodebuild` writes `.stringsdata` but never updates the source catalog, so the flow is:
 
   1. build the scheme(s) with SWIFT_EMIT_LOC_STRINGS=YES;
-  2. `xcrun xcstringstool sync iqamah/Localizable.xcstrings --stringsdata <app target files>
+  2. `xcrun xcstringstool sync <catalog> --stringsdata <that target's files>
      --skip-marking-strings-stale` (SwiftUI LocalizedStringKey literals, extracted keys);
   3. run this script, which
        - adds every `L10n.string("key", …, bundle: .main, comment: "…")` key found in the
@@ -19,7 +27,8 @@ catalog, so the flow is:
 Translations are preserved: only the `en` localization of an entry is ever written, so
 re-running after fr/ar/… values exist keeps them. A second run is byte-identical.
 
-Usage: python3 scripts/i18n/annotate_app_catalog.py [repo-root]
+Usage: python3 scripts/i18n/annotate_app_catalog.py [repo-root] [--catalog <relative path>]
+(default: every catalog in CATALOGS that exists under repo-root)
 """
 import json
 import pathlib
@@ -27,8 +36,16 @@ import re
 import sys
 
 DEFAULT_ROOT = pathlib.Path(__file__).resolve().parents[2]
-# Only iqamah/** compiles into the targets that bundle this catalog (iqamah, iqamah-iOS).
-SOURCE_SUBDIRS = ["iqamah"]
+# Catalog (repo-relative) → source directories compiled by the targets that bundle it.
+# In an extension or the watch app `bundle: .main` is that target's own bundle, so its
+# `.main` keys belong in its own catalog.
+CATALOGS = {
+    "iqamah/Localizable.xcstrings": ["iqamah"],
+    "IqamahWidget/Localizable.xcstrings": ["IqamahWidget"],
+    "IqamahLiveActivity/Localizable.xcstrings": ["IqamahLiveActivity"],
+    "IqamahWatch/Localizable.xcstrings": ["IqamahWatch"],
+    "IqamahWatchWidget/Localizable.xcstrings": ["IqamahWatchWidget"],
+}
 
 # English values for manual (L10n.string, bundle: .main) keys.
 MANUAL_EN = {
@@ -36,6 +53,9 @@ MANUAL_EN = {
     "adhaan.option.noAlert": "No alert",
     "adhaanChip.a11y.selected": "%@, selected",
     "banner.arc.maghribShort": "Mghrb",
+    "complication.countdown.hoursMinutes": "%lldh %lldm",
+    "complication.countdown.minutes": "%lldm",
+    "complication.countdown.now": "Now",
     "compass.E": "E",
     "compass.N": "N",
     "compass.NE": "NE",
@@ -44,6 +64,8 @@ MANUAL_EN = {
     "compass.SE": "SE",
     "compass.SW": "SW",
     "compass.W": "W",
+    "fasting.label.iftar": "Iftar",
+    "fasting.label.suhoor": "Suhoor",
     "hilal.criterion.hmnao": "HMNAO",
     "hilal.criterion.odeh": "Odeh",
     "hilal.criterion.yallop": "Yallop",
@@ -92,8 +114,27 @@ MANUAL_EN = {
     "settings.launchAtLogin.approvalInfo": "Iqamah is asking to launch at login. Please approve in System Settings → General → Login Items.",
     "settings.launchAtLogin.error": "Couldn't enable start at login: %@. Try opening System Settings → General → Login Items to enable Iqamah.",
     "settings.location.unavailable": "Location unavailable — select city manually",
+    "prayer.asr": "Asr",
+    "prayer.dhuhr": "Dhuhr",
+    "prayer.duha": "Duha",
+    "prayer.fajr": "Fajr",
+    "prayer.isha": "Isha",
+    "prayer.maghrib": "Maghrib",
+    "prayer.sunrise": "Sunrise",
+    "prayer.tahajjud": "Tahajjud",
     "sunnah.duha.subtitle": "Morning Prayer",
     "sunnah.tahajjud.subtitle": "Night Prayer",
+    "watch.location.notSet": "Not set",
+    "watch.locationSetup.detecting": "Detecting your location…",
+    "watch.locationSetup.enableInSettings": "Enable location in Watch Settings",
+    "watch.locationSetup.timedOut": "Couldn't detect location — open Settings to choose a city.",
+    "watch.locationSetup.unavailable": "Location unavailable — tap to retry",
+    "watch.qibla.distance": "Makkah · %.0f km",
+    "watch.qibla.face": "Face %.0f° %@",
+    "watch.qibla.facing": "You're facing Qibla ✓",
+    "watch.qibla.turnLeft": "Turn %.0f° left",
+    "watch.qibla.turnRight": "Turn %.0f° right",
+    "widget.prayer.dhuhrShort": "Zuhr",
 }
 
 # Keys that are not prose: brand, author name, punctuation/glyphs, pure number formats,
@@ -104,6 +145,7 @@ NO_TRANSLATE = {
     "Export ALL Watch Variants", "Export App Icons", "Export Watch — %@", "Export iOS Icons",
     "iOS Icons Exported", "Open Watch Icons Folder in Finder", "Watch Icon Variants — BUG-0068",
     "✅ Exported", "•", "%@ · %@",
+    "IQAMAH", "IQAMAH · %@",
 }
 
 DEV = "Developer-only icon exporter (debug UI, not shipped to users); not translated."
@@ -366,6 +408,65 @@ COMMENTS = {
     "📍 %@ · %@": "Status menu header: %1$@ city name, %2$@ calculation method short name.",
 }
 
+# Per-catalog translator context for extracted keys (9d). Takes precedence over COMMENTS
+# in that catalog only, because the same literal can mean different things per target.
+W = "Watch Settings tab: "
+CATALOG_COMMENTS = {
+    "IqamahWidget/Localizable.xcstrings": {
+        "%@ at %@": "Lock Screen inline widget: %1$@ next prayer name, %2$@ its time, e.g. 'Asr at 3:42 PM'.",
+        "%@ · %@": "macOS large widget footer: %1$@ city name, %2$@ calculation method short name. Not translated.",
+        "IQAMAH": "Large widget header: app name (brand) in capitals; not translated.",
+        "IQAMAH · %@": "macOS large widget header: app name (brand) · %@ the Hijri date in capitals; not translated.",
+        "Iqamah": "Widget gallery name: the app name (brand); not translated.",
+        "Next prayer countdown for your location.": "Widget gallery description of the Iqamah widget (iPhone, iPad, Mac).",
+    },
+    "IqamahLiveActivity/Localizable.xcstrings": {
+        "Open Iqamah": "Live Activity, expanded Dynamic Island: hint that tapping opens the app (Iqamah is the brand).",
+        "at %@ · %@": "Live Activity, expanded Dynamic Island bottom line: %1$@ next prayer time, %2$@ city name, e.g. 'at 3:42 PM · Toronto'.",
+    },
+    "IqamahWatchWidget/Localizable.xcstrings": {
+        "%@ at %@": "Inline watch complication: %1$@ next prayer name, %2$@ its time, e.g. 'Asr at 3:42 PM'.",
+        "%@ · %@": "Rectangular watch complication: %1$@ city name, %2$@ calculation method short name. Not translated.",
+        "IQAMAH": "Rectangular watch complication header: app name (brand) in capitals; not translated.",
+        "Iqamah": "Watch complication gallery name: the app name (brand); not translated.",
+        "Next prayer countdown on your watch face.": "Watch complication gallery description.",
+    },
+    "IqamahWatch/Localizable.xcstrings": {
+        "%@ – %@": "Watch Sunnah Times row: time window, %1$@ start time, %2$@ end time (en dash). Not translated.",
+        "%@: %@%lldm": W + "per-prayer adjustment stepper: %1$@ prayer name, %2$@ '+' or empty, %3$lld minutes; 'm' = minutes, e.g. 'Fajr: +2m'.",
+        "24-hour time": W + "toggle to show times in 24-hour format.",
+        "Adjustments": W + "section header for per-prayer minute adjustments.",
+        "All Cities": "Watch city picker: section header above the full city list.",
+        "Auto-detect if I move > 25 km": W + "toggle to suggest switching city when the user is more than 25 km from it.",
+        "City": "Watch city picker: navigation title and search field prompt.",
+        "Configure triggers + reminders on iPhone or Mac": W + "Fasting Mode footnote; detailed options live in the iPhone/Mac app.",
+        "Country": "Watch country picker: navigation title and search field prompt.",
+        "Current Location": "Watch city picker: section header above the GPS-detected city.",
+        "Display": W + "section header for display options.",
+        "Enable": W + "Fasting Mode on/off toggle.",
+        "Fasting Mode": W + "section header for Fasting Mode.",
+        "Hanafi": W + "Asr method option: Hanafi (later Asr).",
+        "Have you moved?": "Watch alert title when the watch detects the user is far from the saved city.",
+        "Heading unavailable": "Watch Qibla tab: the compass heading cannot be read.",
+        "Loading cities…": W + "placeholder while the city list loads.",
+        "Location": W + "section header for location settings.",
+        "Location needed\nfor Qibla": "Watch Qibla tab when no location is set (two short lines).",
+        "Method": W + "picker title for the prayer calculation method.",
+        "Not now": "'Have you moved?' watch alert: cancel button.",
+        "Notifications": W + "section header for notification settings.",
+        "Prayer Times": W + "section header for calculation settings.",
+        "Prayer haptics": W + "toggle for prayer-time haptic notifications.",
+        "Set City Manually": W + "opens the country → city picker.",
+        "Standard": W + "Asr method option: standard (Shafi'i/Maliki/Hanbali) — keep short.",
+        "Sunnah": "Watch Sunnah Times screen: navigation title (optional prayers).",
+        "Sunnah Times": "Watch prayer list: link to the Sunnah Times (Tahajjud/Duha) screen.",
+        "Switch": "'Have you moved?' watch alert: button that switches to the detected city.",
+        "Update via GPS": W + "button that sets the location from GPS.",
+        "Updating…": W + "GPS button title while the location is being updated.",
+        "You appear to be in %@, ~%@ from %@. Switch?": "'Have you moved?' watch alert message: %1$@ detected place, %2$@ distance (e.g. '42 km'), %3$@ saved city name.",
+    },
+}
+
 CALL = re.compile(
     r'L10n\.string\(\s*"(?P<key>[^"]+)"(?P<args>(?:[^()]|\([^()]*\))*?)'
     r'comment:\s*"(?P<comment>(?:[^"\\]|\\.)*)"\s*\)',
@@ -373,10 +474,10 @@ CALL = re.compile(
 )
 
 
-def manual_keys(root: pathlib.Path) -> dict:
-    """`L10n.string(…, bundle: .main, comment: …)` keys → call-site comment."""
+def manual_keys(root: pathlib.Path, subdirs=("iqamah",)) -> dict:
+    """`L10n.string(…, bundle: .main, comment: …)` keys under `subdirs` → call-site comment."""
     manual = {}
-    for sub in SOURCE_SUBDIRS:
+    for sub in subdirs:
         for path in sorted((root / sub).rglob("*.swift")):
             for m in CALL.finditer(path.read_text()):
                 if re.search(r"bundle:\s*\.main\b", m.group("args")):
@@ -388,7 +489,7 @@ def dump(catalog: dict) -> str:
     return json.dumps(catalog, indent=2, ensure_ascii=False, sort_keys=True).replace('": ', '" : ') + "\n"
 
 
-def annotate(catalog: dict, manual: dict, manual_en: dict = MANUAL_EN) -> list:
+def annotate(catalog: dict, manual: dict, manual_en: dict = MANUAL_EN, comments: dict = COMMENTS) -> list:
     """Annotates `catalog` in place; returns keys still lacking a comment.
 
     Writes only the `en` localization of any entry; other languages are never touched.
@@ -406,8 +507,8 @@ def annotate(catalog: dict, manual: dict, manual_en: dict = MANUAL_EN) -> list:
     for key, entry in strings.items():
         if key in manual:
             continue
-        if not entry.get("comment") and key in COMMENTS:
-            entry["comment"] = COMMENTS[key]
+        if not entry.get("comment") and key in comments:
+            entry["comment"] = comments[key]
         if key in NO_TRANSLATE:
             entry["shouldTranslate"] = False
         locs = entry.setdefault("localizations", {})
@@ -417,26 +518,48 @@ def annotate(catalog: dict, manual: dict, manual_en: dict = MANUAL_EN) -> list:
     return sorted(k for k, e in strings.items() if not e.get("comment"))
 
 
-def main(argv=None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    root = pathlib.Path(argv[0]) if argv else DEFAULT_ROOT
-    catalog_path = root / "iqamah" / "Localizable.xcstrings"
+def annotate_catalog(root: pathlib.Path, rel: str, subdirs) -> int:
+    catalog_path = root / rel
     catalog = json.loads(catalog_path.read_text())
     strings = catalog["strings"]
-    manual = manual_keys(root)
+    manual = manual_keys(root, subdirs)
 
     missing_en = sorted(k for k in manual if k not in MANUAL_EN)
     if missing_en:
-        print("No English value in MANUAL_EN for:", ", ".join(missing_en), file=sys.stderr)
+        print(f"{rel}: no English value in MANUAL_EN for:", ", ".join(missing_en), file=sys.stderr)
         return 1
 
-    uncommented = annotate(catalog, manual)
+    uncommented = annotate(catalog, manual, comments={**COMMENTS, **CATALOG_COMMENTS.get(rel, {})})
     catalog_path.write_text(dump(catalog))
     if uncommented:
-        print("Entries without a comment:", *map(repr, uncommented), sep="\n  ", file=sys.stderr)
+        print(f"{rel}: entries without a comment:", *map(repr, uncommented), sep="\n  ", file=sys.stderr)
         return 1
-    print(f"OK: {len(strings)} entries ({len(manual)} manual)")
+    print(f"OK: {rel}: {len(strings)} entries ({len(manual)} manual)")
     return 0
+
+
+def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    only = None
+    if "--catalog" in argv:
+        i = argv.index("--catalog")
+        if i + 1 >= len(argv) or argv[i + 1] not in CATALOGS:
+            print("--catalog must be one of:", ", ".join(CATALOGS), file=sys.stderr)
+            return 2
+        only = argv[i + 1]
+        del argv[i:i + 2]
+    root = pathlib.Path(argv[0]) if argv else DEFAULT_ROOT
+    status = 0
+    for rel, subdirs in CATALOGS.items():
+        if only and rel != only:
+            continue
+        if not (root / rel).exists():
+            if only:
+                print(f"{rel}: not found under {root}", file=sys.stderr)
+                return 1
+            continue
+        status |= annotate_catalog(root, rel, subdirs)
+    return status
 
 
 if __name__ == "__main__":
