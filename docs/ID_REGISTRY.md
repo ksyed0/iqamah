@@ -13,7 +13,7 @@ Single source of truth for the next available ID in each artefact sequence. Upda
 | TASK         | TASK-0001             | None              |
 | AC           | AC-0408               | AC-0407           |
 | TC           | TC-0139               | TC-0138           |
-| BUG          | BUG-0072              | BUG-0071          |
+| BUG          | BUG-0073              | BUG-0072          |
 | ENH          | ENH-0030              | ENH-0029          |
 
 ---

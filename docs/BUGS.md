@@ -4,13 +4,45 @@ All bugs and defects tracked here with BUG-XXXX identifiers and status.
 
 ---
 
-**Total Active Bugs:** 1
+**Total Active Bugs:** 2
 **Critical:** 0
 **High:** 0
 **Medium:** 0
-**Low:** 1
+**Low:** 2
 
 > **BUG-0001 through BUG-0070 resolved as of 2026-05-24.** v1.6.0 (15) submitted to App Store 2026-05-25; awaiting review. One non-blocking flake (BUG-0071, LocationServiceTests) logged 2026-05-25 — does not block submission.
+
+---
+
+## Session — 2026-11-28 (EPIC-0015 XCUITest suites, i18n Task 17)
+
+### Open
+
+**BUG-0072 (iOS, watchOS): UI-test suites exceed their AC time budgets (TC-0109, TC-0116)**
+
+**Severity:** 🟢 P3 — Low (test-infrastructure performance; no product impact, every test passes)
+**Reported:** 2026-11-28 — measured during Task 17
+**Status:** 🔴 Open
+**Affected platforms:** iOS / iPadOS UI tests (`iqamahiOSUITests`), watchOS UI tests (`IqamahWatchUITests`)
+
+**Observed** (local Xcode 26 simulators; `test-without-building` after `build-for-testing`; 0 failures):
+- `iqamahiOSUITests`, 41 tests on iPhone 17: 346 s wall-clock, against a budget of 90 s (AC-0335).
+- `iqamahiOSUITests` on iPad mini: 383 s, against a budget of 120 s on iPad Pro 11.
+- `IqamahWatchUITests`, 7 tests on Watch 46mm: 92 s, against a budget of 60 s (AC-0342).
+
+**Cause:**
+- The iOS target is no longer only the 7-test US-0067 suite, which takes 84 s on its own. It also contains:
+  - the 26-test visionOS-compat suite, which relaunches per tab;
+  - the Task 13 adaptive-layout tests;
+  - the Arabic pilot tests.
+- Most tests relaunch the app (≈5–10 s each).
+
+**Options:**
+- Re-baseline the budgets to the suite as it now stands.
+- Split the visionOS-compat suite out of the iPhone nightly run.
+- Share one launch across read-only assertions.
+
+The budgets in the ACs were set before these suites existed; this needs an owner decision.
 
 ---
 

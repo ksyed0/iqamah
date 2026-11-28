@@ -414,3 +414,20 @@ local-only until the hosted image provides it.
 
 **CI verification pending owner push**: YAML validated locally only (ruby `YAML.load_file`); no branch pushed and
 no run triggered. Record the run URL here after the owner pushes and both legs are confirmed.
+
+## EPIC-0015 XCUITest suites + nightly (i18n/SDK/Duo/XCUITest plan, Task 17)
+
+- **Traceability:** TC-0091…TC-0122 are mapped in `docs/i18n/xcuitest-traceability.md`.
+- **New iOS suite:** `iqamahiOSUITests/IqamahiOSUITests.swift` covers TC-0101–0107 using identifiers only. The new identifiers are `alertPill-<key>` and `adhaanPill-<key>` on the iOS row pills.
+- **macOS tests:** TC-0094, 0097 and 0098 were strengthened, and an `ar` launch test was added. These are build-verified only, because the macOS UI runner hangs locally.
+- **watch test:** an `ar` launch test was added.
+- **Nightly fixes:**
+  - `set -o pipefail` on every piped xcodebuild step. These steps were false-green before.
+  - The macOS and watch UI targets are enabled in the CI checkout. The schemes skip them, so `-only-testing` exited 70.
+  - The iPad step selector now points at `IqamahAdaptiveLayoutUITests/testIPadLandscapeSideBySide`, and its simulator is resolved by the `^iPad Pro 11` rule.
+  - Each UI job now has an `ar` pilot step.
+  - The summary now reports the smoke results; it previously indexed `needs[job]`.
+  - The iPad smoke job now also runs `ipadmini`.
+- **New gate:** `scripts/check_workflow_properties.py` runs in the CI `Catalog gates` job and checks TC-0117…0121 statically.
+- **Failed:** TC-0109 and TC-0116 exceeded their time budgets. Logged as BUG-0072.
+- **Pending owner push:** nightly/CI runtime is unverified (no push), as is TC-0120's forced-failure summary and TC-0122's wall-clock.
