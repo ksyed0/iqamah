@@ -508,16 +508,56 @@ struct PrayerMatIcon: View {
     final class QiblahHeadingObserver: NSObject, ObservableObject, CLLocationManagerDelegate {
         @Published var currentHeading: Double?
         private let manager = CLLocationManager()
+        private var orientationObserver: NSObjectProtocol?
 
         func start() {
             guard CLLocationManager.headingAvailable() else { return }
             manager.delegate = self
             manager.headingFilter = 1 // update when heading changes by ≥ 1°
+            // BUG-0084: heading is measured relative to the device's top edge unless told the
+            // interface orientation; in landscape the compass would be 90° off. Portrait keeps the
+            // default (.portrait), so portrait behaviour is unchanged.
+            updateHeadingOrientation()
+            if orientationObserver == nil {
+                UIDevice.current.beginGeneratingDeviceOrientationNotifications()
+                orientationObserver = NotificationCenter.default.addObserver(
+                    forName: UIDevice.orientationDidChangeNotification, object: nil, queue: .main
+                ) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.updateHeadingOrientation() }
+                }
+            }
             manager.startUpdatingHeading()
         }
 
         func stop() {
             manager.stopUpdatingHeading()
+            if let orientationObserver {
+                NotificationCenter.default.removeObserver(orientationObserver)
+                UIDevice.current.endGeneratingDeviceOrientationNotifications()
+                self.orientationObserver = nil
+            }
+        }
+
+        private func updateHeadingOrientation() {
+            let scene = UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .first { $0.activationState == .foregroundActive }
+            let interface = scene?.effectiveGeometry.interfaceOrientation ?? .portrait
+            manager.headingOrientation = Self.deviceOrientation(for: interface)
+        }
+
+        /// The `CLDeviceOrientation` that matches an interface orientation. UIKit's landscape names
+        /// are swapped between interface and device (interface `.landscapeLeft` = device
+        /// `.landscapeRight`). Unknown falls back to portrait, Core Location's default.
+        nonisolated static func deviceOrientation(for interface: UIInterfaceOrientation) -> CLDeviceOrientation {
+            switch interface {
+            case .portrait: .portrait
+            case .portraitUpsideDown: .portraitUpsideDown
+            case .landscapeLeft: .landscapeRight
+            case .landscapeRight: .landscapeLeft
+            case .unknown: .portrait
+            @unknown default: .portrait
+            }
         }
 
         nonisolated func locationManager(_: CLLocationManager, didUpdateHeading heading: CLHeading) {
