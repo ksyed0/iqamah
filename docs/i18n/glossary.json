@@ -120,7 +120,7 @@
       "kind": "islamic-term",
       "usage": "Meal that breaks the fast at Maghrib.",
       "translations": {
-        "ar": { "term": "الإفطار", "alt": ["إفطار", "فطور"], "note": "", "status": "draft" }
+        "ar": { "term": "الإفطار", "alt": ["إفطار"], "note": "Not فطور (breakfast): see glossary.md rule 7.", "status": "draft" }
       }
     },
     {
@@ -156,7 +156,7 @@
       "kind": "islamic-term",
       "usage": "Sighting the new crescent (menu item for Hilal Watch).",
       "translations": {
-        "ar": { "term": "رؤية الهلال", "alt": ["تحري الهلال", "رؤية"], "note": "", "status": "draft" }
+        "ar": { "term": "رؤية الهلال", "alt": ["تحري الهلال"], "note": "Bare رؤية ('seeing') is not accepted: the phrase must name the crescent.", "status": "draft" }
       }
     },
     {
@@ -174,7 +174,7 @@
       "kind": "islamic-term",
       "usage": "Prophetic practice; here 'Sunnah Times' (optional prayers) and 'Sunnah fast'.",
       "translations": {
-        "ar": { "term": "السنة", "alt": ["سنة", "السنن", "سنن", "مسنون", "النوافل"], "note": "'Sunnah Times' → أوقات السنن / النوافل.", "status": "draft" }
+        "ar": { "term": "السنن", "alt": ["سنن", "السنة النبوية", "مسنون", "النوافل"], "note": "'Sunnah Times' → أوقات السنن / النوافل; 'Sunnah fast' → صيام مسنون. Bare سنة / السنة is not accepted: it also means 'year' (السنة الهجرية).", "status": "draft" }
       }
     },
     {
@@ -398,7 +398,7 @@
       "usage": "Asr juristic method used by the Shafi'i, Maliki and Hanbali schools (shadow length = object length). Generic English word, so the gate applies only to the Asr-method keys listed in scope_keys.",
       "scope_keys": ["Standard", "asr.method.standard"],
       "translations": {
-        "ar": { "term": "الجمهور", "alt": ["قياسي", "الشافعي"], "note": "Uncertain: Arabic prayer apps use either الجمهور or الشافعي; reviewer to confirm.", "status": "draft" }
+        "ar": { "term": "الجمهور", "alt": [], "note": "الجمهور = the majority (Shafi'i/Maliki/Hanbali) position. Not قياسي (a calque; قياس is analogical reasoning in fiqh). Some Arabic apps label this method الشافعي; that legacy convention is optional context only and is not accepted by the gate.", "status": "draft" }
       }
     },
     {

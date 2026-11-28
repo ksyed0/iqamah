@@ -1,0 +1,16 @@
+{
+  "_about": "Keys whose English source has an integer specifier but deliberately no plural variations; the plural-needed gate of scripts/check_catalogs.py skips them. Format: \"<catalog path>::<key>\": \"<reason>\". Add a key here only when the text stays grammatical for every count in every language (positions, percentages, clock and unit abbreviations, bare numbers); otherwise give the English source plural variations. Stale entries fail the plural-exempt-stale gate.",
+  "iqamah/Localizable.xcstrings::Display size %lld percent": "percentage: 'percent' does not agree with the number (ar: بالمئة)",
+  "iqamah/Localizable.xcstrings::Hijri day offset: %@%lld": "bare signed number after a label; no counted noun",
+  "iqamah/Localizable.xcstrings::Iftar lead time: %lld min": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
+  "iqamah/Localizable.xcstrings::Suhoor lead time: %lld min": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
+  "iqamah/Localizable.xcstrings::Step %lld of %lld": "position (step 2 of 5): ordinal context, no counted noun",
+  "iqamah/Localizable.xcstrings::prayerRow.a11y.adjusted": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings::notification.fasting.iftar.body": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings::notification.fasting.iftar.bodyWithTime": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings::notification.fasting.suhoor.body": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings::notification.fasting.suhoor.bodyWithTime": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
+  "IqamahWatch/Localizable.xcstrings::%@: %@%lldm": "compact signed minute adjustment ('+5m'): clock-style unit abbreviation",
+  "IqamahWatchWidget/Localizable.xcstrings::complication.countdown.hoursMinutes": "clock-style countdown ('2h 14m'): unit abbreviations",
+  "IqamahWatchWidget/Localizable.xcstrings::complication.countdown.minutes": "clock-style countdown ('32m'): unit abbreviation"
+}

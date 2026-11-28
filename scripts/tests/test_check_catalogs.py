@@ -33,7 +33,11 @@ GLOSSARY = {
     ],
 }
 PLURALS = {"languages": {"en": ["one", "other"], "ar": ["zero", "one", "two", "few", "many", "other"],
-                         "fr": ["one", "many", "other"], "zh": ["other"], "ru": ["one", "few", "many", "other"]}}
+                         "fr": ["one", "many", "other"], "zh": ["other"], "ru": ["one", "few", "many", "other"],
+                         "tr": ["one", "other"], "de": ["one", "other"]},
+           "plain_ok": ["tr", "zh"]}
+EXEMPT = {"App/Localizable.xcstrings::percent": "percentage, count-neutral",
+          "App/Localizable.xcstrings::step": "position (Step 1 of 3)"}
 ALLOW = {
     "values": [{"value": "ISNA", "scope": "all", "reason": "acronym"},
                {"value": "Hanafi", "scope": "latin", "reason": "school"}],
@@ -59,6 +63,8 @@ def entry(en, comment="Context.", **langs):
 
 
 class CatalogFixture(unittest.TestCase):
+    EXEMPT = {}  # docs/i18n/plural-exempt.json for this fixture
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = pathlib.Path(self.tmp.name)
@@ -67,9 +73,14 @@ class CatalogFixture(unittest.TestCase):
         (docs / "glossary.json").write_text(json.dumps(GLOSSARY, ensure_ascii=False))
         (docs / "cldr-plurals.json").write_text(json.dumps(PLURALS))
         (docs / "untranslatable.json").write_text(json.dumps(ALLOW))
+        (docs / "plural-exempt.json").write_text(json.dumps(self.EXEMPT))
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def exempt(self, *keys):
+        (self.root / "docs" / "i18n" / "plural-exempt.json").write_text(
+            json.dumps({k: EXEMPT[k] for k in keys}))
 
     def catalog(self, name, strings):
         path = self.root / name / "Localizable.xcstrings"
@@ -121,11 +132,13 @@ class ValidFixtureTests(CatalogFixture):
 
     def test_valid_catalog_passes_with_exit_0(self):
         cat = self.catalog("App", self.valid_strings())
+        self.exempt("App/Localizable.xcstrings::percent")
         code, failures, lines = self.run_check([cat], ["ar"])
         self.assertEqual((code, lines), (0, []))
 
     def test_valid_catalog_passes_source_only_mode(self):
         cat = self.catalog("App", self.valid_strings())
+        self.exempt("App/Localizable.xcstrings::percent")
         code, _, lines = self.run_check([cat])
         self.assertEqual((code, lines), (0, []))
 
@@ -255,6 +268,63 @@ class GateFixtureTests(CatalogFixture):
         self.assertEqual(self.run_check([cat], ["ar"])[2], [])
 
 
+class PluralNeededTests(CatalogFixture):
+    """Fix round 1: count strings must get plural variations in languages with > 2 categories."""
+
+    def test_plain_arabic_for_integer_specifier_fails(self):
+        cat = self.catalog("App", {"lead": entry("Lead time: %lld minutes", ar="مدة التنبيه: %lld دقيقة")})
+        self.assertGate([cat], ["ar"], "lead", "plural-needed")
+
+    def test_positional_integer_specifier_counts(self):
+        cat = self.catalog("App", {"adj": entry("%1$@ adjustment: %2$lld minutes", ar="تعديل %1$@: %2$lld دقيقة")})
+        self.assertGate([cat], ["ar"], "adj", "plural-needed")
+
+    def test_exempted_key_passes(self):
+        cat = self.catalog("App", {"step": entry("Step %1$lld of %2$lld", ar="الخطوة %1$lld من %2$lld")})
+        self.exempt("App/Localizable.xcstrings::step")
+        code, _, lines = self.run_check([cat], ["ar"])
+        self.assertEqual((code, lines), (0, []))
+
+    def test_language_with_only_one_other_is_not_subject(self):
+        cat = self.catalog("App", {"lead": entry("Lead time: %lld minutes", tr="Hatırlatma: %lld dakika")})
+        code, _, lines = self.run_check([cat], ["tr"])
+        self.assertEqual((code, lines), (0, []))
+
+    def test_arabic_with_plural_variations_passes(self):
+        cat = self.catalog("App", {"lead": entry("Lead time: %lld minutes", ar=plural(AR_PLURAL))})
+        code, _, lines = self.run_check([cat], ["ar"])
+        self.assertEqual((code, lines), (0, []))
+
+    def test_string_specifier_only_is_not_subject(self):
+        cat = self.catalog("App", {"at": entry("Fajr at %@", ar="الفجر عند %@")})
+        self.assertEqual(self.run_check([cat], ["ar"])[2], [])
+
+    def test_stale_exemption_is_reported_in_source_mode(self):
+        cat = self.catalog("App", {"step": entry("Step one")})  # no integer specifier any more
+        self.exempt("App/Localizable.xcstrings::step")
+        self.assertGate([cat], [], "step", "plural-exempt-stale")
+
+
+class PlainOkTests(CatalogFixture):
+    """Fix round 1: plain strings for English plurals are fine only in plain_ok languages."""
+
+    def en_plural_entry(self, **langs):
+        return entry(plural({"one": "%lld minute", "other": "%lld minutes"}), **langs)
+
+    def test_plain_ok_language_passes(self):
+        cat = self.catalog("App", {"m": self.en_plural_entry(tr="%lld dakika")})
+        code, _, lines = self.run_check([cat], ["tr"])
+        self.assertEqual((code, lines), (0, []))
+
+    def test_one_other_language_not_in_plain_ok_fails(self):
+        cat = self.catalog("App", {"m": self.en_plural_entry(de="%lld Minuten")})
+        self.assertGate([cat], ["de"], "m", "plural-categories")
+
+    def test_russian_plain_fails(self):
+        cat = self.catalog("App", {"m": self.en_plural_entry(ru="%lld минут")})
+        self.assertGate([cat], ["ru"], "m", "plural-categories")
+
+
 class SourceGateTests(CatalogFixture):
     def test_missing_comment(self):
         cat = self.catalog("App", {"settings.title": entry("Settings", comment="")})
@@ -289,6 +359,37 @@ class CliTests(CatalogFixture):
     def test_base_language_fallback_for_plurals(self):
         self.assertEqual(check_catalogs.required_plurals("zh-Hans", PLURALS["languages"]), ["other"])
         self.assertEqual(check_catalogs.required_plurals("ar", PLURALS["languages"]), list(AR_PLURAL))
+
+
+class RealGlossaryRegressionTests(unittest.TestCase):
+    """Fix round 1 probes against the checked-in glossary: loose alts must no longer pass."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.terms = json.loads((REPO / "docs/i18n/glossary.json").read_text())["terms"]
+
+    def failures(self, key, en, ar):
+        return check_catalogs.glossary_failures(key, en, ar, "ar", self.terms)
+
+    def test_breakfast_is_not_iftar(self):
+        self.assertTrue(self.failures("x", "Iftar at", "فطور عند"))
+        self.assertEqual(self.failures("x", "Iftar at", "الإفطار عند"), [])
+
+    def test_hijri_year_is_not_sunnah(self):
+        self.assertTrue(self.failures("x", "Sunnah Times", "أوقات السنة الهجرية"))
+        self.assertEqual(self.failures("x", "Sunnah Times", "أوقات السنن"), [])
+
+    def test_bare_seeing_is_not_moon_sighting(self):
+        self.assertTrue(self.failures("menu.moonSighting", "Moon Sighting…", "رؤية…"))
+        self.assertEqual(self.failures("menu.moonSighting", "Moon Sighting…", "رؤية الهلال…"), [])
+
+    def test_qiyasi_is_not_standard(self):
+        self.assertTrue(self.failures("asr.method.standard", "Standard", "قياسي"))
+        self.assertEqual(self.failures("asr.method.standard", "Standard", "الجمهور"), [])
+
+    def test_alif_maqsura_and_ta_marbuta_fold(self):
+        self.assertEqual(self.failures("prayer.duha", "Duha", "الضحي"), [])
+        self.assertEqual(self.failures("x", "Qibla", "القبله"), [])
 
 
 class PlaceholderParserTests(unittest.TestCase):
@@ -335,6 +436,24 @@ class RealDataFileTests(unittest.TestCase):
     def test_validate_glossary_reports_problems(self):
         bad = {"terms": [{"id": "x", "en": "X", "kind": "nope", "usage": "", "translations": {"ar": {"alt": []}}}]}
         self.assertTrue(check_catalogs.validate_glossary(bad))
+
+    def test_plain_ok_languages_have_at_most_one_and_other(self):
+        data = json.loads((REPO / "docs/i18n/cldr-plurals.json").read_text())
+        for lang in data["plain_ok"]:
+            with self.subTest(lang=lang):
+                self.assertIn(lang, SPEC_LANGS)
+                self.assertTrue(set(check_catalogs.required_plurals(lang, data["languages"])) <= {"one", "other"})
+        for lang in ("ar", "ru", "bs", "fr", "es", "it", "pt-BR", "de", "nl"):
+            self.assertNotIn(lang, data["plain_ok"])
+
+    def test_plural_exempt_entries_have_reasons(self):
+        exempt = json.loads((REPO / "docs/i18n/plural-exempt.json").read_text())
+        self.assertTrue(exempt)
+        for key, reason in exempt.items():
+            if key.startswith("_"):
+                continue
+            self.assertIn("::", key)
+            self.assertTrue(reason.strip())
 
     def test_allowlist_schema(self):
         allow = json.loads((REPO / "docs/i18n/untranslatable.json").read_text())

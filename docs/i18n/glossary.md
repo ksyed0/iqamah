@@ -73,11 +73,16 @@ each glossary term T that has `translations[L]`:
    match inside "Dhul-Hijjah" unless it is itself a form.
 3. **Normalise the translation and the candidates** (`term` + `alt`): NFC;
    remove Arabic tashkeel (U+064B–U+0652, U+0670) and tatweel (U+0640); fold
-   أ إ آ ٱ to ا; casefold.
+   أ إ آ ٱ to ا, ى to ي, ة to ه, ئ and ؤ to ء (for matching only); casefold.
 4. **Pass** if any normalised candidate is a **substring** of the normalised
    translation (substring, not word match, because of Arabic clitics such as
    للفجر and scripts without spaces). Otherwise the gate fails with
    `glossary-term` and names the term id.
+
+Alternatives must not be ambiguous words: bare سنة/السنة ("year") is not an
+alt of Sunnah, فطور ("breakfast") is not an alt of Iftar, bare رؤية ("seeing")
+is not an alt of Moon Sighting, and قياسي is not an alt of the Asr "Standard"
+method (الجمهور). Regression tests pin these.
 
 Known limit: a short stem can match inside an unrelated word (e.g. ظهر inside
 يظهر). The gate catches a missing term; it does not prove correct usage —
@@ -90,7 +95,9 @@ that is the review pass's job.
 | `missing-key` | an entry (not `shouldTranslate: false`) has no localization for L |
 | `empty-value` | a localized leaf value is empty or whitespace |
 | `placeholder-mismatch` | specifiers differ from the English leaf (see script docstring) |
-| `plural-categories` | a plural variation lacks a category required by `cldr-plurals.json`, or English is plural and L is a plain string although L needs more than `other` |
+| `plural-categories` | a plural variation lacks a category required by `cldr-plurals.json`, or English is plural and L is a plain string, unless L is in `plain_ok` of `cldr-plurals.json` (nouns do not inflect after numerals: tr fa az uz kk bn id ms zh ja ko) |
+| `plural-needed` | L has more than two CLDR categories (ar, ru, bs, fr, es, it, pt), the English value has an integer specifier, neither side has plural variations and the key is not in [`plural-exempt.json`](plural-exempt.json) |
+| `plural-exempt-stale` | a `plural-exempt.json` entry no longer matches a non-plural integer key |
 | `untranslated-english` | value equals English and is not allowlisted |
 | `wrong-script` | non-Latin-script language and no letter of the expected script |
 | `glossary-term` | rule in §3 |

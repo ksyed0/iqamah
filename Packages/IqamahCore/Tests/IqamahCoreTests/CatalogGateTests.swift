@@ -15,10 +15,13 @@ struct CatalogGateTests {
         .deletingLastPathComponent().deletingLastPathComponent()
 
     static let python3: URL? = {
-        let candidates = ["/usr/bin/python3", "/opt/homebrew/bin/python3", "/usr/local/bin/python3"]
-            + (ProcessInfo.processInfo.environment["PATH"] ?? "").split(separator: ":").map { "\($0)/python3" }
+        // PATH and Homebrew/local installs first; /usr/bin/python3 last, because without the
+        // Command Line Tools it is a stub that opens an install dialog.
+        let fromPath = (ProcessInfo.processInfo.environment["PATH"] ?? "").split(separator: ":")
+            .filter { $0 != "/usr/bin" }.map { "\($0)/python3" }
+        let candidates = fromPath + ["/opt/homebrew/bin/python3", "/usr/local/bin/python3", "/usr/bin/python3"]
         for path in candidates where FileManager.default.isExecutableFile(atPath: path) {
-            // /usr/bin/python3 is a stub when the Command Line Tools are missing: probe it.
+            // Probe each candidate (a version check) before using it.
             let probe = Process()
             probe.executableURL = URL(fileURLWithPath: path)
             probe.arguments = ["-c", "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)"]

@@ -18,6 +18,8 @@ Source gates (always run, on the `en` source):
                       positions (%1$ %3$), or has 2+ specifiers that are not positional
                       (translators could not reorder them)
   plural-categories   an `en` plural variation lacks a CLDR category for `en`
+  plural-exempt-stale a docs/i18n/plural-exempt.json entry names a key that is gone, is
+                      already plural, or has no integer specifier
   mirror-drift        a key present in several catalogs has a different `en` value (or a
                       different value for any language present in more than one copy, or a
                       different shouldTranslate flag)
@@ -37,13 +39,22 @@ Language gates (per --lang L; entries with shouldTranslate:false are skipped):
                        zero/one/two) but may not add or retype one.
   plural-categories    a plural variation lacks a category required for L by
                        docs/i18n/cldr-plurals.json (`zero` is always allowed as an extra),
-                       or the `en` value has plural variations and L has none although L
-                       needs more than `other` (zh/ja/ko/id/ms may use a plain string)
+                       or the `en` value has plural variations and L has none, unless L is
+                       in `plain_ok` of cldr-plurals.json (nouns do not inflect after a
+                       numeral) or only needs `other`
+  plural-needed        L needs more than two plural categories (ar ru bs fr es it pt …) and
+                       the `en` value has an integer specifier (%d %i %u %lld %1$lld …) but
+                       neither `en` nor L has plural variations, and the key is not listed
+                       as "<catalog>::<key>": "<reason>" in docs/i18n/plural-exempt.json
   untranslated-english value equals the English value and is not allowlisted
   wrong-script         L uses a non-Latin script (SCRIPTS_BY_LANGUAGE) and the value has
                        letters but none in that script, and is not allowlisted
   glossary-term        rule in docs/i18n/glossary.md §3
   mirror-drift         see above
+
+Parse note: like Foundation, the parser reads `% s` (percent, space, letter) as a
+specifier with the space flag, so "50% sure" counts as a placeholder; write `%%` for a
+literal percent sign in catalog values.
 
 A value with no letters after removing specifiers (e.g. "%@", "%lld%%") never fails the
 untranslated-english / wrong-script gates. Allowlist (docs/i18n/untranslatable.json): a key
@@ -70,6 +81,7 @@ CATALOGS = [
 GLOSSARY = "docs/i18n/glossary.json"
 PLURALS = "docs/i18n/cldr-plurals.json"
 ALLOWLIST = "docs/i18n/untranslatable.json"
+PLURAL_EXEMPT = "docs/i18n/plural-exempt.json"
 
 LATIN = ("LATIN",)
 ARABIC = ("ARABIC",)
@@ -99,7 +111,8 @@ SPEC = re.compile(
 )
 WORD = re.compile(r"[^\W\d_]+(?:['’\-][^\W\d_]+)*")
 TASHKEEL = re.compile("[ً-ْٰـ]")
-ALEF = {ord(c): "ا" for c in "أإآٱ"}
+# Matching-only folds: alef forms → ا, alif maqsura ى → ي, ta marbuta ة → ه, ئ/ؤ → ء.
+ARABIC_FOLD = {**{ord(c): "ا" for c in "أإآٱ"}, ord("ى"): "ي", ord("ة"): "ه", ord("ئ"): "ء", ord("ؤ"): "ء"}
 
 
 # ── Parsing ─────────────────────────────────────────────────────────────────
@@ -135,6 +148,11 @@ def parse(value: str) -> Parsed:
 
 def placeholders(value: str) -> dict:
     return parse(value).mapping
+
+
+def has_integer_specifier(value: str) -> bool:
+    """True for %d %i %u %ld %lld %1$lld … (not %#@sub@ / %arg, which are already plural)."""
+    return any(not s.startswith("#") and s != "arg" and s[-1] in "diuDU" for s in parse(value).mapping.values())
 
 
 def strip_specifiers(value: str) -> str:
@@ -269,7 +287,7 @@ def norm_source(text: str) -> str:
 
 
 def norm_target(text: str) -> str:
-    text = TASHKEEL.sub("", unicodedata.normalize("NFC", text)).translate(ALEF)
+    text = TASHKEEL.sub("", unicodedata.normalize("NFC", text)).translate(ARABIC_FOLD)
     return text.casefold()
 
 
@@ -296,9 +314,15 @@ def glossary_failures(key: str, en_text: str, value: str, lang: str, terms: list
 # ── Gates ───────────────────────────────────────────────────────────────────
 
 class Checker:
-    def __init__(self, root: pathlib.Path, glossary: dict, plurals: dict, allow: Allowlist):
+    def __init__(self, root: pathlib.Path, glossary: dict, plurals: dict, allow: Allowlist,
+                 plain_ok=(), plural_exempt=None):
         self.root, self.terms, self.plurals, self.allow = root, glossary.get("terms", []), plurals, allow
+        self.plain_ok = set(plain_ok)
+        self.plural_exempt = {k: v for k, v in (plural_exempt or {}).items() if not k.startswith("_")}
         self.failures = []
+
+    def is_plain_ok(self, lang: str) -> bool:
+        return lang in self.plain_ok or base_language(lang) in self.plain_ok
 
     def fail(self, catalog, key, gate, detail=""):
         self.failures.append((catalog, key, gate, detail))
@@ -333,7 +357,8 @@ class Checker:
     def check_plurals(self, catalog, key, lang, loc, en_loc=None):
         required = required_plurals(lang, self.plurals) or []
         groups = plural_groups(loc)
-        if en_loc is not None and not groups and plural_groups(en_loc) and required != ["other"]:
+        if (en_loc is not None and not groups and plural_groups(en_loc)
+                and required != ["other"] and not self.is_plain_ok(lang)):
             self.fail(catalog, key, "plural-categories",
                       f"{lang}: en has plural variations but {lang} has none (needs {required})")
         for path, present in groups:
@@ -371,7 +396,32 @@ class Checker:
             for detail in glossary_failures(key, en_text, value, lang, self.terms):
                 self.fail(catalog, key, "glossary-term", f"{where}: {detail}")
         en = (entry.get("localizations") or {}).get("en")
-        self.check_plurals(catalog, key, lang, loc, en if isinstance(en, dict) else {})
+        en = en if isinstance(en, dict) else {}
+        self.check_plurals(catalog, key, lang, loc, en)
+        self.check_plural_needed(catalog, key, lang, loc, en, en_leaves)
+
+    def check_plural_needed(self, catalog, key, lang, loc, en, en_leaves):
+        required = required_plurals(lang, self.plurals) or []
+        if len(required) <= 2 or plural_groups(en) or plural_groups(loc):
+            return
+        if f"{catalog}::{key}" in self.plural_exempt:
+            return
+        if any(has_integer_specifier(v or "") for v in en_leaves.values()):
+            self.fail(catalog, key, "plural-needed",
+                      f"{lang} needs {required} for a count; add plural variations to the en source "
+                      f"(or list '{catalog}::{key}' in {PLURAL_EXEMPT} with a reason)")
+
+    def check_exemptions(self, catalogs: dict):
+        for item in sorted(self.plural_exempt):
+            catalog, _, key = item.partition("::")
+            if catalog not in catalogs:
+                continue
+            entry = catalogs[catalog].get(key)
+            en = ((entry or {}).get("localizations") or {}).get("en")
+            values = [u.get("value") or "" for _, u in leaves(en)] if isinstance(en, dict) else []
+            if entry is None or plural_groups(en or {}) or not any(has_integer_specifier(v) for v in values):
+                self.fail(catalog, key, "plural-exempt-stale",
+                          f"{PLURAL_EXEMPT}: key missing, already plural, or no integer specifier")
 
     def check_placeholders(self, catalog, key, where, path, en_text, value):
         src, tr = parse(en_text), parse(value)
@@ -457,8 +507,11 @@ def main(argv=None) -> int:
 
     try:
         glossary = load_json(root / GLOSSARY)
-        plurals = load_json(root / PLURALS)["languages"]
+        plural_data = load_json(root / PLURALS)
+        plurals, plain_ok = plural_data["languages"], plural_data.get("plain_ok", [])
         allow = Allowlist(load_json(root / ALLOWLIST))
+        exempt_path = root / PLURAL_EXEMPT
+        plural_exempt = load_json(exempt_path) if exempt_path.exists() else {}
     except (OSError, ValueError, KeyError) as error:
         print(f"error: cannot load gate data under {root}/docs/i18n: {error}", file=sys.stderr)
         return 2
@@ -481,7 +534,7 @@ def main(argv=None) -> int:
             return 2
         catalogs[display(path, root)] = data.get("strings", {})
 
-    checker = Checker(root, glossary, plurals, allow)
+    checker = Checker(root, glossary, plurals, allow, plain_ok, plural_exempt)
     for term_id, problem in validate_glossary(glossary):
         checker.fail(GLOSSARY, term_id, "glossary-schema", problem)
     for catalog, strings in catalogs.items():
@@ -490,6 +543,7 @@ def main(argv=None) -> int:
             for lang in args.lang:
                 checker.check_language(catalog, key, entry, lang)
     checker.check_mirrors(catalogs)
+    checker.check_exemptions(catalogs)
 
     order = {c: i for i, c in enumerate([GLOSSARY] + list(catalogs))}
     seen = set()
