@@ -18,13 +18,13 @@
 | IqamahLiveActivity/Localizable.xcstrings | `prayer.maghrib` | Maghrib | المغرب | Prayer name: Maghrib, the sunset prayer. |
 | IqamahLiveActivity/Localizable.xcstrings | `prayer.sunrise` | Sunrise | الشروق | Time marker: sunrise (not a prayer; the end of Fajr time). |
 | IqamahLiveActivity/Localizable.xcstrings | `prayer.tahajjud` | Tahajjud | التهجد | Optional night prayer name: Tahajjud. |
-| IqamahWatch/Localizable.xcstrings | `%@: %@%lldm` | %1$@: %2$@%3$lldm | %1$@: %2$@%3$lldد | Watch Settings tab: per-prayer adjustment stepper: %1$@ prayer name, %2$@ '+' or empty, %3$lld minutes; 'm' = minutes, e.g. 'Fajr: +2m'. |
+| IqamahWatch/Localizable.xcstrings | `%@: %@%lldm` | %1$@: %2$@%3$lldm | %1$@: ‎%2$@%3$lld د | Watch Settings tab: per-prayer adjustment stepper: %1$@ prayer name, %2$@ '+' or empty, %3$lld minutes; 'm' = minutes, e.g. 'Fajr: +2m'. |
 | IqamahWatch/Localizable.xcstrings | `24-hour time` | 24-hour time | نظام 24 ساعة | Watch Settings tab: toggle to show times in 24-hour format. |
 | IqamahWatch/Localizable.xcstrings | `Adjustments` | Adjustments | التعديلات | Watch Settings tab: section header for per-prayer minute adjustments. |
 | IqamahWatch/Localizable.xcstrings | `All Cities` | All Cities | كل المدن | Watch city picker: section header above the full city list. |
-| IqamahWatch/Localizable.xcstrings | `Auto-detect if I move > 25 km` | Auto-detect if I move > 25 km | الاكتشاف التلقائي إذا ابتعدت أكثر من 25 كم | Watch Settings tab: toggle to suggest switching city when the user is more than 25 km from it. |
+| IqamahWatch/Localizable.xcstrings | `Auto-detect if I move > 25 km` | Auto-detect if I move > 25 km | تحديد الموقع تلقائيًا إذا ابتعدت أكثر من 25 كم | Watch Settings tab: toggle to suggest switching city when the user is more than 25 km from it. |
 | IqamahWatch/Localizable.xcstrings | `City` | City | المدينة | Watch city picker: navigation title and search field prompt. |
-| IqamahWatch/Localizable.xcstrings | `Configure triggers + reminders on iPhone or Mac` | Configure triggers + reminders on iPhone or Mac | اضبط المحفزات والتذكيرات على iPhone أو Mac | Watch Settings tab: Fasting Mode footnote; detailed options live in the iPhone/Mac app. |
+| IqamahWatch/Localizable.xcstrings | `Configure triggers + reminders on iPhone or Mac` | Configure triggers + reminders on iPhone or Mac | اضبط أيام الصيام والتذكيرات من iPhone أو Mac | Watch Settings tab: Fasting Mode footnote; detailed options live in the iPhone/Mac app. |
 | IqamahWatch/Localizable.xcstrings | `Country` | Country | الدولة | Watch country picker: navigation title and search field prompt. |
 | IqamahWatch/Localizable.xcstrings | `Current Location` | Current Location | الموقع الحالي | Watch city picker: section header above the GPS-detected city. |
 | IqamahWatch/Localizable.xcstrings | `Display` | Display | العرض | Watch Settings tab: section header for display options. |
@@ -40,38 +40,38 @@
 | IqamahWatch/Localizable.xcstrings | `Not now` | Not now | ليس الآن | 'Have you moved?' watch alert: cancel button. |
 | IqamahWatch/Localizable.xcstrings | `Notifications` | Notifications | الإشعارات | Watch Settings tab: section header for notification settings. |
 | IqamahWatch/Localizable.xcstrings | `Prayer Times` | Prayer Times | مواقيت الصلاة | Watch Settings tab: section header for calculation settings. |
-| IqamahWatch/Localizable.xcstrings | `Prayer haptics` | Prayer haptics | الاهتزاز عند الصلاة | Watch Settings tab: toggle for prayer-time haptic notifications. |
+| IqamahWatch/Localizable.xcstrings | `Prayer haptics` | Prayer haptics | الاهتزاز عند وقت الصلاة | Watch Settings tab: toggle for prayer-time haptic notifications. |
 | IqamahWatch/Localizable.xcstrings | `Set City Manually` | Set City Manually | تحديد المدينة يدويًا | Watch Settings tab: opens the country → city picker. |
 | IqamahWatch/Localizable.xcstrings | `Standard` | Standard | الجمهور | Watch Settings tab: Asr method option: standard (Shafi'i/Maliki/Hanbali) — keep short. |
 | IqamahWatch/Localizable.xcstrings | `Sunnah` | Sunnah | السنن | Watch Sunnah Times screen: navigation title (optional prayers). |
 | IqamahWatch/Localizable.xcstrings | `Sunnah Times` | Sunnah Times | أوقات السنن | Watch prayer list: link to the Sunnah Times (Tahajjud/Duha) screen. |
-| IqamahWatch/Localizable.xcstrings | `Switch` | Switch | تبديل | 'Have you moved?' watch alert: button that switches to the detected city. |
+| IqamahWatch/Localizable.xcstrings | `Switch` | Switch | تغيير | 'Have you moved?' watch alert: button that switches to the detected city. |
 | IqamahWatch/Localizable.xcstrings | `Update via GPS` | Update via GPS | التحديث عبر GPS | Watch Settings tab: button that sets the location from GPS. |
 | IqamahWatch/Localizable.xcstrings | `Updating…` | Updating… | جارٍ التحديث… | Watch Settings tab: GPS button title while the location is being updated. |
-| IqamahWatch/Localizable.xcstrings | `You appear to be in %@, ~%@ from %@. Switch?` | You appear to be in %1$@, ~%2$@ from %3$@. Switch? | يبدو أنك في %1$@، على بُعد نحو %2$@ من %3$@. هل تريد التبديل؟ | 'Have you moved?' watch alert message: %1$@ detected place, %2$@ distance (e.g. '42 km'), %3$@ saved city name. |
+| IqamahWatch/Localizable.xcstrings | `You appear to be in %@, ~%@ from %@. Switch?` | You appear to be in %1$@, ~%2$@ from %3$@. Switch? | يبدو أنك في %1$@، على بُعد نحو %2$@ من %3$@. هل تريد تغيير المدينة؟ | 'Have you moved?' watch alert message: %1$@ detected place, %2$@ distance (e.g. '42 km'), %3$@ saved city name. |
 | IqamahWatch/Localizable.xcstrings | `compass.E` | E | ق | Compass point abbreviation: East. |
 | IqamahWatch/Localizable.xcstrings | `compass.N` | N | ش | Compass point abbreviation: North. |
-| IqamahWatch/Localizable.xcstrings | `compass.NE` | NE | شق | Compass point abbreviation: North-East. |
-| IqamahWatch/Localizable.xcstrings | `compass.NW` | NW | شغ | Compass point abbreviation: North-West. |
+| IqamahWatch/Localizable.xcstrings | `compass.NE` | NE | ش ق | Compass point abbreviation: North-East. |
+| IqamahWatch/Localizable.xcstrings | `compass.NW` | NW | ش غ | Compass point abbreviation: North-West. |
 | IqamahWatch/Localizable.xcstrings | `compass.S` | S | ج | Compass point abbreviation: South. |
-| IqamahWatch/Localizable.xcstrings | `compass.SE` | SE | جق | Compass point abbreviation: South-East. |
-| IqamahWatch/Localizable.xcstrings | `compass.SW` | SW | جغ | Compass point abbreviation: South-West. |
+| IqamahWatch/Localizable.xcstrings | `compass.SE` | SE | ج ق | Compass point abbreviation: South-East. |
+| IqamahWatch/Localizable.xcstrings | `compass.SW` | SW | ج غ | Compass point abbreviation: South-West. |
 | IqamahWatch/Localizable.xcstrings | `compass.W` | W | غ | Compass point abbreviation: West. |
 | IqamahWatch/Localizable.xcstrings | `moveAlert.currentLocationFallback` | your current location | موقعك الحالي | Inserted into the 'Have you moved?' alert when the detected place has no name: 'You appear to be in your current location, …'. |
 | IqamahWatch/Localizable.xcstrings | `watch.location.notSet` | Not set | غير محدد | Watch Settings > Location: shown when no city or coordinates are set. |
 | IqamahWatch/Localizable.xcstrings | `watch.locationSetup.detecting` | Detecting your location… | جارٍ تحديد موقعك… | Watch first-launch screen while GPS finds the user's location. |
-| IqamahWatch/Localizable.xcstrings | `watch.locationSetup.enableInSettings` | Enable location in Watch Settings | فعِّل الموقع في إعدادات الساعة | Watch first-launch screen when location permission is denied: where to turn it on. |
+| IqamahWatch/Localizable.xcstrings | `watch.locationSetup.enableInSettings` | Enable location in Watch Settings | فعِّل خدمات الموقع من إعدادات الساعة | Watch first-launch screen when location permission is denied: where to turn it on. |
 | IqamahWatch/Localizable.xcstrings | `watch.locationSetup.timedOut` | Couldn't detect location — open Settings to choose a city. | تعذّر تحديد الموقع — افتح الإعدادات لاختيار مدينة. | Watch first-launch screen after GPS gave no fix in 20 s; the app's Settings tab has a city picker. |
 | IqamahWatch/Localizable.xcstrings | `watch.locationSetup.unavailable` | Location unavailable — tap to retry | الموقع غير متاح — اضغط لإعادة المحاولة | Watch first-launch screen when the location request failed. |
 | IqamahWatch/Localizable.xcstrings | `watch.qibla.distance` | Makkah · %.0f km | مكة · %.0f كم | Watch Qibla tab: distance to Makkah, %.0f is whole kilometres, e.g. 'Makkah · 5821 km'. |
-| IqamahWatch/Localizable.xcstrings | `watch.qibla.face` | Face %1$.0f° %2$@ | اتجه %1$.0f° %2$@ | Watch Qibla tab: direction to face. %1$.0f is the bearing in whole degrees, %2$@ a compass point abbreviation (N, NE, …), e.g. 'Face 58° NE'. |
+| IqamahWatch/Localizable.xcstrings | `watch.qibla.face` | Face %1$.0f° %2$@ | اتجه إلى %1$.0f° %2$@ | Watch Qibla tab: direction to face. %1$.0f is the bearing in whole degrees, %2$@ a compass point abbreviation (N, NE, …), e.g. 'Face 58° NE'. |
 | IqamahWatch/Localizable.xcstrings | `watch.qibla.facing` | You're facing Qibla ✓ | أنت متجه نحو القبلة ✓ | Watch Qibla tab: the watch is pointing at the Qibla (within 5°). Keep the check mark. |
 | IqamahWatch/Localizable.xcstrings | `watch.qibla.turnLeft` | Turn %.0f° left | استدر %.0f° لليسار | Watch Qibla tab: turn anticlockwise by %.0f whole degrees to face the Qibla, e.g. 'Turn 12° left'. |
 | IqamahWatch/Localizable.xcstrings | `watch.qibla.turnRight` | Turn %.0f° right | استدر %.0f° لليمين | Watch Qibla tab: turn clockwise by %.0f whole degrees to face the Qibla, e.g. 'Turn 12° right'. |
 | IqamahWatchWidget/Localizable.xcstrings | `%@ at %@` | %1$@ at %2$@ | %1$@ الساعة %2$@ | Inline watch complication: %1$@ next prayer name, %2$@ its time, e.g. 'Asr at 3:42 PM'. |
 | IqamahWatchWidget/Localizable.xcstrings | `Next prayer countdown on your watch face.` | Next prayer countdown on your watch face. | العد التنازلي للصلاة التالية على واجهة ساعتك. | Watch complication gallery description. |
-| IqamahWatchWidget/Localizable.xcstrings | `complication.countdown.hoursMinutes` | %1$lldh %2$lldm | %1$lldس %2$lldد | Watch complication countdown to the next prayer, e.g. '2h 14m': %1$lld hours, %2$lld minutes. Keep it very short. |
-| IqamahWatchWidget/Localizable.xcstrings | `complication.countdown.minutes` | %lldm | %lldد | Watch complication countdown under one hour, e.g. '32m': %lld minutes. Keep it very short. |
+| IqamahWatchWidget/Localizable.xcstrings | `complication.countdown.hoursMinutes` | %1$lldh %2$lldm | %1$lld س %2$lld د | Watch complication countdown to the next prayer, e.g. '2h 14m': %1$lld hours, %2$lld minutes. Keep it very short. |
+| IqamahWatchWidget/Localizable.xcstrings | `complication.countdown.minutes` | %lldm | %lld د | Watch complication countdown under one hour, e.g. '32m': %lld minutes. Keep it very short. |
 | IqamahWatchWidget/Localizable.xcstrings | `complication.countdown.now` | Now | الآن | Watch complication countdown once the prayer time has arrived. |
 | IqamahWidget/Localizable.xcstrings | `%@ at %@` | %1$@ at %2$@ | %1$@ الساعة %2$@ | Lock Screen inline widget: %1$@ next prayer name, %2$@ its time, e.g. 'Asr at 3:42 PM'. |
 | IqamahWidget/Localizable.xcstrings | `Next prayer countdown for your location.` | Next prayer countdown for your location. | العد التنازلي للصلاة التالية في موقعك. | Widget gallery description of the Iqamah widget (iPhone, iPad, Mac). |
@@ -80,7 +80,7 @@
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `appearance.light` | Light | فاتح | Settings > Appearance segmented picker: always light mode. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `appearance.system` | System | النظام | Settings > Appearance segmented picker: follow the system light/dark setting. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `asr.method.hanafi` | Hanafi | الحنفي | Asr juristic method: Hanafi school (double shadow length). |
-| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `asr.method.standard` | Standard (Shafi'i/Maliki/Hanbali) | الجمهور (الشافعي/المالكي/الحنبلي) | Asr juristic method: standard shadow factor (Shafi'i/Maliki/Hanbali schools). |
+| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `asr.method.standard` | Standard (Shafi'i/Maliki/Hanbali) | الجمهور (الشافعية والمالكية والحنابلة) | Asr juristic method: standard shadow factor (Shafi'i/Maliki/Hanbali schools). |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.egypt.name` | Egyptian General Authority of Survey | الهيئة المصرية العامة للمساحة | Calculation method full name: Egyptian General Authority of Survey. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.egypt.short` | Egyptian | الهيئة المصرية | Calculation method abbreviated name (toolbar/status item) for Egyptian General Authority of Survey. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.isna.name` | Islamic Society of North America (ISNA) | الجمعية الإسلامية لأمريكا الشمالية (ISNA) | Calculation method full name: Islamic Society of North America (ISNA). |
@@ -91,18 +91,18 @@
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.karachi.short` | Karachi | كراتشي | Calculation method abbreviated name (toolbar/status item) for University of Islamic Sciences, Karachi. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.mwl.name` | Muslim World League | رابطة العالم الإسلامي | Calculation method full name: Muslim World League. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.mwl.short` | MWL | MWL | Calculation method abbreviated name (toolbar/status item) for Muslim World League. |
-| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.tehran.name` | Institute of Geophysics, University of Tehran | معهد الجيوفيزياء، جامعة طهران | Calculation method full name: Institute of Geophysics, University of Tehran. |
+| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.tehran.name` | Institute of Geophysics, University of Tehran | معهد الجيوفيزياء بجامعة طهران | Calculation method full name: Institute of Geophysics, University of Tehran. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.tehran.short` | Tehran | طهران | Calculation method abbreviated name (toolbar/status item) for Institute of Geophysics, University of Tehran. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.ummAlQura.name` | Umm Al-Qura University, Makkah | جامعة أم القرى، مكة المكرمة | Calculation method full name: Umm Al-Qura University, Makkah. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.method.ummAlQura.short` | Umm Al-Qura | أم القرى | Calculation method abbreviated name (toolbar/status item) for Umm Al-Qura University, Makkah. |
-| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.recommendedFor` | Recommended for %@ | موصى به في %@ | Badge text in method settings; %@ is the localised country name, e.g. 'Recommended for Canada'. |
+| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `calc.recommendedFor` | Recommended for %@ | موصى بها في %@ | Badge text in method settings; %@ is the localised country name, e.g. 'Recommended for Canada'. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.label.iftar` | Iftar | الإفطار | Short label replacing 'Maghrib' within 2h of it while fasting: the fast-breaking meal. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.label.suhoor` | Suhoor | السحور | Short label replacing 'Fajr' within 2h of it while fasting: the pre-dawn meal. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.prohibited.eidAlAdha` | Eid al-Adha | عيد الأضحى | Day on which fasting is prohibited: Eid al-Adha (10 Dhul-Hijjah). |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.prohibited.eidAlFitr` | Eid al-Fitr | عيد الفطر | Day on which fasting is prohibited: Eid al-Fitr (1 Shawwal). |
-| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.prohibited.tashriq11` | 11 Dhul-Hijjah (Tashriq) | 11 ذي الحجة (أيام التشريق) | Day on which fasting is prohibited: 11 Dhul-Hijjah, first Tashriq day. |
-| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.prohibited.tashriq12` | 12 Dhul-Hijjah (Tashriq) | 12 ذي الحجة (أيام التشريق) | Day on which fasting is prohibited: 12 Dhul-Hijjah, second Tashriq day. |
-| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.prohibited.tashriq13` | 13 Dhul-Hijjah (Tashriq) | 13 ذي الحجة (أيام التشريق) | Day on which fasting is prohibited: 13 Dhul-Hijjah, third Tashriq day. |
+| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.prohibited.tashriq11` | 11 Dhul-Hijjah (Tashriq) | 11 ذي الحجة (من أيام التشريق) | Day on which fasting is prohibited: 11 Dhul-Hijjah, first Tashriq day. |
+| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.prohibited.tashriq12` | 12 Dhul-Hijjah (Tashriq) | 12 ذي الحجة (من أيام التشريق) | Day on which fasting is prohibited: 12 Dhul-Hijjah, second Tashriq day. |
+| Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `fasting.prohibited.tashriq13` | 13 Dhul-Hijjah (Tashriq) | 13 ذي الحجة (من أيام التشريق) | Day on which fasting is prohibited: 13 Dhul-Hijjah, third Tashriq day. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `hilal.visibility.A` | Easily visible | مرئي بسهولة | Crescent visibility category A: visible to the naked eye with ease. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `hilal.visibility.B` | Visible under good conditions | مرئي في الظروف الجيدة | Crescent visibility category B: visible under good atmospheric conditions. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `hilal.visibility.C` | May need optical aid | قد يحتاج إلى أداة بصرية | Crescent visibility category C: may need optical aid (binoculars/telescope). |
@@ -131,12 +131,12 @@
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `prayer.tahajjud` | Tahajjud | التهجد | Optional night prayer name: Tahajjud. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `settings.language.system` | System Language | لغة النظام | Settings > Language picker: option that follows the device's system language. |
 | Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings | `settings.language.title` | Language | اللغة | Settings: title of the row/section where the user chooses the app's display language. |
-| iqamah/Localizable.xcstrings | `%@ adjustment: %lld minutes` | %1$@ adjustment: %2$#@minutes@ | تعديل %1$@: %2$#@minutes@ | Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment. |
+| iqamah/Localizable.xcstrings | `%@ adjustment: %lld minutes` | %1$@ adjustment: %2$#@minutes@ | تعديل %1$@ بمقدار %2$#@minutes@ | Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `%@ adjustment: %lld minutes` [sub.minutes.plural.few] | %arg minutes | %arg دقائق | Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `%@ adjustment: %lld minutes` [sub.minutes.plural.many] | %arg minutes | %arg دقيقة | Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `%@ adjustment: %lld minutes` [sub.minutes.plural.one] | %arg minutes | %arg دقيقة | Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `%@ adjustment: %lld minutes` [sub.minutes.plural.other] | %arg minutes | %arg دقيقة | Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment. |
-| iqamah/Localizable.xcstrings | `%@ adjustment: %lld minutes` [sub.minutes.plural.two] | %arg minutes | %arg دقيقة | Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment. |
+| iqamah/Localizable.xcstrings | `%@ adjustment: %lld minutes` [sub.minutes.plural.two] | %arg minutes | %arg دقيقتين | Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `%@ adjustment: %lld minutes` [sub.minutes.plural.zero] | %arg minutes | %arg دقيقة | Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `%@ · finished` | %@ · finished | %@ · انتهى | Adhaan banner status line after playback ended: %@ is the adhaan recording name. |
 | iqamah/Localizable.xcstrings | `%@ · playing` | %@ · playing | %@ · قيد التشغيل | Adhaan banner status line while the adhaan plays: %@ is the adhaan recording name. |
@@ -155,7 +155,7 @@
 | iqamah/Localizable.xcstrings | `30th` | 30th | 30 | Hilal Watch header: segmented picker option, the 30th evening of the Hijri month. |
 | iqamah/Localizable.xcstrings | `30th Evening` | 30th Evening | مساء 30 | Hilal Watch (iOS): segmented picker option, the 30th evening of the Hijri month. |
 | iqamah/Localizable.xcstrings | `A Free App for the Community` | A Free App for the Community | تطبيق مجاني للمجتمع | About sheet: heading of the charity message. |
-| iqamah/Localizable.xcstrings | `A valid location is required to calculate the Qiblah direction.` | A valid location is required to calculate the Qiblah direction. | يلزم موقع صالح لحساب اتجاه القبلة. | Qiblah sheet: explanation shown when no location is set. |
+| iqamah/Localizable.xcstrings | `A valid location is required to calculate the Qiblah direction.` | A valid location is required to calculate the Qiblah direction. | يلزم تحديد موقع صحيح لحساب اتجاه القبلة. | Qiblah sheet: explanation shown when no location is set. |
 | iqamah/Localizable.xcstrings | `About` | About | حول | Main window toolbar button title: opens the About sheet. |
 | iqamah/Localizable.xcstrings | `About Hilal Watch` | About Hilal Watch | حول رصد الهلال | Hilal Watch: title of the explanatory card / VoiceOver label of its info button. |
 | iqamah/Localizable.xcstrings | `About Iqamah` | About Iqamah | حول Iqamah | Main window toolbar About button tooltip and VoiceOver label. 'Iqamah' is the app name; do not translate it. |
@@ -164,13 +164,13 @@
 | iqamah/Localizable.xcstrings | `Adhaan on — tap to mute` | Adhaan on — tap to mute | الأذان مفعّل — اضغط للكتم | Main window mute button VoiceOver label while adhaan sounds are on. |
 | iqamah/Localizable.xcstrings | `Adhaan: %@ — tap to change` | Adhaan: %@ — tap to change | الأذان: %@ — اضغط للتغيير | Prayer row adhaan pill tooltip: %@ is the selected adhaan recording name. |
 | iqamah/Localizable.xcstrings | `Adhaan: %@. Tap to change.` | Adhaan: %@. Tap to change. | الأذان: %@. اضغط للتغيير. | Prayer row adhaan pill (iOS), VoiceOver label: %@ is the selected adhaan recording name. |
-| iqamah/Localizable.xcstrings | `Adj` | Adj | تعديل | Settings > Adjustments table column header: abbreviation of 'Adjustment' (minutes). Keep very short. |
+| iqamah/Localizable.xcstrings | `Adj` | Adj | التعديل | Settings > Adjustments table column header: abbreviation of 'Adjustment' (minutes). Keep very short. |
 | iqamah/Localizable.xcstrings | `Adjustments` | Adjustments | التعديلات | Settings sheet: section header for per-prayer minute adjustments. |
 | iqamah/Localizable.xcstrings | `Alert for Sunrise: %@. Tap to change.` | Alert for Sunrise: %@. Tap to change. | تنبيه الشروق: %@. اضغط للتغيير. | Sunrise row alert pill, VoiceOver label: %@ is the selected alert tone name. |
 | iqamah/Localizable.xcstrings | `Alert tone` | Alert tone | نغمة التنبيه | Sunrise row: label above the alert-tone chip picker. |
 | iqamah/Localizable.xcstrings | `Alert: %@. Tap to change.` | Alert: %@. Tap to change. | التنبيه: %@. اضغط للتغيير. | Sunrise row alert pill (iOS), VoiceOver label: %@ is the selected alert tone name. |
 | iqamah/Localizable.xcstrings | `All sounds` | All sounds | كل الأصوات | Menu bar popover: caption under the global mute button (applies to all adhaan). Shown uppercased. |
-| iqamah/Localizable.xcstrings | `Annual: 15 Sha'ban — Laylat al-Bara'ah` | Annual: 15 Sha'ban — Laylat al-Bara'ah | سنوي: 15 شعبان — ليلة البراءة | Settings > Fasting Mode: toggle for the annual 15 Sha'ban fast (Laylat al-Bara'ah). Keep Islamic terms transliterated per glossary. |
+| iqamah/Localizable.xcstrings | `Annual: 15 Sha'ban — Laylat al-Bara'ah` | Annual: 15 Sha'ban — Laylat al-Bara'ah | سنوي: 15 شعبان — ليلة النصف من شعبان | Settings > Fasting Mode: toggle for the annual 15 Sha'ban fast (Laylat al-Bara'ah). Keep Islamic terms transliterated per glossary. |
 | iqamah/Localizable.xcstrings | `Annual: 27 Rajab — Mab'ath an-Nabi` | Annual: 27 Rajab — Mab'ath an-Nabi | سنوي: 27 رجب — المبعث النبوي | Settings > Fasting Mode (Shia methods): toggle for the annual 27 Rajab fast (Mab'ath an-Nabi). |
 | iqamah/Localizable.xcstrings | `Annual: 6 days of Shawwal` | Annual: 6 days of Shawwal | سنوي: ستة أيام من شوال | Settings > Fasting Mode: toggle for the six voluntary fasts in the month of Shawwal. |
 | iqamah/Localizable.xcstrings | `Annual: Ashura (9+10 Muharram)` | Annual: Ashura (9+10 Muharram) | سنوي: عاشوراء (9 و10 محرم) | Settings > Fasting Mode (Sunni methods): toggle for the Ashura fast on 9 and 10 Muharram. |
@@ -178,11 +178,11 @@
 | iqamah/Localizable.xcstrings | `Annual: First 9 of Dhul-Hijjah` | Annual: First 9 of Dhul-Hijjah | سنوي: الأيام التسعة الأولى من ذي الحجة | Settings > Fasting Mode: toggle for fasting the first nine days of Dhul-Hijjah. |
 | iqamah/Localizable.xcstrings | `Annual: Tasu'a (9 Muharram)` | Annual: Tasu'a (9 Muharram) | سنوي: تاسوعاء (9 محرم) | Settings > Fasting Mode (Shia methods): toggle for the Tasu'a observance on 9 Muharram. |
 | iqamah/Localizable.xcstrings | `Appearance` | Appearance | المظهر | Settings > Display: picker title for light/dark/system appearance. |
-| iqamah/Localizable.xcstrings | `Approve in Login Items` | Approve in Login Items | وافِق في عناصر تسجيل الدخول | macOS Settings > Launch at Login: alert title asking the user to approve the login item in System Settings. |
+| iqamah/Localizable.xcstrings | `Approve in Login Items` | Approve in Login Items | الموافقة من عناصر تسجيل الدخول | macOS Settings > Launch at Login: alert title asking the user to approve the login item in System Settings. |
 | iqamah/Localizable.xcstrings | `Asr Calculation` | Asr Calculation | حساب العصر | Calculation settings: heading / picker title for the Asr juristic method (Standard vs Hanafi). |
-| iqamah/Localizable.xcstrings | `Asr Method` | Asr Method | طريقة العصر | Onboarding calculation step: hidden picker title for the Asr juristic method. |
+| iqamah/Localizable.xcstrings | `Asr Method` | Asr Method | طريقة حساب العصر | Onboarding calculation step: hidden picker title for the Asr juristic method. |
 | iqamah/Localizable.xcstrings | `Audio unavailable` | Audio unavailable | الصوت غير متاح | Adhaan banner: shown when the adhaan audio file could not be played. |
-| iqamah/Localizable.xcstrings | `Auto-detect if I move > 25 km` | Auto-detect if I move > 25 km | الاكتشاف التلقائي إذا ابتعدت أكثر من 25 كم | Settings > Location: toggle title; re-detect the city on launch when the user has moved more than 25 km. |
+| iqamah/Localizable.xcstrings | `Auto-detect if I move > 25 km` | Auto-detect if I move > 25 km | تحديد الموقع تلقائيًا إذا ابتعدت أكثر من 25 كم | Settings > Location: toggle title; re-detect the city on launch when the user has moved more than 25 km. |
 | iqamah/Localizable.xcstrings | `Auto-enable during Ramadan` | Auto-enable during Ramadan | التفعيل التلقائي في رمضان | Settings > Fasting Mode: toggle to turn Fasting Mode on automatically during Ramadan. |
 | iqamah/Localizable.xcstrings | `Back` | Back | رجوع | Onboarding: button that returns to the previous step. |
 | iqamah/Localizable.xcstrings | `CLOSE` | CLOSE | إغلاق | Adhaan banner: uppercase button title that dismisses the banner after the adhaan finished. |
@@ -208,11 +208,11 @@
 | iqamah/Localizable.xcstrings | `Current adjustment: %lld minutes` [sub.minutes.plural.many] | %arg minutes | %arg دقيقة | Prayer row ± buttons, VoiceOver hint: %lld is the current signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `Current adjustment: %lld minutes` [sub.minutes.plural.one] | %arg minutes | %arg دقيقة | Prayer row ± buttons, VoiceOver hint: %lld is the current signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `Current adjustment: %lld minutes` [sub.minutes.plural.other] | %arg minutes | %arg دقيقة | Prayer row ± buttons, VoiceOver hint: %lld is the current signed minute adjustment. |
-| iqamah/Localizable.xcstrings | `Current adjustment: %lld minutes` [sub.minutes.plural.two] | %arg minutes | %arg دقيقة | Prayer row ± buttons, VoiceOver hint: %lld is the current signed minute adjustment. |
+| iqamah/Localizable.xcstrings | `Current adjustment: %lld minutes` [sub.minutes.plural.two] | %arg minutes | %arg دقيقتان | Prayer row ± buttons, VoiceOver hint: %lld is the current signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `Current adjustment: %lld minutes` [sub.minutes.plural.zero] | %arg minutes | %arg دقيقة | Prayer row ± buttons, VoiceOver hint: %lld is the current signed minute adjustment. |
 | iqamah/Localizable.xcstrings | `Current moon phase` | Current moon phase | طور القمر الحالي | Menu bar popover: VoiceOver label of the moon-phase icon. |
 | iqamah/Localizable.xcstrings | `Day-before time` | Day-before time | وقت تذكير الليلة السابقة | Settings > Fasting Mode: label of the time picker for the night-before reminder. |
-| iqamah/Localizable.xcstrings | `Decrease %@ adjustment` | Decrease %@ adjustment | تقليل تعديل %@ | Settings > Adjustments row minus button, VoiceOver label: %@ is the prayer name. |
+| iqamah/Localizable.xcstrings | `Decrease %@ adjustment` | Decrease %@ adjustment | إنقاص تعديل %@ | Settings > Adjustments row minus button, VoiceOver label: %@ is the prayer name. |
 | iqamah/Localizable.xcstrings | `Decrease %@ by 1 minute` | Decrease %@ by 1 minute | إنقاص %@ بمقدار دقيقة | Prayer row minus button tooltip: %@ is the prayer name. |
 | iqamah/Localizable.xcstrings | `Decrease %@ time by 1 minute` | Decrease %@ time by 1 minute | إنقاص وقت %@ بمقدار دقيقة | Prayer row minus button VoiceOver label: %@ is the prayer name. |
 | iqamah/Localizable.xcstrings | `Decrease display size` | Decrease display size | تصغير حجم العرض | Settings > Display size: VoiceOver label of the minus button. |
@@ -233,27 +233,27 @@
 | iqamah/Localizable.xcstrings | `Fasting Mode` | Fasting Mode | وضع الصيام | Settings sheet: section header for Fasting Mode. |
 | iqamah/Localizable.xcstrings | `Fasting is forbidden today` | Fasting is forbidden today | يحرُم الصيام اليوم | Fasting banner: shown on days when fasting is prohibited (e.g. Eid). |
 | iqamah/Localizable.xcstrings | `Final` | Final | النهائي | Settings > Adjustments table column header: final (adjusted) prayer time. |
-| iqamah/Localizable.xcstrings | `Friday alone is discouraged. Consider adding Thursday or Saturday.` | Friday alone is discouraged. Consider adding Thursday or Saturday. | يُكره إفراد الجمعة بالصيام. فكّر في إضافة الخميس أو السبت. | Settings > Fasting Mode: warning when only Friday is chosen in the weekly schedule. |
+| iqamah/Localizable.xcstrings | `Friday alone is discouraged. Consider adding Thursday or Saturday.` | Friday alone is discouraged. Consider adding Thursday or Saturday. | يُكره إفراد الجمعة بالصيام. يُستحسن إضافة الخميس أو السبت. | Settings > Fasting Mode: warning when only Friday is chosen in the weekly schedule. |
 | iqamah/Localizable.xcstrings | `Generating…` | Generating… | جارٍ الإنشاء… | Hilal Watch share dialog: Share button title while the image is generated. |
 | iqamah/Localizable.xcstrings | `Global Summary` | Global Summary | ملخص عالمي | Hilal Watch (iOS): list section header for the percentage breakdown of visibility categories. |
-| iqamah/Localizable.xcstrings | `Global Visibility` | Global Visibility | الرؤية حول العالم | Hilal Watch (iOS): list section header above the global crescent visibility map. |
+| iqamah/Localizable.xcstrings | `Global Visibility` | Global Visibility | إمكانية الرؤية حول العالم | Hilal Watch (iOS): list section header above the global crescent visibility map. |
 | iqamah/Localizable.xcstrings | `Global crescent visibility · %@` | Global crescent visibility · %@ | رؤية الهلال حول العالم · %@ | Hilal Watch share card (iOS): footer; %@ is today's date. |
 | iqamah/Localizable.xcstrings | `Good conditions` | Good conditions | ظروف جيدة | Hilal Watch (iOS): visibility category B label in the global summary list. |
 | iqamah/Localizable.xcstrings | `Have you moved?` | Have you moved? | هل انتقلت؟ | Alert title when the app detects the user is far from the saved city. |
 | iqamah/Localizable.xcstrings | `Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.` | Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates. | تحسين لمعيار يالوب أجراه مكتب التقويم البحري لصاحبة الجلالة. يستخدم صيغة قيمة q نفسها مع تصنيف مبسّط من 4 فئات يعكس التقديرات الضوئية الحديثة. | About Hilal Watch card: description of the HMNAO criterion. |
-| iqamah/Localizable.xcstrings | `Hi-res (3072 × 2304)` | Hi-res (3072 × 2304) | دقة عالية (3072 × 2304) | Hilal Watch share dialog: toggle for exporting a high-resolution image (pixel size). |
+| iqamah/Localizable.xcstrings | `Hi-res (3072 × 2304)` | Hi-res (3072 × 2304) | دقة عالية (‎3072 × 2304) | Hilal Watch share dialog: toggle for exporting a high-resolution image (pixel size). |
 | iqamah/Localizable.xcstrings | `Hijri Calendar` | Hijri Calendar | التقويم الهجري | Settings > Hilal Watch: picker title for the Hijri calendar variant. |
-| iqamah/Localizable.xcstrings | `Hijri day offset: %@%lld` | Hijri day offset: %1$@%2$lld | تعديل اليوم الهجري: %1$@%2$lld | Settings > Hilal Watch: stepper label; %1$@ is '+' for positive values or empty, %2$lld the day offset (-2…+2). |
+| iqamah/Localizable.xcstrings | `Hijri day offset: %@%lld` | Hijri day offset: %1$@%2$lld | تعديل اليوم الهجري: ‎%1$@%2$lld | Settings > Hilal Watch: stepper label; %1$@ is '+' for positive values or empty, %2$lld the day offset (-2…+2). |
 | iqamah/Localizable.xcstrings | `Hilal Watch` | Hilal Watch | رصد الهلال | Name of the Hilal Watch (new-crescent sighting) feature: window title, section and screen headers. |
 | iqamah/Localizable.xcstrings | `Hilal Watch ›` | Hilal Watch › | رصد الهلال › | Main window: button that opens Hilal Watch (chevron indicates navigation). |
-| iqamah/Localizable.xcstrings | `Iftar at` | Iftar at | الإفطار الساعة | Fasting banner: label before the iftar (fast-breaking, sunset) time. |
+| iqamah/Localizable.xcstrings | `Iftar at` | Iftar at | موعد الإفطار | Fasting banner: label before the iftar (fast-breaking, sunset) time. |
 | iqamah/Localizable.xcstrings | `Iftar lead time: %lld min` | Iftar lead time: %lld min | التنبيه قبل الإفطار: %lld د | Settings > Fasting Mode: stepper label; %lld minutes before iftar to notify. |
 | iqamah/Localizable.xcstrings | `Implemented by` | Implemented by | من تطوير | About sheet: label before the developer's name. |
 | iqamah/Localizable.xcstrings | `Increase %@ adjustment` | Increase %@ adjustment | زيادة تعديل %@ | Settings > Adjustments row plus button, VoiceOver label: %@ is the prayer name. |
 | iqamah/Localizable.xcstrings | `Increase %@ by 1 minute` | Increase %@ by 1 minute | زيادة %@ بمقدار دقيقة | Prayer row plus button tooltip: %@ is the prayer name. |
 | iqamah/Localizable.xcstrings | `Increase %@ time by 1 minute` | Increase %@ time by 1 minute | زيادة وقت %@ بمقدار دقيقة | Prayer row plus button VoiceOver label: %@ is the prayer name. |
 | iqamah/Localizable.xcstrings | `Increase display size` | Increase display size | تكبير حجم العرض | Settings > Display size: VoiceOver label of the plus button. |
-| iqamah/Localizable.xcstrings | `Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.` | Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust. | تطبيق Iqamah مجاني ومفتوح المصدر. إن وجدت فيه نفعًا، فنرجو أن تفكّر في التبرع لقضية خيّرة في مجتمعك — مسجدك المحلي، أو بنك طعام، أو أي جمعية خيرية تثق بها. | About sheet: charity message body. 'Iqamah' is the app name. |
+| iqamah/Localizable.xcstrings | `Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.` | Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust. | تطبيق Iqamah مجاني ومفتوح المصدر. إن وجدت فيه نفعًا، فنرجو أن تتبرع لعمل خيري في مجتمعك — مسجد حيّك، أو بنك طعام، أو أي جمعية خيرية تثق بها. | About sheet: charity message body. 'Iqamah' is the app name. |
 | iqamah/Localizable.xcstrings | `Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?` | Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement? | يستخدم Iqamah في الإصدار 1.6 موقعك الدقيق عبر GPS والمنطقة الزمنية المعتمدة لحساب مواقيت الصلاة. هل تريد إعادة تحديد موقعك الآن لتطبيق هذا التحسين؟ | One-time alert after upgrading to v1.6 (message). 'Iqamah' is the app name. |
 | iqamah/Localizable.xcstrings | `It looks like you're in %@, about %@ from %@. Switch your prayer-times city?` | It looks like you're in %1$@, about %2$@ from %3$@. Switch your prayer-times city? | يبدو أنك في %1$@، على بُعد نحو %2$@ من %3$@. هل تريد تغيير مدينة مواقيت الصلاة؟ | 'Have you moved?' alert message: %1$@ detected place, %2$@ distance (e.g. '42 km'), %3$@ saved city name. |
 | iqamah/Localizable.xcstrings | `Ka'bah direction marker` | Ka'bah direction marker | علامة اتجاه الكعبة | Qiblah compass: VoiceOver label of the Ka'bah marker on the ring. |
@@ -286,7 +286,7 @@
 | iqamah/Localizable.xcstrings | `Not visible` | Not visible | غير مرئي | Hilal Watch local sighting card: left end of the visibility scale legend. |
 | iqamah/Localizable.xcstrings | `Notify me on Hilal Watch evening` | Notify me on Hilal Watch evening | نبّهني في مساء رصد الهلال | Settings > Hilal Watch: toggle for the crescent-sighting evening notification. |
 | iqamah/Localizable.xcstrings | `Notify night before fasting day` | Notify night before fasting day | التنبيه في الليلة السابقة ليوم الصيام | Settings > Fasting Mode: toggle for a reminder the evening before a fasting day. |
-| iqamah/Localizable.xcstrings | `OK` | OK | حسنًا | Generic OK button that dismisses an alert. |
+| iqamah/Localizable.xcstrings | `OK` | OK | موافق | Generic OK button that dismisses an alert. |
 | iqamah/Localizable.xcstrings | `On launch, check your current location and offer to switch cities if you've moved.` | On launch, check your current location and offer to switch cities if you've moved. | عند التشغيل، يتحقق التطبيق من موقعك الحالي ويعرض تغيير المدينة إذا انتقلت. | Settings > Location: caption under the auto-detect toggle. |
 | iqamah/Localizable.xcstrings | `On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.` | On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city. | عند التشغيل، يتحقق التطبيق من موقعك الحالي ويطلب منك تغيير المدينة إذا ابتعدت أكثر من 25 كيلومترًا عن مدينتك المحفوظة. | Settings > Location: tooltip of the auto-detect toggle. |
 | iqamah/Localizable.xcstrings | `Open Hilal Watch` | Open Hilal Watch | فتح رصد الهلال | Hilal hero card (iOS): VoiceOver label of the Hilal Watch button. |
@@ -303,13 +303,13 @@
 | iqamah/Localizable.xcstrings | `Qiblah direction` | Qiblah direction | اتجاه القبلة | Main window toolbar Qiblah button tooltip. |
 | iqamah/Localizable.xcstrings | `Re-detect` | Re-detect | إعادة التحديد | Upgrade alert: button that re-detects the location now. |
 | iqamah/Localizable.xcstrings | `Recalibrate` | Recalibrate | إعادة المعايرة | visionOS Qibla volume: button that discards the calibration and starts over. |
-| iqamah/Localizable.xcstrings | `Receive a notification ~30 min before sunset on the 29th of the Hijri month` | Receive a notification ~30 min before sunset on the 29th of the Hijri month | تلقَّ إشعارًا قبل غروب الشمس بنحو 30 دقيقة في اليوم 29 من الشهر الهجري | Settings > Hilal Watch: tooltip of the Hilal Watch notification toggle. |
+| iqamah/Localizable.xcstrings | `Receive a notification ~30 min before sunset on the 29th of the Hijri month` | Receive a notification ~30 min before sunset on the 29th of the Hijri month | إشعار قبل غروب الشمس بنحو 30 دقيقة في يوم 29 من الشهر الهجري | Settings > Hilal Watch: tooltip of the Hilal Watch notification toggle. |
 | iqamah/Localizable.xcstrings | `Reset` | Reset | إعادة تعيين | Settings > Display size: button that resets the UI scale to 100%. |
 | iqamah/Localizable.xcstrings | `Reset adjustments` | Reset adjustments | إعادة تعيين التعديلات | Prayer table: button that clears all per-prayer minute adjustments. |
 | iqamah/Localizable.xcstrings | `Reset all adjustments` | Reset all adjustments | إعادة تعيين كل التعديلات | Settings > Adjustments: button that clears all per-prayer minute adjustments. |
 | iqamah/Localizable.xcstrings | `Reset display size to default` | Reset display size to default | إعادة حجم العرض إلى الافتراضي | Settings > Display size: VoiceOver label of the Reset button. |
 | iqamah/Localizable.xcstrings | `STOP` | STOP | إيقاف | Adhaan banner: uppercase button title that stops the playing adhaan. |
-| iqamah/Localizable.xcstrings | `Saturday alone is discouraged. Consider adding Friday.` | Saturday alone is discouraged. Consider adding Friday. | يُكره إفراد السبت بالصيام. فكّر في إضافة الجمعة. | Settings > Fasting Mode: warning when only Saturday is chosen in the weekly schedule. |
+| iqamah/Localizable.xcstrings | `Saturday alone is discouraged. Consider adding Friday.` | Saturday alone is discouraged. Consider adding Friday. | يُكره إفراد السبت بالصيام. يُستحسن إضافة الجمعة. | Settings > Fasting Mode: warning when only Saturday is chosen in the weekly schedule. |
 | iqamah/Localizable.xcstrings | `Save` | Save | حفظ | Settings sheet: button that saves changes. |
 | iqamah/Localizable.xcstrings | `Select Your Location` | Select Your Location | اختر موقعك | Onboarding location step: screen title. |
 | iqamah/Localizable.xcstrings | `Select a city` | Select a city | اختر مدينة | Location city picker: placeholder option when no city is chosen. |
@@ -322,7 +322,7 @@
 | iqamah/Localizable.xcstrings | `Settings` | Settings | الإعدادات | Settings: toolbar button title / tooltip, sheet title. |
 | iqamah/Localizable.xcstrings | `Share` | Share | مشاركة | Hilal Watch share dialog: button that shares the map image. |
 | iqamah/Localizable.xcstrings | `Share Hilal Map` | Share Hilal Map | مشاركة خريطة الهلال | Hilal Watch: share dialog title / VoiceOver label of the share button. |
-| iqamah/Localizable.xcstrings | `Shia tradition: commemoration day` | Shia tradition: commemoration day | التقليد الشيعي: يوم إحياء ذكرى | Settings > Fasting Mode (Shia methods): caption under the Tasu'a toggle. |
+| iqamah/Localizable.xcstrings | `Shia tradition: commemoration day` | Shia tradition: commemoration day | عند الشيعة: يوم لإحياء الذكرى | Settings > Fasting Mode (Shia methods): caption under the Tasu'a toggle. |
 | iqamah/Localizable.xcstrings | `Show Qiblah direction` | Show Qiblah direction | عرض اتجاه القبلة | Main window toolbar Qiblah button VoiceOver label. |
 | iqamah/Localizable.xcstrings | `Show Sunnah Times` | Show Sunnah Times | عرض أوقات السنن | Settings > Display: toggle for showing the Sunnah Times section. |
 | iqamah/Localizable.xcstrings | `Shows prayer countdown in Dynamic Island and on the lock screen all day` | Shows prayer countdown in Dynamic Island and on the lock screen all day | يعرض العد التنازلي للصلاة في الجزيرة الديناميكية وعلى شاشة القفل طوال اليوم | Settings (iOS): tooltip of the Live Activity toggle. |
@@ -340,7 +340,7 @@
 | iqamah/Localizable.xcstrings | `Sunni Sunnah fast` | Sunni Sunnah fast | صيام مسنون عند أهل السنة | Settings > Fasting Mode (Sunni methods): caption under the Ashura toggle. |
 | iqamah/Localizable.xcstrings | `Sunrise at %@` | Sunrise at %@ | الشروق الساعة %@ | Sunrise row VoiceOver label: %@ is the sunrise time. |
 | iqamah/Localizable.xcstrings | `Support` | Support | الدعم | About sheet: link to the support page. |
-| iqamah/Localizable.xcstrings | `Switch` | Switch | تبديل | 'Have you moved?' alert: button that switches to the detected city. |
+| iqamah/Localizable.xcstrings | `Switch` | Switch | تغيير | 'Have you moved?' alert: button that switches to the detected city. |
 | iqamah/Localizable.xcstrings | `TIME FOR PRAYER` | TIME FOR PRAYER | حان وقت الصلاة | Adhaan banner: uppercase eyebrow title above the prayer name. |
 | iqamah/Localizable.xcstrings | `Tabular` | Tabular | الجدولي | Settings > Hilal Watch > Hijri Calendar picker option: the tabular Islamic calendar. |
 | iqamah/Localizable.xcstrings | `Tahajjud and Duha prayer windows` | Tahajjud and Duha prayer windows | أوقات صلاتي التهجد والضحى | Settings > Display: caption under the Show Sunnah Times toggle. |
@@ -361,10 +361,10 @@
 | iqamah/Localizable.xcstrings | `Unmute all adhaan` | Unmute all adhaan | إلغاء كتم الأذان لكل الصلوات | Menu bar popover: tooltip of the global mute button while muted. |
 | iqamah/Localizable.xcstrings | `Unmute all adhaan sounds` | Unmute all adhaan sounds | إلغاء كتم صوت الأذان لكل الصلوات | Menu bar popover: VoiceOver label of the global mute button while muted. |
 | iqamah/Localizable.xcstrings | `Unmute this prayer` | Unmute this prayer | إلغاء كتم أذان هذه الصلاة | iOS adhaan chip tray: VoiceOver label of the Unmute button. |
-| iqamah/Localizable.xcstrings | `Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.` | Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations. | يستخدم قوس الإضاءة ARCL وقوس الرؤية ARCV لحساب قيمة q. تُدمج الفئات الست (A–F) في أربع (A–D). يستند إلى جداول التقويم الفلكي الهندي. | About Hilal Watch card: description of the Yallop criterion (keep ARCL/ARCV/q as symbols). |
-| iqamah/Localizable.xcstrings | `Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).` | Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W). | يستخدم عرض الهلال W (بالدقائق القوسية) وقوس الرؤية ARCV. جرى التحقق منه مقابل 737 رصدًا من ICOP. الفئات A–D مبنية على V = ARCV − f(W). | About Hilal Watch card: description of the Odeh criterion (keep W/ARCV/V/ICOP as symbols). |
+| iqamah/Localizable.xcstrings | `Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.` | Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations. | يستخدم قوس النور ARCL وقوس الرؤية ARCV لحساب قيمة q. تُدمج الفئات الست (A–F) في أربع (A–D). يستند إلى جداول التقويم الفلكي الهندي. | About Hilal Watch card: description of the Yallop criterion (keep ARCL/ARCV/q as symbols). |
+| iqamah/Localizable.xcstrings | `Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).` | Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W). | يستخدم عرض الهلال W (بالدقائق القوسية) وقوس الرؤية ARCV. جرى التحقق منه مقابل 737 رصدًا من ICOP. الفئات A–D مبنية على V = ARCV − f(W)‎. | About Hilal Watch card: description of the Odeh criterion (keep W/ARCV/V/ICOP as symbols). |
 | iqamah/Localizable.xcstrings | `Version %@` | Version %@ | الإصدار %@ | About sheet: app version line; %@ is the version, e.g. '1.6 (42)'. |
-| iqamah/Localizable.xcstrings | `Visibility Scale` | Visibility Scale | مقياس الرؤية | Hilal Watch local sighting card: heading of the A-D visibility scale legend. |
+| iqamah/Localizable.xcstrings | `Visibility Scale` | Visibility Scale | مقياس إمكانية الرؤية | Hilal Watch local sighting card: heading of the A-D visibility scale legend. |
 | iqamah/Localizable.xcstrings | `We'll use your location to calculate accurate prayer times.` | We'll use your location to calculate accurate prayer times. | سنستخدم موقعك لحساب مواقيت صلاة دقيقة. | Onboarding location step: subtitle. |
 | iqamah/Localizable.xcstrings | `Weekly schedule` | Weekly schedule | الجدول الأسبوعي | Settings > Fasting Mode: heading above the weekday chips. |
 | iqamah/Localizable.xcstrings | `Your Location` | Your Location | موقعك | Hilal Watch (iOS): list section header above the local sighting card. |
@@ -374,11 +374,11 @@
 | iqamah/Localizable.xcstrings | `banner.arc.maghribShort` | Mghrb | المغرب | Adhaan banner day-arc label: abbreviated 'Maghrib' (sunset prayer) so it fits under a dot; keep to ~5 characters. |
 | iqamah/Localizable.xcstrings | `compass.E` | E | ق | Compass point abbreviation: East. Keep to 1-2 characters. |
 | iqamah/Localizable.xcstrings | `compass.N` | N | ش | Compass point abbreviation: North. Keep to 1-2 characters. |
-| iqamah/Localizable.xcstrings | `compass.NE` | NE | شق | Compass point abbreviation: North-east. Keep to 2-3 characters. |
-| iqamah/Localizable.xcstrings | `compass.NW` | NW | شغ | Compass point abbreviation: North-west. Keep to 2-3 characters. |
+| iqamah/Localizable.xcstrings | `compass.NE` | NE | ش ق | Compass point abbreviation: North-east. Keep to 2-3 characters. |
+| iqamah/Localizable.xcstrings | `compass.NW` | NW | ش غ | Compass point abbreviation: North-west. Keep to 2-3 characters. |
 | iqamah/Localizable.xcstrings | `compass.S` | S | ج | Compass point abbreviation: South. Keep to 1-2 characters. |
-| iqamah/Localizable.xcstrings | `compass.SE` | SE | جق | Compass point abbreviation: South-east. Keep to 2-3 characters. |
-| iqamah/Localizable.xcstrings | `compass.SW` | SW | جغ | Compass point abbreviation: South-west. Keep to 2-3 characters. |
+| iqamah/Localizable.xcstrings | `compass.SE` | SE | ج ق | Compass point abbreviation: South-east. Keep to 2-3 characters. |
+| iqamah/Localizable.xcstrings | `compass.SW` | SW | ج غ | Compass point abbreviation: South-west. Keep to 2-3 characters. |
 | iqamah/Localizable.xcstrings | `compass.W` | W | غ | Compass point abbreviation: West. Keep to 1-2 characters. |
 | iqamah/Localizable.xcstrings | `e.g. 13:30` | e.g. 13:30 | مثال: 13:30 | Settings > Display: example caption under the 24-Hour Time toggle when it is on. |
 | iqamah/Localizable.xcstrings | `e.g. 1:30 PM` | e.g. 1:30 PM | مثال: 1:30 م | Settings > Display: example caption under the 24-Hour Time toggle when it is off. |
@@ -394,7 +394,7 @@
 | iqamah/Localizable.xcstrings | `hilal.share.encodeFailed` | Could not encode image. | تعذّر ترميز الصورة. | Hilal Watch share dialog: error shown when the rendered map could not be saved as a PNG image. |
 | iqamah/Localizable.xcstrings | `hilal.share.snapshotFailed` | Could not generate map snapshot. | تعذّر إنشاء لقطة الخريطة. | Hilal Watch share dialog: error shown when the map image could not be rendered. |
 | iqamah/Localizable.xcstrings | `hilal.share.text` | Hilal Watch · %1$@ · %2$@ of globe easily visible · via Iqamah | رصد الهلال · %1$@ · الهلال مرئي بسهولة في %2$@ من الكرة الأرضية · عبر Iqamah | Hilal Watch share text (iOS): %1$@ is the evening ('29th Evening'), %2$@ the percentage of the globe where the crescent is easily visible, e.g. '12%'. 'Iqamah' is the app name. |
-| iqamah/Localizable.xcstrings | `hilal.sighting.arcl` | Arc of Light | قوس الإضاءة | Hilal Watch local sighting card: description of ARCL, the arc of light (Moon-Sun elongation). |
+| iqamah/Localizable.xcstrings | `hilal.sighting.arcl` | Arc of Light | قوس النور | Hilal Watch local sighting card: description of ARCL, the arc of light (Moon-Sun elongation). |
 | iqamah/Localizable.xcstrings | `hilal.sighting.arcv` | Arc of Vision | قوس الرؤية | Hilal Watch local sighting card: description of ARCV, the arc of vision (Moon-Sun altitude difference). |
 | iqamah/Localizable.xcstrings | `hilal.sighting.width` | Crescent Width | عرض الهلال | Hilal Watch local sighting card: description of W, the crescent width in arcminutes. |
 | iqamah/Localizable.xcstrings | `main.hilalWatchTonight` | Hilal Watch tonight | رصد الهلال الليلة | Main window moon row subtitle: tonight is a Hilal Watch (new crescent sighting) evening. |
@@ -425,12 +425,12 @@
 | iqamah/Localizable.xcstrings | `popover.moon.new` | New | محاق | Menu bar popover: short moon-phase label (new moon). Shown uppercased; keep very short. |
 | iqamah/Localizable.xcstrings | `popover.moon.waning` | Waning | متناقص | Menu bar popover: short moon-phase label under the moon icon (waning moon). Shown uppercased; keep very short. |
 | iqamah/Localizable.xcstrings | `popover.moon.waxing` | Waxing | متزايد | Menu bar popover: short moon-phase label under the moon icon (waxing moon). Shown uppercased; keep very short. |
-| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.few] | adjusted %lld min | معدَّل %lld دقائق | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
-| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.many] | adjusted %lld min | معدَّل %lld دقيقة | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
-| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.one] | adjusted %lld min | معدَّل %lld دقيقة | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
-| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.other] | adjusted %lld min | معدَّل %lld دقيقة | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
-| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.two] | adjusted %lld min | معدَّل %lld دقيقة | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
-| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.zero] | adjusted %lld min | معدَّل %lld دقيقة | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
+| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.few] | adjusted %lld min | معدَّل بمقدار %lld دقائق | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
+| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.many] | adjusted %lld min | معدَّل بمقدار %lld دقيقة | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
+| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.one] | adjusted %lld min | معدَّل بمقدار %lld دقيقة | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
+| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.other] | adjusted %lld min | معدَّل بمقدار %lld دقيقة | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
+| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.two] | adjusted %lld min | معدَّل بمقدار %lld دقيقتين | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
+| iqamah/Localizable.xcstrings | `prayerRow.a11y.adjusted` [plural.zero] | adjusted %lld min | معدَّل بمقدار %lld دقيقة | Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'. |
 | iqamah/Localizable.xcstrings | `prayerRow.a11y.atTime` | %1$@ at %2$@ | %1$@ الساعة %2$@ | Prayer row VoiceOver label, first part: %1$@ is the prayer name, %2$@ its time, e.g. 'Fajr at 5:12 AM'. |
 | iqamah/Localizable.xcstrings | `prayerRow.a11y.muted` | muted | مكتوم | Prayer row VoiceOver label part: this prayer's adhaan is muted. |
 | iqamah/Localizable.xcstrings | `prayerRow.a11y.nextPrayer` | next prayer | الصلاة التالية | Prayer row VoiceOver label part: this is the next upcoming prayer. |

@@ -19,7 +19,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: %2$@%3$lldد"
+            "value" : "%1$@: ‎%2$@%3$lld د"
           }
         },
         "en" : {
@@ -87,7 +87,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الاكتشاف التلقائي إذا ابتعدت أكثر من 25 كم"
+            "value" : "تحديد الموقع تلقائيًا إذا ابتعدت أكثر من 25 كم"
           }
         },
         "en" : {
@@ -121,7 +121,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اضبط المحفزات والتذكيرات على iPhone أو Mac"
+            "value" : "اضبط أيام الصيام والتذكيرات من iPhone أو Mac"
           }
         },
         "en" : {
@@ -393,7 +393,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الاهتزاز عند الصلاة"
+            "value" : "الاهتزاز عند وقت الصلاة"
           }
         },
         "en" : {
@@ -478,7 +478,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبديل"
+            "value" : "تغيير"
           }
         },
         "en" : {
@@ -529,7 +529,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يبدو أنك في %1$@، على بُعد نحو %2$@ من %3$@. هل تريد التبديل؟"
+            "value" : "يبدو أنك في %1$@، على بُعد نحو %2$@ من %3$@. هل تريد تغيير المدينة؟"
           }
         },
         "en" : {
@@ -583,7 +583,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "شق"
+            "value" : "ش ق"
           }
         },
         "en" : {
@@ -601,7 +601,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "شغ"
+            "value" : "ش غ"
           }
         },
         "en" : {
@@ -637,7 +637,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جق"
+            "value" : "ج ق"
           }
         },
         "en" : {
@@ -655,7 +655,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جغ"
+            "value" : "ج غ"
           }
         },
         "en" : {
@@ -745,7 +745,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فعِّل الموقع في إعدادات الساعة"
+            "value" : "فعِّل خدمات الموقع من إعدادات الساعة"
           }
         },
         "en" : {
@@ -817,7 +817,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اتجه %1$.0f° %2$@"
+            "value" : "اتجه إلى %1$.0f° %2$@"
           }
         },
         "en" : {

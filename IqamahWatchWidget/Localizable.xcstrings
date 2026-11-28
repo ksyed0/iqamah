@@ -78,7 +78,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lldس %2$lldد"
+            "value" : "%1$lld س %2$lld د"
           }
         },
         "en" : {
@@ -96,7 +96,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lldد"
+            "value" : "%lld د"
           }
         },
         "en" : {

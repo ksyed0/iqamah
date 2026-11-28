@@ -19,7 +19,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعديل %1$@: %2$#@minutes@"
+            "value" : "تعديل %1$@ بمقدار %2$#@minutes@"
           },
           "substitutions" : {
             "minutes" : {
@@ -54,7 +54,7 @@
                   "two" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "%arg دقيقة"
+                      "value" : "%arg دقيقتين"
                     }
                   },
                   "zero" : {
@@ -419,7 +419,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يلزم موقع صالح لحساب اتجاه القبلة."
+            "value" : "يلزم تحديد موقع صحيح لحساب اتجاه القبلة."
           }
         },
         "en" : {
@@ -572,7 +572,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعديل"
+            "value" : "التعديل"
           }
         },
         "en" : {
@@ -674,7 +674,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سنوي: 15 شعبان — ليلة البراءة"
+            "value" : "سنوي: 15 شعبان — ليلة النصف من شعبان"
           }
         },
         "en" : {
@@ -810,7 +810,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وافِق في عناصر تسجيل الدخول"
+            "value" : "الموافقة من عناصر تسجيل الدخول"
           }
         },
         "en" : {
@@ -844,7 +844,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "طريقة العصر"
+            "value" : "طريقة حساب العصر"
           }
         },
         "en" : {
@@ -878,7 +878,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الاكتشاف التلقائي إذا ابتعدت أكثر من 25 كم"
+            "value" : "تحديد الموقع تلقائيًا إذا ابتعدت أكثر من 25 كم"
           }
         },
         "en" : {
@@ -1270,7 +1270,7 @@
                   "two" : {
                     "stringUnit" : {
                       "state" : "needs_review",
-                      "value" : "%arg دقيقة"
+                      "value" : "%arg دقيقتان"
                     }
                   },
                   "zero" : {
@@ -1354,7 +1354,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تقليل تعديل %@"
+            "value" : "إنقاص تعديل %@"
           }
         },
         "en" : {
@@ -1759,7 +1759,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُكره إفراد الجمعة بالصيام. فكّر في إضافة الخميس أو السبت."
+            "value" : "يُكره إفراد الجمعة بالصيام. يُستحسن إضافة الخميس أو السبت."
           }
         },
         "en" : {
@@ -1822,7 +1822,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الرؤية حول العالم"
+            "value" : "إمكانية الرؤية حول العالم"
           }
         },
         "en" : {
@@ -1907,7 +1907,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "دقة عالية (3072 × 2304)"
+            "value" : "دقة عالية (‎3072 × 2304)"
           }
         },
         "en" : {
@@ -1941,7 +1941,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعديل اليوم الهجري: %1$@%2$lld"
+            "value" : "تعديل اليوم الهجري: ‎%1$@%2$lld"
           }
         },
         "en" : {
@@ -1992,7 +1992,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإفطار الساعة"
+            "value" : "موعد الإفطار"
           }
         },
         "en" : {
@@ -2123,7 +2123,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تطبيق Iqamah مجاني ومفتوح المصدر. إن وجدت فيه نفعًا، فنرجو أن تفكّر في التبرع لقضية خيّرة في مجتمعك — مسجدك المحلي، أو بنك طعام، أو أي جمعية خيرية تثق بها."
+            "value" : "تطبيق Iqamah مجاني ومفتوح المصدر. إن وجدت فيه نفعًا، فنرجو أن تتبرع لعمل خيري في مجتمعك — مسجد حيّك، أو بنك طعام، أو أي جمعية خيرية تثق بها."
           }
         },
         "en" : {
@@ -2696,7 +2696,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حسنًا"
+            "value" : "موافق"
           }
         },
         "en" : {
@@ -2997,7 +2997,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تلقَّ إشعارًا قبل غروب الشمس بنحو 30 دقيقة في اليوم 29 من الشهر الهجري"
+            "value" : "إشعار قبل غروب الشمس بنحو 30 دقيقة في يوم 29 من الشهر الهجري"
           }
         },
         "en" : {
@@ -3099,7 +3099,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُكره إفراد السبت بالصيام. فكّر في إضافة الجمعة."
+            "value" : "يُكره إفراد السبت بالصيام. يُستحسن إضافة الجمعة."
           }
         },
         "en" : {
@@ -3320,7 +3320,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التقليد الشيعي: يوم إحياء ذكرى"
+            "value" : "عند الشيعة: يوم لإحياء الذكرى"
           }
         },
         "en" : {
@@ -3626,7 +3626,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبديل"
+            "value" : "تغيير"
           }
         },
         "en" : {
@@ -3983,7 +3983,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يستخدم قوس الإضاءة ARCL وقوس الرؤية ARCV لحساب قيمة q. تُدمج الفئات الست (A–F) في أربع (A–D). يستند إلى جداول التقويم الفلكي الهندي."
+            "value" : "يستخدم قوس النور ARCL وقوس الرؤية ARCV لحساب قيمة q. تُدمج الفئات الست (A–F) في أربع (A–D). يستند إلى جداول التقويم الفلكي الهندي."
           }
         },
         "en" : {
@@ -4000,7 +4000,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يستخدم عرض الهلال W (بالدقائق القوسية) وقوس الرؤية ARCV. جرى التحقق منه مقابل 737 رصدًا من ICOP. الفئات A–D مبنية على V = ARCV − f(W)."
+            "value" : "يستخدم عرض الهلال W (بالدقائق القوسية) وقوس الرؤية ARCV. جرى التحقق منه مقابل 737 رصدًا من ICOP. الفئات A–D مبنية على V = ARCV − f(W)‎."
           }
         },
         "en" : {
@@ -4034,7 +4034,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مقياس الرؤية"
+            "value" : "مقياس إمكانية الرؤية"
           }
         },
         "en" : {
@@ -4223,7 +4223,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "شق"
+            "value" : "ش ق"
           }
         },
         "en" : {
@@ -4241,7 +4241,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "شغ"
+            "value" : "ش غ"
           }
         },
         "en" : {
@@ -4277,7 +4277,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جق"
+            "value" : "ج ق"
           }
         },
         "en" : {
@@ -4295,7 +4295,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جغ"
+            "value" : "ج غ"
           }
         },
         "en" : {
@@ -4580,7 +4580,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "قوس الإضاءة"
+            "value" : "قوس النور"
           }
         },
         "en" : {
@@ -5125,37 +5125,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "معدَّل %lld دقائق"
+                  "value" : "معدَّل بمقدار %lld دقائق"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "معدَّل %lld دقيقة"
+                  "value" : "معدَّل بمقدار %lld دقيقة"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "معدَّل %lld دقيقة"
+                  "value" : "معدَّل بمقدار %lld دقيقة"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "معدَّل %lld دقيقة"
+                  "value" : "معدَّل بمقدار %lld دقيقة"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "معدَّل %lld دقيقة"
+                  "value" : "معدَّل بمقدار %lld دقيقتين"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "معدَّل %lld دقيقة"
+                  "value" : "معدَّل بمقدار %lld دقيقة"
                 }
               }
             }
