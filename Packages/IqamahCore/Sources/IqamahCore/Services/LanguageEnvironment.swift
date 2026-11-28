@@ -47,8 +47,9 @@ public enum LanguageEnvironment {
     ) -> Resolution {
         let validated = validate(launchLanguage, supported: supported)
         guard validated != "system" else {
-            let best = Bundle.preferredLocalizations(from: supported, forPreferences: preferred).first
-            return Resolution(locale: nil, isRightToLeft: nil, effectiveLanguage: best ?? "en")
+            // The same resolver L10n.string and DisplayLocale use (i18n Task 15e).
+            return Resolution(locale: nil, isRightToLeft: nil,
+                              effectiveLanguage: L10n.effectiveLanguage("system", supported: supported, preferred: preferred))
         }
         return Resolution(
             locale: AppLocale.make(language: validated, systemLocale: systemLocale, use24HourTime: explicitUse24HourTime),

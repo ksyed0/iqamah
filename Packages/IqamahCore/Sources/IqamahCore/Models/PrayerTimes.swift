@@ -51,17 +51,19 @@ public struct PrayerTimes {
 
 extension PrayerTimes {
     /// `language` is a validated launch/app language (`LaunchLanguage.current` in UI code).
-    /// `"system"`/English keep the `en_US` pin (byte-identical); an explicit non-English
-    /// language formats the same pattern in its locale (i18n Task 15d, F2).
+    /// An English effective language keeps the `en_US` pin (byte-identical); a non-English one
+    /// (explicit, or `"system"` resolving to it, Task 15e) formats the same pattern in its locale.
     public static func timeFormatter(
         for timezone: TimeZone = .current,
         use24Hour: Bool = false,
         language: String = "system",
+        supported: [String] = L10n.hostSupportedLanguages,
+        preferred: [String] = Locale.preferredLanguages,
         systemLocale: Locale = .current
     ) -> DateFormatter {
         let formatter = DateFormatter()
-        DisplayLocale.configureTime(formatter, format: use24Hour ? "HH:mm" : "h:mm a",
-                                    language: language, systemLocale: systemLocale)
+        DisplayLocale.configureTime(formatter, format: use24Hour ? "HH:mm" : "h:mm a", language: language,
+                                    supported: supported, preferred: preferred, systemLocale: systemLocale)
         formatter.timeZone = timezone
         return formatter
     }

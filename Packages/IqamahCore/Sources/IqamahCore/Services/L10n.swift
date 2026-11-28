@@ -29,17 +29,48 @@ public enum L10n {
         bundle: Bundle,
         comment: StaticString
     ) -> String {
+        string(key, language: language, bundle: bundle, preferred: Locale.preferredLanguages)
+    }
+
+    /// Testable core of `string(_:language:bundle:comment:)` with injected OS preferences.
+    static func string(_ key: String, language: String, bundle: Bundle, preferred: [String]) -> String {
         let missing = "\u{0}__l10n_missing__"
-        for candidate in lookupBundles(language: language, bundle: bundle) {
+        for candidate in lookupBundles(language: language, bundle: bundle, preferred: preferred) {
             let value = candidate.localizedString(forKey: key, value: missing, table: nil)
             if value != missing { return value }
         }
         return key
     }
 
-    /// `"system"` → the first preferred language of the process; otherwise `language`.
-    public static func resolvedLanguage(_ language: String) -> String {
-        language == "system" ? (Locale.preferredLanguages.first ?? "en") : language
+    /// The localizations the host bundle ships (`Bundle.main`: the app in app targets, the
+    /// extension's own bundle in an extension), without `Base`.
+    public static var hostSupportedLanguages: [String] {
+        Bundle.main.localizations.filter { $0 != "Base" }
+    }
+
+    /// The one resolver for `"system"` (i18n Task 15e): the shipped localization in `supported`
+    /// that best matches the OS preference list — the same rule Foundation uses to pick the
+    /// bundle's `.lproj`, so strings, layout direction, dates and plurals all agree with what the
+    /// system shows (`["ur", "ar"]` with `[en, ar]` → `"ar"`; `["fr"]` → `"en"`). An explicit
+    /// code is returned unchanged (callers validate it). Never the raw first preference.
+    public static func effectiveLanguage(
+        _ language: String,
+        supported: [String],
+        preferred: [String] = Locale.preferredLanguages
+    ) -> String {
+        guard language == "system" else { return language }
+        let available = supported.filter { $0 != "Base" }
+        return Bundle.preferredLocalizations(from: available, forPreferences: preferred).first ?? "en"
+    }
+
+    /// `"system"` → `effectiveLanguage` against `supported` (default: the host bundle);
+    /// otherwise `language`.
+    public static func resolvedLanguage(
+        _ language: String,
+        supported: [String] = hostSupportedLanguages,
+        preferred: [String] = Locale.preferredLanguages
+    ) -> String {
+        effectiveLanguage(language, supported: supported, preferred: preferred)
     }
 
     /// Lowercased ISO 639 base code (`"ar-MA"` / `"ar_EG"` / `"ur-Arab-PK"` → `"ar"`/`"ur"`).
@@ -52,13 +83,18 @@ public enum L10n {
     }
 
     /// True for right-to-left languages (`ar ur fa ps`, any region/script suffix).
-    public static func isRightToLeft(_ language: String) -> Bool {
-        rightToLeftLanguages.contains(baseLanguageCode(resolvedLanguage(language)))
+    public static func isRightToLeft(
+        _ language: String,
+        supported: [String] = hostSupportedLanguages,
+        preferred: [String] = Locale.preferredLanguages
+    ) -> Bool {
+        rightToLeftLanguages.contains(baseLanguageCode(resolvedLanguage(language, supported: supported, preferred: preferred)))
     }
 
     // MARK: - Lookup chain
 
-    static func lookupBundles(language: String, bundle: Bundle) -> [Bundle] {
+    static func lookupBundles(language: String, bundle: Bundle,
+                              preferred: [String] = Locale.preferredLanguages) -> [Bundle] {
         var result: [Bundle] = []
         var seen = Set<String>()
         func add(_ lproj: String?) {
@@ -70,7 +106,10 @@ public enum L10n {
         }
 
         let available = bundle.localizations
-        for wanted in candidateLocalizations(language) {
+        // "system" resolves against THIS bundle's localizations, so the lookup agrees with the
+        // `.lproj` Foundation itself would pick for the same preferences.
+        let resolved = resolvedLanguage(language, supported: available, preferred: preferred)
+        for wanted in candidateLocalizations(resolved) {
             // Case-insensitive match against what the bundle actually ships.
             add(available.first { $0.caseInsensitiveCompare(wanted) == .orderedSame })
         }
@@ -83,8 +122,9 @@ public enum L10n {
     }
 
     /// `"zh_Hant_TW"` → `["zh-Hant-TW", "zh_Hant_TW", "zh-Hant", "zh"]` (most to least specific).
+    /// `language` is already resolved (never `"system"`; `lookupBundles` resolves it first).
     static func candidateLocalizations(_ language: String) -> [String] {
-        let resolved = resolvedLanguage(language)
+        let resolved = language
         let hyphen = resolved.replacingOccurrences(of: "_", with: "-")
         var out = [hyphen, resolved]
         var parts = hyphen.split(separator: "-").map(String.init)

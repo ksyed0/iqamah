@@ -25,8 +25,9 @@ public struct Country: Codable, Identifiable, Hashable {
 
     /// Testable core of `displayName(language:)` with an injectable shipped-localization set.
     func displayName(language: String, shipped: [String]) -> String {
-        let resolved = L10n.resolvedLanguage(language)
         let available = shipped.filter { $0 != "Base" }
+        // "system" resolves against the same shipped list (i18n Task 15e), not the raw first preference.
+        let resolved = L10n.resolvedLanguage(language, supported: available)
         guard let match = Bundle.preferredLocalizations(from: available, forPreferences: [resolved]).first,
               L10n.baseLanguageCode(match) != "en" else { return name }
         return Locale(identifier: resolved).localizedString(forRegionCode: code) ?? name

@@ -72,11 +72,14 @@ struct L10nTests {
         #expect(!L10n.isRightToLeft(code))
     }
 
-    @Test("system resolves via the first preferred language")
-    func systemUsesPreferredLanguage() {
-        let first = Locale.preferredLanguages.first ?? "en"
-        #expect(L10n.layoutDirection(for: "system") == L10n.layoutDirection(for: first))
-        #expect(L10n.resolvedLanguage("system") == first)
+    @Test("system resolves via the best shipped match for the preferences (Task 15e), not the raw first one")
+    func systemUsesEffectiveLanguage() {
+        #expect(L10n.resolvedLanguage("system", supported: ["en", "ar"], preferred: ["ur", "ar"]) == "ar")
+        #expect(L10n.resolvedLanguage("system", supported: ["en", "ar"], preferred: ["fr"]) == "en")
+        let effective = L10n.effectiveLanguage("system", supported: L10n.hostSupportedLanguages,
+                                               preferred: Locale.preferredLanguages)
+        #expect(L10n.layoutDirection(for: "system") == L10n.layoutDirection(for: effective))
+        #expect(L10n.resolvedLanguage("system") == effective)
         #expect(L10n.resolvedLanguage("ar") == "ar")
     }
 }
