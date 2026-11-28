@@ -408,6 +408,9 @@ public struct QiblahCompassView: View {
                 .accessibilityHidden(true)
         }
         .frame(width: diameter, height: diameter)
+        // A compass is geographic, not reading-order: under RTL (ar) SwiftUI would mirror the
+        // offsets and put East on the left and the Ka'bah at the mirrored bearing.
+        .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Qibla compass")
     }
