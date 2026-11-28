@@ -156,6 +156,11 @@ struct IqamahWatchComplicationWidget: Widget {
         StaticConfiguration(kind: kind, provider: PrayerTimelineProvider()) { entry in
             IqamahWatchWidgetView(entry: entry)
                 .containerBackground(.background, for: .widget)
+                // i18n Task 10: the entry's watch language (watch App Group) and the app's hour cycle.
+                .appLanguageEnvironment(
+                    entry.language,
+                    use24HourTime: UserDefaults(suiteName: "group.com.fablesoft.iqamah")?.bool(forKey: "use24HourTime") ?? false
+                )
         }
         .configurationDisplayName("Iqamah")
         .description("Next prayer countdown on your watch face.")

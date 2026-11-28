@@ -52,7 +52,7 @@
                 : CGSize(width: 1024, height: 768)
 
             guard let image = await renderSnapshot(size: size) else {
-                errorMessage = L10n.string("hilal.share.snapshotFailed", language: SettingsManager.shared.appLanguage,
+                errorMessage = L10n.string("hilal.share.snapshotFailed", language: LaunchLanguage.current,
                                            bundle: .main,
                                            comment: "Hilal Watch share dialog: error shown when the map image could not be rendered.")
                 return
@@ -64,7 +64,7 @@
             guard let data = image.tiffRepresentation,
                   let bitmap = NSBitmapImageRep(data: data),
                   let pngData = bitmap.representation(using: .png, properties: [:]) else {
-                errorMessage = L10n.string("hilal.share.encodeFailed", language: SettingsManager.shared.appLanguage,
+                errorMessage = L10n.string("hilal.share.encodeFailed", language: LaunchLanguage.current,
                                            bundle: .main,
                                            comment: "Hilal Watch share dialog: error shown when the rendered map could not be saved as a PNG image.")
                 return

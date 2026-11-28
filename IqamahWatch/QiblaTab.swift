@@ -48,7 +48,7 @@ struct QiblaTab: View {
                 }
 
                 Text(String(
-                    format: L10n.string("watch.qibla.distance", language: settings.appLanguage, bundle: .main,
+                    format: L10n.string("watch.qibla.distance", language: LaunchLanguage.current, bundle: .main,
                                         comment: "Watch Qibla tab: distance to Makkah, %.0f is whole kilometres, e.g. 'Makkah · 5821 km'."),
                     distance
                 ))
@@ -69,7 +69,7 @@ struct QiblaTab: View {
     }
 
     private func faceText(bearing: Double) -> String {
-        let language = settings.appLanguage
+        let language = LaunchLanguage.current
         let idx = Int((bearing + 22.5) / 45) % 8
         return String(
             format: L10n.string("watch.qibla.face", language: language, bundle: .main,
@@ -97,7 +97,7 @@ struct QiblaTab: View {
         if delta > 180 { delta -= 360 }
         if delta < -180 { delta += 360 }
         let absD = abs(delta)
-        let language = settings.appLanguage
+        let language = LaunchLanguage.current
         if absD < 5 {
             return L10n.string("watch.qibla.facing", language: language, bundle: .main,
                                comment: "Watch Qibla tab: the watch is pointing at the Qibla (within 5°). Keep the check mark.")

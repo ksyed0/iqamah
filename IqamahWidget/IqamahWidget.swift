@@ -364,6 +364,8 @@ struct IqamahWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: PrayerTimelineProvider()) { entry in
             IqamahWidgetView(entry: entry)
+                // i18n Task 10: the entry's app language (App Group, read when the entry was built).
+                .appLanguageEnvironment(entry.language, use24HourTime: SettingsManager.shared.use24HourTime)
         }
         .configurationDisplayName("Iqamah")
         .description("Next prayer countdown for your location.")

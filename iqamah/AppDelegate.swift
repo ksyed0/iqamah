@@ -3,12 +3,16 @@ import SwiftUI
 import CoreLocation
 import IqamahCore
 import UserNotifications
+import WidgetKit
 
 class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var statusItem: NSStatusItem?
     var mainWindow: NSWindow?
     var updateTimer: Timer?
     private var popover: NSPopover?
+    /// i18n Task 10: last `appLanguage` seen by `settingsDidChange`, so widget timelines reload
+    /// only when the language actually changed (not on every settings post).
+    private var observedAppLanguage = SettingsManager.shared.appLanguage
 
     // MARK: - Adhaan auto-play tracking
 
@@ -71,7 +75,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         updateStatusBarDisplay()
         resizeWindowForScale()
         MainActor.assumeIsolated {
+            // Fasting reminders read the live appLanguage, so a language change re-queues them
+            // in the new language immediately (the UI waits for restart).
             FastingNotificationScheduler.shared.requestReschedule()
+        }
+        let language = SettingsManager.shared.appLanguage
+        if language != observedAppLanguage {
+            observedAppLanguage = language
+            WidgetCenter.shared.reloadAllTimelines()
         }
     }
 
@@ -227,7 +238,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             prayerTime: next.time,
             currentTime: now,
             state: fastingState,
-            language: settings.appLanguage
+            language: LaunchLanguage.current
         )
         let displayText = "\(labeledName) \(formatter.string(from: next.time))"
         let minutesUntil = Int(next.time.timeIntervalSince(now) / 60)
@@ -338,7 +349,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         pop.contentSize = NSSize(width: 320, height: 440)
         pop.behavior = .transient
         pop.animates = true
-        pop.contentViewController = NSHostingController(rootView: MenuBarPopoverView())
+        pop.contentViewController = NSHostingController(rootView: MenuBarPopoverView()
+            .appLanguageEnvironment(LaunchLanguage.current, use24HourTime: SettingsManager.shared.use24HourTime))
         return pop
     }
 
@@ -363,7 +375,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let city = SettingsManager.shared.locationSource == "gps" && !SettingsManager.shared.gpsLocality.isEmpty
             ? SettingsManager.shared.gpsLocality
             : SettingsManager.shared.loadCity()?.name ?? "Iqamah"
-        let language = SettingsManager.shared.appLanguage
+        let language = LaunchLanguage.current
         let method = SettingsManager.shared.calculationMethod.shortName(language: language)
         let headerView = NSHostingView(rootView:
             VStack(alignment: .leading, spacing: 2) {
@@ -376,7 +388,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .frame(width: 220, alignment: .leading))
+            .frame(width: 220, alignment: .leading)
+            .appLanguageEnvironment(language, use24HourTime: SettingsManager.shared.use24HourTime))
         headerView.frame = NSRect(x: 0, y: 0, width: 220, height: 46)
         headerItem.view = headerView
         menu.addItem(headerItem)

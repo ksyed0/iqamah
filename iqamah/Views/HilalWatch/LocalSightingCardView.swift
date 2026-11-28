@@ -15,11 +15,11 @@ struct LocalSightingCardView: View {
             }
             Divider()
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 4) {
-                row("ARCL", value: values.arcl, unit: "°", desc: L10n.string("hilal.sighting.arcl", language: SettingsManager.shared.appLanguage, bundle: .main,
+                row("ARCL", value: values.arcl, unit: "°", desc: L10n.string("hilal.sighting.arcl", language: LaunchLanguage.current, bundle: .main,
                                                                      comment: "Hilal Watch local sighting card: description of ARCL, the arc of light (Moon-Sun elongation)."))
-                row("ARCV", value: values.arcv, unit: "°", desc: L10n.string("hilal.sighting.arcv", language: SettingsManager.shared.appLanguage, bundle: .main,
+                row("ARCV", value: values.arcv, unit: "°", desc: L10n.string("hilal.sighting.arcv", language: LaunchLanguage.current, bundle: .main,
                                                                      comment: "Hilal Watch local sighting card: description of ARCV, the arc of vision (Moon-Sun altitude difference)."))
-                row("W", value: values.widthArcmin, unit: "′", desc: L10n.string("hilal.sighting.width", language: SettingsManager.shared.appLanguage, bundle: .main,
+                row("W", value: values.widthArcmin, unit: "′", desc: L10n.string("hilal.sighting.width", language: LaunchLanguage.current, bundle: .main,
                                                                             comment: "Hilal Watch local sighting card: description of W, the crescent width in arcminutes."))
                 row(criterionValueLabel, value: values.criterionValue, unit: "", desc: criterionName)
             }
@@ -34,7 +34,7 @@ struct LocalSightingCardView: View {
     }
 
     private var categoryBadge: some View {
-        Text(values.category.label(language: SettingsManager.shared.appLanguage))
+        Text(values.category.label(language: LaunchLanguage.current))
             .font(.caption.bold())
             .padding(.horizontal, 8)
             .padding(.vertical, 3)

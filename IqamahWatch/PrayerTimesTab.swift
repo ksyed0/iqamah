@@ -33,7 +33,7 @@ struct PrayerTimesTab: View {
 
                     if settings.showSunnahTimes, let sunnah = sunnahTimes {
                         NavigationLink(destination: SunnahTimesWatchView(
-                            sunnahTimes: sunnah, use24Hour: settings.use24HourTime, language: settings.appLanguage
+                            sunnahTimes: sunnah, use24Hour: settings.use24HourTime, language: LaunchLanguage.current
                         )) {
                             HStack {
                                 Text("Sunnah Times")
@@ -84,7 +84,7 @@ struct PrayerTimesTab: View {
             prayerTime: prayer.time,
             currentTime: Date(),
             state: state,
-            language: settings.appLanguage
+            language: LaunchLanguage.current
         )
     }
 

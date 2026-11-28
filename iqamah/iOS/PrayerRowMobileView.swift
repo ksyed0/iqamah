@@ -40,7 +40,7 @@
                 prayerTime: time,
                 currentTime: Date(),
                 state: state,
-                language: settings.appLanguage
+                language: LaunchLanguage.current
             )
         }
 
@@ -125,7 +125,7 @@
         private var adhaanPill: some View {
             let isSet = selectedAdhaan.id != "silent"
             return Text(isSet ? selectedAdhaan.shortName : L10n.string(
-                "adhaan.option.noAdhaan", language: settings.appLanguage, bundle: .main,
+                "adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
                 comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer."))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(isSet ? gold : Color.secondary.opacity(0.6))
@@ -155,7 +155,7 @@
         private var alertPill: some View {
             let isSet = selectedAdhaan.id != "silent"
             return Text(isSet ? selectedAdhaan.shortName : L10n.string(
-                "adhaan.option.noAlert", language: settings.appLanguage, bundle: .main,
+                "adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
                 comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise."))
                 .font(.caption.weight(.medium))
                 .foregroundStyle(isSet ? Color.orange : Color.orange.opacity(0.5))
@@ -245,9 +245,9 @@
                     chips: alertTones,
                     accent: .orange,
                     silentLabel: isSunrise
-                        ? L10n.string("adhaan.option.noAlert", language: settings.appLanguage, bundle: .main,
+                        ? L10n.string("adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
                                       comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
-                        : L10n.string("adhaan.option.noAdhaan", language: settings.appLanguage, bundle: .main,
+                        : L10n.string("adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
                                       comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer.")
                 )
 
@@ -285,7 +285,7 @@
 
         private func chipSelectedLabel(_ name: String) -> String {
             String(format: L10n.string(
-                "adhaanChip.a11y.selected", language: settings.appLanguage, bundle: .main,
+                "adhaanChip.a11y.selected", language: LaunchLanguage.current, bundle: .main,
                 comment: "Adhaan chip VoiceOver label when the chip is the current selection: %@ is the adhaan or alert tone name, e.g. 'Makkah, selected'."), name)
         }
 
@@ -309,7 +309,7 @@
                         let displayName: String = {
                             if adhaan.id == "silent" {
                                 return silentLabel ?? L10n.string(
-                                    "adhaan.option.noAdhaan", language: settings.appLanguage, bundle: .main,
+                                    "adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
                                     comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer.")
                             }
                             return adhaan.shortName

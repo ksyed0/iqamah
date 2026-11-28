@@ -11,6 +11,12 @@ struct IqamahiOSApp: App {
     @Environment(\.scenePhase) private var scenePhase
     // BUG-0069: held strongly so the one-shot CLLocationManager callback fires.
     @State private var autoDetectLocationService: LocationService?
+    /// i18n Task 10: reschedules notifications and reloads widgets on every appLanguage change.
+    @State private var languageChangeCoordinator = LanguageChangeCoordinator(
+        settings: .shared,
+        scheduler: .shared,
+        reloadWidgets: { WidgetCenter.shared.reloadAllTimelines() }
+    )
 
     init() {
         // Pre-seed Toronto / ISNA settings so XCUITests skip setup flow (AC-0326, US-0067).
@@ -57,6 +63,8 @@ struct IqamahiOSApp: App {
             IOSRootView()
                 .environmentObject(settings)
                 .preferredColorScheme(settings.appearance.colorScheme)
+                // i18n Task 10: the launch-time language for the whole process (applies on next launch).
+                .appLanguageEnvironment(LaunchLanguage.current, use24HourTime: settings.use24HourTime)
                 .onAppear {
                     activateWCSession()
                     NotificationScheduler.shared.requestFastingReschedule()
@@ -124,6 +132,8 @@ struct IqamahiOSApp: App {
             #endif
         }
         #if os(visionOS)
+            // TODO(i18n Task 10): inject `.appLanguageEnvironment(LaunchLanguage.current, …)` into the
+            // ornament, the Qibla volume and the immersive space once the visionOS scenes build again.
             WindowGroup(id: VisionSceneIDs.qiblaVolume) {
                 QiblaVolumeView()
                     .environmentObject(settings)

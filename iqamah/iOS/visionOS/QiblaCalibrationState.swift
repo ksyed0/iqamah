@@ -37,7 +37,7 @@
         func startSession() async {
             guard WorldTrackingProvider.isSupported else {
                 authorizationError = L10n.string(
-                    "qibla.visionOS.worldTrackingUnsupported", language: SettingsManager.shared.appLanguage, bundle: .main,
+                    "qibla.visionOS.worldTrackingUnsupported", language: LaunchLanguage.current, bundle: .main,
                     comment: "visionOS Qibla volume: error shown when this device cannot run world tracking.")
                 return
             }

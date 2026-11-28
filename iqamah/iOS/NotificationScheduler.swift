@@ -1,4 +1,5 @@
 #if os(iOS)
+    import Combine
     import Foundation
     import IqamahCore
     import UserNotifications
@@ -301,6 +302,38 @@
                 NotificationCenter.default.post(name: .openPrayerTimesTab, object: nil)
             }
             completionHandler()
+        }
+    }
+
+    // MARK: - Language change (i18n Task 10)
+
+    /// Reacts to every `appLanguage` change (local picker or iCloud KVS): prayer notifications
+    /// are rescheduled at once in the new language (the schedulers read the live setting),
+    /// fasting reminders are re-queued (`rescheduleAll` clears all pending requests), and widget
+    /// timelines reload. The app UI keeps its launch language until the next launch.
+    @MainActor
+    final class LanguageChangeCoordinator {
+        private var cancellable: AnyCancellable?
+        /// The most recent reschedule, exposed so tests can await it.
+        private(set) var lastReschedule: Task<Void, Never>?
+
+        init(
+            settings: SettingsManager,
+            scheduler: NotificationScheduler,
+            reloadWidgets: @escaping @MainActor () -> Void
+        ) {
+            // `@Published` emits in willSet; the Task below runs after the assignment completes,
+            // so `rescheduleAll` reads the new language.
+            cancellable = settings.$appLanguage
+                .dropFirst()
+                .removeDuplicates()
+                .sink { [weak self] _ in
+                    self?.lastReschedule = Task { @MainActor in
+                        await scheduler.rescheduleAll(settings: settings)
+                        scheduler.requestFastingReschedule()
+                        reloadWidgets()
+                    }
+                }
         }
     }
 

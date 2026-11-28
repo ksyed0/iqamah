@@ -146,20 +146,20 @@ struct QiblahView: View {
                 // Info panel
                 VStack(alignment: .leading, spacing: 20) {
                     Spacer()
-                    infoPanelRow(label: L10n.string("qiblah.panel.bearing", language: SettingsManager.shared.appLanguage,
+                    infoPanelRow(label: L10n.string("qiblah.panel.bearing", language: LaunchLanguage.current,
                                                     bundle: .main,
                                                     comment: "Qiblah info panel (iPad/wide): label above the compass bearing in degrees. Shown uppercased."),
                                  value: String(format: "%.1f°", qiblahBearing),
                                  detail: cardinalDirection)
-                    infoPanelRow(label: L10n.string("qiblah.panel.from", language: SettingsManager.shared.appLanguage,
+                    infoPanelRow(label: L10n.string("qiblah.panel.from", language: LaunchLanguage.current,
                                                     bundle: .main,
                                                     comment: "Qiblah info panel: label above the user's city (the starting point). Shown uppercased."),
                                  value: cityName.isEmpty ? "—" : cityName,
                                  detail: String(format: "%.4f°N · %.4f°E", latitude, longitude))
-                    infoPanelRow(label: L10n.string("qiblah.panel.to", language: SettingsManager.shared.appLanguage,
+                    infoPanelRow(label: L10n.string("qiblah.panel.to", language: LaunchLanguage.current,
                                                     bundle: .main,
                                                     comment: "Qiblah info panel: label above the destination (Makkah). Shown uppercased."),
-                                 value: L10n.string("qiblah.panel.makkah", language: SettingsManager.shared.appLanguage,
+                                 value: L10n.string("qiblah.panel.makkah", language: LaunchLanguage.current,
                                                     bundle: .main,
                                                     comment: "Qiblah info panel: the destination city's honorific name, Makkah al-Mukarramah (Mecca the Honoured)."),
                                  detail: "21.4225°N · 39.8262°E")
@@ -535,7 +535,7 @@ struct PrayerMatIcon: View {
 /// Localised compass-point abbreviation for a fixed English code (`"N"`, `"NE"`, …).
 /// The code itself stays the identity (e.g. `label == "N"` picks the red north label).
 private func qiblahCardinalLabel(_ code: String) -> String {
-    let language = SettingsManager.shared.appLanguage
+    let language = LaunchLanguage.current
     switch code {
     case "N": return L10n.string("compass.N", language: language, bundle: .main,
                                  comment: "Compass point abbreviation: North. Keep to 1-2 characters.")

@@ -38,7 +38,7 @@ struct HilalCriterionPicker: View {
     var body: some View {
         Picker("Criterion", selection: $selectedCriterion) {
             ForEach(CriterionChoice.allCases) { choice in
-                Text(choice.displayName(language: SettingsManager.shared.appLanguage)).tag(choice)
+                Text(choice.displayName(language: LaunchLanguage.current)).tag(choice)
             }
         }
         .pickerStyle(.segmented)

@@ -227,7 +227,7 @@ struct MenuBarPopoverView: View {
 
     private var moonPhaseLabel: String {
         let phase = currentMoonPhase
-        let language = settings.appLanguage
+        let language = LaunchLanguage.current
         let waxing = L10n.string("popover.moon.waxing", language: language, bundle: .main,
                                  comment: "Menu bar popover: short moon-phase label under the moon icon (waxing moon). Shown uppercased; keep very short.")
         let waning = L10n.string("popover.moon.waning", language: language, bundle: .main,
@@ -256,7 +256,7 @@ struct MenuBarPopoverView: View {
         let city = settings.locationSource == "gps" && !settings.gpsLocality.isEmpty
             ? settings.gpsLocality
             : settings.loadCity()?.name ?? "—"
-        return "📍 \(city) · \(settings.calculationMethod.shortName(language: settings.appLanguage))"
+        return "📍 \(city) · \(settings.calculationMethod.shortName(language: LaunchLanguage.current))"
     }
 
     private var dateBarString: String {
@@ -350,7 +350,7 @@ struct PopoverSunriseRow: View {
     var body: some View {
         HStack(spacing: 0) {
             Color.clear.frame(width: 28 + 8 + 16)
-            Text(PrayerID.sunrise.displayName(language: SettingsManager.shared.appLanguage))
+            Text(PrayerID.sunrise.displayName(language: LaunchLanguage.current))
                 .font(.system(size: 11))
                 .foregroundStyle(.quaternary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -376,7 +376,7 @@ struct PopoverRowData: Identifiable {
     let isSunrise: Bool
 
     /// Localised display text in the app language.
-    var name: String { prayer.displayName(language: SettingsManager.shared.appLanguage) }
+    var name: String { prayer.displayName(language: LaunchLanguage.current) }
 
     static let icons: [PrayerID: String] = [
         .fajr: "sun.horizon.fill",
@@ -395,7 +395,7 @@ final class PopoverTimerState: ObservableObject {
     @Published var countdownString = "—"
     @Published var nextPrayerID: PrayerID?
     /// Localised display text for the next prayer in the app language.
-    var nextPrayerName: String? { nextPrayerID?.displayName(language: SettingsManager.shared.appLanguage) }
+    var nextPrayerName: String? { nextPrayerID?.displayName(language: LaunchLanguage.current) }
     @Published var nextPrayerTimeString: String?
     @Published var rows: [PopoverRowData] = []
 

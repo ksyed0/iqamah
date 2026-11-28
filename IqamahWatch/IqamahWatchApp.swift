@@ -1,6 +1,7 @@
 import CoreLocation
 import IqamahCore
 import SwiftUI
+import WidgetKit
 
 @main
 struct IqamahWatchApp: App {
@@ -31,6 +32,8 @@ struct IqamahWatchApp: App {
                     WatchLocationSetupView(setup: locationSetup)
                 }
             }
+            // i18n Task 10: the watch process's launch-time language.
+            .appLanguageEnvironment(LaunchLanguage.current, use24HourTime: settings.use24HourTime)
             .onAppear {
                 locationSetup.start(settings: settings)
                 WatchSessionManager.shared.activate(settings: settings)
@@ -61,13 +64,23 @@ struct IqamahWatchApp: App {
                 }
             } message: { payload in
                 let whereText = payload.detectedLocality.isEmpty
-                    ? L10n.string("moveAlert.currentLocationFallback", language: settings.appLanguage, bundle: .main,
+                    ? L10n.string("moveAlert.currentLocationFallback", language: LaunchLanguage.current, bundle: .main,
                                   comment: "Inserted into the 'Have you moved?' alert when the detected place has no name: 'You appear to be in your current location, …'.")
                     : payload.detectedLocality
                 Text("You appear to be in \(whereText), ~\(payload.distanceKmString) from \(payload.savedCityName). Switch?")
             }
             .onChange(of: settings.fastingModeSettings) { _, _ in
                 WatchNotificationScheduler.shared.requestFastingReschedule()
+            }
+            // i18n Task 10: a language change (arrives via WCSession, Task 11) reschedules the
+            // watch's own notifications in the new language and reloads the complications; the
+            // watch UI keeps its launch language until the app is relaunched.
+            .onChange(of: settings.appLanguage) { _, _ in
+                Task {
+                    await WatchNotificationScheduler.shared.rescheduleAll(settings: settings)
+                    WatchNotificationScheduler.shared.requestFastingReschedule()
+                    WidgetCenter.shared.reloadAllTimelines()
+                }
             }
             .onChange(of: settings.hilalNotificationEnabled) { _, enabled in
                 Task {
@@ -100,11 +113,11 @@ final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDel
     private let manager = CLLocationManager()
     private var settingsRef: SettingsManager?
 
-    /// The watch's `appLanguage` (its own App Group via SettingsManager).
-    private var language: String { (settingsRef ?? SettingsManager.shared).appLanguage }
+    /// The watch's launch-time language snapshot (`LaunchLanguage`, from its own App Group).
+    private var language: String { LaunchLanguage.current }
 
     override init() {
-        statusMessage = L10n.string("watch.locationSetup.detecting", language: SettingsManager.shared.appLanguage,
+        statusMessage = L10n.string("watch.locationSetup.detecting", language: LaunchLanguage.current,
                                     bundle: .main, comment: "Watch first-launch screen while GPS finds the user's location.")
         super.init()
     }

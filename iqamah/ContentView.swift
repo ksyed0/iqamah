@@ -167,7 +167,7 @@ struct ContentView: View {
             }
         } message: { payload in
             let whereText = payload.detectedLocality.isEmpty
-                ? L10n.string("moveAlert.currentLocationFallback", language: settings.appLanguage, bundle: .main,
+                ? L10n.string("moveAlert.currentLocationFallback", language: LaunchLanguage.current, bundle: .main,
                               comment: "'Have you moved?' alert: stands in for the place name when the detected locality is unknown; inserted mid-sentence as 'It looks like you're in your current location, …'.")
                 : payload.detectedLocality
             Text(

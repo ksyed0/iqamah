@@ -94,7 +94,7 @@ struct HilalWatchView: View {
 
             // Evening picker — label above buttons
             VStack(spacing: 4) {
-                pickerLabel(L10n.string("hilal.picker.evening", language: SettingsManager.shared.appLanguage, bundle: .main,
+                pickerLabel(L10n.string("hilal.picker.evening", language: LaunchLanguage.current, bundle: .main,
                                         comment: "Hilal Watch header: small label above the 29th/30th evening picker. Shown uppercased."))
                 Picker("", selection: $selectedEvening) {
                     Text("29th").tag(Evening.d29)
@@ -106,7 +106,7 @@ struct HilalWatchView: View {
 
             // Criterion picker — label above buttons
             VStack(spacing: 4) {
-                pickerLabel(L10n.string("hilal.picker.criterion", language: SettingsManager.shared.appLanguage, bundle: .main,
+                pickerLabel(L10n.string("hilal.picker.criterion", language: LaunchLanguage.current, bundle: .main,
                                         comment: "Hilal Watch header: small label above the visibility-criterion picker. Shown uppercased."))
                 HilalCriterionPicker(selectedCriterion: $selectedCriterion)
             }
@@ -138,7 +138,7 @@ struct HilalWatchView: View {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMMM yyyy"
         formatter.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
-        let format = L10n.string("hilal.monthLabel", language: SettingsManager.shared.appLanguage, bundle: .main,
+        let format = L10n.string("hilal.monthLabel", language: LaunchLanguage.current, bundle: .main,
                                  comment: "Hilal Watch header subtitle: %@ is the Gregorian month and year of the new moon, e.g. 'March 2026 — Confirms start of next Hijri month'.")
         return String(format: format, formatter.string(from: newMoonDate))
     }

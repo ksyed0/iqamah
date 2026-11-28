@@ -215,7 +215,7 @@
             let bCount = grid.filter { $0 == Int8(VisibilityCategory.B.rawValue) }.count
             let cCount = grid.filter { $0 == Int8(VisibilityCategory.C.rawValue) }.count
             let dCount = total - aCount - bCount - cCount
-            let language = settings.appLanguage
+            let language = LaunchLanguage.current
             let evening = selectedEvening == .d29
                 ? L10n.string("hilal.evening.d29", language: language, bundle: .main,
                               comment: "Hilal Watch share card and share text: the 29th evening of the Hijri month.")

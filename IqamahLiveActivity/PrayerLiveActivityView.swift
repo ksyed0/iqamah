@@ -28,6 +28,24 @@
         UserDefaults(suiteName: "group.com.fablesoft.iqamah")?.string(forKey: "appLanguage") ?? "system"
     }
 
+    /// The app's 24-hour setting (same App Group key `SettingsManager` writes).
+    private var liveActivityUse24HourTime: Bool {
+        UserDefaults(suiteName: "group.com.fablesoft.iqamah")?.bool(forKey: "use24HourTime") ?? false
+    }
+
+    /// i18n Task 10: the in-app language for Live Activity views. `\.locale` via `AppLocale.make`
+    /// (AppLocale.swift is compiled into this extension) and `\.layoutDirection` from
+    /// `L10n.isRightToLeft` (the SwiftUI wrapper lives in IqamahCore, which is not linked here).
+    private struct LiveActivityLanguageEnvironment: ViewModifier {
+        func body(content: Content) -> some View {
+            let language = liveActivityLanguage
+            content
+                .environment(\.locale, AppLocale.make(language: language, systemLocale: .current,
+                                                      use24HourTime: liveActivityUse24HourTime))
+                .environment(\.layoutDirection, L10n.isRightToLeft(language) ? .rightToLeft : .leftToRight)
+        }
+    }
+
     /// Localised prayer name for the English `storageKey` that ContentState carries.
     /// Strings come from this extension's own catalog (IqamahLiveActivity/Localizable.xcstrings).
     /// Unknown names are shown as received.
@@ -134,18 +152,22 @@
         var body: some WidgetConfiguration {
             ActivityConfiguration(for: PrayerActivityAttributes.self) { context in
                 LockScreenLiveActivityView(context: context)
+                    .modifier(LiveActivityLanguageEnvironment())
                     .activityBackgroundTint(.clear)
                     .activitySystemActionForegroundColor(activityGold)
             } dynamicIsland: { context in
                 DynamicIsland {
                     DynamicIslandExpandedRegion(.leading) {
                         ExpandedLeadingView(context: context)
+                            .modifier(LiveActivityLanguageEnvironment())
                     }
                     DynamicIslandExpandedRegion(.trailing) {
                         ExpandedTrailingView(context: context)
+                            .modifier(LiveActivityLanguageEnvironment())
                     }
                     DynamicIslandExpandedRegion(.bottom) {
                         ExpandedBottomView(context: context)
+                            .modifier(LiveActivityLanguageEnvironment())
                     }
                 } compactLeading: {
                     HStack(spacing: 4) {
@@ -154,11 +176,13 @@
                             .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(activityGold)
                     }
+                    .modifier(LiveActivityLanguageEnvironment())
                 } compactTrailing: {
                     Text(context.state.nextPrayerTime, style: .timer)
                         .font(.system(size: 13, weight: .semibold).monospacedDigit())
                         .foregroundStyle(.white)
                         .frame(maxWidth: 44)
+                        .modifier(LiveActivityLanguageEnvironment())
                 } minimal: {
                     Text(String(localizedPrayerName(context.state.nextPrayerName,
                                                     language: liveActivityLanguage).prefix(1)))

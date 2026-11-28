@@ -204,7 +204,7 @@ struct SunriseRow: View {
                         .font(.body)
                         .foregroundColor(.secondary)
                         .frame(width: 44, height: 36)
-                    Text(PrayerID.sunrise.displayName(language: SettingsManager.shared.appLanguage))
+                    Text(PrayerID.sunrise.displayName(language: LaunchLanguage.current))
                         .font(.body)
                         .foregroundColor(.secondary)
                 }
@@ -225,7 +225,7 @@ struct SunriseRow: View {
                 Button(action: { isPickerExpanded.toggle() }) {
                     HStack(spacing: 3) {
                         Text(selectedAlert.id == "silent"
-                            ? L10n.string("adhaan.option.noAlert", language: SettingsManager.shared.appLanguage, bundle: .main,
+                            ? L10n.string("adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
                                     comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
                             : selectedAlert.shortName)
                             .font(.caption.weight(.medium))
@@ -276,7 +276,7 @@ struct SunriseRow: View {
                                     isPickerExpanded = false
                                 }) {
                                     Text(alert.id == "silent"
-                                        ? L10n.string("adhaan.option.noAlert", language: SettingsManager.shared.appLanguage, bundle: .main,
+                                        ? L10n.string("adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
                                     comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
                                         : alert.shortName)
                                         .font(.caption.weight(.medium))
@@ -357,7 +357,7 @@ struct PrayerTimeRow: View {
     @Environment(\.colorScheme) private var colorScheme
 
     /// Localised display text in the app language.
-    private var name: String { id.displayName(language: SettingsManager.shared.appLanguage) }
+    private var name: String { id.displayName(language: LaunchLanguage.current) }
 
     private var adhaanOptions: [Adhaan] {
         id == .fajr ? Adhaan.availableForFajr : Adhaan.available
@@ -368,7 +368,7 @@ struct PrayerTimeRow: View {
     }
 
     private var accessibilityDescription: String {
-        let language = SettingsManager.shared.appLanguage
+        let language = LaunchLanguage.current
         let atTime = L10n.string("prayerRow.a11y.atTime", language: language, bundle: .main,
                                  comment: "Prayer row VoiceOver label, first part: %1$@ is the prayer name, %2$@ its time, e.g. 'Fajr at 5:12 AM'.")
         var parts = [String(format: atTime, name, formatter.string(from: time))]
@@ -412,7 +412,7 @@ struct PrayerTimeRow: View {
         Button(action: onTogglePicker) {
             HStack(spacing: 3) {
                 Text(selectedAdhaan.id == "silent"
-                    ? L10n.string("adhaan.option.noAdhaan", language: SettingsManager.shared.appLanguage, bundle: .main,
+                    ? L10n.string("adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
                                   comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer.")
                     : selectedAdhaan.shortName)
                     .font(.caption.weight(.medium))
@@ -715,7 +715,7 @@ struct SunnahSection: View {
                 VStack(spacing: 6) {
                     SunnahRow(
                         id: .tahajjud,
-                        subtitle: L10n.string("sunnah.tahajjud.subtitle", language: SettingsManager.shared.appLanguage,
+                        subtitle: L10n.string("sunnah.tahajjud.subtitle", language: LaunchLanguage.current,
                                               bundle: .main,
                                               comment: "Sunnah Times section: subtitle under 'Tahajjud' describing it as the night prayer."),
                         icon: "moon.zzz.fill",
@@ -726,7 +726,7 @@ struct SunnahSection: View {
                     )
                     SunnahRow(
                         id: .duha,
-                        subtitle: L10n.string("sunnah.duha.subtitle", language: SettingsManager.shared.appLanguage,
+                        subtitle: L10n.string("sunnah.duha.subtitle", language: LaunchLanguage.current,
                                               bundle: .main,
                                               comment: "Sunnah Times section: subtitle under 'Duha' describing it as the mid-morning prayer."),
                         icon: "sun.haze.fill",
@@ -751,7 +751,7 @@ struct SunnahRow: View {
     let end: Date
     let formatter: DateFormatter
 
-    private var name: String { id.displayName(language: SettingsManager.shared.appLanguage) }
+    private var name: String { id.displayName(language: LaunchLanguage.current) }
 
     var body: some View {
         HStack(spacing: 14) {
