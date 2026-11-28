@@ -1013,7 +1013,7 @@ Type: Functional · Preconditions: iPad Pro 11" simulator
 Steps:
   1. Run `testIPadLandscapeTwoColumns`
 Expected: Two columns visible labelled "Today" and "Tomorrow"
-Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahiOSUITests/IqamahAdaptiveLayoutUITests.swift::testIPadLandscapeSideBySide` (spec §6.7 replaced the Today/Tomorrow columns with the side-by-side two-panel layout: `panelArrangement-sideBySide`, `panel-prayers`/`panel-now`, `prayerRow-Fajr-tomorrow`, one `nextBadge`). Passed on iPad mini (ACFD06D4) 2026-11-28; ran on iPad Pro 11 (M5) in Task 13. Nightly iPad step now points at it. (Task 17)
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahiOSUITests/IqamahAdaptiveLayoutUITests.swift::testIPadLandscapeSideBySide` (spec §6.7 replaced the Today/Tomorrow columns with the side-by-side two-panel layout: `panelArrangement-sideBySide`, `panel-prayers`/`panel-now`, `prayerRow-Fajr-tomorrow`, one `nextBadge`). Passed on iPad mini (ACFD06D4) and iPad Pro 11-inch (M5) (5D39B913) 2026-11-28. Nightly iPad step now points at it. (Task 17)
 
 **TC-0109 (AC-0335) — iOS UI tests within budget**
 Type: Performance · Preconditions: iOS UI test suite passes
@@ -1021,7 +1021,7 @@ Steps:
   1. `time xcodebuild test -scheme iqamah-iOS -only-testing:iqamahiOSUITests -destination 'platform=iOS Simulator,name=iPhone 17'`
   2. Repeat with iPad Pro 11" destination
 Expected: iPhone wall-clock < 90s; iPad wall-clock < 120s
-Status: [ ] Not Run / [ ] Pass / [x] Fail · Defect: BUG-0072 · Notes: Measured 2026-11-28 with `test-without-building` after `build-for-testing` (whole `iqamahiOSUITests` target, 41 tests incl. the visionOS-compat and Arabic suites): iPhone 17 346 s wall (330 s test time, 0 failures), iPad mini 383 s wall (iPad Pro 11 not available as a shared sim here). Budget 90 s / 120 s exceeded. The US-0067 class alone (`IqamahiOSUITests`, 7 tests) takes 84 s wall on iPhone 17. (Task 17)
+Status: [ ] Not Run / [ ] Pass / [x] Fail · Defect: BUG-0072 · Notes: Measured 2026-11-28 with `test-without-building` after `build-for-testing` (whole `iqamahiOSUITests` target, 41 tests incl. the visionOS-compat and Arabic suites): iPhone 17 346 s wall (330 s test time, 0 failures), iPad mini 383 s wall. Budget 90 s / 120 s exceeded. iPad Pro 11-inch (M5) (5D39B913) was run only with the nightly iPad step's selectors (US-0067 class + testIPadLandscapeSideBySide + RTL + ar, 10 tests): 135 s wall, 0 failures, also over 120 s. The US-0067 class alone (`IqamahiOSUITests`, 7 tests) takes 84 s wall on iPhone 17. (Task 17)
 
 #### US-0068 — XCUITest Suite: watchOS
 
