@@ -78,7 +78,6 @@
     /// Without it the OS cannot locate the widget on iOS 16.2+ and will
     /// immediately terminate the extension (and the host app) at load time.
     @main
-    @available(iOS 16.2, *)
     struct PrayerLiveActivityView: Widget {
         var body: some WidgetConfiguration {
             ActivityConfiguration(for: PrayerActivityAttributes.self) { context in
@@ -119,7 +118,6 @@
 
     // MARK: - Expanded sub-views
 
-    @available(iOS 16.2, *)
     private struct ExpandedLeadingView: View {
         let context: ActivityViewContext<PrayerActivityAttributes>
         var body: some View {
@@ -139,7 +137,6 @@
         }
     }
 
-    @available(iOS 16.2, *)
     private struct ExpandedTrailingView: View {
         let context: ActivityViewContext<PrayerActivityAttributes>
         var body: some View {
@@ -156,7 +153,6 @@
         }
     }
 
-    @available(iOS 16.2, *)
     private struct ExpandedBottomView: View {
         let context: ActivityViewContext<PrayerActivityAttributes>
         var body: some View {
@@ -179,7 +175,6 @@
 
     // MARK: - Lock Screen
 
-    @available(iOS 16.2, *)
     private struct LockScreenLiveActivityView: View {
         let context: ActivityViewContext<PrayerActivityAttributes>
 
