@@ -215,10 +215,24 @@ struct IqamahiOSApp: App {
         guard WCSession.isSupported(),
               WCSession.default.activationState == .activated,
               WCSession.default.isWatchAppInstalled else { return }
+        let info = WatchSettingsPayload.make(settings: settings)
+        WCSession.default.transferUserInfo(info)
+    }
+}
+
+/// The settings dictionary the phone sends to the watch via `WCSession.transferUserInfo`.
+/// Pure so tests can inspect it. `appLanguage` (i18n Task 11) is the language *preference*
+/// (possibly "system"); the watch validates it against its own localizations. It is pushed
+/// on every `.settingsDidChange`, which `SettingsManager.appLanguage` now posts for local
+/// and remote (KVS) changes alike.
+enum WatchSettingsPayload {
+    @MainActor
+    static func make(settings: SettingsManager) -> [String: Any] {
         var info: [String: Any] = [
             "calculationMethod": settings.calculationMethod.rawValue,
             "asrMethod": settings.asrMethod.rawValue,
             "use24HourTime": settings.use24HourTime,
+            SettingsManager.appLanguageDefaultsKey: settings.appLanguage,
         ]
         if let city = settings.loadCity() {
             info["selectedCityName"] = city.name
@@ -227,6 +241,6 @@ struct IqamahiOSApp: App {
             info["selectedCityLongitude"] = city.longitude
             info["selectedCityTimezone"] = city.timezone
         }
-        WCSession.default.transferUserInfo(info)
+        return info
     }
 }

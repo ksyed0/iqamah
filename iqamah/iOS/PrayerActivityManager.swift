@@ -157,9 +157,10 @@
             RunLoop.main.add(timer, forMode: .common)
         }
 
-        // MARK: - Private
+        // MARK: - Content state
 
-        private func buildContentState(settings: SettingsManager) -> PrayerActivityAttributes.ContentState? {
+        /// Internal (not private) so tests can inspect the state.
+        func buildContentState(settings: SettingsManager) -> PrayerActivityAttributes.ContentState? {
             guard let coord = settings.activeCoordinate,
                   let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier) else { return nil }
 
@@ -201,15 +202,16 @@
             )
 
             return PrayerActivityAttributes.ContentState(
-                // ContentState carries the legacy English name (storageKey) — its Codable
-                // shape is unchanged so in-flight activities and the extension keep working.
+                // ContentState still carries the legacy English name (storageKey) for in-flight
+                // activities; `nextPrayerID` is the stable id the Live Activity view prefers.
                 nextPrayerName: next.id.storageKey,
                 nextPrayerTime: next.time,
                 followingPrayerName: followingPrayer?.id.storageKey ?? "",
                 moonPhase: moonPhase(for: now),
                 hijriDateString: hijriDateString(for: now, offset: settings.hijriDayOffset),
                 fastingActive: fastingState.isActive,
-                fastingTriggerRaw: fastingState.trigger?.rawValue
+                fastingTriggerRaw: fastingState.trigger?.rawValue,
+                nextPrayerID: next.id.rawValue
             )
         }
     }

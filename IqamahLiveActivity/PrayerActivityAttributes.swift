@@ -21,11 +21,16 @@
             // activities decode cleanly under v1.6.
             var fastingActive: Bool?
             var fastingTriggerRaw: String?
+            // i18n Task 11 - the next prayer's stable `PrayerID.rawValue` ("fajr", "dhuhr", ...),
+            // language-neutral. The view prefers it over the legacy English `nextPrayerName`.
+            // Optional with default-nil so states encoded before this field decode cleanly.
+            var nextPrayerID: String?
 
             init(
                 nextPrayerName: String, nextPrayerTime: Date,
                 followingPrayerName: String, moonPhase: Double, hijriDateString: String,
-                fastingActive: Bool? = nil, fastingTriggerRaw: String? = nil
+                fastingActive: Bool? = nil, fastingTriggerRaw: String? = nil,
+                nextPrayerID: String? = nil
             ) {
                 self.nextPrayerName = nextPrayerName
                 self.nextPrayerTime = nextPrayerTime
@@ -34,14 +39,15 @@
                 self.hijriDateString = hijriDateString
                 self.fastingActive = fastingActive
                 self.fastingTriggerRaw = fastingTriggerRaw
+                self.nextPrayerID = nextPrayerID
             }
 
-            // Forward-compatible decoder — `fastingActive` and `fastingTriggerRaw`
-            // are missing from v1.5 payloads; default to nil rather than throw.
+            // Forward-compatible decoder — `fastingActive`, `fastingTriggerRaw`
+            // and `nextPrayerID` are missing from older payloads; default to nil rather than throw.
             enum CodingKeys: String, CodingKey {
                 case nextPrayerName, nextPrayerTime, followingPrayerName
                 case moonPhase, hijriDateString
-                case fastingActive, fastingTriggerRaw
+                case fastingActive, fastingTriggerRaw, nextPrayerID
             }
 
             init(from decoder: Decoder) throws {
@@ -53,7 +59,8 @@
                     moonPhase: c.decode(Double.self, forKey: .moonPhase),
                     hijriDateString: c.decode(String.self, forKey: .hijriDateString),
                     fastingActive: c.decodeIfPresent(Bool.self, forKey: .fastingActive),
-                    fastingTriggerRaw: c.decodeIfPresent(String.self, forKey: .fastingTriggerRaw)
+                    fastingTriggerRaw: c.decodeIfPresent(String.self, forKey: .fastingTriggerRaw),
+                    nextPrayerID: c.decodeIfPresent(String.self, forKey: .nextPrayerID)
                 )
             }
         }

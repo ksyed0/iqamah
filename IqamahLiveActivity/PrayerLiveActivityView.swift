@@ -65,6 +65,21 @@
     /// Unknown names are shown as received.
     private func localizedPrayerName(_ storageKey: String, language: String) -> String {
         guard let id = PrayerID(legacyName: storageKey) else { return storageKey }
+        return localizedPrayerName(id, language: language)
+    }
+
+    /// The next prayer's ID: the stable `nextPrayerID` when the app sent it (i18n Task 11), else
+    /// the legacy English `nextPrayerName` an older app version or in-flight activity carries.
+    private func nextPrayer(_ state: PrayerActivityAttributes.ContentState) -> PrayerID? {
+        state.nextPrayerID.flatMap { PrayerID(rawValue: $0) } ?? PrayerID(legacyName: state.nextPrayerName)
+    }
+
+    private func localizedNextPrayerName(_ state: PrayerActivityAttributes.ContentState, language: String) -> String {
+        guard let id = nextPrayer(state) else { return state.nextPrayerName }
+        return localizedPrayerName(id, language: language)
+    }
+
+    private func localizedPrayerName(_ id: PrayerID, language: String) -> String {
         switch id {
         case .fajr:
             return L10n.string("prayer.fajr", language: language, bundle: .main,
@@ -97,7 +112,7 @@
         _ context: ActivityViewContext<PrayerActivityAttributes>
     ) -> String {
         let language = liveActivityLanguage
-        let prayerName = localizedPrayerName(context.state.nextPrayerName, language: language)
+        let prayerName = localizedNextPrayerName(context.state, language: language)
         guard context.state.fastingActive == true,
               let triggerRaw = context.state.fastingTriggerRaw,
               !triggerRaw.isEmpty else {
@@ -105,7 +120,7 @@
         }
         let newLabel: String
         // ContentState carries the legacy English name (PrayerID.storageKey).
-        switch PrayerID(legacyName: context.state.nextPrayerName) {
+        switch nextPrayer(context.state) {
         case .fajr:
             newLabel = L10n.string("fasting.label.suhoor", language: language, bundle: .main,
                                    comment: "Short label replacing 'Fajr' within 2h of it while fasting: the pre-dawn meal.")
@@ -198,8 +213,7 @@
                         .frame(maxWidth: 44)
                         .modifier(LiveActivityLanguageEnvironment())
                 } minimal: {
-                    Text(String(localizedPrayerName(context.state.nextPrayerName,
-                                                    language: liveActivityLanguage).prefix(1)))
+                    Text(String(localizedNextPrayerName(context.state, language: liveActivityLanguage).prefix(1)))
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(activityGold)
                 }

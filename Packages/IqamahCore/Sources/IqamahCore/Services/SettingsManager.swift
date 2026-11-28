@@ -54,6 +54,10 @@ public class SettingsManager: ObservableObject {
         return SettingsManager(userDefaults: suite)
     }()
 
+    /// The UserDefaults / WCSession payload key for `appLanguage`. The phone's watch payload and
+    /// the watch receiver both use this, so the two sides cannot drift apart.
+    public static let appLanguageDefaultsKey = Keys.appLanguage
+
     private let defaults: UserDefaults
     private let kvs = NSUbiquitousKeyValueStore.default
 
