@@ -94,9 +94,7 @@
             day: Date,
             settings: SettingsManager
         ) -> UNNotificationRequest {
-            let formatter = DateFormatter()
-            formatter.dateFormat = "yyyy-MM-dd"
-            let id = "prayer.\(name).\(formatter.string(from: day))"
+            let id = "prayer.\(name).\(MachineDateFormat.dayKey(day, timeZone: .current))"
 
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"

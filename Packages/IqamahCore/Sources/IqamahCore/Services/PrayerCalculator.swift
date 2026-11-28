@@ -203,6 +203,8 @@ extension Date {
         let hijriCalendar = Calendar(identifier: .islamicUmmAlQura)
         let components = hijriCalendar.dateComponents([.day, .month, .year], from: self)
 
+        // TODO(i18n Task 9): use localised Hijri month names. Foundation's English names differ
+        // (e.g. "Rabiʻ I"), so this array stays to keep English output identical.
         let monthNames = [
             "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
             "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
@@ -222,6 +224,7 @@ extension Date {
     public func formattedGregorianDate() -> String {
         let formatter = DateFormatter()
         formatter.dateFormat = "EEEE, MMMM d, yyyy"
+        formatter.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         return formatter.string(from: self)
     }
 

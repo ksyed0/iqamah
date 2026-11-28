@@ -419,6 +419,8 @@ struct PrayerTimesView: View {
         if let day = comps.day {
             comps.day = day + settingsStore.hijriDayOffset
         }
+        // TODO(i18n Task 9): use localised Hijri month names. Foundation's English names differ
+        // (e.g. "Rabiʻ I"), so this array stays to keep English output identical.
         let monthNames = ["Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
                           "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
                           "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"]
@@ -523,13 +525,12 @@ struct PrayerTimesView: View {
                 Self.announcedDate = now
             }
             let tz = TimeZone(identifier: city.timezone) ?? .current
-            let fmt = DateFormatter(); fmt.dateFormat = "yyyy-MM-dd"; fmt.timeZone = tz
             for prayer in times.prayers where prayer.name != "Sunrise" {
                 let adj = settingsStore.getAdjustment(for: prayer.name)
                 let adjusted = calendar.date(byAdding: .minute, value: adj, to: prayer.time) ?? prayer.time
                 let elapsed = now.timeIntervalSince(adjusted)
                 guard elapsed >= 0, elapsed < 90 else { continue }
-                let key = "\(prayer.name)-\(fmt.string(from: now))"
+                let key = "\(prayer.name)-\(MachineDateFormat.dayKey(now, timeZone: tz))"
                 guard !Self.announcedPrayers.contains(key) else { continue }
                 Self.announcedPrayers.insert(key)
                 guard !settingsStore.isPrayerMuted(prayer.name) else { continue }

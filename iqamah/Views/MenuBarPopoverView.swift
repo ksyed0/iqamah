@@ -250,9 +250,11 @@ struct MenuBarPopoverView: View {
         let date = Date()
         let greg = DateFormatter()
         greg.dateFormat = "EEEE, d MMM yyyy"
+        greg.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         let hijri = DateFormatter()
         hijri.calendar = Calendar(identifier: .islamicUmmAlQura)
         hijri.dateFormat = "d MMMM yyyy"
+        hijri.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         return "\(greg.string(from: date)) · \(hijri.string(from: date)) AH"
     }
 }

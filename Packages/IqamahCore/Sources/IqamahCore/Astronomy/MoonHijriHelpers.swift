@@ -21,6 +21,8 @@ public func hijriDateString(for date: Date, offset: Int = 0) -> String {
     var comps = cal.dateComponents([.day, .month, .year], from: date)
     comps.day = (comps.day ?? 1) + offset
 
+    // TODO(i18n Task 9): use localised Hijri month names. Foundation's English names differ
+    // (e.g. "Rabiʻ I"), so this array stays to keep English output identical.
     let monthNames = [
         "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
         "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",

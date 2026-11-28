@@ -63,6 +63,7 @@ struct PrayerTimesTab: View {
     private func formattedTime(_ date: Date) -> String {
         let f = DateFormatter()
         f.dateFormat = settings.use24HourTime ? "HH:mm" : "h:mm"
+        f.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         return f.string(from: date)
     }
 
@@ -88,6 +89,8 @@ struct PrayerTimesTab: View {
         let cal = Calendar(identifier: .islamicUmmAlQura)
         var c = cal.dateComponents([.day, .month, .year], from: Date())
         c.day = (c.day ?? 1) + settings.hijriDayOffset
+        // TODO(i18n Task 9): use localised Hijri month names. Foundation's English names differ
+        // (e.g. "Rabiʻ I"), so this array stays to keep English output identical.
         let months = ["Muharram", "Safar", "Rabi' I", "Rabi' II",
                       "Jumada I", "Jumada II", "Rajab", "Sha'ban",
                       "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"]
@@ -157,6 +160,7 @@ struct SunnahTimesWatchView: View {
     private var formatter: DateFormatter {
         let f = DateFormatter()
         f.dateFormat = use24Hour ? "HH:mm" : "h:mm"
+        f.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         return f
     }
 

@@ -238,6 +238,7 @@ struct IqamahWidgetView: View {
         let timeFmt: DateFormatter = {
             let f = DateFormatter()
             f.dateFormat = "h:mm"
+            f.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
             return f
         }()
         let prayers = entry.todaysPrayers.filter { $0.name != "Sunrise" }

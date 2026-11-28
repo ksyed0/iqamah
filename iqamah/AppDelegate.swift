@@ -260,9 +260,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
 
         let dateKey: (String) -> String = { name in
-            let fmt = DateFormatter()
-            fmt.dateFormat = "yyyy-MM-dd"
-            return "\(name)-\(fmt.string(from: now))"
+            "\(name)-\(MachineDateFormat.dayKey(now, timeZone: .current))"
         }
 
         for prayer in adjustedPrayers where prayer.name != "Sunrise" {

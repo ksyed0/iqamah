@@ -40,6 +40,7 @@ extension PrayerTimes {
         let formatter = DateFormatter()
         formatter.dateFormat = use24Hour ? "HH:mm" : "h:mm a"
         formatter.timeZone = timezone
+        formatter.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         return formatter
     }
 }

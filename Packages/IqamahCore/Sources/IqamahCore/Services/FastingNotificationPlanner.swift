@@ -74,9 +74,6 @@ public enum FastingNotificationPlanner {
 
     /// Stable per-day identifier: `fastingmode.<kind>.yyyy-MM-dd`
     public static func identifier(for date: Date, kind: String, timezone: TimeZone) -> String {
-        let fmt = DateFormatter()
-        fmt.dateFormat = "yyyy-MM-dd"
-        fmt.timeZone = timezone
-        return "fastingmode.\(kind).\(fmt.string(from: date))"
+        "fastingmode.\(kind).\(MachineDateFormat.dayKey(date, timeZone: timezone))"
     }
 }

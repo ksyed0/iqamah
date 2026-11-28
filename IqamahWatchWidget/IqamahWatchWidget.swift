@@ -94,6 +94,7 @@ struct InlineComplicationView: View {
     var body: some View {
         let formatter = DateFormatter()
         formatter.timeStyle = .short
+        formatter.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         return Text("\(entry.displayedNextPrayerName) at \(formatter.string(from: entry.nextPrayerTime))")
             .widgetAccentable()
     }

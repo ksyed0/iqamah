@@ -135,6 +135,7 @@ struct HilalWatchView: View {
     private var monthLabel: String {
         let formatter = DateFormatter()
         formatter.dateFormat = "MMMM yyyy"
+        formatter.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         return formatter.string(from: newMoonDate) + " — Confirms start of next Hijri month"
     }
 

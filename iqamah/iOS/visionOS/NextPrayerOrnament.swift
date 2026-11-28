@@ -77,6 +77,7 @@
             let hijriFmt = DateFormatter()
             hijriFmt.calendar = Calendar(identifier: .islamicUmmAlQura)
             hijriFmt.dateFormat = "d MMMM"
+            hijriFmt.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
             hijriDate = hijriFmt.string(from: Date())
 
             let now = Date()

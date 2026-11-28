@@ -114,6 +114,7 @@ public struct FastingBanner: View {
     private func formatted(_ date: Date) -> String {
         let fmt = DateFormatter()
         fmt.timeStyle = .short
+        fmt.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         return fmt.string(from: date)
     }
 }

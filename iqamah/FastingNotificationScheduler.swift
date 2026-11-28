@@ -162,6 +162,7 @@ final class FastingNotificationScheduler {
     private func format(_ date: Date, tz: TimeZone) -> String {
         let fmt = DateFormatter()
         fmt.timeStyle = .short
+        fmt.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
         fmt.timeZone = tz
         return fmt.string(from: date)
     }

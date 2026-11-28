@@ -38,8 +38,6 @@ final class WatchNotificationScheduler {
         )
         let now = Date()
         let calendar = Calendar(identifier: .gregorian)
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
 
         for dayOffset in 0 ..< 7 {
             guard let day = calendar.date(byAdding: .day, value: dayOffset, to: now),
@@ -56,7 +54,7 @@ final class WatchNotificationScheduler {
                 content.sound = .default
                 content.interruptionLevel = .timeSensitive
 
-                let id = "watch.prayer.\(prayer.name).\(formatter.string(from: day))"
+                let id = "watch.prayer.\(prayer.name).\(MachineDateFormat.dayKey(day, timeZone: .current))"
                 let comps = calendar.dateComponents(
                     [.year, .month, .day, .hour, .minute], from: prayer.time
                 )
