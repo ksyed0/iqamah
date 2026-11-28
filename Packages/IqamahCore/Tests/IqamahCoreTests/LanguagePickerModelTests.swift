@@ -54,7 +54,7 @@ struct LanguageOptionsTests {
         // present in both survive; with the fixture on both sides, both survive.
         let fixture = Bundle.module
         #expect(Set(LanguageOptions.supportedCodes(core: fixture, app: fixture)) == ["en", "ar"])
-        #expect(LanguageOptions.supportedCodes(core: L10n.coreBundle, app: L10n.coreBundle) == ["en"])
+        #expect(Set(LanguageOptions.supportedCodes(core: L10n.coreBundle, app: L10n.coreBundle)) == ["en", "ar"])
     }
 
     @Test("the checked-in native-reviewed.json is empty (Step 0)")
@@ -65,14 +65,17 @@ struct LanguageOptionsTests {
         #expect(LanguageOptions.nativeReviewed(json: Data("not json".utf8)) == [])
     }
 
-    @Test("production picker today lists only System + English, with no Beta")
+    @Test("production picker lists System, English and the Arabic pilot; only Arabic is Beta")
     func productionRows() {
         let rows = LanguageOptions.make(
             supported: LanguageOptions.supportedCodes(core: L10n.coreBundle, app: L10n.coreBundle),
             nativeReviewed: LanguageOptions.nativeReviewed(bundle: L10n.coreBundle)
         )
-        #expect(rows.map(\.code) == ["system", "en"])
-        #expect(rows.allSatisfy { !$0.isBeta })
+        // Order follows Bundle.localizations, which is not guaranteed: compare as a set.
+        #expect(rows.first?.code == "system")
+        #expect(Set(rows.map(\.code)) == ["system", "en", "ar"])
+        #expect(rows.first { $0.code == "ar" }?.isBeta == true, "ar has no recorded native review")
+        #expect(rows.filter(\.isBeta).map(\.code) == ["ar"])
     }
 }
 
@@ -210,15 +213,25 @@ struct LaunchLanguageTests {
         #expect(locale.language.languageCode == .arabic)
     }
 
-    @Test("the same ar launch against the production (English-only) bundle stays LTR English")
-    func productionArabicLaunchFallsBack() {
+    @Test("the same ar launch against the production bundle (Arabic pilot shipped) → RTL Arabic")
+    func productionArabicLaunch() {
         let snapshot = LanguageSnapshot(
             source: { "ar" },
             supported: { AppLocale.supportedLanguages(bundle: L10n.coreBundle) }
         )
-        #expect(snapshot.value == "system")
+        #expect(snapshot.value == "ar")
+        #expect(L10n.layoutDirection(for: snapshot.value) == .rightToLeft)
         #expect(L10n.string("settings.language.title", language: snapshot.value, bundle: L10n.coreBundle,
-                            comment: "test") == "Language")
+                            comment: "test") == "اللغة")
+    }
+
+    @Test("a launch in a language the production bundle does not ship falls back to system")
+    func productionUnshippedLaunchFallsBack() {
+        let snapshot = LanguageSnapshot(
+            source: { "tr" },
+            supported: { AppLocale.supportedLanguages(bundle: L10n.coreBundle) }
+        )
+        #expect(snapshot.value == "system")
     }
 }
 

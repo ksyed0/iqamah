@@ -326,4 +326,35 @@ final class IqamahvisionOSUITests: XCTestCase {
         let rtl = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (RTL)")
         XCTAssertGreaterThan(rtl.name, rtl.time, "RTL: mirrored row, name.minX > time.minX")
     }
+
+    // MARK: - Arabic pilot: real `ar` launch (no forced RTL) shows Arabic and mirrors
+
+    /// True when the checked-in IqamahCore catalog ships an `ar` value for `prayer.fajr`, i.e. this
+    /// build is expected to contain `ar.lproj`. Read from the repository (the simulator can read
+    /// host paths), so the skip tracks the source, not what the app happens to display: an `ar`
+    /// build that still shows English fails instead of skipping.
+    private static func catalogShipsArabic(file: StaticString = #filePath) -> Bool? {
+        let repo = URL(fileURLWithPath: "\(file)").deletingLastPathComponent().deletingLastPathComponent()
+        let url = repo.appendingPathComponent("Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings")
+        guard let data = try? Data(contentsOf: url),
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let strings = json["strings"] as? [String: Any],
+              let fajr = strings["prayer.fajr"] as? [String: Any],
+              let locs = fajr["localizations"] as? [String: Any] else { return nil }
+        return locs["ar"] != nil
+    }
+
+    func testArabicLaunchShowsArabicAndMirrors() throws {
+        guard let shipsArabic = Self.catalogShipsArabic() else {
+            throw XCTSkip("IqamahCore catalog not readable from the test runner; cannot tell whether ar ships")
+        }
+        try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: "ar", forceRTL: false, pseudo: false)
+        app.launch()
+        let rows = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (ar)")
+        XCTAssertEqual(element("prayerName-Fajr").label, "الفجر", "Fajr row should show the Arabic prayer name")
+        XCTAssertGreaterThan(rows.name, rows.time, "ar: layoutDirection is RTL, so name.minX > time.minX")
+    }
 }
