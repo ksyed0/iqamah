@@ -102,7 +102,7 @@
       "kind": "app-term",
       "usage": "Every current occurrence is the app's brand name. Keep the brand 'Iqamah' (Latin) or the locale's established logotype; the religious sense (second call, immediately before the congregational prayer) is not used in the UI today.",
       "translations": {
-        "ar": { "term": "إقامة", "alt": ["Iqamah", "الإقامة"], "note": "Brand: the Latin 'Iqamah' or the logotype إقامة are both accepted; owner to decide which one the Arabic UI uses.", "status": "draft" }
+        "ar": { "term": "Iqamah", "alt": [], "note": "Decision (Task 15c, after the 15b review): the Arabic UI keeps the Latin brand 'Iqamah'. إقامة also means 'residence', so it is not used; the owner may revisit the logotype later.", "status": "draft" }
       }
     },
     {
@@ -156,7 +156,7 @@
       "kind": "islamic-term",
       "usage": "Sighting the new crescent (menu item for Hilal Watch).",
       "translations": {
-        "ar": { "term": "رؤية الهلال", "alt": ["تحري الهلال"], "note": "Bare رؤية ('seeing') is not accepted: the phrase must name the crescent.", "status": "draft" }
+        "ar": { "term": "رؤية الهلال", "alt": ["تحري الهلال", "ترائي الهلال", "رصد الهلال"], "note": "Bare رؤية ('seeing') is not accepted: the phrase must name the crescent.", "status": "draft" }
       }
     },
     {
@@ -265,7 +265,7 @@
       "kind": "islamic-term",
       "usage": "Night of 15 Sha'ban.",
       "translations": {
-        "ar": { "term": "ليلة البراءة", "alt": ["ليلة النصف من شعبان"], "note": "", "status": "draft" }
+        "ar": { "term": "ليلة النصف من شعبان", "alt": ["ليلة البراءة"], "note": "15b review: ليلة النصف من شعبان is the more widely used Arabic name.", "status": "draft" }
       }
     },
     {
@@ -274,7 +274,7 @@
       "kind": "islamic-term",
       "usage": "27 Rajab, commemorating the beginning of the Prophet's mission.",
       "translations": {
-        "ar": { "term": "المبعث النبوي", "alt": ["المبعث"], "note": "", "status": "draft" }
+        "ar": { "term": "المبعث النبوي", "alt": ["المبعث", "البعثة النبوية"], "note": "", "status": "draft" }
       }
     },
     {
@@ -407,7 +407,7 @@
       "kind": "app-term",
       "usage": "Asr juristic method of the Hanafi school (shadow length = twice the object length). Proper name of the school; transliterate per locale.",
       "translations": {
-        "ar": { "term": "الحنفي", "alt": ["حنفي"], "note": "", "status": "draft" }
+        "ar": { "term": "الحنفي", "alt": ["حنفي", "الحنفية"], "note": "", "status": "draft" }
       }
     },
     {
@@ -416,7 +416,7 @@
       "kind": "islamic-term",
       "usage": "School of jurisprudence (in the Standard Asr label).",
       "translations": {
-        "ar": { "term": "الشافعي", "alt": ["شافعي"], "note": "", "status": "draft" }
+        "ar": { "term": "الشافعي", "alt": ["شافعي", "الشافعية"], "note": "", "status": "draft" }
       }
     },
     {
@@ -425,7 +425,7 @@
       "kind": "islamic-term",
       "usage": "School of jurisprudence (in the Standard Asr label).",
       "translations": {
-        "ar": { "term": "المالكي", "alt": ["مالكي"], "note": "", "status": "draft" }
+        "ar": { "term": "المالكي", "alt": ["مالكي", "المالكية"], "note": "", "status": "draft" }
       }
     },
     {
@@ -434,7 +434,7 @@
       "kind": "islamic-term",
       "usage": "School of jurisprudence (in the Standard Asr label).",
       "translations": {
-        "ar": { "term": "الحنبلي", "alt": ["حنبلي"], "note": "", "status": "draft" }
+        "ar": { "term": "الحنبلي", "alt": ["حنبلي", "الحنابلة"], "note": "", "status": "draft" }
       }
     },
     {
@@ -463,7 +463,7 @@
       "kind": "islamic-term",
       "usage": "Sunni Muslims / tradition (Ashura caption). Not 'Sunnah' (prophetic practice).",
       "translations": {
-        "ar": { "term": "أهل السنة", "alt": ["سني"], "note": "Added in Task 15a. Bare السنة is not an alt (ambiguous: Sunnah / year).", "status": "draft" }
+        "ar": { "term": "أهل السنة", "alt": ["سني", "أهل السنة والجماعة"], "note": "Added in Task 15a. Bare السنة is not an alt (ambiguous: Sunnah / year).", "status": "draft" }
       }
     },
     {
@@ -473,7 +473,7 @@
       "kind": "app-term",
       "usage": "Apple platform feature name (iOS Live Activities). Use Apple's own name for it in the locale.",
       "translations": {
-        "ar": { "term": "النشاط المباشر", "alt": ["الأنشطة المباشرة"], "note": "Added in Task 15a. Apple's iOS Arabic is الأنشطة المباشرة (ActivitySettings.bundle).", "status": "draft" }
+        "ar": { "term": "النشاط المباشر", "alt": ["الأنشطة المباشرة"], "note": "Added in Task 15a. The singular النشاط المباشر is deliberate (one toggle for one activity); Apple's plural الأنشطة المباشرة appears in Settings lists and is accepted as an alt.", "status": "draft" }
       }
     }
   ]

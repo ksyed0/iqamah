@@ -15,6 +15,11 @@ Machine-readable source: [`glossary.json`](glossary.json). Related data:
 > `shia` (Shia → الشيعة), `sunni` (Sunni → أهل السنة; bare السنة is not an alt)
 > and `live-activity` (Live Activity → النشاط المباشر, Apple's own Arabic name).
 > They were needed by the Arabic pilot and were missing from v1.
+>
+> **Task 15c (after the independent 15b review):** Arabic brand fixed as Latin
+> "Iqamah"; Laylat al-Bara'ah → ليلة النصف من شعبان (alt ليلة البراءة); plural
+> school names (الشافعية، المالكية، الحنابلة، الحنفية) and ترائي/رصد الهلال,
+> البعثة النبوية, أهل السنة والجماعة added as alts; digit policy in rule 8.
 
 ## 1. Normative rules
 
@@ -38,14 +43,21 @@ Machine-readable source: [`glossary.json`](glossary.json). Related data:
    "Hanafi" the Hanafi method. Translate the *meaning* of "Standard" (it is not a
    brand); keep "Hanafi" as the school's name.
 6. **Brand:** "Iqamah" is the app's name. Keep it, or use the locale's
-   established logotype (Arabic إقامة). The religious meaning of iqamah is not
-   used in the UI today.
+   established logotype. The religious meaning of iqamah is not used in the UI
+   today. **Arabic decision (Task 15c):** keep the Latin "Iqamah" (إقامة also
+   means "residence"); the owner may revisit.
 7. **Religious terms are highest-risk.** Do not paraphrase them into generic
    words ("alarm" for Adhan, "breakfast" for Iftar, "moon" for Hilal).
 8. **Hijri months and days** (Muharram, Rajab, Sha'ban, Ramadan, Shawwal,
    Dhul-Hijjah; Arafah, Ashura, Tasu'a, Tashriq, Ayyam al-Beed, Eid) use the
    locale's established names. In Arabic the grammatical case follows the
-   sentence (e.g. ٩ ذي الحجة).
+   sentence (e.g. 9 ذي الحجة).
+
+   **Digit policy (one rule for every language):** digits written literally in
+   the English source (24-Hour Time, 25 km, 29th, 15 Sha'ban, 13:30, 3072 × 2304)
+   stay ASCII digits in the translation; numbers produced by a format specifier
+   (`%lld`, `%@` from a formatter) follow the locale's numbering system. Never
+   hard-code Arabic-Indic or other native digits in a translation.
 
 ## 2. Schema (`glossary.json`)
 
