@@ -436,6 +436,45 @@
       "translations": {
         "ar": { "term": "الحنبلي", "alt": ["حنبلي"], "note": "", "status": "draft" }
       }
+    },
+    {
+      "id": "kaaba",
+      "en": "Ka'bah",
+      "en_alt": ["Kaaba"],
+      "kind": "islamic-term",
+      "usage": "The Kaaba in Makkah, the point the Qibla faces (Qiblah compass marker).",
+      "translations": {
+        "ar": { "term": "الكعبة", "alt": ["كعبة"], "note": "Added in Task 15a (not in v1).", "status": "draft" }
+      }
+    },
+    {
+      "id": "shia",
+      "en": "Shia",
+      "en_alt": ["Shi'a", "Shiite"],
+      "kind": "islamic-term",
+      "usage": "Shia Muslims / tradition (Ja'fari method name, Tasu'a caption).",
+      "translations": {
+        "ar": { "term": "الشيعة", "alt": ["شيعي", "شيعة"], "note": "Added in Task 15a. Adjective forms (الشيعي) match via the alt stem.", "status": "draft" }
+      }
+    },
+    {
+      "id": "sunni",
+      "en": "Sunni",
+      "kind": "islamic-term",
+      "usage": "Sunni Muslims / tradition (Ashura caption). Not 'Sunnah' (prophetic practice).",
+      "translations": {
+        "ar": { "term": "أهل السنة", "alt": ["سني"], "note": "Added in Task 15a. Bare السنة is not an alt (ambiguous: Sunnah / year).", "status": "draft" }
+      }
+    },
+    {
+      "id": "live-activity",
+      "en": "Live Activity",
+      "en_alt": ["Live Activities"],
+      "kind": "app-term",
+      "usage": "Apple platform feature name (iOS Live Activities). Use Apple's own name for it in the locale.",
+      "translations": {
+        "ar": { "term": "النشاط المباشر", "alt": ["الأنشطة المباشرة"], "note": "Added in Task 15a. Apple's iOS Arabic is الأنشطة المباشرة (ActivitySettings.bundle).", "status": "draft" }
+      }
     }
   ]
 }

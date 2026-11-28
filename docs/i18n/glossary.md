@@ -10,6 +10,11 @@ Machine-readable source: [`glossary.json`](glossary.json). Related data:
 > The independent review pass (Task 15 step 2, run with a different model or
 > configuration from the translator) must check the glossary before the Arabic
 > catalog is translated against it. The owner is not a blocking approver.
+>
+> **Task 15a additions (draft, Arabic only):** `kaaba` (Ka'bah → الكعبة),
+> `shia` (Shia → الشيعة), `sunni` (Sunni → أهل السنة; bare السنة is not an alt)
+> and `live-activity` (Live Activity → النشاط المباشر, Apple's own Arabic name).
+> They were needed by the Arabic pilot and were missing from v1.
 
 ## 1. Normative rules
 
