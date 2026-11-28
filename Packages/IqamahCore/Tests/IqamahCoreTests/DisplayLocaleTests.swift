@@ -35,11 +35,12 @@ struct DisplayLocaleDecisionTests {
         #expect(DisplayLocale.followsLanguage("ar"))
     }
 
-    @Test("fixed-format sites fall back to en_US exactly as Task 5 pinned them")
+    @Test("fixed-format sites: English leaves the locale unset (base: the current locale)")
     func fixedFormatFallback() {
-        #expect(DisplayLocale.fixedFormatLocale(language: "system") == Locale(identifier: "en_US"))
-        #expect(DisplayLocale.fixedFormatLocale(language: "en") == Locale(identifier: "en_US"))
-        #expect(DisplayLocale.fixedFormatLocale(language: "ar", systemLocale: usSystem).language.languageCode?.identifier == "ar")
+        #expect(DisplayLocale.fixedFormatLocale(language: "system", supported: ["en", "ar"], preferred: ["en-US"]) == nil)
+        #expect(DisplayLocale.fixedFormatLocale(language: "en") == nil)
+        #expect(DisplayLocale.fixedFormatLocale(language: "en", systemLocale: Locale(identifier: "en_GB")) == Locale(identifier: "en_GB"))
+        #expect(DisplayLocale.fixedFormatLocale(language: "ar", systemLocale: usSystem)?.language.languageCode?.identifier == "ar")
     }
 }
 
@@ -49,8 +50,7 @@ struct DisplayDateTimeTests {
         let f = DateFormatter()
         f.dateFormat = use24 ? "HH:mm" : "h:mm a"
         f.timeZone = utc
-        f.locale = Locale(identifier: "en_US")
-        return f
+        return f // base 3839704: no locale set (the current locale)
     }
 
     @Test("PrayerTimes.timeFormatter: English byte-identical", arguments: ["system", "en"], [false, true])
@@ -74,7 +74,7 @@ struct DisplayDateTimeTests {
         let en = DateFormatter()
         DisplayLocale.configureTime(en, format: "h:mm", language: "system")
         #expect(en.dateFormat == "h:mm")
-        #expect(en.locale == Locale(identifier: "en_US"))
+        #expect(en.locale == DateFormatter().locale, "English leaves the locale unset, as base did")
         let ar = DateFormatter()
         DisplayLocale.configureTime(ar, format: "h:mm a", language: "ar", systemLocale: usSystem)
         #expect(ar.dateFormat == "h:mm a")
@@ -84,8 +84,7 @@ struct DisplayDateTimeTests {
     @Test("formattedGregorianDate: English byte-identical", arguments: ["system", "en", "en-GB"])
     func gregorianEnglish(language: String) {
         let old = DateFormatter()
-        old.dateFormat = "EEEE, MMMM d, yyyy"
-        old.locale = Locale(identifier: "en_US")
+        old.dateFormat = "EEEE, MMMM d, yyyy" // base 3839704: no locale set
         #expect(sample.formattedGregorianDate(language: language) == old.string(from: sample))
         #expect(sample.formattedGregorianDate() == old.string(from: sample))
     }
@@ -106,7 +105,7 @@ struct DisplayDateTimeTests {
         let en = DateFormatter()
         DisplayLocale.configureDate(en, englishFormat: "MMMM yyyy", template: "MMMMy", language: "system")
         #expect(en.dateFormat == "MMMM yyyy")
-        #expect(en.locale == Locale(identifier: "en_US"))
+        #expect(en.locale == DateFormatter().locale, "English leaves the locale unset, as base did")
         let ar = DateFormatter()
         DisplayLocale.configureDate(ar, englishFormat: "MMMM yyyy", template: "MMMMy", language: "ar", systemLocale: usSystem)
         ar.timeZone = utc

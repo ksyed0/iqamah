@@ -266,11 +266,10 @@ struct MenuBarPopoverView: View {
         DisplayLocale.configureDate(greg, englishFormat: "EEEE, d MMM yyyy", template: "EEEEdMMMyyyy",
                                     language: language)
         guard DisplayLocale.followsLanguage(language) else {
-            // English: unchanged, including Foundation's own English month names ("Jumada II").
+            // English: exactly base (3839704): current locale, Foundation's month names ("Jumada II").
             let hijri = DateFormatter()
             hijri.calendar = Calendar(identifier: .islamicUmmAlQura)
             hijri.dateFormat = "d MMMM yyyy"
-            hijri.locale = DisplayLocale.englishFixedFormatLocale
             return "\(greg.string(from: date)) · \(hijri.string(from: date)) AH"
         }
         // i18n Task 15d (F2, F3): the language's Gregorian and Hijri patterns.

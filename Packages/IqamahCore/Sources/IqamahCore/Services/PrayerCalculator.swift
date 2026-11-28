@@ -205,7 +205,7 @@ extension Date {
         language: String = "system",
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current
+        systemLocale: Locale? = nil
     ) -> (day: Int, month: Int, year: Int, monthName: String) {
         let hijriCalendar = Calendar(identifier: .islamicUmmAlQura)
         let components = hijriCalendar.dateComponents([.day, .month, .year], from: self)
@@ -229,7 +229,7 @@ extension Date {
         language: String = "system",
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current
+        systemLocale: Locale? = nil
     ) -> String {
         let formatter = DateFormatter()
         DisplayLocale.configureDate(formatter, englishFormat: "EEEE, MMMM d, yyyy", template: "EEEEMMMMdyyyy",
@@ -242,7 +242,7 @@ extension Date {
         language: String = "system",
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current
+        systemLocale: Locale? = nil
     ) -> String {
         guard DisplayLocale.followsLanguage(language, supported: supported, preferred: preferred) else {
             let hijri = hijriDate()

@@ -9,10 +9,12 @@ import Foundation
 /// strings and RTL the system already shows.
 ///
 /// - Effective language English (explicit `en`/`en-GB`, or `"system"` resolving to `en`):
-///   **the old behaviour, byte-identical.**
-///   Fixed-`dateFormat` sites keep the `en_US` pin Task 5 gave them (`fixedFormatLocale`),
-///   `timeStyle` sites keep the user's current locale (`explicitLocale` is nil, so they leave
-///   `formatter.locale` alone), and `String(format:)` is called without a locale.
+///   **the base (pre-i18n, 3839704) behaviour:** the formatter's locale is left UNSET, i.e. the
+///   user's current locale, exactly as `DateFormatter()` with only `dateFormat` did. (Tasks 5–15e
+///   pinned `en_US` here; the whole-branch review found that changed en_GB "pm" to "PM", an en_SA
+///   date line from its own calendar to Gregorian, and dropped `@numbers=` overrides.) `timeStyle`
+///   sites likewise keep the current locale, and `String(format:)` is called without a locale.
+///   `systemLocale:` is a test seam standing in for the current locale; production passes nil.
 /// - Effective language non-English (today `ar`, explicit or via system): `AppLocale.make(...)` — the
 ///   language with the system region, calendar, numbering and hour cycle (spec §6.1).
 ///
@@ -20,9 +22,6 @@ import Foundation
 /// live `appLanguage` passed through `LanguageEnvironment.validate` in notification and
 /// extension code (a stale, unshipped code therefore arrives here as `"system"`).
 public enum DisplayLocale {
-    /// The locale Task 5 pinned the fixed-format English display sites to.
-    public static let englishFixedFormatLocale = Locale(identifier: "en_US")
-
     /// True when the effective language is not English.
     public static func followsLanguage(
         _ language: String,
@@ -37,23 +36,25 @@ public enum DisplayLocale {
         language: String,
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current,
+        systemLocale: Locale? = nil,
         use24HourTime: Bool? = nil
     ) -> Locale? {
         let effective = L10n.effectiveLanguage(language, supported: supported, preferred: preferred)
         guard L10n.baseLanguageCode(effective) != "en" else { return nil }
-        return AppLocale.make(language: effective, systemLocale: systemLocale, use24HourTime: use24HourTime)
+        return AppLocale.make(language: effective, systemLocale: systemLocale ?? .current, use24HourTime: use24HourTime)
     }
 
-    /// For sites with an explicit `dateFormat`: the language's locale, else the `en_US` pin.
+    /// For sites with an explicit `dateFormat`: the language's locale for a non-English effective
+    /// language; otherwise `systemLocale` (the test seam), and nil in production = leave the
+    /// formatter's locale unset (the current locale, as base did).
     public static func fixedFormatLocale(
         language: String,
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current
-    ) -> Locale {
+        systemLocale: Locale? = nil
+    ) -> Locale? {
         explicitLocale(language: language, supported: supported, preferred: preferred, systemLocale: systemLocale)
-            ?? englishFixedFormatLocale
+            ?? systemLocale
     }
 
     /// A time with a fixed pattern (`h:mm a`, `HH:mm`, `h:mm`): the pattern already encodes the
@@ -64,14 +65,17 @@ public enum DisplayLocale {
         language: String,
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current
+        systemLocale: Locale? = nil
     ) {
-        formatter.locale = fixedFormatLocale(language: language, supported: supported, preferred: preferred,
-                                             systemLocale: systemLocale)
+        if let locale = fixedFormatLocale(language: language, supported: supported, preferred: preferred,
+                                          systemLocale: systemLocale) {
+            formatter.locale = locale
+        }
         formatter.dateFormat = format
     }
 
-    /// A Gregorian date. English keeps `englishFormat` with `en_US`; an explicit language uses
+    /// A Gregorian date. English keeps `englishFormat` in the current locale (unset, as base did,
+    /// so the system calendar applies); a non-English effective language uses
     /// `template` localized for its locale (field order and separators follow the language)
     /// and forces the Gregorian calendar, because the locale may default to another one
     /// (e.g. `ar` + `SA` defaults to Umm al-Qura) and these sites sit next to a Hijri date.
@@ -82,11 +86,11 @@ public enum DisplayLocale {
         language: String,
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current
+        systemLocale: Locale? = nil
     ) {
         guard let locale = explicitLocale(language: language, supported: supported, preferred: preferred,
                                           systemLocale: systemLocale) else {
-            formatter.locale = englishFixedFormatLocale
+            if let systemLocale { formatter.locale = systemLocale }
             formatter.dateFormat = englishFormat
             return
         }
@@ -140,7 +144,7 @@ public enum HijriMonthNames {
         style: Style = .full,
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current
+        systemLocale: Locale? = nil
     ) -> String {
         guard (1 ... 12).contains(month) else { return "" }
         guard let locale = DisplayLocale.explicitLocale(language: language, supported: supported, preferred: preferred,
@@ -172,7 +176,7 @@ public enum HijriDateText {
         withEra: Bool,
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current
+        systemLocale: Locale? = nil
     ) -> String {
         let cal = Calendar(identifier: HijriMonthNames.calendarIdentifier)
         guard let locale = DisplayLocale.explicitLocale(language: language, supported: supported, preferred: preferred,
@@ -209,7 +213,7 @@ extension L10n {
         language: String,
         supported: [String] = L10n.hostSupportedLanguages,
         preferred: [String] = Locale.preferredLanguages,
-        systemLocale: Locale = .current,
+        systemLocale: Locale? = nil,
         arguments: [CVarArg]
     ) -> String {
         guard let locale = DisplayLocale.explicitLocale(language: language, supported: supported, preferred: preferred,

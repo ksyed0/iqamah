@@ -23,7 +23,7 @@ public func hijriDateString(
     language: String = "system",
     supported: [String] = L10n.hostSupportedLanguages,
     preferred: [String] = Locale.preferredLanguages,
-    systemLocale: Locale = .current
+    systemLocale: Locale? = nil
 ) -> String {
     HijriDateText.string(for: date, offset: offset, language: language, withEra: false,
                          supported: supported, preferred: preferred, systemLocale: systemLocale)

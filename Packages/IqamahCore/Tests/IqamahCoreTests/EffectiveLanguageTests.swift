@@ -85,15 +85,13 @@ struct SystemDisplayTests {
     private func oldTime(_ use24: Bool) -> String {
         let f = DateFormatter()
         f.dateFormat = use24 ? "HH:mm" : "h:mm a"
-        f.timeZone = utc
-        f.locale = Locale(identifier: "en_US")
+        f.timeZone = utc // base 3839704: no locale set
         return f.string(from: sample)
     }
 
     private func oldGregorian() -> String {
         let f = DateFormatter()
-        f.dateFormat = "EEEE, MMMM d, yyyy"
-        f.locale = Locale(identifier: "en_US")
+        f.dateFormat = "EEEE, MMMM d, yyyy" // base 3839704: no locale set
         return f.string(from: sample)
     }
 
@@ -105,7 +103,7 @@ struct SystemDisplayTests {
     @Test("English preferences: byte-identical dates, times, Hijri and plurals", arguments: englishPreferences)
     func englishUnchanged(preferred: [String]) {
         #expect(DisplayLocale.explicitLocale(language: "system", supported: shipped, preferred: preferred) == nil)
-        #expect(DisplayLocale.fixedFormatLocale(language: "system", supported: shipped, preferred: preferred) == Locale(identifier: "en_US"))
+        #expect(DisplayLocale.fixedFormatLocale(language: "system", supported: shipped, preferred: preferred) == nil)
         for use24 in [false, true] {
             let f = PrayerTimes.timeFormatter(for: utc, use24Hour: use24, language: "system",
                                               supported: shipped, preferred: preferred)

@@ -238,7 +238,7 @@ struct IqamahWidgetView: View {
     private var mediumView: some View {
         let timeFmt: DateFormatter = {
             let f = DateFormatter()
-            // i18n Task 15d: en_US for system/English (unchanged), the entry's language otherwise.
+            // i18n Task 15d: the current locale for an English effective language (as base), the entry's language otherwise.
             DisplayLocale.configureTime(f, format: "h:mm", language: entry.language)
             return f
         }()

@@ -1,9 +1,9 @@
 # Date format audit (Task 5, ENH-0019 Step 0)
 
 Classification: **machine** = keys/identifiers/persistence (now `MachineDateFormat.dayKey`, `en_US_POSIX` + Gregorian);
-**display** = shown to the user. Step 0 is English-only with no behaviour change, so display sites that
-would change English output under a template/`FormatStyle` are pinned to `Locale(identifier: "en_US")`
-with `// TODO(i18n Task 9): use selected app locale`. Line numbers are post-change.
+**display** = shown to the user. Task 5 pinned display sites that
+would change English output under a template/`FormatStyle` to `Locale(identifier: "en_US")`
+with `// TODO(i18n Task 9): use selected app locale`; those pins were later found to differ from the base and were removed (see the note below the table). Line numbers are post-change.
 
 | File | Line | Formatter / format string | Class | Action |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ with `// TODO(i18n Task 9): use selected app locale`. Line numbers are post-chan
 | Packages/IqamahCore/.../FastingNotificationPlanner.swift | ~77 | `yyyy-MM-dd` (identifier) | machine | `MachineDateFormat.dayKey(date, timezone)` |
 | iqamah/Views/PrayerTimesView.swift | ~526 | `yyyy-MM-dd` (announce key, city tz) | machine | `MachineDateFormat.dayKey(now, tz)` |
 | Packages/IqamahCore/.../Location.swift | ~150 | `ISO8601DateFormatter` | machine | none needed (already locale-independent) |
-| Packages/IqamahCore/.../PrayerTimes.swift | ~40 | `HH:mm` / `h:mm a` | display | pinned en_US + TODO (template would change output). **Task 15d: follows launch language** (`timeFormatter(language:)` → `DisplayLocale.configureTime`; en_US kept for system/en) |
+| Packages/IqamahCore/.../PrayerTimes.swift | ~40 | `HH:mm` / `h:mm a` | display | pinned en_US + TODO (template would change output). **Pin removed (fix wave): current locale for English, as base. Task 15d: follows launch language** (`timeFormatter(language:)` → `DisplayLocale.configureTime`) |
 | Packages/IqamahCore/.../PrayerCalculator.swift | ~223 | `EEEE, MMMM d, yyyy` | display | pinned en_US + TODO. **Task 15d: follows launch language** (`formattedGregorianDate(language:)`; ar uses template `EEEEMMMMdyyyy`, Gregorian forced) |
 | iqamah/FastingNotificationScheduler.swift | ~163 | `timeStyle = .short` | display | left on current locale + TODO (a pin would change 12h/24h for non-en_US regions). **Task 15d: follows the live app language** when explicit non-English; current locale otherwise |
 | iqamah/Views/Shared/FastingBanner.swift | ~115 | `timeStyle = .short` | display | `fmt.locale = @Environment(\.locale)` (equals current locale in app; snapshots inject en_US). **Task 15d:** already follows the launch language via the Task 10 root injection; TODO removed |
@@ -30,7 +30,7 @@ with `// TODO(i18n Task 9): use selected app locale`. Line numbers are post-chan
 | Packages/IqamahCore/.../PrayerCalculator.swift | ~206 | hardcoded Hijri month array | display | kept + TODO (same reason; not in original brief list). **Task 15d: follows the given language** via `HijriMonthNames`/`HijriDateText` (English array unchanged) |
 | Packages/IqamahCore/.../MoonHijriHelpers.swift | ~24 | hardcoded Hijri month array | display | kept + TODO (same reason; not in original brief list). **Task 15d: follows the given language** via `HijriMonthNames`/`HijriDateText` (English array unchanged) |
 
-Note: pinned fixed-`dateFormat` display sites (e.g. `h:mm a`) keep `en_US` AM/PM casing and digit shapes for every user whose effective language is English, whatever their region (Step 0 behaviour, kept byte-identical by Tasks 15d/15e). A non-English effective language formats the same patterns in its own locale (Task 15d/15e outcome).
+Note (corrected in the whole-branch review fix wave): the `en_US` pins above were **not** byte-identical to the base (`3839704`). The base set no locale on these formatters, so they used the user's current locale: en_GB/en_AU showed "pm" (the pin showed "PM"), an en_SA-style locale's own calendar applied to the date line (the pin forced Gregorian), and `@numbers=` overrides applied. The pins are removed. For an English effective language every fixed-pattern site now leaves `formatter.locale` unset, exactly as base did. A non-English effective language formats the same patterns in its own locale (`AppLocale.make`). Covered by `BaseLocaleBehaviourTests`.
 
 Hijri month names from Foundation (`Calendar(identifier: .islamicUmmAlQura).monthSymbols`, en):
 Muharram, Safar, Rabiʻ I, Rabiʻ II, Jumada I, Jumada II, Rajab, Shaʻban, Ramadan, Shawwal, Dhuʻl-Qiʻdah, Dhuʻl-Hijjah.

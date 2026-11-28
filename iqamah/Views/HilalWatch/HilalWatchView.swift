@@ -136,7 +136,7 @@ struct HilalWatchView: View {
 
     private var monthLabel: String {
         let formatter = DateFormatter()
-        // i18n Task 15d: "March 2026" (en_US) for system/English, the launch language otherwise.
+        // i18n Task 15d: "March 2026" in the current locale (as base) for English, the launch language otherwise.
         DisplayLocale.configureDate(formatter, englishFormat: "MMMM yyyy", template: "MMMMyyyy",
                                     language: LaunchLanguage.current)
         let format = L10n.string("hilal.monthLabel", language: LaunchLanguage.current, bundle: .main,

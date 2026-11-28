@@ -78,7 +78,8 @@
 
             let hijriFmt = DateFormatter()
             hijriFmt.calendar = Calendar(identifier: .islamicUmmAlQura)
-            // i18n Task 15d/15e: "d MMMM" en_US for an English effective language; otherwise the
+            // i18n Task 15d/15e: "d MMMM" in the current locale (as base) for an English effective
+            // language; otherwise the
             // language's locale, with the Hijri calendar set BEFORE the template is localized.
             if let locale = DisplayLocale.explicitLocale(language: LaunchLanguage.current) {
                 hijriFmt.locale = locale
@@ -86,7 +87,6 @@
                 hijriFmt.setLocalizedDateFormatFromTemplate("dMMMM")
             } else {
                 hijriFmt.dateFormat = "d MMMM"
-                hijriFmt.locale = DisplayLocale.englishFixedFormatLocale
             }
             hijriDate = hijriFmt.string(from: Date())
 

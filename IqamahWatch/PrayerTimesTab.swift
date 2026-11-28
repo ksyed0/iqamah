@@ -64,7 +64,7 @@ struct PrayerTimesTab: View {
 
     private func formattedTime(_ date: Date) -> String {
         let f = DateFormatter()
-        // i18n Task 15d: en_US for system/English (unchanged), the launch language otherwise.
+        // i18n Task 15d: the current locale for an English effective language (as base), the launch language otherwise.
         DisplayLocale.configureTime(f, format: settings.use24HourTime ? "HH:mm" : "h:mm",
                                     language: LaunchLanguage.current)
         return f.string(from: date)
@@ -167,7 +167,7 @@ struct SunnahTimesWatchView: View {
 
     private var formatter: DateFormatter {
         let f = DateFormatter()
-        // i18n Task 15d: en_US for system/English (unchanged), `language` otherwise.
+        // i18n Task 15d: the current locale for an English effective language (as base), `language` otherwise.
         DisplayLocale.configureTime(f, format: use24Hour ? "HH:mm" : "h:mm", language: language)
         return f
     }
