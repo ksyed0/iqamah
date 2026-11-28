@@ -32,6 +32,10 @@ struct SettingsSheetView: View {
     @State private var selectedAppearance: AppAppearance
     /// Draft in-app language (i18n Task 10); committed on Save, applies after restart.
     @State private var selectedLanguage: String
+    /// The draft's seed. Save writes `appLanguage` only when the user moved the picker away from
+    /// it, so a stale draft (long-lived iOS tab after a KVS change, or a "system" seed for an
+    /// unoffered stored code) never overwrites the synced preference.
+    @State private var languageAtOpen: String
     // Scale is applied live; originalUiScale lets Cancel restore it
     private let originalUiScale = SettingsManager.shared.uiScale
     @ObservedObject private var settings = SettingsManager.shared
@@ -80,7 +84,9 @@ struct SettingsSheetView: View {
         _selectedAppearance = State(initialValue: SettingsManager.shared.appearance)
         let stored = SettingsManager.shared.appLanguage
         let offered = LanguagePickerView.productionOptions.contains { $0.code == stored }
-        _selectedLanguage = State(initialValue: offered ? stored : LanguageOption.systemCode)
+        let seed = offered ? stored : LanguageOption.systemCode
+        _selectedLanguage = State(initialValue: seed)
+        _languageAtOpen = State(initialValue: seed)
     }
 
     // MARK: - Body
@@ -561,10 +567,13 @@ private extension SettingsSheetView {
         guard let city = selectedCity else { return }
         SettingsManager.shared.use24HourTime = use24Hour
         SettingsManager.shared.appearance = selectedAppearance
-        let languageChanged = selectedLanguage != SettingsManager.shared.appLanguage
-        // Posts .settingsDidChange: notifications reschedule now, widgets reload; the UI keeps
-        // its launch language until restart (LaunchLanguage).
-        SettingsManager.shared.appLanguage = selectedLanguage
+        let languageChanged = selectedLanguage != languageAtOpen
+        if languageChanged {
+            // Posts .settingsDidChange: notifications reschedule now, widgets reload; the UI keeps
+            // its launch language until restart (LaunchLanguage).
+            SettingsManager.shared.appLanguage = selectedLanguage
+            languageAtOpen = selectedLanguage
+        }
         onSave(city, selectedMethod, selectedAsrMethod)
         #if os(macOS)
             if languageChanged, selectedLanguage != LaunchLanguage.current {
