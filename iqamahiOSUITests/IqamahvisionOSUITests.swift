@@ -339,7 +339,12 @@ final class IqamahvisionOSUITests: XCTestCase {
 
     func testArabicLaunchShowsArabicAndMirrors() throws {
         guard let shipsArabic = Self.catalogShipsArabic() else {
-            throw XCTSkip("IqamahCore catalog not readable from the test runner; cannot tell whether ar ships")
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether ar ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
         }
         try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
 
@@ -382,7 +387,12 @@ final class IqamahvisionOSUITests: XCTestCase {
 
     func testArabicLaunchDateHeadersAreArabic() throws {
         guard let shipsArabic = Self.catalogShipsArabic() else {
-            throw XCTSkip("IqamahCore catalog not readable from the test runner; cannot tell whether ar ships")
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether ar ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
         }
         try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
 
@@ -401,7 +411,12 @@ final class IqamahvisionOSUITests: XCTestCase {
     /// is ar, so the dates follow it like the strings and layout the system already shows.
     func testSystemLanguageArabicDeviceDateHeadersAreArabic() throws {
         guard let shipsArabic = Self.catalogShipsArabic() else {
-            throw XCTSkip("IqamahCore catalog not readable from the test runner; cannot tell whether ar ships")
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether ar ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
         }
         try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
 

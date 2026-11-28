@@ -10,12 +10,14 @@
 //   - TC-0105 "Global Visibility map section": the MapKit view is found by element type (`maps`).
 //   - TC-0107 "mat and Ka'bah icon": the compass is ONE accessibility element (children ignored,
 //     a VoiceOver design choice), so the mat and Ka'bah images are not in the tree; the test
-//     asserts the compass element and its square geometry, and the images are covered by the
-//     QiblahCompassView snapshot (TC-0084).
+//     asserts the compass element, its bearing label and a usable size, and the images are
+//     covered by the QiblahCompassView snapshot (TC-0084).
 // TC-0108 (iPad two-panel layout) lives in IqamahAdaptiveLayoutUITests.testIPadLandscapeSideBySide.
 //
-// The suite applies to iPhone and iPad only: on the Vision Pro iPad-compat window (model
-// "RealityDevice…") every test skips, as IqamahvisionOSUITests covers visionOS.
+// The suite applies to ordinary iPhones and iPads only. It skips on the Vision Pro iPad-compat
+// window (model "RealityDevice…"; IqamahvisionOSUITests covers visionOS) and on the iPhone Duo
+// ("iPhone19,4"), whose lit screen decides between the one-column and two-panel layouts
+// (IqamahAdaptiveLayoutUITests covers it), so the geometry assumed here does not hold.
 
 import XCTest
 
@@ -25,7 +27,12 @@ final class IqamahiOSUITests: XCTestCase {
     private var env: [String: String] { ProcessInfo.processInfo.environment }
     private var modelIdentifier: String { env["SIMULATOR_MODEL_IDENTIFIER"] ?? "" }
     private var deviceName: String { env["SIMULATOR_DEVICE_NAME"] ?? "" }
+    private static let duoModelIdentifier = "iPhone19,4"
+    private var isDuo: Bool { modelIdentifier == Self.duoModelIdentifier }
     private var isIPhoneOrIPad: Bool {
+        if isDuo {
+            return false
+        }
         // On a physical device there is no SIMULATOR_* environment: treat it as applicable.
         if modelIdentifier.isEmpty, deviceName.isEmpty {
             return true
@@ -33,8 +40,6 @@ final class IqamahiOSUITests: XCTestCase {
         return modelIdentifier.hasPrefix("iPhone") || modelIdentifier.hasPrefix("iPad")
             || deviceName.hasPrefix("iPhone") || deviceName.hasPrefix("iPad")
     }
-
-    private var isSimulator: Bool { env["SIMULATOR_DEVICE_NAME"] != nil }
 
     private static let allPrayerKeys = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]
 
@@ -123,6 +128,9 @@ final class IqamahiOSUITests: XCTestCase {
         let pill = element("alertPill-Sunrise")
         XCTAssertTrue(pill.waitForExistence(timeout: 4),
                       "Sunrise should show the (amber) alert-tone pill")
+        // Positive control: prayer rows do render `adhaanPill-<key>`, so its absence on Sunrise is real.
+        XCTAssertTrue(element("adhaanPill-Fajr").waitForExistence(timeout: 4),
+                      "Prayer rows should show an adhaan pill (control for the Sunrise check)")
         XCTAssertFalse(element("adhaanPill-Sunrise").exists, "Sunrise must not show an adhaan pill")
         XCTAssertFalse(pill.label.isEmpty, "The alert pill should carry a label")
 

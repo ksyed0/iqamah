@@ -137,7 +137,12 @@ final class IqamahWatchUITests: XCTestCase {
 
     func testArabicLaunchShowsArabicAndMirrors() throws {
         guard let shipsArabic = UILaunch.catalogShips(language: "ar") else {
-            throw XCTSkip("IqamahCore catalog not readable from the test runner; cannot tell whether ar ships")
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether ar ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
         }
         try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
 

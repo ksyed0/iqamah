@@ -33,6 +33,11 @@ enum UILaunch {
     /// the app happens to display: a build that ships `ar` but still shows English fails instead
     /// of skipping. `nil` when the catalog cannot be read. `testFile` must be a file one folder
     /// below the repository root (every UI-test target's sources are).
+    /// True under CI. GitHub sets `CI` on the host; the nightly also sets `TEST_RUNNER_CI`, which
+    /// xcodebuild forwards to simulator test runners as `CI`. Arabic pilot tests FAIL (not skip)
+    /// there when the catalog cannot be read, so a broken path cannot turn the ar gate green.
+    static var isCI: Bool { ProcessInfo.processInfo.environment["CI"] != nil }
+
     static func catalogShips(language: String, testFile: StaticString = #filePath) -> Bool? {
         let repo = URL(fileURLWithPath: "\(testFile)").deletingLastPathComponent().deletingLastPathComponent()
         let url = repo.appendingPathComponent("Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings")

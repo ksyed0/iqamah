@@ -174,8 +174,9 @@ final class IqamahUITests: XCTestCase {
             element("prayerRow-Dhuhr").buttons.matching(option).firstMatch.waitForExistence(timeout: 2),
             "Dhuhr's picker should open"
         )
-        XCTAssertEqual(
-            element("prayerRow-Fajr").buttons.matching(option).count, 0,
+        // Wait out the collapse transition rather than reading the count immediately.
+        XCTAssertTrue(
+            element("prayerRow-Fajr").buttons.matching(option).firstMatch.waitForNonExistence(timeout: 3),
             "Fajr picker should collapse when a different row is tapped"
         )
     }
@@ -205,8 +206,8 @@ final class IqamahUITests: XCTestCase {
         cancelBtn.click()
 
         // Sheet should dismiss — Cancel button gone, prayer times view visible again.
-        XCTAssertFalse(cancelBtn.waitForExistence(timeout: 2),
-                       "Settings sheet should close after tapping Cancel")
+        XCTAssertTrue(cancelBtn.waitForNonExistence(timeout: 3),
+                      "Settings sheet should close after tapping Cancel")
         XCTAssertTrue(location.waitForExistence(timeout: 3))
         XCTAssertEqual(location.label, cityBefore, "Cancel must leave the current city unchanged")
     }
@@ -241,7 +242,12 @@ final class IqamahUITests: XCTestCase {
 
     func testArabicLaunchShowsArabicAndMirrors() throws {
         guard let shipsArabic = UILaunch.catalogShips(language: "ar") else {
-            throw XCTSkip("IqamahCore catalog not readable from the test runner; cannot tell whether ar ships")
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether ar ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
         }
         try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
 
