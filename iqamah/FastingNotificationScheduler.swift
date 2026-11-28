@@ -96,20 +96,26 @@ final class FastingNotificationScheduler {
         guard state.isActive, let times = try? ctx.calculator.calculate(for: day) else { return }
         let suhoor = FastingNotificationPlanner.suhoorFireDate(fajr: times.fajr, settings: ctx.fasting)
         let iftar = FastingNotificationPlanner.iftarFireDate(maghrib: times.maghrib, settings: ctx.fasting)
-        let glyph = state.trigger == .autoRamadan ? "🌙" : "🕗"
+        let language = SettingsManager.shared.appLanguage
+        let suhoorText = FastingNotificationPlanner.suhoorReminder(
+            trigger: state.trigger, leadMinutes: ctx.fasting.suhoorLeadMinutes,
+            fajrTime: format(times.fajr, tz: ctx.timezone), language: language)
+        let iftarText = FastingNotificationPlanner.iftarReminder(
+            trigger: state.trigger, leadMinutes: ctx.fasting.iftarLeadMinutes,
+            maghribTime: format(times.maghrib, tz: ctx.timezone), language: language)
         if suhoor > ctx.now {
             await schedule(
                 at: suhoor,
-                title: "\(glyph) Suhoor reminder",
-                body: "Suhoor ends in \(ctx.fasting.suhoorLeadMinutes) min — Fajr at \(format(times.fajr, tz: ctx.timezone))",
+                title: suhoorText.title,
+                body: suhoorText.body,
                 identifier: FastingNotificationPlanner.identifier(for: day, kind: "suhoor", timezone: ctx.timezone)
             )
         }
         if iftar > ctx.now {
             await schedule(
                 at: iftar,
-                title: "\(glyph) Iftar approaches",
-                body: "Iftar in \(ctx.fasting.iftarLeadMinutes) min — Maghrib at \(format(times.maghrib, tz: ctx.timezone))",
+                title: iftarText.title,
+                body: iftarText.body,
                 identifier: FastingNotificationPlanner.identifier(for: day, kind: "iftar", timezone: ctx.timezone)
             )
         }
@@ -123,7 +129,8 @@ final class FastingNotificationScheduler {
         )
         guard let plan = FastingNotificationPlanner.dayBefore(
             tomorrow: tomorrow, tomorrowState: tState, settings: ctx.fasting,
-            hijriCalendar: ctx.hijriCalendar, timezone: ctx.timezone
+            hijriCalendar: ctx.hijriCalendar, timezone: ctx.timezone,
+            language: SettingsManager.shared.appLanguage
         ), plan.fireDate > ctx.now else { return }
         await schedule(at: plan.fireDate, title: plan.title, body: plan.body, identifier: plan.identifier)
     }

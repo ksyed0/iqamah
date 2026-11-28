@@ -120,7 +120,11 @@
 
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
-            content.body = "It is time for \(prayer.englishName)"
+            content.body = String(
+                format: L10n.string(
+                    "notification.prayerTime.body", language: settings.appLanguage, bundle: L10n.coreBundle,
+                    comment: "Prayer-time notification body; %@ is the localised prayer name, e.g. 'It is time for Fajr'."),
+                prayer.displayName(language: settings.appLanguage))
             content.sound = resolveSound(for: prayer, settings: settings)
             // userInfo keeps the legacy English name: the tap handler only checks presence,
             // and older builds / pending payloads on-device still carry this shape.
@@ -223,20 +227,24 @@
             guard state.isActive, let times = try? ctx.calculator.calculate(for: day) else { return }
             let suhoor = FastingNotificationPlanner.suhoorFireDate(fajr: times.fajr, settings: ctx.fasting)
             let iftar = FastingNotificationPlanner.iftarFireDate(maghrib: times.maghrib, settings: ctx.fasting)
-            let glyph = state.trigger == .autoRamadan ? "🌙" : "🕗"
+            let language = SettingsManager.shared.appLanguage
+            let suhoorText = FastingNotificationPlanner.suhoorReminder(
+                trigger: state.trigger, leadMinutes: ctx.fasting.suhoorLeadMinutes, language: language)
+            let iftarText = FastingNotificationPlanner.iftarReminder(
+                trigger: state.trigger, leadMinutes: ctx.fasting.iftarLeadMinutes, language: language)
             if suhoor > ctx.now {
                 await scheduleFasting(
                     at: suhoor,
-                    title: "\(glyph) Suhoor reminder",
-                    body: "Suhoor ends in \(ctx.fasting.suhoorLeadMinutes) min",
+                    title: suhoorText.title,
+                    body: suhoorText.body,
                     identifier: FastingNotificationPlanner.identifier(for: day, kind: "suhoor", timezone: ctx.timezone)
                 )
             }
             if iftar > ctx.now {
                 await scheduleFasting(
                     at: iftar,
-                    title: "\(glyph) Iftar approaches",
-                    body: "Iftar in \(ctx.fasting.iftarLeadMinutes) min",
+                    title: iftarText.title,
+                    body: iftarText.body,
                     identifier: FastingNotificationPlanner.identifier(for: day, kind: "iftar", timezone: ctx.timezone)
                 )
             }
@@ -250,7 +258,8 @@
             )
             guard let plan = FastingNotificationPlanner.dayBefore(
                 tomorrow: tomorrow, tomorrowState: tState, settings: ctx.fasting,
-                hijriCalendar: ctx.hijriCalendar, timezone: ctx.timezone
+                hijriCalendar: ctx.hijriCalendar, timezone: ctx.timezone,
+                language: SettingsManager.shared.appLanguage
             ), plan.fireDate > ctx.now else { return }
             await scheduleFasting(at: plan.fireDate, title: plan.title, body: plan.body, identifier: plan.identifier)
         }

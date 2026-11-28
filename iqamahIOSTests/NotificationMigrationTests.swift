@@ -41,6 +41,20 @@ struct NotificationMigrationTests {
         #expect(settings.didMigratePrayerIDs == true)
     }
 
+    @Test("English prayer body is unchanged: 'It is time for <Prayer>'")
+    func englishPrayerBody() async throws {
+        let settings = SettingsManager.iOSStub()
+        let center = MockNotificationCenter()
+        await NotificationScheduler(center: center).rescheduleAll(settings: settings)
+        let prayerRequests = center.addedRequests.filter { $0.identifier.hasPrefix("prayer.") }
+        try #require(!prayerRequests.isEmpty)
+        let valid = Set(PrayerID.allCases.map { "It is time for \($0.englishName)" })
+        for request in prayerRequests {
+            #expect(request.content.title == "Iqamah")
+            #expect(valid.contains(request.content.body), "unexpected body: \(request.content.body)")
+        }
+    }
+
     @Test("second launch makes no changes")
     func secondLaunchNoOp() async {
         let settings = SettingsManager.iOSStub()

@@ -304,7 +304,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             // The in-app banner handles the foreground case; this covers background.
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
-            content.body = "It is time for \(prayer.id.englishName)"
+            let language = SettingsManager.shared.appLanguage
+            content.body = String(
+                format: L10n.string(
+                    "notification.prayerTime.body", language: language, bundle: L10n.coreBundle,
+                    comment: "Prayer-time notification body; %@ is the localised prayer name, e.g. 'It is time for Fajr'."),
+                prayer.id.displayName(language: language))
             content.interruptionLevel = .timeSensitive
             let req = UNNotificationRequest(
                 identifier: notificationIdentifier(

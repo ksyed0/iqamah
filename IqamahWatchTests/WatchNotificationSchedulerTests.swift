@@ -107,6 +107,18 @@ struct WatchNotificationSchedulerTests {
         #expect(sunriseRequests.isEmpty)
     }
 
+    @Test("English title is unchanged: 'Time for <Prayer>'")
+    func englishTitle() async throws {
+        let center = MockWatchNotificationCenter()
+        await WatchNotificationScheduler(center: center).rescheduleAll(settings: .watchStub())
+        let prayerRequests = center.addedRequests.filter { $0.identifier.hasPrefix("watch.prayer.") }
+        try #require(!prayerRequests.isEmpty)
+        let valid = Set(PrayerID.allCases.map { "Time for \($0.englishName)" })
+        for request in prayerRequests {
+            #expect(valid.contains(request.content.title), "unexpected title: \(request.content.title)")
+        }
+    }
+
     @Test("each request uses a calendar trigger with hour and minute")
     func allRequestsUseCalendarTrigger() async {
         let center = MockWatchNotificationCenter()
