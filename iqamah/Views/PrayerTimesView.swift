@@ -134,6 +134,7 @@ struct PrayerTimesView: View {
                         .font(.title3.weight(.semibold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
+                        .accessibilityIdentifier("locationLabel")
                     Text(calculationMethod.shortName(language: LaunchLanguage.current))
                         .font(.caption.weight(.medium))
                         .foregroundColor(.secondary)
@@ -191,6 +192,7 @@ struct PrayerTimesView: View {
                         .font(.title3.weight(.semibold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
+                        .accessibilityIdentifier("locationLabel")
                     Text(calculationMethod.shortName(language: LaunchLanguage.current))
                         .font(.caption.weight(.medium))
                         .foregroundColor(.secondary)
@@ -213,6 +215,7 @@ struct PrayerTimesView: View {
                             accessibilityLabel: "Open settings",
                             keyboardShortcut: ","
                         ) { showSettings = true }
+                        .accessibilityIdentifier("settingsButton")
                         topBarIconButton(
                             systemImage: "info.circle",
                             label: "About",
@@ -250,6 +253,7 @@ struct PrayerTimesView: View {
                     .accessibilityLabel(moonPhaseAccessibilityLabel)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(hijriDateLabel).font(.subheadline)
+                        .accessibilityIdentifier("hijriDateLabel")
                     Text(isHilalWatchEvening
                         ? L10n.string("main.hilalWatchTonight", language: LaunchLanguage.current, bundle: .main,
                                       comment: "Main window moon row subtitle: tonight is a Hilal Watch (new crescent sighting) evening.")
@@ -586,6 +590,7 @@ struct PrayerTimesView: View {
                             .font(.callout.weight(.semibold))
                             .lineLimit(1)
                             .minimumScaleFactor(0.75)
+                            .accessibilityIdentifier("locationLabel")
                         Text(calculationMethod.shortName(language: LaunchLanguage.current))
                             .font(.caption)
                             .foregroundColor(.secondary)
@@ -602,6 +607,7 @@ struct PrayerTimesView: View {
                                 .font(.caption.weight(.medium))
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.75)
+                                .accessibilityIdentifier("hijriDateLabel")
                             Text(moonPhaseSubtitle)
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)

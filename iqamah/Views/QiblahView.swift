@@ -101,9 +101,11 @@ struct QiblahView: View {
                     .font(.title2.bold())
                     .padding(.top, 16)
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("qiblahTitle")
                 Text(String(format: "%.1f° %@", qiblahBearing, cardinalDirection))
                     .font(.title3.weight(.semibold))
                     .foregroundColor(.secondary)
+                    .accessibilityIdentifier("qiblahBearing")
                 if !cityName.isEmpty {
                     Text("from \(cityName)")
                         .font(.caption).foregroundColor(.secondary)
@@ -196,9 +198,11 @@ struct QiblahView: View {
                     .font(.title2.bold())
                     .padding(.top, 20)
                     .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("qiblahTitle")
                 Text(String(format: "%.1f° %@", qiblahBearing, cardinalDirection))
                     .font(.title3.weight(.semibold))
                     .foregroundColor(.secondary)
+                    .accessibilityIdentifier("qiblahBearing")
                     .padding(.top, 4)
                 if !cityName.isEmpty {
                     Text("from \(cityName)")

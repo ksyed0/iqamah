@@ -22,13 +22,19 @@ import XCTest
 final class IqamahvisionOSUITests: XCTestCase {
     var app: XCUIApplication!
 
+    /// Locale-independent lookup by accessibility identifier (keyed on `PrayerID.storageKey`,
+    /// never on displayed text).
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any)[identifier]
+    }
+
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--uitesting"]
+        app.launchArguments = UILaunch.arguments(language: nil, forceRTL: false, pseudo: false)
         app.launch()
         XCTAssertTrue(
-            app.staticTexts["Fajr"].waitForExistence(timeout: 10),
+            element("prayerRow-Fajr").waitForExistence(timeout: 10),
             "Prayer times view should load within 10 s with --uitesting"
         )
     }
@@ -40,7 +46,7 @@ final class IqamahvisionOSUITests: XCTestCase {
 
     // MARK: - Navigation helpers
 
-    /// Taps the tab labeled `label`.
+    /// Taps the tab at `index` (0 Times, 1 Qiblah, 2 Settings).
     ///
     /// On visionOS, `TabView` renders via `_UIFloatingTabBar`. Each tab item exposes
     /// BOTH a `_UIFloatingTabBarItemCell` and a `_UIFloatingTabBarItemView` in the
@@ -51,18 +57,21 @@ final class IqamahvisionOSUITests: XCTestCase {
     /// Use `relaunchOnTab(_:)` for tests that need to VERIFY tab content.
     /// Use `tapTab(_:)` only for tests that verify tab BAR ITEM EXISTENCE (TC-0136)
     /// or non-crash behaviour (TC-0137) where the switch result is not checked.
-    private func tapTab(_ label: String, file: StaticString = #file, line: UInt = #line) {
-        // iOS path: standard UITabBar
-        let tabBarBtn = app.tabBars.buttons[label]
+    private func tapTab(_ index: Int, file: StaticString = #file, line: UInt = #line) {
+        // Index-based so the query does not depend on the (translatable) tab titles.
+        // iOS path: standard UITabBar.
+        let tabBarBtn = app.tabBars.buttons.element(boundBy: index)
         if tabBarBtn.waitForExistence(timeout: 2) {
             tabBarBtn.tap()
             return
         }
-        // visionOS floating tab bar: use firstMatch to avoid "multiple elements" error.
-        let btn = app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+        // visionOS floating tab bar: items are plain buttons; the first button in the sidebar
+        // order is the Times tab. Use the element at `index` of the leading tab buttons.
+        let btn = app.buttons.allElementsBoundByIndex.indices.contains(index)
+            ? app.buttons.element(boundBy: index) : app.buttons.firstMatch
         XCTAssertTrue(
             btn.waitForExistence(timeout: 4),
-            "Tab '\(label)' not found",
+            "Tab at index \(index) not found",
             file: file, line: line
         )
         btn.tap()
@@ -74,7 +83,7 @@ final class IqamahvisionOSUITests: XCTestCase {
     /// taps, so navigating programmatically is not feasible from the test runner.
     private func relaunchOnTab(_ tab: Int, file _: StaticString = #file, line _: UInt = #line) {
         app.terminate()
-        app.launchArguments = ["--uitesting", "--startTab=\(tab)"]
+        app.launchArguments = UILaunch.arguments(language: nil, forceRTL: false, pseudo: false) + ["--startTab=\(tab)"]
         app.launch()
     }
 
@@ -89,7 +98,7 @@ final class IqamahvisionOSUITests: XCTestCase {
     func testAllFivePrayersVisible() {
         for name in ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"] {
             XCTAssertTrue(
-                app.staticTexts[name].waitForExistence(timeout: 4),
+                element("prayerRow-\(name)").waitForExistence(timeout: 4),
                 "\(name) row should be visible on the Times tab"
             )
         }
@@ -103,9 +112,7 @@ final class IqamahvisionOSUITests: XCTestCase {
         // can also affect list-cell accessibility nodes, causing each element to appear
         // twice. Asserting an exact count of 1 is therefore unreliable on visionOS;
         // assert presence instead (at least one NEXT badge is visible).
-        let badge = app.staticTexts.matching(
-            NSPredicate(format: "label == 'NEXT'")
-        ).firstMatch
+        let badge = app.staticTexts.matching(identifier: "nextBadge").firstMatch
         XCTAssertTrue(
             badge.waitForExistence(timeout: 5),
             "At least one NEXT badge should be visible (AC-0385)"
@@ -115,11 +122,11 @@ final class IqamahvisionOSUITests: XCTestCase {
     // MARK: - TC-0126: Ornament prayer label is visible (AC-0388)
 
     func testOrnamentPrayerLabelVisible() {
-        let knownLabels = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha",
-                           "Suhoor", "Iftar", "Tahajjud", "Duha"]
-        let predicate = NSPredicate(format: "label IN %@", knownLabels)
+        let predicate = NSPredicate(
+            format: "identifier BEGINSWITH 'prayerRow-' OR identifier == 'ornamentPrayerName'"
+        )
         XCTAssertTrue(
-            app.staticTexts.matching(predicate).firstMatch.waitForExistence(timeout: 5),
+            app.descendants(matching: .any).matching(predicate).firstMatch.waitForExistence(timeout: 5),
             "A prayer label should be visible (ornament or prayer list — AC-0388)"
         )
     }
@@ -153,16 +160,10 @@ final class IqamahvisionOSUITests: XCTestCase {
     // MARK: - TC-0128: Ornament shows Hijri month name (AC-0390)
 
     func testOrnamentHijriDateVisible() {
-        let predicate = NSPredicate(
-            format: "label CONTAINS[c] 'Muharram' OR label CONTAINS[c] 'Safar' " +
-                "OR label CONTAINS[c] 'Rabi' OR label CONTAINS[c] 'Jumada' " +
-                "OR label CONTAINS[c] 'Rajab' OR label CONTAINS[c] \"Sha'ban\" " +
-                "OR label CONTAINS[c] 'Ramadan' OR label CONTAINS[c] 'Shawwal' " +
-                "OR label CONTAINS[c] 'Dhul'"
-        )
+        // Month names are translatable, so assert the Hijri date label by identifier.
         XCTAssertTrue(
-            app.staticTexts.matching(predicate).firstMatch.waitForExistence(timeout: 5),
-            "A Hijri month name should be visible in the view (AC-0390)"
+            app.staticTexts.matching(identifier: "hijriDateLabel").firstMatch.waitForExistence(timeout: 5),
+            "A Hijri date should be visible in the view (AC-0390)"
         )
     }
 
@@ -194,8 +195,7 @@ final class IqamahvisionOSUITests: XCTestCase {
 
     func testNoFlat2DCompassOnVisionOS() {
         relaunchOnTab(1)
-        _ = app.staticTexts.matching(NSPredicate(format: "label == 'Qiblah Direction'"))
-            .firstMatch.waitForExistence(timeout: 8)
+        _ = app.staticTexts["qiblahTitle"].waitForExistence(timeout: 8)
         XCTAssertFalse(
             app.otherElements["qiblahCompass"].exists,
             "Flat 2D compass must NOT appear on visionOS (AC-0393)"
@@ -206,11 +206,11 @@ final class IqamahvisionOSUITests: XCTestCase {
 
     func testQiblahBearingLabelVisible() {
         relaunchOnTab(1)
-        _ = app.staticTexts.matching(NSPredicate(format: "label == 'Qiblah Direction'"))
-            .firstMatch.waitForExistence(timeout: 8)
-        let predicate = NSPredicate(format: "label MATCHES '.*[0-9]+\\.[0-9]+°.*'")
+        _ = app.staticTexts["qiblahTitle"].waitForExistence(timeout: 8)
+        // Digits are locale-dependent, so assert the bearing label by identifier and its degree sign.
+        let bearing = app.staticTexts["qiblahBearing"]
         XCTAssertTrue(
-            app.staticTexts.matching(predicate).firstMatch.waitForExistence(timeout: 5),
+            bearing.waitForExistence(timeout: 5) && bearing.label.contains("°"),
             "Qiblah bearing in degrees should appear on the visionOS Qiblah tab (AC-0393)"
         )
     }
@@ -222,12 +222,9 @@ final class IqamahvisionOSUITests: XCTestCase {
             ProcessInfo.processInfo.environment["SIMULATOR_DEVICE_NAME"] != nil,
             "ARKit face-North calibration requires physical Apple Vision Pro (AC-0395)"
         )
-        tapTab("Qiblah")
-        app.buttons.matching(NSPredicate(format: "label CONTAINS '3D Qibla'"))
-            .firstMatch.tap()
-        let faceNorthBtn = app.buttons.matching(
-            NSPredicate(format: "label CONTAINS 'Set Qibla'")
-        ).firstMatch
+        tapTab(1)
+        app.buttons["open3DQiblaButton"].tap()
+        let faceNorthBtn = app.buttons["setQiblaDirectionButton"]
         XCTAssertTrue(faceNorthBtn.waitForExistence(timeout: 6),
                       "'Set Qibla Direction' button should appear in the Qibla volume (AC-0395)")
     }
@@ -238,10 +235,9 @@ final class IqamahvisionOSUITests: XCTestCase {
         // Relaunch on Settings tab (--startTab=2). The city name also appears in the
         // Times tab navigation title, so tapTab("Settings") would be a false positive.
         relaunchOnTab(2)
-        // "Calculation Method" only appears in SettingsSheetView — confirms the tab is correct.
+        // The Calculation section header only appears in SettingsSheetView — confirms the tab is correct.
         XCTAssertTrue(
-            app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Calculation'"))
-                .firstMatch.waitForExistence(timeout: 8),
+            app.descendants(matching: .any)["settingsCalculationHeader"].waitForExistence(timeout: 8),
             "Settings tab 'Calculation Method' section should be visible (AC-0386)"
         )
         let torontoLabel = app.staticTexts.matching(
@@ -260,7 +256,7 @@ final class IqamahvisionOSUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 1.5)
         app.activate()
         XCTAssertTrue(
-            app.staticTexts["Fajr"].waitForExistence(timeout: 6),
+            element("prayerRow-Fajr").waitForExistence(timeout: 6),
             "Prayer times should be visible after returning from background (AC-0387)"
         )
     }
@@ -277,22 +273,44 @@ final class IqamahvisionOSUITests: XCTestCase {
     // MARK: - TC-0136: All three tab bar items are accessible (AC-0404)
 
     func testTabBarItemsAccessible() {
-        for item in ["Times", "Qiblah", "Settings"] {
+        for index in 0 ..< 3 {
             // On visionOS, tab items appear in a sidebar rather than tabBars.
-            let inTabBar = app.tabBars.buttons[item].waitForExistence(timeout: 2)
-            let inButtons = inTabBar ? true : app.buttons[item].waitForExistence(timeout: 4)
+            let inTabBar = app.tabBars.buttons.element(boundBy: index).waitForExistence(timeout: 2)
+            let inButtons = inTabBar ? true : app.buttons.element(boundBy: index).waitForExistence(timeout: 4)
             XCTAssertTrue(inButtons,
-                          "Tab bar item '\(item)' should be accessible on visionOS (AC-0404)")
+                          "Tab bar item \(index) should be accessible on visionOS (AC-0404)")
         }
     }
 
     // MARK: - TC-0137: Tab switching does not crash (AC-0404)
 
     func testTabSwitchingStability() {
-        for tab in ["Qiblah", "Settings", "Times"] {
+        for tab in [1, 2, 0] {
             tapTab(tab)
             _ = app.staticTexts.firstMatch.waitForExistence(timeout: 1)
         }
         XCTAssertTrue(app.exists, "App should remain running after multiple tab switches")
+    }
+
+    // MARK: - Mirroring: prayer row is laid out right-to-left when RTL is forced
+
+    /// Name vs time leading edge inside the same `prayerRow-Fajr` row (not the row's own frame).
+    private func fajrNameAndTimeMinX() -> (name: CGFloat, time: CGFloat)? {
+        guard element("prayerRow-Fajr").waitForExistence(timeout: 10) else { return nil }
+        let name = element("prayerName-Fajr")
+        let time = element("prayerTime-Fajr")
+        guard name.waitForExistence(timeout: 4), time.exists else { return nil }
+        return (name.frame.minX, time.frame.minX)
+    }
+
+    func testPrayerRowMirrorsUnderForcedRTL() throws {
+        let ltr = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (LTR)")
+        XCTAssertLessThan(ltr.name, ltr.time, "LTR: name.minX < time.minX")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: nil, forceRTL: true, pseudo: false)
+        app.launch()
+        let rtl = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (RTL)")
+        XCTAssertGreaterThan(rtl.name, rtl.time, "RTL: mirrored row, name.minX > time.minX")
     }
 }

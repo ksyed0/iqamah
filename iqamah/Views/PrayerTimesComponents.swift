@@ -489,11 +489,13 @@ struct PrayerTimeRow: View {
                         Text(name)
                             .font(.body.bold())
                             .foregroundStyle(isHighlighted ? effectiveGold : .primary)
+                            .accessibilityIdentifier("prayerName-\(id.storageKey)")
                         if isHighlighted {
                             Text("NEXT")
                                 .font(.system(size: 9, weight: .heavy))
                                 .foregroundStyle(effectiveGold.opacity(0.85))
                                 .tracking(1.2)
+                                .accessibilityIdentifier("nextBadge")
                         }
                     }
                 }
@@ -507,6 +509,7 @@ struct PrayerTimeRow: View {
                         .font(isHighlighted ? .title2.weight(.semibold) : .title3.weight(.medium))
                         .foregroundStyle(isHighlighted ? effectiveGold : .primary)
                         .monospacedDigit()
+                        .accessibilityIdentifier("prayerTime-\(id.storageKey)")
                         .frame(minWidth: 72, alignment: .trailing)
                         .overlay(alignment: .topTrailing) {
                             if adjustment != 0 {
@@ -661,6 +664,7 @@ struct PrayerTimeRow: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(accessibilityDescription)
+        .accessibilityIdentifier("prayerRow-\(id.storageKey)")
     }
 
     private var iconName: String {

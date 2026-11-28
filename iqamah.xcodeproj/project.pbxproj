@@ -18,6 +18,8 @@
 		947E50E2300EAC1F00CD805D /* SpatialAdhanPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947E50DE300EAC1F00CD805D /* SpatialAdhanPlayer.swift */; };
 		947E50E3300EAC1F00CD805D /* AdhanImmersiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947E50DA300EAC1F00CD805D /* AdhanImmersiveView.swift */; };
 		947E50F5300EAE0B00CD805D /* IqamahvisionOSUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947E50F4300EAE0B00CD805D /* IqamahvisionOSUITestsLaunchTests.swift */; };
+		UI000000000000000000012 /* IqamahvisionOSUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947E50F3300EAE0B00CD805D /* IqamahvisionOSUITests.swift */; };
+		UI000000000000000000013 /* IqamahvisionOSUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947E50F4300EAE0B00CD805D /* IqamahvisionOSUITestsLaunchTests.swift */; };
 		947E50F6300EAE0B00CD805D /* IqamahvisionOSUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 947E50F3300EAE0B00CD805D /* IqamahvisionOSUITests.swift */; };
 		94CAD5652F23CBB800E1689F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94CAD5642F23CBB800E1689F /* AppDelegate.swift */; };
 		94CAD5692F23D23800E1689F /* splash.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 94CAD5682F23D23800E1689F /* splash.jpg */; };
@@ -151,6 +153,12 @@
 		iOS000000000000000000002A /* splash.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 94CAD5682F23D23800E1689F /* splash.jpg */; };
 		iOS000000000000000000002F /* NotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = iOS000000000000000000001F /* NotificationScheduler.swift */; };
 		wOSUITests00000000000005 /* IqamahWatchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = wOSUITests00000000000004 /* IqamahWatchUITests.swift */; };
+		UL000000000000000000010 /* UILaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = UL000000000000000000001 /* UILaunch.swift */; };
+		UL000000000000000000011 /* UILaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = UL000000000000000000001 /* UILaunch.swift */; };
+		UL000000000000000000012 /* UILaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = UL000000000000000000001 /* UILaunch.swift */; };
+		UL000000000000000000013 /* UILaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = UL000000000000000000001 /* UILaunch.swift */; };
+		UL000000000000000000014 /* UILaunch.swift in Sources */ = {isa = PBXBuildFile; fileRef = UL000000000000000000001 /* UILaunch.swift */; };
+		UL000000000000000000015 /* UILaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = UL000000000000000000003 /* UILaunchTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -419,6 +427,8 @@
 		iOSUITests00000000000003 /* iqamahiOSUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iqamahiOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		wOSUITests00000000000003 /* IqamahWatchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = IqamahWatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		wOSUITests00000000000004 /* IqamahWatchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IqamahWatchUITests.swift; sourceTree = "<group>"; };
+		UL000000000000000000001 /* UILaunch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UILaunch.swift; sourceTree = "<group>"; };
+		UL000000000000000000003 /* UILaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UILaunchTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -733,6 +743,8 @@
 			isa = PBXGroup;
 			children = (
 				SNAP000000000000000004 /* SnapshotTests.swift */,
+				UL000000000000000000003 /* UILaunchTests.swift */,
+				UL000000000000000000002 /* Shared */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -838,6 +850,14 @@
 				wOSUITests00000000000004 /* IqamahWatchUITests.swift */,
 			);
 			path = IqamahWatchUITests;
+			sourceTree = "<group>";
+		};
+		UL000000000000000000002 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				UL000000000000000000001 /* UILaunch.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1320,6 +1340,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				UL000000000000000000013 /* UILaunch.swift in Sources */,
 				947E50F5300EAE0B00CD805D /* IqamahvisionOSUITestsLaunchTests.swift in Sources */,
 				947E50F6300EAE0B00CD805D /* IqamahvisionOSUITests.swift in Sources */,
 			);
@@ -1370,6 +1391,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				UL000000000000000000014 /* UILaunch.swift in Sources */,
+				UL000000000000000000015 /* UILaunchTests.swift in Sources */,
 				EE0000000000000000009001 /* testsIqamahTests.swift in Sources */,
 				SNAP000000000000000005 /* SnapshotTests.swift in Sources */,
 			);
@@ -1404,6 +1427,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				UL000000000000000000010 /* UILaunch.swift in Sources */,
 				UITESTS0000000000000005 /* IqamahUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1508,6 +1532,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				UL000000000000000000011 /* UILaunch.swift in Sources */,
+				UI000000000000000000012 /* IqamahvisionOSUITests.swift in Sources */,
+				UI000000000000000000013 /* IqamahvisionOSUITestsLaunchTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1515,6 +1542,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				UL000000000000000000012 /* UILaunch.swift in Sources */,
 				wOSUITests00000000000005 /* IqamahWatchUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

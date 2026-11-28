@@ -14,6 +14,7 @@ struct SettingsTab: View {
                 Text(locationLabel)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("locationLabel")
 
                 // GPS update
                 Button(isUpdatingLocation ? "Updating…" : "Update via GPS") {
@@ -21,6 +22,7 @@ struct SettingsTab: View {
                     locationUpdater.start(settings: settings)
                 }
                 .disabled(isUpdatingLocation)
+                .accessibilityIdentifier("updateViaGPSButton")
                 .onChange(of: locationUpdater.isReady) { _, ready in
                     if ready {
                         isUpdatingLocation = false
@@ -35,6 +37,7 @@ struct SettingsTab: View {
                     NavigationLink("Set City Manually") {
                         WatchCountryPicker(database: db, settings: settings)
                     }
+                    .accessibilityIdentifier("setCityManuallyButton")
                 } else {
                     Text("Loading cities…")
                         .font(.caption2)

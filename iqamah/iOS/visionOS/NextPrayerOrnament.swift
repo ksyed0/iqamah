@@ -17,6 +17,7 @@
 
                 Text(timerState.prayerLabel)
                     .font(.system(size: 15, weight: .semibold))
+                    .accessibilityIdentifier("ornamentPrayerName")
 
                 Text(timerState.countdownString)
                     .font(.system(size: 15).monospacedDigit())
@@ -30,6 +31,7 @@
                     Text(timerState.hijriDate)
                         .font(.system(size: 14))
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hijriDateLabel")
                 }
             }
             .padding(.horizontal, 24)

@@ -135,14 +135,18 @@ private struct PrayerRow: View {
         let font: Font = isNext ? .system(size: 13, weight: .bold) : .system(size: 13)
         HStack {
             Text(displayName).font(font)
+                .accessibilityIdentifier("prayerName-\(prayer.id.storageKey)")
             Spacer()
             Text(timeString).font(font)
+                .accessibilityIdentifier("prayerTime-\(prayer.id.storageKey)")
         }
         .foregroundStyle(isNext ? gold : .primary)
         .opacity(prayer.time < Date() ? 0.28 : 1.0)
         .padding(.vertical, 6)
         .padding(.horizontal, 6)
         .background(rowBackground)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("prayerRow-\(prayer.id.storageKey)")
     }
 
     @ViewBuilder

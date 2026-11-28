@@ -374,7 +374,7 @@ struct SettingsSheetView: View {
     private var settingsForm: some View {
         Form {
             Section { locationSection } header: { Label("Location", systemImage: "location.fill") }
-            Section { calculationSection } header: { Label("Calculation", systemImage: "function") }
+            Section { calculationSection } header: { Label("Calculation", systemImage: "function").accessibilityIdentifier("settingsCalculationHeader") }
             Section { displaySection } header: { Label("Display", systemImage: "display") }
             Section {
                 LanguageSettingsSection(selection: $selectedLanguage, settings: settings)

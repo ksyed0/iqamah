@@ -401,6 +401,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                                comment: "Menu bar status item menu: opens the main prayer-times window."),
             action: #selector(showWindow), keyEquivalent: "")
         windowItem.target = self
+        windowItem.identifier = NSUserInterfaceItemIdentifier("menuOpenMainWindow")
         menu.addItem(windowItem)
 
         let moonItem = NSMenuItem(
@@ -408,6 +409,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                                comment: "Menu bar status item menu: opens the Hilal Watch (moon sighting) window. Ends with an ellipsis because it opens a window."),
             action: #selector(openHilalWatch), keyEquivalent: "")
         moonItem.target = self
+        moonItem.identifier = NSUserInterfaceItemIdentifier("menuMoonSighting")
         menu.addItem(moonItem)
 
         let settingsItem = NSMenuItem(
@@ -416,6 +418,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             action: #selector(openSettingsFromMenu), keyEquivalent: ",")
         settingsItem.keyEquivalentModifierMask = .command
         settingsItem.target = self
+        settingsItem.identifier = NSUserInterfaceItemIdentifier("menuSettings")
         menu.addItem(settingsItem)
 
         let aboutItem = NSMenuItem(
@@ -423,6 +426,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                                comment: "Menu bar status item menu: opens the About sheet. 'Iqamah' is the app name; do not translate it."),
             action: #selector(openAboutFromMenu), keyEquivalent: "")
         aboutItem.target = self
+        aboutItem.identifier = NSUserInterfaceItemIdentifier("menuAbout")
         menu.addItem(aboutItem)
 
         menu.addItem(NSMenuItem.separator())
@@ -433,6 +437,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             action: #selector(quitApp), keyEquivalent: "q")
         quitItem.keyEquivalentModifierMask = .command
         quitItem.target = self
+        quitItem.identifier = NSUserInterfaceItemIdentifier("menuQuit")
         menu.addItem(quitItem)
 
         statusItem?.menu = menu

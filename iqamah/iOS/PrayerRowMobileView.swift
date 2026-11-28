@@ -79,11 +79,13 @@
                         Text(displayedName)
                             .font(isNext ? .body.bold() : .body)
                             .foregroundStyle(isNext ? gold : .primary)
+                            .accessibilityIdentifier("prayerName-\(id.storageKey)")
                         if isNext {
                             Text("NEXT")
                                 .font(.system(size: 8, weight: .heavy))
                                 .foregroundStyle(gold.opacity(0.85))
                                 .tracking(1.0)
+                                .accessibilityIdentifier("nextBadge")
                         }
                     }
 
@@ -101,6 +103,7 @@
                         .font(isNext ? .body.bold() : .body)
                         .foregroundStyle(isNext ? gold : .primary)
                         .monospacedDigit()
+                        .accessibilityIdentifier("prayerTime-\(id.storageKey)")
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)

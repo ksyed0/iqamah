@@ -88,6 +88,7 @@
                     Text(hijriDateLabel)
                         .font(.subheadline.weight(.medium))
                         .lineLimit(1)
+                        .accessibilityIdentifier("hijriDateLabel")
 
                     Text(isHilalWatchEvening
                         ? L10n.string("main.hilalWatchTonight", language: LaunchLanguage.current, bundle: .main,

@@ -63,6 +63,7 @@
                         }
                         .buttonStyle(.bordered)
                         .disabled(!calibration.isSessionRunning)
+                        .accessibilityIdentifier("setQiblaDirectionButton")
                     }
                 } else {
                     HStack(spacing: 8) {
