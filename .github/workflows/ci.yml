@@ -196,6 +196,7 @@ jobs:
 
       - name: Run IqamahCore SPM tests
         run: |
+          set -o pipefail   # swift test's status, not tail's, decides the step
           cd Packages/IqamahCore
           swift test 2>&1 | tail -5
 
@@ -313,6 +314,11 @@ jobs:
 
       - name: Check String Catalogs (source gates)
         run: python3 scripts/check_catalogs.py
+
+      # US-0069 TC-0117..0121: nightly schedule/order/fail-fast/summary, PR job set, pipefail
+      # on piped xcodebuild steps, and every -only-testing selector names a real test.
+      - name: Check workflow properties
+        run: python3 scripts/check_workflow_properties.py
 
   # ──────────────────────────────────────────────────────────────────────────
   # 6. PR TITLE — enforce Conventional Commits format

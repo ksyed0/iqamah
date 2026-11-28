@@ -137,7 +137,8 @@ jobs:
         with:
           xcode-version: ${{ matrix.xcode }}
       - name: Run iPad smoke test
-        run: bash scripts/smoke-test.sh ipad
+        # iPad Pro 11 (one-column / two-panel) and iPad mini (stacked two-panel, spec §6.7).
+        run: bash scripts/smoke-test.sh ipad ipadmini
       - name: Upload build log on failure
         uses: actions/upload-artifact@v4
         if: failure()
@@ -202,6 +203,7 @@ jobs:
 
       - name: Run snapshot tests
         run: |
+          set -o pipefail   # xcodebuild's status, not tail's, decides the step
           xcodebuild test \
             -project iqamah.xcodeproj \
             -scheme iqamah \
@@ -242,31 +244,58 @@ jobs:
         with:
           xcode-version: ${{ env.XCODE_VERSION }}
 
+      # The shared scheme skips iqamahUITests (keeps UI tests off PR `test` runs and Cmd-U);
+      # a skipped target makes `-only-testing` exit 70, so enable it in this checkout only.
+      - name: Enable macOS UI tests in the scheme (CI checkout only)
+        run: python3 scripts/enable_scheme_testable.py iqamah iqamahUITests
+
+      # Locale `en` (runner default): the whole suite except the Arabic pilot test.
       - name: Run macOS XCUITests
         run: |
+          set -o pipefail   # xcodebuild's status, not tail's, decides the step
           xcodebuild test \
             -project iqamah.xcodeproj \
             -scheme iqamah \
             -configuration Debug \
             -destination 'platform=macOS' \
             -only-testing:iqamahUITests \
+            -skip-testing:iqamahUITests/IqamahUITests/testArabicLaunchShowsArabicAndMirrors \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             ENABLE_HARDENED_RUNTIME=NO \
             2>&1 | tee /tmp/uitests-macos.log \
             | grep -E "error:|Test (Case|Suite) '|passed|failed|BUILD" | tail -30
+
+      # Locale `ar` (Arabic pilot) through UILaunch (`--uilanguage=ar -AppleLanguages (ar)`).
+      - name: Run macOS XCUITests (ar pilot)
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project iqamah.xcodeproj \
+            -scheme iqamah \
+            -configuration Debug \
+            -destination 'platform=macOS' \
+            -only-testing:iqamahUITests/IqamahUITests/testArabicLaunchShowsArabicAndMirrors \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            ENABLE_HARDENED_RUNTIME=NO \
+            2>&1 | tee /tmp/uitests-macos-ar.log \
+            | grep -E "error:|Test (Case|Suite) '|passed|failed|skipped|BUILD" | tail -15
 
       - name: Upload XCUITest log on failure
         uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: xcuitest-macos-log
-          path: /tmp/uitests-macos.log
+          path: |
+            /tmp/uitests-macos.log
+            /tmp/uitests-macos-ar.log
           retention-days: 3
 
   # ── Stage 4: iOS XCUITests (US-0067) ──────────────────────────────────────
   # AC-0344: ui-test-ios is the fourth stage.
-  # Runs against iPhone 17 simulator.  Export/share test is simulator-skipped
-  # (Metal assertion); iPad two-column test runs on separate ipad job below.
+  # iPhone 17: the whole iqamahiOSUITests target in `en`, then the Arabic pilot tests (`ar`
+  # via UILaunch). iPad Pro 11: the US-0067 suite, the two-panel layout tests (TC-0108) and the
+  # RTL / Arabic checks.
 
   ui-tests-ios:
     name: XCUITest · iPhone
@@ -284,24 +313,58 @@ jobs:
 
       - name: Run iPhone XCUITests
         run: |
+          set -o pipefail   # xcodebuild's status, not tail's, decides the step
           xcodebuild test \
             -project iqamah.xcodeproj \
             -scheme iqamah-iOS \
             -configuration Debug \
             -destination 'platform=iOS Simulator,name=iPhone 17' \
             -only-testing:iqamahiOSUITests \
+            -skip-testing:iqamahiOSUITests/IqamahvisionOSUITests/testArabicLaunchShowsArabicAndMirrors \
+            -skip-testing:iqamahiOSUITests/IqamahvisionOSUITests/testArabicLaunchDateHeadersAreArabic \
+            -skip-testing:iqamahiOSUITests/IqamahvisionOSUITests/testSystemLanguageArabicDeviceDateHeadersAreArabic \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee /tmp/uitests-ios.log \
             | grep -E "error:|Test (Case|Suite) '|passed|failed|skipped|BUILD" | tail -30
 
-      - name: Run iPad XCUITests
+      # Locale `ar` (Arabic pilot): in-app `--uilanguage=ar` and the system-language path.
+      - name: Run iPhone XCUITests (ar pilot)
+        if: success() || failure()
         run: |
+          set -o pipefail
           xcodebuild test \
             -project iqamah.xcodeproj \
             -scheme iqamah-iOS \
             -configuration Debug \
-            -destination 'platform=iOS Simulator,name=iPad Pro 11-inch (M4)' \
-            -only-testing:iqamahiOSUITests/IqamahiOSUITests/testIPadLandscapeTwoColumns \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
+            -only-testing:iqamahiOSUITests/IqamahvisionOSUITests/testArabicLaunchShowsArabicAndMirrors \
+            -only-testing:iqamahiOSUITests/IqamahvisionOSUITests/testArabicLaunchDateHeadersAreArabic \
+            -only-testing:iqamahiOSUITests/IqamahvisionOSUITests/testSystemLanguageArabicDeviceDateHeadersAreArabic \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee /tmp/uitests-ios-ar.log \
+            | grep -E "error:|Test (Case|Suite) '|passed|failed|skipped|BUILD" | tail -15
+
+      - name: Run iPad XCUITests
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          # Same model rule as scripts/smoke-test.sh (SMOKE_MODEL_IPAD, default ^iPad Pro 11), so the
+          # step does not depend on the runner image's exact chip suffix (M4 / M5).
+          SIM=$(xcrun simctl list devices available --json \
+            | python3 -c "import sys,json,re; d=json.load(sys.stdin); \
+              sims=[v for k,vs in d['devices'].items() if 'iOS' in k \
+                    for v in vs if v['isAvailable'] and re.search(r'^iPad Pro 11', v['name'])]; \
+              print(sims[0]['udid'] if sims else '')")
+          if [ -z "$SIM" ]; then echo "::error::No iPad Pro 11 simulator on this runner"; exit 1; fi
+          xcodebuild test \
+            -project iqamah.xcodeproj \
+            -scheme iqamah-iOS \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=$SIM" \
+            -only-testing:iqamahiOSUITests/IqamahiOSUITests \
+            -only-testing:iqamahiOSUITests/IqamahAdaptiveLayoutUITests/testIPadLandscapeSideBySide \
+            -only-testing:iqamahiOSUITests/IqamahvisionOSUITests/testPrayerRowMirrorsUnderForcedRTL \
+            -only-testing:iqamahiOSUITests/IqamahvisionOSUITests/testArabicLaunchShowsArabicAndMirrors \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee /tmp/uitests-ipad.log \
             | grep -E "error:|Test (Case|Suite) '|passed|failed|skipped|BUILD" | tail -15
@@ -313,6 +376,7 @@ jobs:
           name: xcuitest-ios-log
           path: |
             /tmp/uitests-ios.log
+            /tmp/uitests-ios-ar.log
             /tmp/uitests-ipad.log
           retention-days: 3
 
@@ -333,30 +397,56 @@ jobs:
         with:
           xcode-version: ${{ env.XCODE_VERSION }}
 
+      # The shared IqamahWatch scheme skips IqamahWatchUITests (ci.yml runs `-scheme IqamahWatch
+      # test` on PRs); enable it in this checkout only, or `-only-testing` exits 70.
+      - name: Enable watchOS UI tests in the scheme (CI checkout only)
+        run: python3 scripts/enable_scheme_testable.py IqamahWatch IqamahWatchUITests
+
+      # watchOS is best-effort (spec §6.5) until the watch link fix is verified in CI: no
+      # simulator on the runner skips both locales instead of failing.
       - name: Run watchOS XCUITests
         run: |
+          set -o pipefail   # xcodebuild's status, not tail's, decides the step
           SIM=$(xcrun simctl list devices available --json \
             | python3 -c "import sys,json; d=json.load(sys.stdin); \
               sims=[v for k,vs in d['devices'].items() if 'watchOS' in k \
                     for v in vs if v['isAvailable']]; \
               print(sims[0]['udid'] if sims else '')")
           if [ -z "$SIM" ]; then echo "No watchOS simulator — skipping"; exit 0; fi
+          echo "WATCH_SIM=$SIM" >> "$GITHUB_ENV"
           xcodebuild test \
             -project iqamah.xcodeproj \
             -scheme IqamahWatch \
             -configuration Debug \
             -destination "platform=watchOS Simulator,id=$SIM" \
             -only-testing:IqamahWatchUITests \
+            -skip-testing:IqamahWatchUITests/IqamahWatchUITests/testArabicLaunchShowsArabicAndMirrors \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
             2>&1 | tee /tmp/uitests-watchos.log \
             | grep -E "error:|Test (Case|Suite) '|passed|failed|BUILD" | tail -20
+
+      - name: Run watchOS XCUITests (ar pilot)
+        if: (success() || failure()) && env.WATCH_SIM != ''
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project iqamah.xcodeproj \
+            -scheme IqamahWatch \
+            -configuration Debug \
+            -destination "platform=watchOS Simulator,id=$WATCH_SIM" \
+            -only-testing:IqamahWatchUITests/IqamahWatchUITests/testArabicLaunchShowsArabicAndMirrors \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee /tmp/uitests-watchos-ar.log \
+            | grep -E "error:|Test (Case|Suite) '|passed|failed|skipped|BUILD" | tail -15
 
       - name: Upload watchOS XCUITest log on failure
         uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: xcuitest-watchos-log
-          path: /tmp/uitests-watchos.log
+          path: |
+            /tmp/uitests-watchos.log
+            /tmp/uitests-watchos-ar.log
           retention-days: 3
 
   # ── Summary ────────────────────────────────────────────────────────────────
@@ -378,9 +468,11 @@ jobs:
           echo "### Stage 1 — Smoke Tests" >> $GITHUB_STEP_SUMMARY
           echo "| Platform | Result |" >> $GITHUB_STEP_SUMMARY
           echo "|---|---|" >> $GITHUB_STEP_SUMMARY
-          for entry in "macOS:smoke-macos" "iPhone:smoke-ios" "iPad:smoke-ipad" "watchOS:smoke-watch"; do
-            name="${entry%%:*}"; job="${entry##*:}"
-            result="${{ needs[job].result }}"
+          # Expressions expand before bash runs, so each job's result is named explicitly
+          # (`needs[<shell variable>]` would always be empty).
+          for entry in "macOS:${{ needs.smoke-macos.result }}" "iPhone:${{ needs.smoke-ios.result }}" \
+                       "iPad + iPad mini:${{ needs.smoke-ipad.result }}" "watchOS:${{ needs.smoke-watch.result }}"; do
+            name="${entry%%:*}"; result="${entry##*:}"
             icon="✅"; [[ "$result" != "success" ]] && icon="❌"
             echo "| $name | $icon $result |" >> $GITHUB_STEP_SUMMARY
           done
@@ -399,13 +491,13 @@ jobs:
           echo "|---|---|" >> $GITHUB_STEP_SUMMARY
           ui_result="${{ needs.ui-tests-macos.result }}"
           ui_icon="✅"; [[ "$ui_result" != "success" ]] && ui_icon="❌"
-          echo "| macOS | $ui_icon $ui_result |" >> $GITHUB_STEP_SUMMARY
+          echo "| macOS (en + ar) | $ui_icon $ui_result |" >> $GITHUB_STEP_SUMMARY
           ios_result="${{ needs.ui-tests-ios.result }}"
           ios_icon="✅"; [[ "$ios_result" != "success" ]] && ios_icon="❌"
-          echo "| iPhone + iPad | $ios_icon $ios_result |" >> $GITHUB_STEP_SUMMARY
+          echo "| iPhone + iPad (en + ar) | $ios_icon $ios_result |" >> $GITHUB_STEP_SUMMARY
           wos_result="${{ needs.ui-tests-watchos.result }}"
           wos_icon="✅"; [[ "$wos_result" != "success" ]] && wos_icon="❌"
-          echo "| watchOS | $wos_icon $wos_result |" >> $GITHUB_STEP_SUMMARY
+          echo "| watchOS (en + ar, best-effort) | $wos_icon $wos_result |" >> $GITHUB_STEP_SUMMARY
 
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "_Triggered: \`${{ github.event_name }}\` · Branch: \`${{ github.ref_name }}\` · $(date -u '+%Y-%m-%d %H:%M UTC')_" >> $GITHUB_STEP_SUMMARY
