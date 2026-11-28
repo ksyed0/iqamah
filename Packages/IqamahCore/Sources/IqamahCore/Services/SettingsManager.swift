@@ -170,6 +170,15 @@ public class SettingsManager: ObservableObject {
         }
     }
 
+    /// The app's 24-hour setting only if the user has set it (the key exists), else nil — so
+    /// locale construction keeps the system's hour cycle for users who never touched the toggle.
+    public var explicitUse24HourTime: Bool? { Self.explicitUse24HourTime(in: defaults) }
+
+    /// Same, for callers (extensions) that read the App Group defaults directly.
+    public static func explicitUse24HourTime(in defaults: UserDefaults) -> Bool? {
+        defaults.object(forKey: Keys.use24HourTime) == nil ? nil : defaults.bool(forKey: Keys.use24HourTime)
+    }
+
     /// UI display scale — 0.7 (70%) to 1.5 (150%) in 0.1 increments. Default 1.0.
     @Published public var uiScale: Double {
         didSet {

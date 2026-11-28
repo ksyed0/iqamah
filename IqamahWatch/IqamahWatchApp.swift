@@ -33,7 +33,7 @@ struct IqamahWatchApp: App {
                 }
             }
             // i18n Task 10: the watch process's launch-time language.
-            .appLanguageEnvironment(LaunchLanguage.current, use24HourTime: settings.use24HourTime)
+            .appLaunchLanguageEnvironment(explicitUse24HourTime: settings.explicitUse24HourTime)
             .onAppear {
                 locationSetup.start(settings: settings)
                 WatchSessionManager.shared.activate(settings: settings)

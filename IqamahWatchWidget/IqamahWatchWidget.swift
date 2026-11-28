@@ -156,10 +156,12 @@ struct IqamahWatchComplicationWidget: Widget {
         StaticConfiguration(kind: kind, provider: PrayerTimelineProvider()) { entry in
             IqamahWatchWidgetView(entry: entry)
                 .containerBackground(.background, for: .widget)
-                // i18n Task 10: the entry's watch language (watch App Group) and the app's hour cycle.
+                // i18n Task 10: the entry's watch language (watch App Group); nothing injected for "system".
                 .appLanguageEnvironment(
                     entry.language,
-                    use24HourTime: UserDefaults(suiteName: "group.com.fablesoft.iqamah")?.bool(forKey: "use24HourTime") ?? false
+                    supported: AppLocale.supportedLanguages(bundle: .main),
+                    explicitUse24HourTime: SettingsManager.explicitUse24HourTime(
+                        in: UserDefaults(suiteName: "group.com.fablesoft.iqamah") ?? .standard)
                 )
         }
         .configurationDisplayName("Iqamah")

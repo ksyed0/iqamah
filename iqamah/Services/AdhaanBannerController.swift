@@ -48,7 +48,7 @@ final class AdhaanBannerController {
         )
 
         let hosting = NSHostingView(rootView: bannerView
-            .appLanguageEnvironment(LaunchLanguage.current, use24HourTime: SettingsManager.shared.use24HourTime))
+            .appLaunchLanguageEnvironment(explicitUse24HourTime: SettingsManager.shared.explicitUse24HourTime))
         hosting.autoresizingMask = [.width, .height]
 
         // Size the panel to fit the view

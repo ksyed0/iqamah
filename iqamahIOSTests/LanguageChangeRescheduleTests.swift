@@ -37,10 +37,20 @@ struct LanguageChangeRescheduleTests {
         #expect(!center.addedRequests.isEmpty)
         #expect(center.addedRequests.allSatisfy { $0.identifier.hasPrefix("prayer.") })
         #expect(reloads() == 1)
-        // Bodies are built from the live (new) language, not the launch snapshot.
-        let body = center.addedRequests.first?.content.body ?? ""
-        #expect(body.hasPrefix(String(L10n.string("notification.prayerTime.body", language: "en",
-                                                  bundle: L10n.coreBundle, comment: "test").prefix(6))))
+        // Every rebuilt body is the full English notification text for its prayer. Step 0 ships
+        // English only, so this pins the body but CANNOT tell the live language from the launch
+        // snapshot (both resolve to English here). That the scheduler reads the live
+        // `settings.appLanguage` is structural (it never reads LaunchLanguage); a fixture-driven
+        // live-vs-launch check needs a second shipped language (a later wave).
+        let format = L10n.string("notification.prayerTime.body", language: "en", bundle: L10n.coreBundle, comment: "test")
+        for request in center.addedRequests {
+            let parts = request.identifier.split(separator: ".")
+            let id = parts.count > 1 ? PrayerID(rawValue: String(parts[1])) : nil
+            #expect(id != nil, "unexpected identifier \(request.identifier)")
+            if let id {
+                #expect(request.content.body == String(format: format, id.displayName(language: "en")))
+            }
+        }
     }
 
     @Test("assigning the same language again does not reschedule")

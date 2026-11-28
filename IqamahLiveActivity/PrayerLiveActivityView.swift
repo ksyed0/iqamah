@@ -23,26 +23,40 @@
 
     /// The in-app language chosen in the app: the `appLanguage` key that SettingsManager
     /// writes to the App Group, `"system"` when unset. Read on every render, so a running
-    /// activity follows a language change on its next update.
+    /// activity follows a language change on its next update. Validated against this
+    /// extension's own localizations (`LanguageEnvironment.validate`), so a stale code the
+    /// build no longer ships reads as `"system"`.
     private var liveActivityLanguage: String {
-        UserDefaults(suiteName: "group.com.fablesoft.iqamah")?.string(forKey: "appLanguage") ?? "system"
+        let raw = UserDefaults(suiteName: "group.com.fablesoft.iqamah")?.string(forKey: "appLanguage")
+        return LanguageEnvironment.validate(raw, supported: AppLocale.supportedLanguages(bundle: .main))
     }
 
-    /// The app's 24-hour setting (same App Group key `SettingsManager` writes).
-    private var liveActivityUse24HourTime: Bool {
-        UserDefaults(suiteName: "group.com.fablesoft.iqamah")?.bool(forKey: "use24HourTime") ?? false
+    /// The app's 24-hour setting only if the user set it (same App Group key SettingsManager
+    /// writes), else nil so the system hour cycle is kept.
+    private var liveActivityExplicitUse24HourTime: Bool? {
+        guard let defaults = UserDefaults(suiteName: "group.com.fablesoft.iqamah"),
+              defaults.object(forKey: "use24HourTime") != nil else { return nil }
+        return defaults.bool(forKey: "use24HourTime")
     }
 
-    /// i18n Task 10: the in-app language for Live Activity views. `\.locale` via `AppLocale.make`
-    /// (AppLocale.swift is compiled into this extension) and `\.layoutDirection` from
-    /// `L10n.isRightToLeft` (the SwiftUI wrapper lives in IqamahCore, which is not linked here).
+    /// i18n Task 10: the in-app language for Live Activity views, decided by
+    /// `LanguageEnvironment.resolve` (compiled into this extension with AppLocale.swift and
+    /// L10n.swift). `"system"` injects nothing: the views inherit the system locale and
+    /// direction exactly as before.
     private struct LiveActivityLanguageEnvironment: ViewModifier {
+        @Environment(\.locale) private var inheritedLocale
+        @Environment(\.layoutDirection) private var inheritedDirection
+
         func body(content: Content) -> some View {
-            let language = liveActivityLanguage
+            let resolution = LanguageEnvironment.resolve(
+                launchLanguage: liveActivityLanguage,
+                supported: AppLocale.supportedLanguages(bundle: .main),
+                explicitUse24HourTime: liveActivityExplicitUse24HourTime
+            )
             content
-                .environment(\.locale, AppLocale.make(language: language, systemLocale: .current,
-                                                      use24HourTime: liveActivityUse24HourTime))
-                .environment(\.layoutDirection, L10n.isRightToLeft(language) ? .rightToLeft : .leftToRight)
+                .environment(\.locale, resolution.locale ?? inheritedLocale)
+                .environment(\.layoutDirection,
+                             resolution.isRightToLeft.map { $0 ? .rightToLeft : .leftToRight } ?? inheritedDirection)
         }
     }
 

@@ -64,7 +64,7 @@ struct IqamahiOSApp: App {
                 .environmentObject(settings)
                 .preferredColorScheme(settings.appearance.colorScheme)
                 // i18n Task 10: the launch-time language for the whole process (applies on next launch).
-                .appLanguageEnvironment(LaunchLanguage.current, use24HourTime: settings.use24HourTime)
+                .appLaunchLanguageEnvironment(explicitUse24HourTime: settings.explicitUse24HourTime)
                 .onAppear {
                     activateWCSession()
                     NotificationScheduler.shared.requestFastingReschedule()
@@ -132,7 +132,7 @@ struct IqamahiOSApp: App {
             #endif
         }
         #if os(visionOS)
-            // TODO(i18n Task 10): inject `.appLanguageEnvironment(LaunchLanguage.current, …)` into the
+            // TODO(i18n Task 10): inject `.appLaunchLanguageEnvironment(explicitUse24HourTime:)` into the
             // ornament, the Qibla volume and the immersive space once the visionOS scenes build again.
             WindowGroup(id: VisionSceneIDs.qiblaVolume) {
                 QiblaVolumeView()

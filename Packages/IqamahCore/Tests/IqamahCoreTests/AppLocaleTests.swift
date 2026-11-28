@@ -63,13 +63,42 @@ struct AppLocaleTests {
         #expect(Self.digits(arabInUS) == Self.arabicIndic)
     }
 
-    @Test("hour cycle comes from use24HourTime, not the system")
+    @Test("hour cycle: an explicit app setting overrides; unset (nil) keeps the system's")
     func hourCycle() {
         let sys = Locale(identifier: "en_US@hours=h23")
         #expect(AppLocale.make(language: "en", systemLocale: sys, use24HourTime: false).hourCycle == .oneToTwelve)
         #expect(AppLocale.make(language: "en", systemLocale: Locale(identifier: "en_US"), use24HourTime: true).hourCycle == .zeroToTwentyThree)
-        // nil: CLDR default for (language, region) — the system's explicit h23 is ignored.
-        #expect(AppLocale.make(language: "en", systemLocale: sys).hourCycle == .oneToTwelve)
+        // nil = the user never set the app's 24-hour toggle: the system's explicit h23 is kept…
+        #expect(AppLocale.make(language: "en", systemLocale: sys).hourCycle == .zeroToTwentyThree)
+        // …and with no system override, the CLDR default for (language, region) applies.
+        #expect(AppLocale.make(language: "en", systemLocale: Locale(identifier: "en_US")).hourCycle == .oneToTwelve)
+        #expect(AppLocale.make(language: "en", systemLocale: Locale(identifier: "en_GB")).hourCycle == .zeroToTwentyThree)
+    }
+
+    @Test("a Buddhist-calendar system locale keeps its calendar")
+    func buddhistCalendarPreserved() {
+        let l = AppLocale.make(language: "ar", systemLocale: Locale(identifier: "th_TH@calendar=buddhist"))
+        #expect(l.calendar.identifier == .buddhist)
+        #expect(l.language.languageCode == .arabic)
+        #expect(l.region?.identifier == "TH")
+    }
+
+    @Test("an en_GB system keeps GB region, Monday week start and UK measurement")
+    func enGBPreserved() {
+        let l = AppLocale.make(language: "tr", systemLocale: Locale(identifier: "en_GB"))
+        #expect(l.language.languageCode?.identifier == "tr")
+        #expect(l.region?.identifier == "GB")
+        #expect(l.firstDayOfWeek == .monday)
+        #expect(l.measurementSystem == .uk)
+    }
+
+    @Test("explicit system first-weekday, measurement and collation overrides are carried over")
+    func explicitOverridesPreserved() {
+        let l = AppLocale.make(language: "ar", systemLocale: Locale(identifier: "en_US@fw=mon;measure=metric;collation=phonebook"))
+        #expect(l.firstDayOfWeek == .monday)
+        #expect(l.measurementSystem == .metric)
+        #expect(l.collation.identifier == "phonebook")
+        #expect(l.language.languageCode == .arabic)
     }
 
     @Test("system language uses the system locale's language")

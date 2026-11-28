@@ -44,7 +44,7 @@ struct PrayerTimelineProvider: TimelineProvider {
             sunriseTime: Date().addingTimeInterval(-5400),
             fastingActive: false,
             fastingTriggerRaw: nil,
-            language: SettingsManager.shared.appLanguage
+            language: LanguageEnvironment.validate(SettingsManager.shared.appLanguage, supported: AppLocale.supportedLanguages(bundle: .main))
         )
     }
 
@@ -90,7 +90,7 @@ struct PrayerTimelineProvider: TimelineProvider {
             return PrayerEntry(date: date, nextPrayerID: nil, nextPrayerTime: date,
                                cityName: "—", methodName: "", todaysPrayers: [], hijriDateString: "",
                                sunriseTime: nil, fastingActive: false, fastingTriggerRaw: nil,
-                               language: settings.appLanguage)
+                               language: LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: .main)))
         }
 
         let calc = PrayerCalculator(
@@ -101,7 +101,8 @@ struct PrayerTimelineProvider: TimelineProvider {
         )
 
         let cityName = settings.activeCityName.isEmpty ? "—" : settings.activeCityName
-        let language = settings.appLanguage
+        // Validated against this extension's localizations: a stale code cannot give RTL.
+        let language = LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: .main))
         let methodName = settings.calculationMethod.shortName(language: language)
         let hijri = hijriDateString(for: date, offset: settings.hijriDayOffset)
 
@@ -365,7 +366,8 @@ struct IqamahWidget: Widget {
         StaticConfiguration(kind: kind, provider: PrayerTimelineProvider()) { entry in
             IqamahWidgetView(entry: entry)
                 // i18n Task 10: the entry's app language (App Group, read when the entry was built).
-                .appLanguageEnvironment(entry.language, use24HourTime: SettingsManager.shared.use24HourTime)
+                .appLanguageEnvironment(entry.language, supported: AppLocale.supportedLanguages(bundle: .main),
+                                        explicitUse24HourTime: SettingsManager.shared.explicitUse24HourTime)
         }
         .configurationDisplayName("Iqamah")
         .description("Next prayer countdown for your location.")

@@ -88,6 +88,7 @@
 		LA000000000000000000011 /* PrayerLiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000011R /* PrayerLiveActivityView.swift */; };
 		LA000000000000000000013 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000013R /* L10n.swift */; };
 		LA000000000000000000014 /* AppLocale.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000014R /* AppLocale.swift */; };
+		LA000000000000000000015 /* LanguageEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000015R /* LanguageEnvironment.swift */; };
 		LA000000000000000000012 /* PrayerID.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000012R /* PrayerID.swift */; };
 		LA000000000000000000021 /* IqamahLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = LA000000000000000000005 /* IqamahLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		MB000000000000000000BB02 /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MB000000000000000000BB01 /* MenuBarPopoverView.swift */; };
@@ -366,6 +367,7 @@
 		LA000000000000000000011R /* PrayerLiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLiveActivityView.swift; sourceTree = "<group>"; };
 		LA000000000000000000013R /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = L10n.swift; path = Packages/IqamahCore/Sources/IqamahCore/Services/L10n.swift; sourceTree = SOURCE_ROOT; };
 		LA000000000000000000014R /* AppLocale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppLocale.swift; path = Packages/IqamahCore/Sources/IqamahCore/Services/AppLocale.swift; sourceTree = SOURCE_ROOT; };
+		LA000000000000000000015R /* LanguageEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LanguageEnvironment.swift; path = Packages/IqamahCore/Sources/IqamahCore/Services/LanguageEnvironment.swift; sourceTree = SOURCE_ROOT; };
 		LA000000000000000000012R /* PrayerID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PrayerID.swift; path = Packages/IqamahCore/Sources/IqamahCore/Models/PrayerID.swift; sourceTree = SOURCE_ROOT; };
 		MB000000000000000000BB01 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopoverView.swift; sourceTree = "<group>"; };
 		MW00000000000000000002 /* IqamahWidgetMac.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = IqamahWidgetMac.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -721,6 +723,7 @@
 				LA000000000000000000012R /* PrayerID.swift */,
 				LA000000000000000000013R /* L10n.swift */,
 				LA000000000000000000014R /* AppLocale.swift */,
+				LA000000000000000000015R /* LanguageEnvironment.swift */,
 				PI0000000000000000000A06 /* PrivacyInfo.xcprivacy */,
 			);
 			path = IqamahLiveActivity;
@@ -1381,6 +1384,7 @@
 				LA000000000000000000012 /* PrayerID.swift in Sources */,
 				LA000000000000000000013 /* L10n.swift in Sources */,
 				LA000000000000000000014 /* AppLocale.swift in Sources */,
+				LA000000000000000000015 /* LanguageEnvironment.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

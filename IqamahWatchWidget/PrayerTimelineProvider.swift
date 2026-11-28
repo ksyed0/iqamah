@@ -11,7 +11,7 @@ struct PrayerTimelineProvider: TimelineProvider {
     }
 
     func placeholder(in _: Context) -> PrayerEntry {
-        placeholder(language: SettingsManager(userDefaults: defaults).appLanguage)
+        placeholder(language: LanguageEnvironment.validate(SettingsManager(userDefaults: defaults).appLanguage, supported: AppLocale.supportedLanguages(bundle: .main)))
     }
 
     func getSnapshot(in _: Context, completion: @escaping (PrayerEntry) -> Void) {
@@ -40,7 +40,7 @@ struct PrayerTimelineProvider: TimelineProvider {
         let settings = SettingsManager(userDefaults: defaults)
         guard let coord = settings.activeCoordinate,
               let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier)
-        else { return [placeholder(language: settings.appLanguage)] }
+        else { return [placeholder(language: LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: .main)))] }
 
         let calc = PrayerCalculator(
             coordinate: coord,
@@ -49,7 +49,8 @@ struct PrayerTimelineProvider: TimelineProvider {
             asrMethod: settings.asrMethod
         )
         let cityName = settings.activeCityName.isEmpty ? "—" : settings.activeCityName
-        let language = settings.appLanguage
+        // Validated against this extension's localizations: a stale code cannot give RTL.
+        let language = LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: .main))
         let methodName = settings.calculationMethod.shortName(language: language)
 
         var entries: [PrayerEntry] = []

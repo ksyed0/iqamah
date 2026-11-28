@@ -565,7 +565,11 @@ private extension SettingsSheetView {
 
     func save() {
         guard let city = selectedCity else { return }
-        SettingsManager.shared.use24HourTime = use24Hour
+        // Only when changed: writing the default would make the 24-hour setting "explicit"
+        // (`explicitUse24HourTime`) and override the system hour cycle in an explicit language.
+        if use24Hour != SettingsManager.shared.use24HourTime {
+            SettingsManager.shared.use24HourTime = use24Hour
+        }
         SettingsManager.shared.appearance = selectedAppearance
         let languageChanged = selectedLanguage != languageAtOpen
         if languageChanged {

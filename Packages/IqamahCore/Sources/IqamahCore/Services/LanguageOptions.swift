@@ -25,14 +25,19 @@ public struct LanguageOption: Equatable, Hashable, Sendable, Identifiable {
 
 public enum LanguageOptions {
     /// System row first, then one row per supported language in the given order.
-    /// Beta rule (Task 10 brief, verbatim): `isBeta(code) == !nativeReviewed.contains(code)`.
-    /// The source language is not exempt: with an empty reviewed set English is Beta too;
-    /// adding `"en"` to `native-reviewed.json` clears it. The System row is never Beta.
+    /// Beta rule: `baseLanguage(code) != "en" && !nativeReviewed.contains(code)`. English is the
+    /// source language, not a translation, so `en`/`en-GB` are never Beta. The System row is
+    /// never Beta.
     public static func make(supported: [String], nativeReviewed: Set<String>) -> [LanguageOption] {
         var seen = Set<String>()
         let codes = supported.filter { $0 != "Base" && $0 != LanguageOption.systemCode && seen.insert($0).inserted }
         return [LanguageOption(code: LanguageOption.systemCode, endonym: "", isBeta: false)]
-            + codes.map { LanguageOption(code: $0, endonym: endonym(for: $0), isBeta: !nativeReviewed.contains($0)) }
+            + codes.map { LanguageOption(code: $0, endonym: endonym(for: $0), isBeta: isBeta($0, nativeReviewed: nativeReviewed)) }
+    }
+
+    /// See `make(supported:nativeReviewed:)`.
+    public static func isBeta(_ code: String, nativeReviewed: Set<String>) -> Bool {
+        L10n.baseLanguageCode(code) != "en" && !nativeReviewed.contains(code)
     }
 
     /// The language's name in itself, first letter capitalised in that language's rules

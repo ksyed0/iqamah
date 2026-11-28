@@ -55,7 +55,6 @@ public enum LaunchLanguage {
 
     /// `"system"` for nil, `"system"`, or a code not in `supported`; otherwise the code.
     public static func resolve(stored: String?, supported: [String]) -> String {
-        guard let stored, stored != "system", supported.contains(stored) else { return "system" }
-        return stored
+        LanguageEnvironment.validate(stored, supported: supported)
     }
 }

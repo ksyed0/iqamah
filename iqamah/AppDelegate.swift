@@ -350,7 +350,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         pop.behavior = .transient
         pop.animates = true
         pop.contentViewController = NSHostingController(rootView: MenuBarPopoverView()
-            .appLanguageEnvironment(LaunchLanguage.current, use24HourTime: SettingsManager.shared.use24HourTime))
+            .appLaunchLanguageEnvironment(explicitUse24HourTime: SettingsManager.shared.explicitUse24HourTime))
         return pop
     }
 
@@ -389,7 +389,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .frame(width: 220, alignment: .leading)
-            .appLanguageEnvironment(language, use24HourTime: SettingsManager.shared.use24HourTime))
+            .appLaunchLanguageEnvironment(explicitUse24HourTime: SettingsManager.shared.explicitUse24HourTime))
         headerView.frame = NSRect(x: 0, y: 0, width: 220, height: 46)
         headerItem.view = headerView
         menu.addItem(headerItem)

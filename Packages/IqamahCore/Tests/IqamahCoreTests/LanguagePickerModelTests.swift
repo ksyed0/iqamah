@@ -15,14 +15,14 @@ struct LanguageOptionsTests {
         #expect(rows.map(\.code) == ["system", "en", "ar", "tr"])
     }
 
-    @Test("empty nativeReviewed: every non-en row is Beta (brief rule isBeta == !nativeReviewed.contains)")
+    @Test("empty nativeReviewed: every non-en row is Beta; English (the source language) never is")
     func emptyReviewedAllBeta() {
-        let rows = LanguageOptions.make(supported: ["en", "ar", "tr", "ur"], nativeReviewed: [])
-        for row in rows where row.code != "system" && row.code != "en" {
+        let rows = LanguageOptions.make(supported: ["en", "en-GB", "ar", "tr", "ur"], nativeReviewed: [])
+        for row in rows where row.code != "system" && !row.code.hasPrefix("en") {
             #expect(row.isBeta, "\(row.code) should be Beta")
         }
-        // Literal brief rule: English is Beta too until "en" is added to native-reviewed.json.
-        #expect(rows.first { $0.code == "en" }?.isBeta == true)
+        #expect(rows.first { $0.code == "en" }?.isBeta == false)
+        #expect(rows.first { $0.code == "en-GB" }?.isBeta == false, "base code en: not a translation")
     }
 
     @Test("adding ar to nativeReviewed flips only ar")
@@ -65,13 +65,14 @@ struct LanguageOptionsTests {
         #expect(LanguageOptions.nativeReviewed(json: Data("not json".utf8)) == [])
     }
 
-    @Test("production picker today lists only System + English")
+    @Test("production picker today lists only System + English, with no Beta")
     func productionRows() {
         let rows = LanguageOptions.make(
             supported: LanguageOptions.supportedCodes(core: L10n.coreBundle, app: L10n.coreBundle),
             nativeReviewed: LanguageOptions.nativeReviewed(bundle: L10n.coreBundle)
         )
         #expect(rows.map(\.code) == ["system", "en"])
+        #expect(rows.allSatisfy { !$0.isBeta })
     }
 }
 
@@ -207,5 +208,83 @@ struct AppLanguageChangeNotificationTests {
         settings.appLanguage = "en"
         #expect(afterChange >= 1)
         #expect(posts == afterChange)
+    }
+}
+
+/// Fix round 1 — Step 0 must be invisible to existing users: a "system" launch never injects
+/// `\.locale` / `\.layoutDirection` (the system defaults are inherited exactly as before), and
+/// any direction decision for "system" uses the languages the app ships, not the raw OS list.
+@Suite("Language environment decision")
+struct LanguageEnvironmentTests {
+    @Test("system + Arabic device + English-only bundle: no injection, LTR, effective language en")
+    func systemOnArabicDeviceStaysUntouched() {
+        let r = LanguageEnvironment.resolve(launchLanguage: "system", supported: ["en"], preferred: ["ar"],
+                                            systemLocale: Locale(identifier: "ar_SA"), explicitUse24HourTime: nil)
+        #expect(r.locale == nil)
+        #expect(r.isRightToLeft == nil)
+        #expect(r.effectiveLanguage == "en")
+        #expect(r.effectiveIsRightToLeft == false)
+    }
+
+    @Test("system for ur, fa and ps devices with an English-only bundle: no injection, LTR")
+    func systemOnOtherRTLDevices() {
+        for device in ["ur-PK", "fa-IR", "ps-AF"] {
+            let r = LanguageEnvironment.resolve(launchLanguage: "system", supported: ["en"], preferred: [device],
+                                                systemLocale: .current, explicitUse24HourTime: true)
+            #expect(r.locale == nil && r.isRightToLeft == nil, "\(device)")
+            #expect(r.effectiveIsRightToLeft == false, "\(device)")
+        }
+    }
+
+    @Test("system on an Arabic device when the bundle ships ar: still no injection; effective ar is RTL")
+    func systemWhenArShips() {
+        let r = LanguageEnvironment.resolve(launchLanguage: "system", supported: ["en", "ar"], preferred: ["ar-SA"],
+                                            systemLocale: Locale(identifier: "ar_SA"), explicitUse24HourTime: nil)
+        #expect(r.locale == nil && r.isRightToLeft == nil)
+        #expect(r.effectiveLanguage == "ar")
+        #expect(r.effectiveIsRightToLeft == true)
+    }
+
+    @Test("explicit validated ar injects an Arabic locale and RTL")
+    func explicitArabic() throws {
+        let r = LanguageEnvironment.resolve(launchLanguage: "ar", supported: ["en", "ar"], preferred: ["en"],
+                                            systemLocale: Locale(identifier: "en_US"), explicitUse24HourTime: true)
+        let locale = try #require(r.locale)
+        #expect(locale.language.languageCode == .arabic)
+        #expect(locale.hourCycle == .zeroToTwentyThree)
+        #expect(r.isRightToLeft == true)
+    }
+
+    @Test("a stale explicit ar the bundle no longer ships is treated as system: no injection")
+    func staleArabic() {
+        let r = LanguageEnvironment.resolve(launchLanguage: "ar", supported: ["en"], preferred: ["en"],
+                                            systemLocale: Locale(identifier: "en_US"), explicitUse24HourTime: nil)
+        #expect(r.locale == nil && r.isRightToLeft == nil)
+        #expect(r.effectiveIsRightToLeft == false)
+    }
+
+    @Test("explicit en injects an English locale, LTR")
+    func explicitEnglish() {
+        let r = LanguageEnvironment.resolve(launchLanguage: "en", supported: ["en"], preferred: ["ar"],
+                                            systemLocale: Locale(identifier: "ar_SA"), explicitUse24HourTime: nil)
+        #expect(r.locale?.language.languageCode == .english)
+        #expect(r.isRightToLeft == false)
+    }
+}
+
+@Suite("Explicit 24-hour setting")
+struct ExplicitUse24HourTests {
+    @Test("unset → nil; set (even to false) → the value")
+    func explicitness() {
+        let name = "ExplicitUse24HourTests.\(UUID().uuidString)"
+        defer { UserDefaults().removePersistentDomain(forName: name) }
+        let d = UserDefaults(suiteName: name)!
+        #expect(SettingsManager(userDefaults: d).explicitUse24HourTime == nil)
+        #expect(SettingsManager.explicitUse24HourTime(in: d) == nil)
+        let s = SettingsManager(userDefaults: d)
+        s.use24HourTime = true
+        s.use24HourTime = false
+        #expect(s.explicitUse24HourTime == false)
+        #expect(SettingsManager.explicitUse24HourTime(in: d) == false)
     }
 }
