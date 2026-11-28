@@ -403,4 +403,24 @@ final class IqamahvisionOSUITests: XCTestCase {
             XCTAssertFalse(Self.containsLatinLetter(label), "ar date header should have no Latin letters: \(label)")
         }
     }
+
+    /// Task 15e: System Language on an Arabic device (no in-app choice) — the effective language
+    /// is ar, so the dates follow it like the strings and layout the system already shows.
+    func testSystemLanguageArabicDeviceDateHeadersAreArabic() throws {
+        guard let shipsArabic = Self.catalogShipsArabic() else {
+            throw XCTSkip("IqamahCore catalog not readable from the test runner; cannot tell whether ar ships")
+        }
+        try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
+
+        app.terminate()
+        app.launchArguments = ["--uitesting", "-AppleLanguages", "(ur, ar)"]
+        app.launch()
+        let labels = dateHeaderLabels()
+        XCTAssertFalse(labels.isEmpty, "hijriDateLabel not found (system, ur+ar)")
+        for label in labels {
+            XCTAssertTrue(Self.containsArabicScript(label), "system/ar date header should be Arabic: \(label)")
+            XCTAssertFalse(Self.containsLatinLetter(label), "system/ar date header should have no Latin letters: \(label)")
+        }
+        XCTAssertEqual(element("prayerName-Fajr").firstMatch.label, "الفجر", "strings agree with the dates")
+    }
 }
