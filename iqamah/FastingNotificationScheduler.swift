@@ -169,7 +169,14 @@ final class FastingNotificationScheduler {
     private func format(_ date: Date, tz: TimeZone) -> String {
         let fmt = DateFormatter()
         fmt.timeStyle = .short
-        // TODO(i18n Task 9): use selected app locale (currently the user's current locale, unchanged)
+        // i18n Task 15d: the live app language (validated) when explicit and non-English;
+        // otherwise the user's current locale, unchanged.
+        let language = LanguageEnvironment.validate(SettingsManager.shared.appLanguage,
+                                                    supported: AppLocale.supportedLanguages(bundle: .main))
+        if let locale = DisplayLocale.explicitLocale(language: language,
+                                                     use24HourTime: SettingsManager.shared.explicitUse24HourTime) {
+            fmt.locale = locale
+        }
         fmt.timeZone = tz
         return fmt.string(from: date)
     }

@@ -87,7 +87,8 @@ struct PrayerTimesView: View {
                     if let times = prayerTimes {
                         let tz = TimeZone(identifier: city.timezone) ?? .current
                         heroCard(times: times, timezone: tz).id(ScrollAnchor.hero)
-                        Text(currentDate.formattedGregorianDate())
+                        Text(currentDate.formattedGregorianDate(language: LaunchLanguage.current))
+                            .accessibilityIdentifier("gregorianDateLabel")
                             .font(.subheadline.bold())
                             .padding(.vertical, 8)
                             .frame(maxWidth: .infinity)
@@ -106,7 +107,7 @@ struct PrayerTimesView: View {
                         if settingsStore.showSunnahTimes, let nextFajr = tomorrowPrayerTimes?.fajr {
                             SunnahSection(
                                 sunnahTimes: times.sunnahTimes(nextFajr: nextFajr),
-                                formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime)
+                                formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime, language: LaunchLanguage.current)
                             )
                             .padding(.horizontal, 12)
                             .padding(.bottom, 16)
@@ -312,7 +313,8 @@ struct PrayerTimesView: View {
             Divider()
 
             // Date display — Gregorian only, now cleaner
-            Text(currentDate.formattedGregorianDate())
+            Text(currentDate.formattedGregorianDate(language: LaunchLanguage.current))
+                .accessibilityIdentifier("gregorianDateLabel")
                 .font(.subheadline.bold())
                 .padding(.vertical, 12)
                 .frame(maxWidth: .infinity)
@@ -334,7 +336,7 @@ struct PrayerTimesView: View {
                 if settingsStore.showSunnahTimes, let nextFajr = tomorrowPrayerTimes?.fajr {
                     SunnahSection(
                         sunnahTimes: prayerTimes.sunnahTimes(nextFajr: nextFajr),
-                        formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime)
+                        formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime, language: LaunchLanguage.current)
                     )
                     .padding(.horizontal, 24)
                     .padding(.bottom, 16)
@@ -470,24 +472,16 @@ struct PrayerTimesView: View {
     private var moonPhaseAccessibilityLabel: String {
         let format = L10n.string("moon.phase.a11y", language: LaunchLanguage.current, bundle: .main,
                                  comment: "VoiceOver label for the moon icon: %1$@ is the moon phase name, %2$lld the moon's age in days.")
-        return String(format: format, moonPhaseSubtitle, Int(currentMoonPhase * 29.5))
+        // Locale-aware for an explicit language so Arabic plural forms apply (F1).
+        return L10n.format(format, language: LaunchLanguage.current,
+                           arguments: [moonPhaseSubtitle, Int(currentMoonPhase * 29.5)])
     }
 
     private var hijriDateLabel: String {
-        let date = Date()
-        let cal = Calendar(identifier: .islamicUmmAlQura)
-        var comps = cal.dateComponents([.day, .month, .year], from: date)
-        if let day = comps.day {
-            comps.day = day + settingsStore.hijriDayOffset
-        }
-        // TODO(i18n Task 9): use localised Hijri month names. Foundation's English names differ
-        // (e.g. "Rabiʻ I"), so this array stays to keep English output identical.
-        let monthNames = ["Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
-                          "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
-                          "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"]
-        let m = (comps.month ?? 1) - 1
-        let monthName = m >= 0 && m < 12 ? monthNames[m] : ""
-        return "\(comps.day ?? 1) \(monthName) \(comps.year ?? 1446) AH"
+        // English: "18 Jumada al-Thani 1448 AH" exactly as before; an explicit language uses
+        // Foundation's Hijri month names and pattern (i18n Task 15d, F3).
+        HijriDateText.string(for: Date(), offset: settingsStore.hijriDayOffset,
+                             language: LaunchLanguage.current, withEra: true)
     }
 
     private func openHilalWatch() {
@@ -670,7 +664,7 @@ struct PrayerTimesView: View {
                     if settingsStore.showSunnahTimes, let nextFajr = tomorrowPrayerTimes?.fajr {
                         SunnahSection(
                             sunnahTimes: times.sunnahTimes(nextFajr: nextFajr),
-                            formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime)
+                            formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime, language: LaunchLanguage.current)
                         )
                         .padding(.horizontal, 12)
                         .padding(.bottom, 16)
@@ -684,7 +678,7 @@ struct PrayerTimesView: View {
 
         func todayColumn(times: PrayerTimes, timezone tz: TimeZone) -> some View {
             VStack(alignment: .leading, spacing: 0) {
-                sectionHeader("Today · \(currentDate.formattedGregorianDate())")
+                sectionHeader("Today · \(currentDate.formattedGregorianDate(language: LaunchLanguage.current))")
                 PrayerTimesTable(
                     prayerTimes: times,
                     timezone: tz,
@@ -699,7 +693,7 @@ struct PrayerTimesView: View {
         func tomorrowColumn(timezone tz: TimeZone) -> some View {
             VStack(alignment: .leading, spacing: 0) {
                 let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: currentDate) ?? currentDate
-                sectionHeader("Tomorrow · \(tomorrow.formattedGregorianDate())")
+                sectionHeader("Tomorrow · \(tomorrow.formattedGregorianDate(language: LaunchLanguage.current))")
                 if let times = tomorrowPrayerTimes {
                     PrayerTimesTable(
                         prayerTimes: times,

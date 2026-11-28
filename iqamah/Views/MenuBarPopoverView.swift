@@ -261,14 +261,20 @@ struct MenuBarPopoverView: View {
 
     private var dateBarString: String {
         let date = Date()
+        let language = LaunchLanguage.current
         let greg = DateFormatter()
-        greg.dateFormat = "EEEE, d MMM yyyy"
-        greg.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
-        let hijri = DateFormatter()
-        hijri.calendar = Calendar(identifier: .islamicUmmAlQura)
-        hijri.dateFormat = "d MMMM yyyy"
-        hijri.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
-        return "\(greg.string(from: date)) · \(hijri.string(from: date)) AH"
+        DisplayLocale.configureDate(greg, englishFormat: "EEEE, d MMM yyyy", template: "EEEEdMMMyyyy",
+                                    language: language)
+        guard DisplayLocale.followsLanguage(language) else {
+            // English: unchanged, including Foundation's own English month names ("Jumada II").
+            let hijri = DateFormatter()
+            hijri.calendar = Calendar(identifier: .islamicUmmAlQura)
+            hijri.dateFormat = "d MMMM yyyy"
+            hijri.locale = DisplayLocale.englishFixedFormatLocale
+            return "\(greg.string(from: date)) · \(hijri.string(from: date)) AH"
+        }
+        // i18n Task 15d (F2, F3): the language's Gregorian and Hijri patterns.
+        return "\(greg.string(from: date)) · \(HijriDateText.string(for: date, offset: 0, language: language, withEra: true))"
     }
 }
 
@@ -424,7 +430,8 @@ final class PopoverTimerState: ObservableObject {
               ).calculate(for: Date())
         else { return }
 
-        let formatter = PrayerTimes.timeFormatter(for: tz, use24Hour: settings.use24HourTime)
+        let formatter = PrayerTimes.timeFormatter(for: tz, use24Hour: settings.use24HourTime,
+                                                  language: LaunchLanguage.current)
         let now = Date()
 
         // Build rows — prayers only (Sunrise inserted after Fajr)

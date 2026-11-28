@@ -225,7 +225,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return
         }
 
-        let formatter = PrayerTimes.timeFormatter(for: timezone, use24Hour: settings.use24HourTime)
+        let formatter = PrayerTimes.timeFormatter(for: timezone, use24Hour: settings.use24HourTime,
+                                                  language: LaunchLanguage.current)
         let fastingState = FastingModeEngine.evaluate(
             for: now,
             settings: settings.fastingModeSettings,

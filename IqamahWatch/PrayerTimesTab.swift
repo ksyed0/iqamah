@@ -64,8 +64,9 @@ struct PrayerTimesTab: View {
 
     private func formattedTime(_ date: Date) -> String {
         let f = DateFormatter()
-        f.dateFormat = settings.use24HourTime ? "HH:mm" : "h:mm"
-        f.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
+        // i18n Task 15d: en_US for system/English (unchanged), the launch language otherwise.
+        DisplayLocale.configureTime(f, format: settings.use24HourTime ? "HH:mm" : "h:mm",
+                                    language: LaunchLanguage.current)
         return f.string(from: date)
     }
 
@@ -92,14 +93,13 @@ struct PrayerTimesTab: View {
         let cal = Calendar(identifier: .islamicUmmAlQura)
         var c = cal.dateComponents([.day, .month, .year], from: Date())
         c.day = (c.day ?? 1) + settings.hijriDayOffset
-        // TODO(i18n Task 9): use localised Hijri month names. Foundation's English names differ
-        // (e.g. "Rabiʻ I"), so this array stays to keep English output identical.
-        let months = ["Muharram", "Safar", "Rabi' I", "Rabi' II",
-                      "Jumada I", "Jumada II", "Rajab", "Sha'ban",
-                      "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"]
-        let monthIdx = (c.month ?? 1) - 1
-        let monthName = monthIdx >= 0 && monthIdx < 12 ? months[monthIdx] : ""
-        let dayName = Date().formatted(.dateTime.weekday(.abbreviated)).uppercased()
+        // i18n Task 15d (F3): the watch's short English spellings ("Rabi' I") for system/English,
+        // Foundation's Umm al-Qura month names for an explicit language.
+        let language = LaunchLanguage.current
+        let monthName = HijriMonthNames.name(month: c.month ?? 1, language: language, style: .short)
+        let weekday = Date.FormatStyle.dateTime.weekday(.abbreviated)
+        let dayName = (DisplayLocale.explicitLocale(language: language).map { Date().formatted(weekday.locale($0)) }
+            ?? Date().formatted(weekday)).uppercased()
         return "\(c.day ?? 1) \(monthName.uppercased()) \(c.year ?? 1447) · \(dayName)"
     }
 
@@ -167,8 +167,8 @@ struct SunnahTimesWatchView: View {
 
     private var formatter: DateFormatter {
         let f = DateFormatter()
-        f.dateFormat = use24Hour ? "HH:mm" : "h:mm"
-        f.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
+        // i18n Task 15d: en_US for system/English (unchanged), `language` otherwise.
+        DisplayLocale.configureTime(f, format: use24Hour ? "HH:mm" : "h:mm", language: language)
         return f
     }
 

@@ -208,7 +208,12 @@
                 nextPrayerTime: next.time,
                 followingPrayerName: followingPrayer?.id.storageKey ?? "",
                 moonPhase: moonPhase(for: now),
-                hijriDateString: hijriDateString(for: now, offset: settings.hijriDayOffset),
+                hijriDateString: hijriDateString(
+                    for: now, offset: settings.hijriDayOffset,
+                    // i18n Task 15d: the live language, validated like methodName's.
+                    language: LanguageEnvironment.validate(settings.appLanguage,
+                                                           supported: AppLocale.supportedLanguages(bundle: .main))
+                ),
                 fastingActive: fastingState.isActive,
                 fastingTriggerRaw: fastingState.trigger?.rawValue,
                 nextPrayerID: next.id.rawValue

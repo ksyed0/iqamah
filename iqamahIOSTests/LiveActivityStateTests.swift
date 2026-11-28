@@ -73,14 +73,25 @@ struct LiveActivityStateTests {
         #expect(PrayerID(legacyName: state.nextPrayerName)?.rawValue == id)
     }
 
-    @Test("hijriDateString is language-independent in Step 0, so a language change cannot alter it")
-    func hijriStringIgnoresLanguageInStepZero() throws {
+    @Test("hijriDateString: an unshipped language (tr) reads as system, so it cannot alter the text")
+    func hijriStringIgnoresUnshippedLanguage() throws {
         let settings = SettingsManager.iOSStub()
         settings.appLanguage = "system"
         let before = try #require(PrayerActivityManager.shared.buildContentState(settings: settings))
         settings.appLanguage = "tr"
         let after = try #require(PrayerActivityManager.shared.buildContentState(settings: settings))
         #expect(before.hijriDateString == after.hijriDateString)
+    }
+
+    @Test("hijriDateString follows the live language when it is ar (i18n Task 15d, F3)")
+    func hijriStringFollowsArabic() throws {
+        let settings = SettingsManager.iOSStub()
+        settings.appLanguage = "system"
+        let english = try #require(PrayerActivityManager.shared.buildContentState(settings: settings))
+        settings.appLanguage = "ar"
+        let arabic = try #require(PrayerActivityManager.shared.buildContentState(settings: settings))
+        #expect(!english.hijriDateString.unicodeScalars.contains { (0x0600 ... 0x06FF).contains($0.value) })
+        #expect(arabic.hijriDateString.unicodeScalars.contains { (0x0600 ... 0x06FF).contains($0.value) })
     }
 }
 

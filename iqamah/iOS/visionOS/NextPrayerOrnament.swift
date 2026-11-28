@@ -78,8 +78,10 @@
 
             let hijriFmt = DateFormatter()
             hijriFmt.calendar = Calendar(identifier: .islamicUmmAlQura)
-            hijriFmt.dateFormat = "d MMMM"
-            hijriFmt.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
+            // i18n Task 15d: "d MMMM" en_US for system/English, the launch language otherwise.
+            DisplayLocale.configureDate(hijriFmt, englishFormat: "d MMMM", template: "dMMMM",
+                                        language: LaunchLanguage.current)
+            hijriFmt.calendar = Calendar(identifier: .islamicUmmAlQura)
             hijriDate = hijriFmt.string(from: Date())
 
             let now = Date()

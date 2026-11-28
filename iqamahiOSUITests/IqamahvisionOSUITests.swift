@@ -357,4 +357,50 @@ final class IqamahvisionOSUITests: XCTestCase {
         XCTAssertEqual(element("prayerName-Fajr").label, "الفجر", "Fajr row should show the Arabic prayer name")
         XCTAssertGreaterThan(rows.name, rows.time, "ar: layoutDirection is RTL, so name.minX > time.minX")
     }
+
+    // MARK: - Arabic pilot F2/F3: date headers follow the launch language (Task 15d)
+
+    private static func containsArabicScript(_ s: String) -> Bool {
+        s.unicodeScalars.contains { (0x0600 ... 0x06FF).contains($0.value) }
+    }
+
+    private static func containsLatinLetter(_ s: String) -> Bool {
+        s.unicodeScalars.contains { ("A" ... "Z").contains($0) || ("a" ... "z").contains($0) }
+    }
+
+    /// The labels of the Hijri header and, when this layout shows one, the Gregorian header.
+    private func dateHeaderLabels() -> [String] {
+        let hijri = element("hijriDateLabel").firstMatch
+        guard hijri.waitForExistence(timeout: 10) else { return [] }
+        var labels = [hijri.label]
+        let gregorian = element("gregorianDateLabel").firstMatch
+        if gregorian.waitForExistence(timeout: 2) { labels.append(gregorian.label) }
+        return labels
+    }
+
+    func testEnglishDateHeadersHaveNoArabicScript() throws {
+        let labels = dateHeaderLabels()
+        XCTAssertFalse(labels.isEmpty, "hijriDateLabel not found (English)")
+        for label in labels {
+            XCTAssertFalse(Self.containsArabicScript(label), "English date header should have no Arabic script: \(label)")
+        }
+        XCTAssertTrue(labels[0].hasSuffix(" AH"), "English Hijri header keeps the ' AH' suffix: \(labels[0])")
+    }
+
+    func testArabicLaunchDateHeadersAreArabic() throws {
+        guard let shipsArabic = Self.catalogShipsArabic() else {
+            throw XCTSkip("IqamahCore catalog not readable from the test runner; cannot tell whether ar ships")
+        }
+        try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: "ar", forceRTL: false, pseudo: false)
+        app.launch()
+        let labels = dateHeaderLabels()
+        XCTAssertFalse(labels.isEmpty, "hijriDateLabel not found (ar)")
+        for label in labels {
+            XCTAssertTrue(Self.containsArabicScript(label), "ar date header should be Arabic: \(label)")
+            XCTAssertFalse(Self.containsLatinLetter(label), "ar date header should have no Latin letters: \(label)")
+        }
+    }
 }

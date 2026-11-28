@@ -104,7 +104,7 @@ struct PrayerTimelineProvider: TimelineProvider {
         // Validated against this extension's localizations: a stale code cannot give RTL.
         let language = LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: .main))
         let methodName = settings.calculationMethod.shortName(language: language)
-        let hijri = hijriDateString(for: date, offset: settings.hijriDayOffset)
+        let hijri = hijriDateString(for: date, offset: settings.hijriDayOffset, language: language)
 
         // Full day prayer list (excluding Sunrise) + capture sunrise separately
         let todayTimes = try? calc.calculate(for: date)
@@ -238,8 +238,8 @@ struct IqamahWidgetView: View {
     private var mediumView: some View {
         let timeFmt: DateFormatter = {
             let f = DateFormatter()
-            f.dateFormat = "h:mm"
-            f.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
+            // i18n Task 15d: en_US for system/English (unchanged), the entry's language otherwise.
+            DisplayLocale.configureTime(f, format: "h:mm", language: entry.language)
             return f
         }()
         let prayers = entry.todaysPrayers.filter { !$0.id.isSunrise }

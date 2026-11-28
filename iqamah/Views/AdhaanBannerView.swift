@@ -150,8 +150,9 @@ struct AdhaanBannerView: View {
     private var formattedTime: String {
         let fmt = DateFormatter()
         fmt.timeZone = timezone
-        fmt.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
-        fmt.dateFormat = SettingsManager.shared.use24HourTime ? "HH:mm" : "h:mm a"
+        // i18n Task 15d: en_US for system/English (unchanged), the launch language otherwise.
+        DisplayLocale.configureTime(fmt, format: SettingsManager.shared.use24HourTime ? "HH:mm" : "h:mm a",
+                                    language: LaunchLanguage.current)
         return fmt.string(from: prayerTime)
     }
 }

@@ -115,8 +115,8 @@ public struct FastingBanner: View {
     private func formatted(_ date: Date) -> String {
         let fmt = DateFormatter()
         fmt.timeStyle = .short
-        // Environment locale == current locale in the app; snapshot helpers inject en_US.
-        // TODO(i18n Task 9): environment locale will become the selected app locale.
+        // The environment locale is the launch language's locale when it is explicit (Task 10
+        // root injection) and the inherited current locale for "system"; snapshots inject en_US.
         fmt.locale = locale
         return fmt.string(from: date)
     }

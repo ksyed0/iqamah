@@ -117,7 +117,11 @@ struct InlineComplicationView: View {
     var body: some View {
         let formatter = DateFormatter()
         formatter.timeStyle = .short
-        // TODO(i18n Task 9): use selected app locale (currently the user's current locale, unchanged)
+        // i18n Task 15d: the entry's (validated) language when explicit and non-English;
+        // otherwise the user's current locale, unchanged.
+        if let locale = DisplayLocale.explicitLocale(language: entry.language) {
+            formatter.locale = locale
+        }
         return Text("\(entry.displayedNextPrayerName) at \(formatter.string(from: entry.nextPrayerTime))")
             .widgetAccentable()
     }

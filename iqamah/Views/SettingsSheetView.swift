@@ -366,7 +366,7 @@ struct SettingsSheetView: View {
 
         ForEach(PrayerID.obligatory, id: \.self) { prayerID in
             let fmt = selectedCity.flatMap { TimeZone(identifier: $0.timezone) }
-                .map { PrayerTimes.timeFormatter(for: $0, use24Hour: use24Hour) }
+                .map { PrayerTimes.timeFormatter(for: $0, use24Hour: use24Hour, language: LaunchLanguage.current) }
             let baseTime: Date? = previewTimes?.time(for: prayerID)
             SettingsAdjustmentRow(prayerID: prayerID, baseTime: baseTime, formatter: fmt)
         }

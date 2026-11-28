@@ -136,8 +136,9 @@ struct HilalWatchView: View {
 
     private var monthLabel: String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "MMMM yyyy"
-        formatter.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
+        // i18n Task 15d: "March 2026" (en_US) for system/English, the launch language otherwise.
+        DisplayLocale.configureDate(formatter, englishFormat: "MMMM yyyy", template: "MMMMyyyy",
+                                    language: LaunchLanguage.current)
         let format = L10n.string("hilal.monthLabel", language: LaunchLanguage.current, bundle: .main,
                                  comment: "Hilal Watch header subtitle: %@ is the Gregorian month and year of the new moon, e.g. 'March 2026 — Confirms start of next Hijri month'.")
         return String(format: format, formatter.string(from: newMoonDate))
