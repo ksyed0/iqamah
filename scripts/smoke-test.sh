@@ -13,6 +13,11 @@
 #   ./scripts/smoke-test.sh watch           # Apple Watch only
 #   ./scripts/smoke-test.sh macos           # macOS only
 #   ./scripts/smoke-test.sh ios ipad macos  # multiple
+#   SMOKE_DRY_RUN=1 ./scripts/smoke-test.sh # only resolve simulators; no build/launch
+#
+# A run FAILS (exit 1) when a selected platform fails, when a selected platform
+# cannot run because its simulator is not installed, when an unknown platform is
+# named, or when no platform ran at all.  Nothing is ever silently skipped.
 #
 # AC-0300 – AC-0307 (US-0064, EPIC-0015)
 # ─────────────────────────────────────────────────────────────────────────────
@@ -31,10 +36,11 @@ SCHEME_IOS="iqamah-iOS"
 SCHEME_WATCH="IqamahWatch"
 SCHEME_MACOS="iqamah"
 
-# Simulator model patterns (grep-compatible)
-MODEL_IPHONE="iPhone 17[^P]"
-MODEL_IPAD="iPad Pro 11"
-MODEL_WATCH="Apple Watch Series 11"
+# Simulator model patterns (Python re.search against the device name).
+# Anchored so "iPhone 17" does not also match "iPhone 17 Pro" / "iPhone 17e".
+MODEL_IPHONE="^iPhone 17$"
+MODEL_IPAD="^iPad Pro 11"
+MODEL_WATCH="^Apple Watch Series (11|12) \\(46mm\\)$"
 
 # ── Colours ───────────────────────────────────────────────────────────────────
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'
@@ -144,7 +150,7 @@ smoke_ios_sim() {
 
     # Simulator
     local udid
-    udid=$(pick_sim "$model_pat") || { warn "No $label simulator found — skipping"; return; }
+    udid=$(pick_sim "$model_pat") || { fail "No $label simulator found (pattern: $model_pat)"; FAILURES+=("$label (no simulator matching $model_pat)"); return; }
     log "Simulator: $udid"
     boot_sim "$udid"
 
@@ -193,7 +199,7 @@ smoke_watch() {
     hdr "Smoke test: Apple Watch"
 
     local udid
-    udid=$(pick_sim "$MODEL_WATCH") || { warn "No Watch simulator found — skipping"; return; }
+    udid=$(pick_sim "$MODEL_WATCH") || { fail "No Watch simulator found (pattern: $MODEL_WATCH)"; FAILURES+=("Watch (no simulator matching $MODEL_WATCH)"); return; }
     log "Simulator: $udid"
     boot_sim "$udid"
 
@@ -305,6 +311,23 @@ smoke_macos() {
     PASSES+=("macOS")
 }
 
+# ── Dry run: resolve each platform's simulator without building or launching ──
+dry_run_platform() {
+    local p="$1" label pattern udid
+    case "$p" in
+        ios)   label="iPhone"; pattern="$MODEL_IPHONE" ;;
+        ipad)  label="iPad";   pattern="$MODEL_IPAD"   ;;
+        watch) label="Watch";  pattern="$MODEL_WATCH"  ;;
+        macos) pass "macOS: no simulator needed"; PASSES+=("macOS"); return ;;
+        *)     fail "Unknown platform: $p (valid: ios ipad watch macos)"; FAILURES+=("$p (unknown platform)"); return ;;
+    esac
+    if udid=$(pick_sim "$pattern"); then
+        pass "$label: simulator $udid matches $pattern"; PASSES+=("$label")
+    else
+        fail "$label: no simulator matching $pattern"; FAILURES+=("$label (no simulator matching $pattern)")
+    fi
+}
+
 # ── Main ──────────────────────────────────────────────────────────────────────
 main() {
     local platforms=("$@")
@@ -315,12 +338,13 @@ main() {
     local start_time; start_time=$(date +%s)
 
     for p in "${platforms[@]}"; do
+        if [[ "${SMOKE_DRY_RUN:-0}" == "1" ]]; then dry_run_platform "$p"; continue; fi
         case "$p" in
             ios)   smoke_ios_sim "iPhone" "$MODEL_IPHONE" ;;
             ipad)  smoke_ios_sim "iPad"   "$MODEL_IPAD"   ;;
             watch) smoke_watch ;;
             macos) smoke_macos ;;
-            *)     warn "Unknown platform: $p (valid: ios ipad watch macos all)" ;;
+            *)     fail "Unknown platform: $p (valid: ios ipad watch macos)"; FAILURES+=("$p (unknown platform)") ;;
         esac
     done
 
@@ -333,6 +357,10 @@ main() {
     echo -e "  Elapsed: ${elapsed}s"
     echo -e "${BOLD}─────────────────────────────────────────────────────${NC}"
 
+    if [[ ${#PASSES[@]} -eq 0 && ${#FAILURES[@]} -eq 0 ]]; then
+        echo -e "\n${RED}${BOLD}FAILED${NC} — no platform ran (0 passes, 0 failures)"
+        exit 1
+    fi
     if [[ ${#FAILURES[@]} -gt 0 ]]; then
         echo -e "\n${RED}${BOLD}FAILED${NC} — ${#FAILURES[@]} platform(s) did not pass smoke test"
         exit 1
