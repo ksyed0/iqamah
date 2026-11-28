@@ -4,6 +4,12 @@
     "%@ at %@" : {
       "comment" : "Inline watch complication: %1$@ next prayer name, %2$@ its time, e.g. 'Asr at 3:42 PM'.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ الساعة %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -51,6 +57,12 @@
     "Next prayer countdown on your watch face." : {
       "comment" : "Watch complication gallery description.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العد التنازلي للصلاة التالية على واجهة ساعتك."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -63,6 +75,12 @@
       "comment" : "Watch complication countdown to the next prayer, e.g. '2h 14m': %1$lld hours, %2$lld minutes. Keep it very short.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lldس %2$lldد"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -75,6 +93,12 @@
       "comment" : "Watch complication countdown under one hour, e.g. '32m': %lld minutes. Keep it very short.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lldد"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -87,6 +111,12 @@
       "comment" : "Watch complication countdown once the prayer time has arrived.",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الآن"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",

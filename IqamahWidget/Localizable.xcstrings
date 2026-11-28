@@ -4,6 +4,12 @@
     "%@ at %@" : {
       "comment" : "Lock Screen inline widget: %1$@ next prayer name, %2$@ its time, e.g. 'Asr at 3:42 PM'.",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ الساعة %2$@"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "new",
@@ -63,6 +69,12 @@
     "Next prayer countdown for your location." : {
       "comment" : "Widget gallery description of the Iqamah widget (iPhone, iPad, Mac).",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العد التنازلي للصلاة التالية في موقعك."
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
@@ -75,6 +87,12 @@
       "comment" : "Medium widget column header for the midday prayer Dhuhr, short spelling 'Zuhr' (narrow column).",
       "extractionState" : "manual",
       "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الظهر"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
