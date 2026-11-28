@@ -2,7 +2,7 @@
 
 # Strings needing review: `ar`
 
-456 string(s) in state `needs_review`.
+457 string(s) in state `needs_review`.
 
 | catalog | key | English | translation | note |
 |---|---|---|---|---|
@@ -368,6 +368,7 @@
 | iqamah/Localizable.xcstrings | `We'll use your location to calculate accurate prayer times.` | We'll use your location to calculate accurate prayer times. | سنستخدم موقعك لحساب مواقيت صلاة دقيقة. | Onboarding location step: subtitle. |
 | iqamah/Localizable.xcstrings | `Weekly schedule` | Weekly schedule | الجدول الأسبوعي | Settings > Fasting Mode: heading above the weekday chips. |
 | iqamah/Localizable.xcstrings | `Your Location` | Your Location | موقعك | Hilal Watch (iOS): list section header above the local sighting card. |
+| iqamah/Localizable.xcstrings | `a11y.listSeparator` | ,  | ،  | Separator between the parts of an assembled VoiceOver label, e.g. 'Fajr at 5:12 AM, muted, next prayer'. Keep the trailing space; use the language's own comma (Arabic '، '). |
 | iqamah/Localizable.xcstrings | `adhaan.option.noAdhaan` | No adhaan | بلا أذان | Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer. |
 | iqamah/Localizable.xcstrings | `adhaan.option.noAlert` | No alert | بلا تنبيه | Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise. |
 | iqamah/Localizable.xcstrings | `adhaanChip.a11y.selected` | %@, selected | %@، محدد | Adhaan chip VoiceOver label when the chip is the current selection: %@ is the adhaan or alert tone name, e.g. 'Makkah, selected'. |

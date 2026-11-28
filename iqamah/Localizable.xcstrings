@@ -4108,6 +4108,24 @@
         }
       }
     },
+    "a11y.listSeparator" : {
+      "comment" : "Separator between the parts of an assembled VoiceOver label, e.g. 'Fajr at 5:12 AM, muted, next prayer'. Keep the trailing space; use the language's own comma (Arabic '، ').",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "، "
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", "
+          }
+        }
+      }
+    },
     "adhaan.option.noAdhaan" : {
       "comment" : "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer.",
       "extractionState" : "manual",

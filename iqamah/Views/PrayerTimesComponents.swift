@@ -42,7 +42,8 @@ public struct PrayerTimesTable: View {
     }
 
     private var timeFormatter: DateFormatter {
-        PrayerTimes.timeFormatter(for: timezone, use24Hour: settingsManager.use24HourTime)
+        PrayerTimes.timeFormatter(for: timezone, use24Hour: settingsManager.use24HourTime,
+                                  language: LaunchLanguage.current)
     }
 
     public var body: some View {
@@ -381,7 +382,9 @@ struct PrayerTimeRow: View {
         if adjustment != 0 {
             let adjusted = L10n.string("prayerRow.a11y.adjusted", language: language, bundle: .main,
                                        comment: "Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'.")
-            parts.append(String(format: adjusted, adjustment))
+            // Locale-aware for an explicit language so Arabic plural forms apply (F1);
+            // "system"/English is the old String(format:) call.
+            parts.append(L10n.format(adjusted, language: language, arguments: [adjustment]))
         }
         if isPrayerMuted {
             parts.append(L10n.string("prayerRow.a11y.muted", language: language, bundle: .main,
@@ -391,7 +394,11 @@ struct PrayerTimeRow: View {
             parts.append(L10n.string("prayerRow.a11y.nextPrayer", language: language, bundle: .main,
                                      comment: "Prayer row VoiceOver label part: this is the next upcoming prayer."))
         }
-        return parts.joined(separator: ", ")
+        // F5: ", " in English (unchanged), "، " in Arabic. A catalog key rather than
+        // ListFormatter, which would turn English into "a, b, and c".
+        let separator = L10n.string("a11y.listSeparator", language: language, bundle: .main,
+                                    comment: "Separator between the parts of an assembled VoiceOver label, e.g. 'Fajr at 5:12 AM, muted, next prayer'. Keep the trailing space; use the language's own comma (Arabic '، ').")
+        return parts.joined(separator: separator)
     }
 
     // @ViewBuilder if/else avoids ternary type ambiguity between Color and Material

@@ -521,3 +521,9 @@ The picker label (`settings.language.title`) and System row (`settings.language.
 | `settings.language.restartAlert.restartNow` | Restart Now | LanguagePickerView.swift | 10 |
 | `settings.language.restartAlert.title` | Restart to apply | LanguagePickerView.swift | 10 |
 | `settings.language.restartNote.macOS` | Restart Iqamah to use the new language. | LanguagePickerView.swift | 10 |
+
+## 15d — Arabic pilot fixes (`iqamah/Localizable.xcstrings`)
+
+| key | English | file | sub-task |
+|---|---|---|---|
+| `a11y.listSeparator` | `, ` (comma + space; Arabic `، `) | PrayerTimesComponents.swift | 15d |

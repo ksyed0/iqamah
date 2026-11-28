@@ -51,6 +51,7 @@ CATALOGS = {
 
 # English values for manual (L10n.string, bundle: .main) keys.
 MANUAL_EN = {
+    "a11y.listSeparator": ", ",
     "adhaan.option.noAdhaan": "No adhaan",
     "adhaan.option.noAlert": "No alert",
     "adhaanChip.a11y.selected": "%@, selected",
