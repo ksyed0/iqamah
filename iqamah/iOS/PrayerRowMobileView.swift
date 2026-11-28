@@ -17,6 +17,10 @@
         let onTap: () -> Void
         let onSelectAdhaan: (Adhaan) -> Void
         let onToggleMute: () -> Void
+        /// Appended to every XCUITest identifier in the row. Empty for today (identifiers stay
+        /// `prayerRow-<storageKey>` etc.); the two-panel layout's Tomorrow table passes "-tomorrow"
+        /// so today's identifiers stay unique.
+        var identifierSuffix: String = ""
 
         @Environment(\.colorScheme) private var colorScheme
         @ObservedObject private var settings = SettingsManager.shared
@@ -79,13 +83,13 @@
                         Text(displayedName)
                             .font(isNext ? .body.bold() : .body)
                             .foregroundStyle(isNext ? gold : .primary)
-                            .accessibilityIdentifier("prayerName-\(id.storageKey)")
+                            .accessibilityIdentifier("prayerName-\(id.storageKey)\(identifierSuffix)")
                         if isNext {
                             Text("NEXT")
                                 .font(.system(size: 8, weight: .heavy))
                                 .foregroundStyle(gold.opacity(0.85))
                                 .tracking(1.0)
-                                .accessibilityIdentifier("nextBadge")
+                                .accessibilityIdentifier("nextBadge\(identifierSuffix)")
                         }
                     }
 
@@ -103,7 +107,7 @@
                         .font(isNext ? .body.bold() : .body)
                         .foregroundStyle(isNext ? gold : .primary)
                         .monospacedDigit()
-                        .accessibilityIdentifier("prayerTime-\(id.storageKey)")
+                        .accessibilityIdentifier("prayerTime-\(id.storageKey)\(identifierSuffix)")
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
@@ -111,7 +115,7 @@
             }
             .buttonStyle(.plain)
             // XCUITest identifier — buttons always create accessibility nodes (AC-0327/0329/0330, US-0067)
-            .accessibilityIdentifier("prayerRow-\(id.storageKey)")
+            .accessibilityIdentifier("prayerRow-\(id.storageKey)\(identifierSuffix)")
             .opacity(isPast ? 0.28 : 1.0)
             .background {
                 if isNext {

@@ -76,7 +76,8 @@ public struct PrayerTimesTable: View {
                             prayerMuted[prayer.id] = muted
                             settingsManager.setPrayerMuted(muted, for: prayer.id)
                             withAnimation(.spring(duration: 0.2)) { expandedRowID = nil }
-                        }
+                        },
+                        identifierSuffix: dayOffset == 0 ? "" : "-tomorrow"
                     )
                 #else
                     let isSunrise = prayer.id.isSunrise
