@@ -28,7 +28,7 @@ struct PrayerTimelineProvider: TimelineProvider {
     func placeholder() -> PrayerEntry {
         PrayerEntry(
             date: Date(),
-            nextPrayerName: "Asr",
+            nextPrayerID: .asr,
             nextPrayerTime: Date().addingTimeInterval(3600),
             cityName: "—",
             methodName: "—"
@@ -58,7 +58,7 @@ struct PrayerTimelineProvider: TimelineProvider {
                   let times = try? calc.calculate(for: day)
             else { continue }
 
-            for prayer in times.prayers where prayer.name != "Sunrise" && prayer.time > cursor {
+            for prayer in times.prayers where !prayer.id.isSunrise && prayer.time > cursor {
                 // AC-0370: capture Fasting Mode state for the moment this entry becomes active.
                 let fastingState = FastingModeEngine.evaluate(
                     for: cursor,
@@ -69,7 +69,7 @@ struct PrayerTimelineProvider: TimelineProvider {
                 )
                 entries.append(PrayerEntry(
                     date: cursor,
-                    nextPrayerName: prayer.name,
+                    nextPrayerID: prayer.id,
                     nextPrayerTime: prayer.time,
                     cityName: cityName,
                     methodName: methodName,

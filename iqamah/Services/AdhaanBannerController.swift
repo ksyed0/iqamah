@@ -22,10 +22,10 @@ final class AdhaanBannerController {
     /// Show the banner for a prayer. Only called when adhaan.id starts with "adhaan_"
     /// (full recordings) — not for alert tones or silent.
     func show(
-        prayerName: String,
+        prayerID: PrayerID,
         prayerTime: Date,
         adhaan: Adhaan,
-        allPrayers: [(name: String, time: Date)],
+        allPrayers: [(id: PrayerID, time: Date)],
         timezone: TimeZone,
         statusItemFrame: NSRect? = nil
     ) {
@@ -33,10 +33,10 @@ final class AdhaanBannerController {
         hide(animated: false)
 
         let bannerView = AdhaanBannerView(
-            prayerName: prayerName,
+            prayerID: prayerID,
             prayerTime: prayerTime,
             adhaanDisplayName: adhaan.displayName,
-            allPrayers: allPrayers.filter { $0.name != "Sunrise" },
+            allPrayers: allPrayers.filter { !$0.id.isSunrise },
             timezone: timezone,
             onStop: {
                 AdhaaanPlayer.shared.stop()

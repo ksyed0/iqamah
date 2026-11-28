@@ -19,14 +19,15 @@ public struct PrayerTimes {
         self.date = date
     }
 
-    public var prayers: [(name: String, time: Date)] {
+    /// The six daily rows (five prayers plus Sunrise), in order, keyed by `PrayerID`.
+    public var prayers: [(id: PrayerID, time: Date)] {
         [
-            ("Fajr", fajr),
-            ("Sunrise", sunrise),
-            ("Dhuhr", dhuhr),
-            ("Asr", asr),
-            ("Maghrib", maghrib),
-            ("Isha", isha),
+            (.fajr, fajr),
+            (.sunrise, sunrise),
+            (.dhuhr, dhuhr),
+            (.asr, asr),
+            (.maghrib, maghrib),
+            (.isha, isha),
         ]
     }
 

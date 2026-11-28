@@ -7,7 +7,7 @@ import SwiftUI
 /// Identifies a unique row across two columns; `dayOffset` 0=today, 1=tomorrow.
 struct PrayerRowID: Hashable {
     let dayOffset: Int
-    let name: String
+    let id: PrayerID
 }
 
 // MARK: - Prayer Times Table
@@ -23,9 +23,9 @@ public struct PrayerTimesTable: View {
     /// Passed from parent's 60 s timer — forces re-render so NEXT badge advances.
     var now: Date = Date()
 
-    @State private var adjustments: [String: Int] = [:]
-    @State private var adhaanSelections: [String: Adhaan] = [:]
-    @State private var prayerMuted: [String: Bool] = [:]
+    @State private var adjustments: [PrayerID: Int] = [:]
+    @State private var adhaanSelections: [PrayerID: Adhaan] = [:]
+    @State private var prayerMuted: [PrayerID: Bool] = [:]
     @ObservedObject private var settingsManager = SettingsManager.shared
     @ObservedObject private var player = AdhaaanPlayer.shared
 
@@ -47,19 +47,19 @@ public struct PrayerTimesTable: View {
 
     public var body: some View {
         VStack(spacing: 1) {
-            ForEach(prayerTimes.prayers, id: \.name) { prayer in
+            ForEach(prayerTimes.prayers, id: \.id) { prayer in
                 let adjusted = adjustedTime(for: prayer)
-                let rowID = PrayerRowID(dayOffset: dayOffset, name: prayer.name)
+                let rowID = PrayerRowID(dayOffset: dayOffset, id: prayer.id)
 
                 #if os(iOS)
                     PrayerRowMobileView(
-                        name: prayer.name,
+                        id: prayer.id,
                         time: adjusted,
                         formatter: timeFormatter,
                         isPast: adjusted < now,
                         isNext: isNextPrayer(adjustedTime: adjusted),
-                        selectedAdhaan: adhaanSelections[prayer.name] ?? .silent,
-                        isMuted: prayerMuted[prayer.name] ?? false,
+                        selectedAdhaan: adhaanSelections[prayer.id] ?? .silent,
+                        isMuted: prayerMuted[prayer.id] ?? false,
                         isExpanded: expandedRowID == rowID,
                         onTap: {
                             withAnimation(.spring(duration: 0.25)) {
@@ -67,49 +67,49 @@ public struct PrayerTimesTable: View {
                             }
                         },
                         onSelectAdhaan: { adhaan in
-                            adhaanSelections[prayer.name] = adhaan
-                            settingsManager.setAdhaan(adhaan, for: prayer.name)
+                            adhaanSelections[prayer.id] = adhaan
+                            settingsManager.setAdhaan(adhaan, for: prayer.id)
                             withAnimation(.spring(duration: 0.2)) { expandedRowID = nil }
                         },
                         onToggleMute: {
-                            let muted = !(prayerMuted[prayer.name] ?? false)
-                            prayerMuted[prayer.name] = muted
-                            settingsManager.setPrayerMuted(muted, for: prayer.name)
+                            let muted = !(prayerMuted[prayer.id] ?? false)
+                            prayerMuted[prayer.id] = muted
+                            settingsManager.setPrayerMuted(muted, for: prayer.id)
                             withAnimation(.spring(duration: 0.2)) { expandedRowID = nil }
                         }
                     )
                 #else
-                    let isSunrise = prayer.name == "Sunrise"
+                    let isSunrise = prayer.id.isSunrise
                     if isSunrise {
                         SunriseRow(
                             time: adjusted,
                             formatter: timeFormatter,
                             selectedAlert: Binding(
-                                get: { adhaanSelections["Sunrise"] ?? .silent },
+                                get: { adhaanSelections[.sunrise] ?? .silent },
                                 set: { alert in
-                                    adhaanSelections["Sunrise"] = alert
-                                    settingsManager.setAdhaan(alert, for: "Sunrise")
+                                    adhaanSelections[.sunrise] = alert
+                                    settingsManager.setAdhaan(alert, for: .sunrise)
                                 }
                             )
                         )
                     } else {
                         PrayerTimeRow(
-                            name: prayer.name,
+                            id: prayer.id,
                             time: adjusted,
                             formatter: timeFormatter,
-                            adjustment: adjustments[prayer.name] ?? 0,
+                            adjustment: adjustments[prayer.id] ?? 0,
                             selectedAdhaan: Binding(
-                                get: { adhaanSelections[prayer.name] ?? .silent },
+                                get: { adhaanSelections[prayer.id] ?? .silent },
                                 set: { newAdhaan in
-                                    adhaanSelections[prayer.name] = newAdhaan
-                                    settingsManager.setAdhaan(newAdhaan, for: prayer.name)
+                                    adhaanSelections[prayer.id] = newAdhaan
+                                    settingsManager.setAdhaan(newAdhaan, for: prayer.id)
                                 }
                             ),
                             isPrayerMuted: Binding(
-                                get: { prayerMuted[prayer.name] ?? false },
+                                get: { prayerMuted[prayer.id] ?? false },
                                 set: { muted in
-                                    prayerMuted[prayer.name] = muted
-                                    settingsManager.setPrayerMuted(muted, for: prayer.name)
+                                    prayerMuted[prayer.id] = muted
+                                    settingsManager.setPrayerMuted(muted, for: prayer.id)
                                 }
                             ),
                             isHighlighted: isNextPrayer(adjustedTime: adjusted),
@@ -119,7 +119,7 @@ public struct PrayerTimesTable: View {
                                     expandedRowID = expandedRowID == rowID ? nil : rowID
                                 }
                             },
-                            onAdjust: { delta in adjustPrayerTime(for: prayer.name, delta: delta) }
+                            onAdjust: { delta in adjustPrayerTime(for: prayer.id, delta: delta) }
                         )
                     }
                 #endif
@@ -146,41 +146,41 @@ public struct PrayerTimesTable: View {
 
     private func loadAdjustments() {
         for prayer in prayerTimes.prayers {
-            adjustments[prayer.name] = settingsManager.getAdjustment(for: prayer.name)
-            adhaanSelections[prayer.name] = settingsManager.getAdhaan(for: prayer.name)
-            prayerMuted[prayer.name] = settingsManager.isPrayerMuted(prayer.name)
+            adjustments[prayer.id] = settingsManager.getAdjustment(for: prayer.id)
+            adhaanSelections[prayer.id] = settingsManager.getAdhaan(for: prayer.id)
+            prayerMuted[prayer.id] = settingsManager.isPrayerMuted(prayer.id)
         }
     }
 
-    private func adjustedTime(for prayer: (name: String, time: Date)) -> Date {
-        let adjustmentMinutes = adjustments[prayer.name] ?? 0
+    private func adjustedTime(for prayer: (id: PrayerID, time: Date)) -> Date {
+        let adjustmentMinutes = adjustments[prayer.id] ?? 0
         return Calendar.current.date(byAdding: .minute, value: adjustmentMinutes, to: prayer.time) ?? prayer.time
     }
 
     private func resetAllAdjustments() {
         settingsManager.resetAdjustments()
         for prayer in prayerTimes.prayers {
-            adjustments[prayer.name] = 0
+            adjustments[prayer.id] = 0
         }
     }
 
-    private func adjustPrayerTime(for prayerName: String, delta: Int) {
-        let currentAdjustment = adjustments[prayerName] ?? 0
+    private func adjustPrayerTime(for id: PrayerID, delta: Int) {
+        let currentAdjustment = adjustments[id] ?? 0
         let newAdjustment = currentAdjustment + delta
-        adjustments[prayerName] = newAdjustment
-        settingsManager.setAdjustment(newAdjustment, for: prayerName)
+        adjustments[id] = newAdjustment
+        settingsManager.setAdjustment(newAdjustment, for: id)
     }
 
     // BUG-0015: use `now` (parent timer) so NEXT badge advances automatically.
     private func isNextPrayer(adjustedTime: Date) -> Bool {
         for prayer in prayerTimes.prayers {
-            guard prayer.name != "Sunrise" else { continue } // Sunrise is not a prayer
+            guard !prayer.id.isSunrise else { continue } // Sunrise is not a prayer
             let adj = self.adjustedTime(for: prayer)
             if adj > now {
                 return adj == adjustedTime
             }
         }
-        return adjustedTime == self.adjustedTime(for: (name: "Fajr", time: prayerTimes.fajr))
+        return adjustedTime == self.adjustedTime(for: (id: .fajr, time: prayerTimes.fajr))
     }
 }
 
@@ -204,7 +204,7 @@ struct SunriseRow: View {
                         .font(.body)
                         .foregroundColor(.secondary)
                         .frame(width: 44, height: 36)
-                    Text("Sunrise")
+                    Text(PrayerID.sunrise.englishName)
                         .font(.body)
                         .foregroundColor(.secondary)
                 }
@@ -336,7 +336,7 @@ struct SecondaryToolbarButton: View {
 // MARK: - Prayer Time Row
 
 struct PrayerTimeRow: View {
-    let name: String
+    let id: PrayerID
     let time: Date
     let formatter: DateFormatter
     let adjustment: Int
@@ -350,8 +350,11 @@ struct PrayerTimeRow: View {
     @ObservedObject private var player = AdhaaanPlayer.shared
     @Environment(\.colorScheme) private var colorScheme
 
+    /// Display text (English until i18n Task 9).
+    private var name: String { id.englishName }
+
     private var adhaanOptions: [Adhaan] {
-        name == "Fajr" ? Adhaan.availableForFajr : Adhaan.available
+        id == .fajr ? Adhaan.availableForFajr : Adhaan.available
     }
 
     private var effectiveGold: Color {
@@ -441,7 +444,7 @@ struct PrayerTimeRow: View {
             ? "No adhaan set for \(name). Tap to set."
             : "Adhaan for \(name): \(selectedAdhaan.displayName). Tap to change.")
         // XCUITest identifier (AC-0323, US-0066)
-        .accessibilityIdentifier("adhaanPill-\(name)")
+        .accessibilityIdentifier("adhaanPill-\(id.storageKey)")
     }
 
     private var mainRowContent: some View {
@@ -645,14 +648,14 @@ struct PrayerTimeRow: View {
     }
 
     private var iconName: String {
-        switch name {
-        case "Fajr": "sun.horizon.fill"
-        case "Sunrise": "sunrise.fill"
-        case "Dhuhr": "sun.max.fill"
-        case "Asr": "sun.min.fill"
-        case "Maghrib": "sunset.fill"
-        case "Isha": "moon.stars.fill"
-        default: "clock.fill"
+        switch id {
+        case .fajr: "sun.horizon.fill"
+        case .sunrise: "sunrise.fill"
+        case .dhuhr: "sun.max.fill"
+        case .asr: "sun.min.fill"
+        case .maghrib: "sunset.fill"
+        case .isha: "moon.stars.fill"
+        case .tahajjud, .duha: "clock.fill"
         }
     }
 }
@@ -695,7 +698,7 @@ struct SunnahSection: View {
             if isExpanded {
                 VStack(spacing: 6) {
                     SunnahRow(
-                        name: "Tahajjud",
+                        id: .tahajjud,
                         subtitle: "Night Prayer",
                         icon: "moon.zzz.fill",
                         iconColor: Color.indigo,
@@ -704,7 +707,7 @@ struct SunnahSection: View {
                         formatter: formatter
                     )
                     SunnahRow(
-                        name: "Duha",
+                        id: .duha,
                         subtitle: "Morning Prayer",
                         icon: "sun.haze.fill",
                         iconColor: Color.orange,
@@ -720,13 +723,15 @@ struct SunnahSection: View {
 }
 
 struct SunnahRow: View {
-    let name: String
+    let id: PrayerID
     let subtitle: String
     let icon: String
     let iconColor: Color
     let start: Date
     let end: Date
     let formatter: DateFormatter
+
+    private var name: String { id.englishName }
 
     var body: some View {
         HStack(spacing: 14) {

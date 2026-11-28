@@ -6,7 +6,7 @@
     /// Tapping the row signals the parent to toggle the chip tray.
     /// `isPast` dims the row; `isNext` applies gold highlight.
     struct PrayerRowMobileView: View {
-        let name: String
+        let id: PrayerID
         let time: Date
         let formatter: DateFormatter
         let isPast: Bool
@@ -21,7 +21,7 @@
         @Environment(\.colorScheme) private var colorScheme
         @ObservedObject private var settings = SettingsManager.shared
         private var gold: Color { colorScheme == .dark ? .appGold : .appGoldDark }
-        private var isSunrise: Bool { name == "Sunrise" }
+        private var isSunrise: Bool { id.isSunrise }
 
         /// Apply Fasting Mode relabel (Fajr→Suhoor, Maghrib→Iftar with glyph)
         /// when state.isActive and the prayer is within the 2h window.
@@ -36,7 +36,7 @@
                 timezone: timezone
             )
             return FastingLabelFormatter.relabel(
-                prayerName: name,
+                prayer: id,
                 prayerTime: time,
                 currentTime: Date(),
                 state: state
@@ -48,7 +48,7 @@
                 rowContent
                 if isExpanded {
                     AdhaanChipTray(
-                        prayerName: name,
+                        id: id,
                         selectedAdhaan: selectedAdhaan,
                         isMuted: isMuted,
                         onSelectAdhaan: onSelectAdhaan,
@@ -107,7 +107,7 @@
             }
             .buttonStyle(.plain)
             // XCUITest identifier — buttons always create accessibility nodes (AC-0327/0329/0330, US-0067)
-            .accessibilityIdentifier("prayerRow-\(name)")
+            .accessibilityIdentifier("prayerRow-\(id.storageKey)")
             .opacity(isPast ? 0.28 : 1.0)
             .background {
                 if isNext {
@@ -153,14 +153,14 @@
         }
 
         private var iconName: String {
-            switch name {
-            case "Fajr": "moon.stars.fill"
-            case "Sunrise": "sunrise.fill"
-            case "Dhuhr": "sun.max.fill"
-            case "Asr": "sun.haze.fill"
-            case "Maghrib": "sunset.fill"
-            case "Isha": "moon.fill"
-            default: "clock"
+            switch id {
+            case .fajr: "moon.stars.fill"
+            case .sunrise: "sunrise.fill"
+            case .dhuhr: "sun.max.fill"
+            case .asr: "sun.haze.fill"
+            case .maghrib: "sunset.fill"
+            case .isha: "moon.fill"
+            case .tahajjud, .duha: "clock"
             }
         }
     }
@@ -172,7 +172,7 @@
     /// Sunrise: alert tones only, no adhaan recordings, no Mute.
     /// Fajr: alert tones + Fajr adhaan recordings + standard adhaan recordings.
     struct AdhaanChipTray: View {
-        let prayerName: String
+        let id: PrayerID
         let selectedAdhaan: Adhaan
         let isMuted: Bool
         let onSelectAdhaan: (Adhaan) -> Void
@@ -182,7 +182,7 @@
         @ObservedObject private var player = AdhaaanPlayer.shared
         private var gold: Color { colorScheme == .dark ? .appGold : .appGoldDark }
 
-        private var isSunrise: Bool { prayerName == "Sunrise" }
+        private var isSunrise: Bool { id.isSunrise }
 
         /// Delegates to IqamahCore canonical lists so AdhaanChipTray stays in sync with
         /// Adhaan.availableForSunrise / availableForFajr / available automatically.
@@ -190,7 +190,7 @@
             if isSunrise {
                 return Adhaan.availableForSunrise
             }
-            if prayerName == "Fajr" {
+            if id == .fajr {
                 return Adhaan.availableForFajr
             }
             return Adhaan.available

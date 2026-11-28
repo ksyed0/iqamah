@@ -13,7 +13,9 @@
     // IqamahCore is intentionally not linked into the Live Activity extension to
     // keep the extension binary small. The relabel logic is tiny — mirror it here
     // rather than pull in the framework. Stays in sync with
-    // FastingLabelFormatter.relabel(...) in IqamahCore.
+    // FastingLabelFormatter.relabel(...) in IqamahCore. `PrayerID` is available
+    // here because PrayerID.swift (Foundation-only) is compiled directly into this
+    // extension via multi-target membership in iqamah.xcodeproj.
     private let liveActivityRelabelWindow: TimeInterval = 2 * 60 * 60
 
     private func displayedNextPrayerName(
@@ -25,9 +27,10 @@
             return context.state.nextPrayerName
         }
         let newLabel: String
-        switch context.state.nextPrayerName {
-        case "Fajr": newLabel = "Suhoor"
-        case "Maghrib": newLabel = "Iftar"
+        // ContentState carries the legacy English name (PrayerID.storageKey).
+        switch PrayerID(legacyName: context.state.nextPrayerName) {
+        case .fajr: newLabel = "Suhoor"
+        case .maghrib: newLabel = "Iftar"
         default: return context.state.nextPrayerName
         }
         let secondsUntil = context.state.nextPrayerTime.timeIntervalSinceNow

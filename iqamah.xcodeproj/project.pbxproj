@@ -76,6 +76,7 @@
 		IC0000000000000000000005 /* IqamahCore in Frameworks */ = {isa = PBXBuildFile; productRef = IC0000000000000000000004 /* IqamahCore */; };
 		LA000000000000000000010 /* PrayerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000010R /* PrayerActivityAttributes.swift */; };
 		LA000000000000000000011 /* PrayerLiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000011R /* PrayerLiveActivityView.swift */; };
+		LA000000000000000000012 /* PrayerID.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000012R /* PrayerID.swift */; };
 		LA000000000000000000021 /* IqamahLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = LA000000000000000000005 /* IqamahLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		MB000000000000000000BB02 /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MB000000000000000000BB01 /* MenuBarPopoverView.swift */; };
 		MW00000000000000000050 /* IqamahWidgetMac.appex in Embed Mac Widget Extension */ = {isa = PBXBuildFile; fileRef = MW00000000000000000002 /* IqamahWidgetMac.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -344,6 +345,7 @@
 		LA000000000000000000005 /* IqamahLiveActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.extensionkit-extension"; path = IqamahLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		LA000000000000000000010R /* PrayerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityAttributes.swift; sourceTree = "<group>"; };
 		LA000000000000000000011R /* PrayerLiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLiveActivityView.swift; sourceTree = "<group>"; };
+		LA000000000000000000012R /* PrayerID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PrayerID.swift; path = Packages/IqamahCore/Sources/IqamahCore/Models/PrayerID.swift; sourceTree = SOURCE_ROOT; };
 		MB000000000000000000BB01 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopoverView.swift; sourceTree = "<group>"; };
 		MW00000000000000000002 /* IqamahWidgetMac.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = IqamahWidgetMac.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		MW00000000000000000003 /* InfoMac.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = InfoMac.plist; sourceTree = "<group>"; };
@@ -692,6 +694,7 @@
 			children = (
 				LA000000000000000000010R /* PrayerActivityAttributes.swift */,
 				LA000000000000000000011R /* PrayerLiveActivityView.swift */,
+				LA000000000000000000012R /* PrayerID.swift */,
 				PI0000000000000000000A06 /* PrivacyInfo.xcprivacy */,
 			);
 			path = IqamahLiveActivity;
@@ -1337,6 +1340,7 @@
 			files = (
 				LA000000000000000000010 /* PrayerActivityAttributes.swift in Sources */,
 				LA000000000000000000011 /* PrayerLiveActivityView.swift in Sources */,
+				LA000000000000000000012 /* PrayerID.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

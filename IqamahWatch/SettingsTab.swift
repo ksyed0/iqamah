@@ -52,7 +52,7 @@ struct SettingsTab: View {
                         Text(m.shortName).tag(m)
                     }
                 }
-                Picker("Asr", selection: $settings.asrMethod) {
+                Picker(PrayerID.asr.englishName, selection: $settings.asrMethod) {
                     Text("Standard").tag(AsrJuristicMethod.standard)
                     Text("Hanafi").tag(AsrJuristicMethod.hanafi)
                 }
@@ -65,10 +65,10 @@ struct SettingsTab: View {
             }
 
             Section("Adjustments") {
-                ForEach(["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"], id: \.self) { prayer in
+                ForEach(PrayerID.obligatory, id: \.self) { prayer in
                     Stepper(value: adjustmentBinding(for: prayer), in: -15 ... 15) {
                         let val = settings.getAdjustment(for: prayer)
-                        Text("\(prayer): \(val > 0 ? "+" : "")\(val)m")
+                        Text("\(prayer.englishName): \(val > 0 ? "+" : "")\(val)m")
                             .font(.caption)
                     }
                 }
@@ -107,7 +107,7 @@ struct SettingsTab: View {
         return "Not set"
     }
 
-    private func adjustmentBinding(for prayer: String) -> Binding<Int> {
+    private func adjustmentBinding(for prayer: PrayerID) -> Binding<Int> {
         Binding(
             get: { settings.getAdjustment(for: prayer) },
             set: {

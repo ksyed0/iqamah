@@ -186,10 +186,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let now = Date()
 
         // Build adjusted prayer times once — used for both display and adhaan trigger
-        let adjustedPrayers: [(name: String, time: Date)] = prayerTimes.prayers.map { prayer in
-            let adj = settings.getAdjustment(for: prayer.name)
+        let adjustedPrayers: [(id: PrayerID, time: Date)] = prayerTimes.prayers.map { prayer in
+            let adj = settings.getAdjustment(for: prayer.id)
             let t = Calendar.current.date(byAdding: .minute, value: adj, to: prayer.time) ?? prayer.time
-            return (prayer.name, t)
+            return (prayer.id, t)
         }
 
         // Trigger adhaan for any prayer whose time just arrived
@@ -204,9 +204,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 button.image = NSImage(systemSymbolName: "moon.stars", accessibilityDescription: "Iqamah")
                 return
             }
-            let adj = settings.getAdjustment(for: "Fajr")
+            let adj = settings.getAdjustment(for: .fajr)
             let adjustedFajr = Calendar.current.date(byAdding: .minute, value: adj, to: tomorrowTimes.fajr) ?? tomorrowTimes.fajr
-            nextPrayer = ("Fajr", adjustedFajr)
+            nextPrayer = (.fajr, adjustedFajr)
         }
 
         guard let next = nextPrayer else {
@@ -223,7 +223,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             timezone: timezone
         )
         let labeledName = FastingLabelFormatter.relabel(
-            prayerName: next.name,
+            prayer: next.id,
             prayerTime: next.time,
             currentTime: now,
             state: fastingState
@@ -244,7 +244,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     // MARK: - Adhaan auto-play
 
     private func triggerAdhaanIfNeeded(
-        adjustedPrayers: [(name: String, time: Date)],
+        adjustedPrayers: [(id: PrayerID, time: Date)],
         now: Date,
         settings: SettingsManager,
         timezone: TimeZone
@@ -263,23 +263,23 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             "\(name)-\(MachineDateFormat.dayKey(now, timeZone: .current))"
         }
 
-        for prayer in adjustedPrayers where prayer.name != "Sunrise" {
+        for prayer in adjustedPrayers where !prayer.id.isSunrise {
             let elapsed = now.timeIntervalSince(prayer.time)
 
             // Trigger window: [0s, 90s) after prayer time.
             // 90s safely covers one full 60s polling cycle with a 30s buffer.
             guard elapsed >= 0, elapsed < 90 else { continue }
 
-            let key = dateKey(prayer.name)
+            let key = dateKey(prayer.id.storageKey)
             guard !announcedPrayers.contains(key) else { continue }
 
             // Mark as handled regardless of mute state — avoids re-announcing
             // once the window is cleared after a mute toggle
             announcedPrayers.insert(key)
 
-            guard !settings.isPrayerMuted(prayer.name) else { continue }
+            guard !settings.isPrayerMuted(prayer.id) else { continue }
 
-            let adhaan = settings.getAdhaan(for: prayer.name)
+            let adhaan = settings.getAdhaan(for: prayer.id)
             guard adhaan.id != "silent" else { continue }
 
             DispatchQueue.main.async {
@@ -289,7 +289,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 // Alert tones (tone_*) are short — no banner.
                 if adhaan.id.hasPrefix("adhaan_") {
                     AdhaanBannerController.shared.show(
-                        prayerName: prayer.name,
+                        prayerID: prayer.id,
                         prayerTime: prayer.time,
                         adhaan: adhaan,
                         allPrayers: adjustedPrayers,
@@ -304,10 +304,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             // The in-app banner handles the foreground case; this covers background.
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
-            content.body = "It is time for \(prayer.name)"
+            content.body = "It is time for \(prayer.id.englishName)"
             content.interruptionLevel = .timeSensitive
             let req = UNNotificationRequest(
-                identifier: "macos.prayer.\(prayer.name).\(dateKey(prayer.name))",
+                // Identifier format unchanged (legacy English name); i18n Task 7 migrates it.
+                identifier: "macos.prayer.\(prayer.id.storageKey).\(dateKey(prayer.id.storageKey))",
                 content: content, trigger: nil
             )
             UNUserNotificationCenter.current().add(req, withCompletionHandler: nil)

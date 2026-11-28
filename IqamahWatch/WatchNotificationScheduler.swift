@@ -44,17 +44,18 @@ final class WatchNotificationScheduler {
                   let times = try? calc.calculate(for: day) else { continue }
 
             for prayer in times.prayers {
-                guard settings.isPrayerEnabled(prayer.name),
-                      prayer.name != "Sunrise",
+                guard settings.isPrayerEnabled(prayer.id),
+                      !prayer.id.isSunrise,
                       prayer.time > now else { continue }
 
                 let content = UNMutableNotificationContent()
-                content.title = "Time for \(prayer.name)"
+                content.title = "Time for \(prayer.id.englishName)"
                 content.subtitle = settings.activeCityName
                 content.sound = .default
                 content.interruptionLevel = .timeSensitive
 
-                let id = "watch.prayer.\(prayer.name).\(MachineDateFormat.dayKey(day, timeZone: .current))"
+                // Identifier keeps the legacy English name for now; i18n Task 7 migrates it.
+                let id = "watch.prayer.\(prayer.id.storageKey).\(MachineDateFormat.dayKey(day, timeZone: .current))"
                 let comps = calendar.dateComponents(
                     [.year, .month, .day, .hour, .minute], from: prayer.time
                 )

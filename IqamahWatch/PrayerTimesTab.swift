@@ -3,8 +3,8 @@ import SwiftUI
 
 struct PrayerTimesTab: View {
     @EnvironmentObject private var settings: SettingsManager
-    @State private var prayers: [(name: String, time: Date)] = []
-    @State private var nextPrayerName: String = ""
+    @State private var prayers: [(id: PrayerID, time: Date)] = []
+    @State private var nextPrayerID: PrayerID?
     @State private var sunnahTimes: SunnahTimes?
 
     private let gold = Color(red: 1.0, green: 0.839, blue: 0.039)
@@ -20,10 +20,10 @@ struct PrayerTimesTab: View {
                         .padding(.bottom, 8)
 
                     VStack(spacing: 2) {
-                        ForEach(prayers, id: \.name) { prayer in
+                        ForEach(prayers, id: \.id) { prayer in
                             PrayerRow(
                                 prayer: prayer,
-                                isNext: prayer.name == nextPrayerName,
+                                isNext: prayer.id == nextPrayerID,
                                 gold: gold,
                                 timeString: formattedTime(prayer.time),
                                 displayName: displayName(for: prayer)
@@ -68,7 +68,7 @@ struct PrayerTimesTab: View {
     }
 
     /// AC-0369 (watchOS): apply FastingLabelFormatter relabel within 2h window.
-    private func displayName(for prayer: (name: String, time: Date)) -> String {
+    private func displayName(for prayer: (id: PrayerID, time: Date)) -> String {
         let tz = TimeZone(identifier: settings.activeTimezoneIdentifier) ?? .current
         let state = FastingModeEngine.evaluate(
             for: Date(),
@@ -78,7 +78,7 @@ struct PrayerTimesTab: View {
             timezone: tz
         )
         return FastingLabelFormatter.relabel(
-            prayerName: prayer.name,
+            prayer: prayer.id,
             prayerTime: prayer.time,
             currentTime: Date(),
             state: state
@@ -111,8 +111,8 @@ struct PrayerTimesTab: View {
         )
         guard let times = try? calc.calculate(for: Date()) else { return }
         prayers = times.prayers
-        nextPrayerName = times.prayers
-            .first(where: { $0.time > Date() && $0.name != "Sunrise" })?.name ?? ""
+        nextPrayerID = times.prayers
+            .first(where: { $0.time > Date() && !$0.id.isSunrise })?.id
 
         let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date()
         if let tomorrowTimes = try? calc.calculate(for: tomorrow) {
@@ -122,7 +122,7 @@ struct PrayerTimesTab: View {
 }
 
 private struct PrayerRow: View {
-    let prayer: (name: String, time: Date)
+    let prayer: (id: PrayerID, time: Date)
     let isNext: Bool
     let gold: Color
     let timeString: String
@@ -168,14 +168,14 @@ struct SunnahTimesWatchView: View {
         ScrollView {
             VStack(spacing: 8) {
                 SunnahWatchRow(
-                    name: "Tahajjud",
+                    name: PrayerID.tahajjud.englishName,
                     icon: "moon.zzz.fill",
                     start: sunnahTimes.tahajjudStart,
                     end: sunnahTimes.tahajjudEnd,
                     formatter: formatter
                 )
                 SunnahWatchRow(
-                    name: "Duha",
+                    name: PrayerID.duha.englishName,
                     icon: "sun.haze.fill",
                     start: sunnahTimes.duhaStart,
                     end: sunnahTimes.duhaEnd,

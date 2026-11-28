@@ -54,6 +54,17 @@ struct PrayerIDTests {
         #expect(PrayerID(legacyName: "Zuhr") == nil)
     }
 
+    @Test("PrayerTimes.prayers exposes the six daily rows by ID, in order")
+    func prayerTimesTupleUsesID() {
+        let d = Date(timeIntervalSince1970: 0)
+        let times = PrayerTimes(fajr: d, sunrise: d + 1, dhuhr: d + 2, asr: d + 3,
+                                maghrib: d + 4, isha: d + 5, date: d)
+        #expect(times.prayers.map(\.id) == [.fajr, .sunrise, .dhuhr, .asr, .maghrib, .isha])
+        #expect(times.prayers.map(\.time) == [d, d + 1, d + 2, d + 3, d + 4, d + 5])
+        #expect(times.time(for: .asr) == d + 3)
+        #expect(times.time(for: .tahajjud) == nil)
+    }
+
     @Test("obligatory list is the five fard prayers")
     func obligatory() {
         #expect(PrayerID.obligatory == [.fajr, .dhuhr, .asr, .maghrib, .isha])

@@ -168,8 +168,8 @@ struct PrayerActivityManagerTests {
     func skipsSunrise() {
         let settings = SettingsManager.iOSStub()
         let (next, following) = PrayerActivityManager.shared.findUpcomingPrayers(settings: settings)
-        #expect(next?.name != "Sunrise")
-        #expect(following?.name != "Sunrise")
+        #expect(next?.id != .sunrise)
+        #expect(following?.id != .sunrise)
     }
 
     @Test("following prayer is strictly later than next prayer")
@@ -183,10 +183,10 @@ struct PrayerActivityManagerTests {
 
     @Test("prayer names are recognisable Islamic prayer names")
     func prayerNamesAreValid() {
-        let validNames = Set(["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"])
+        let valid = Set(PrayerID.obligatory)
         let settings = SettingsManager.iOSStub()
         let (next, following) = PrayerActivityManager.shared.findUpcomingPrayers(settings: settings)
-        if let name = next?.name { #expect(validNames.contains(name)) }
-        if let name = following?.name { #expect(validNames.contains(name)) }
+        if let id = next?.id { #expect(valid.contains(id)) }
+        if let id = following?.id { #expect(valid.contains(id)) }
     }
 }

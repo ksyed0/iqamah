@@ -47,12 +47,12 @@ struct PrayerCalculatorTests {
         let times = try calculator.calculate(for: KnownPrayerTimes.testDate)
         
         #expect(times.prayers.count == 6, "Should return 6 prayer times")
-        #expect(times.prayers[0].name == "Fajr")
-        #expect(times.prayers[1].name == "Sunrise")
-        #expect(times.prayers[2].name == "Dhuhr")
-        #expect(times.prayers[3].name == "Asr")
-        #expect(times.prayers[4].name == "Maghrib")
-        #expect(times.prayers[5].name == "Isha")
+        #expect(times.prayers[0].id.storageKey == "Fajr")
+        #expect(times.prayers[1].id.storageKey == "Sunrise")
+        #expect(times.prayers[2].id.storageKey == "Dhuhr")
+        #expect(times.prayers[3].id.storageKey == "Asr")
+        #expect(times.prayers[4].id.storageKey == "Maghrib")
+        #expect(times.prayers[5].id.storageKey == "Isha")
     }
     
     @Test("Prayer times are in chronological order")
@@ -69,7 +69,7 @@ struct PrayerCalculatorTests {
         for i in 0..<times.prayers.count - 1 {
             let current = times.prayers[i].time
             let next = times.prayers[i + 1].time
-            #expect(current < next, "\(times.prayers[i].name) (\(current)) should be before \(times.prayers[i+1].name) (\(next))")
+            #expect(current < next, "\(times.prayers[i].id) (\(current)) should be before \(times.prayers[i+1].id) (\(next))")
         }
     }
     
@@ -201,7 +201,7 @@ struct PrayerCalculatorTests {
 
         for prayer in times.prayers {
             let prayerDay = nycCalendar.component(.day, from: prayer.time)
-            #expect(prayerDay == testDay, "\(prayer.name) should be on day \(testDay), got \(prayerDay)")
+            #expect(prayerDay == testDay, "\(prayer.id) should be on day \(testDay), got \(prayerDay)")
         }
     }
     
@@ -230,7 +230,7 @@ struct PrayerCalculatorTests {
         for i in 0..<summerTimes.prayers.count - 1 {
             let current = summerTimes.prayers[i].time
             let next = summerTimes.prayers[i + 1].time
-            #expect(current < next, "High latitude: \(summerTimes.prayers[i].name) should be before \(summerTimes.prayers[i+1].name)")
+            #expect(current < next, "High latitude: \(summerTimes.prayers[i].id) should be before \(summerTimes.prayers[i+1].id)")
         }
     }
     

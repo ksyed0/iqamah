@@ -367,12 +367,12 @@ struct PrayerTimesView: View {
     #if os(iOS)
         private var nextPrayerTime: Date? {
             prayerTimes?.prayers
-                .first(where: { adjustedPrayerTime($0) > Date() && $0.name != "Sunrise" })
+                .first(where: { adjustedPrayerTime($0) > Date() && !$0.id.isSunrise })
                 .map { adjustedPrayerTime($0) }
         }
 
-        private func adjustedPrayerTime(_ prayer: (name: String, time: Date)) -> Date {
-            let adj = settingsStore.getAdjustment(for: prayer.name)
+        private func adjustedPrayerTime(_ prayer: (id: PrayerID, time: Date)) -> Date {
+            let adj = settingsStore.getAdjustment(for: prayer.id)
             return Calendar.current.date(byAdding: .minute, value: adj, to: prayer.time) ?? prayer.time
         }
     #endif
@@ -525,16 +525,16 @@ struct PrayerTimesView: View {
                 Self.announcedDate = now
             }
             let tz = TimeZone(identifier: city.timezone) ?? .current
-            for prayer in times.prayers where prayer.name != "Sunrise" {
-                let adj = settingsStore.getAdjustment(for: prayer.name)
+            for prayer in times.prayers where !prayer.id.isSunrise {
+                let adj = settingsStore.getAdjustment(for: prayer.id)
                 let adjusted = calendar.date(byAdding: .minute, value: adj, to: prayer.time) ?? prayer.time
                 let elapsed = now.timeIntervalSince(adjusted)
                 guard elapsed >= 0, elapsed < 90 else { continue }
-                let key = "\(prayer.name)-\(MachineDateFormat.dayKey(now, timeZone: tz))"
+                let key = "\(prayer.id.storageKey)-\(MachineDateFormat.dayKey(now, timeZone: tz))"
                 guard !Self.announcedPrayers.contains(key) else { continue }
                 Self.announcedPrayers.insert(key)
-                guard !settingsStore.isPrayerMuted(prayer.name) else { continue }
-                let adhaan = settingsStore.getAdhaan(for: prayer.name)
+                guard !settingsStore.isPrayerMuted(prayer.id) else { continue }
+                let adhaan = settingsStore.getAdhaan(for: prayer.id)
                 guard adhaan.id != "silent" else { continue }
                 AdhaaanPlayer.shared.play(adhaan)
             }

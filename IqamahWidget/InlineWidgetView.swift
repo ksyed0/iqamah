@@ -7,7 +7,7 @@ struct InlineWidgetView: View {
 
     var body: some View {
         let labeledName = displayedPrayerName(
-            entry.nextPrayerName,
+            entry.nextPrayerID,
             prayerTime: entry.nextPrayerTime,
             referenceDate: entry.date,
             fastingActive: entry.fastingActive,

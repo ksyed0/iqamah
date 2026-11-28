@@ -78,9 +78,9 @@
                 guard let times = try? calc.calculate(for: day) else { continue }
 
                 for prayer in times.prayers {
-                    guard settings.isPrayerEnabled(prayer.name) else { continue }
+                    guard settings.isPrayerEnabled(prayer.id) else { continue }
                     guard prayer.time > now else { continue } // skip times already past today
-                    let request = makeRequest(name: prayer.name, time: prayer.time, day: day, settings: settings)
+                    let request = makeRequest(prayer: prayer.id, time: prayer.time, day: day, settings: settings)
                     try? await center.add(request)
                 }
             }
@@ -89,18 +89,19 @@
         // MARK: - Request construction
 
         private func makeRequest(
-            name: String,
+            prayer: PrayerID,
             time: Date,
             day: Date,
             settings: SettingsManager
         ) -> UNNotificationRequest {
-            let id = "prayer.\(name).\(MachineDateFormat.dayKey(day, timeZone: .current))"
+            // Identifier keeps the legacy English name for now; i18n Task 7 migrates it.
+            let id = "prayer.\(prayer.storageKey).\(MachineDateFormat.dayKey(day, timeZone: .current))"
 
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
-            content.body = "It is time for \(name)"
-            content.sound = resolveSound(for: name, settings: settings)
-            content.userInfo = ["prayerName": name]
+            content.body = "It is time for \(prayer.englishName)"
+            content.sound = resolveSound(for: prayer, settings: settings)
+            content.userInfo = ["prayerName": prayer.storageKey]
             // Break through Focus/DND — prayer times are time-bound obligations.
             // .timeSensitive doesn't need a special Apple entitlement (unlike .critical).
             content.interruptionLevel = .timeSensitive
@@ -113,7 +114,7 @@
             return UNNotificationRequest(identifier: id, content: content, trigger: trigger)
         }
 
-        private func resolveSound(for prayer: String, settings: SettingsManager) -> UNNotificationSound {
+        private func resolveSound(for prayer: PrayerID, settings: SettingsManager) -> UNNotificationSound {
             // Use default system sound if prayer is muted
             guard !settings.isPrayerMuted(prayer) else { return .default }
 

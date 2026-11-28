@@ -326,7 +326,6 @@ struct SettingsSheetView: View {
         }
     }
 
-    private static let adjustmentPrayerNames = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
 
     // Calculated prayer times using current draft city/method/asr
     private var previewTimes: PrayerTimes? {
@@ -351,21 +350,11 @@ struct SettingsSheetView: View {
         .font(.caption)
         .foregroundStyle(.secondary)
 
-        ForEach(Self.adjustmentPrayerNames, id: \.self) { prayerName in
+        ForEach(PrayerID.obligatory, id: \.self) { prayerID in
             let fmt = selectedCity.flatMap { TimeZone(identifier: $0.timezone) }
                 .map { PrayerTimes.timeFormatter(for: $0, use24Hour: use24Hour) }
-            let baseTime: Date? = {
-                guard let t = previewTimes else { return nil }
-                switch prayerName {
-                case "Fajr": return t.fajr
-                case "Dhuhr": return t.dhuhr
-                case "Asr": return t.asr
-                case "Maghrib": return t.maghrib
-                case "Isha": return t.isha
-                default: return nil
-                }
-            }()
-            SettingsAdjustmentRow(prayerName: prayerName, baseTime: baseTime, formatter: fmt)
+            let baseTime: Date? = previewTimes?.time(for: prayerID)
+            SettingsAdjustmentRow(prayerID: prayerID, baseTime: baseTime, formatter: fmt)
         }
     }
 
@@ -611,13 +600,17 @@ private struct HilalWatchSettingsSection: View {
 // MARK: - Adjustment row (extracted to keep SettingsSheetView under line limit)
 
 private struct SettingsAdjustmentRow: View {
-    let prayerName: String
+    let prayerID: PrayerID
     let baseTime: Date?
     let formatter: DateFormatter?
 
     @ObservedObject private var settings = SettingsManager.shared
 
-    private var current: Int { settings.prayerAdjustments[prayerName] ?? 0 }
+    /// Display text (English until i18n Task 9).
+    private var prayerName: String { prayerID.englishName }
+
+    /// `prayerAdjustments` is keyed by `storageKey` (persisted format).
+    private var current: Int { settings.prayerAdjustments[prayerID.storageKey] ?? 0 }
 
     private var finalTime: Date? {
         baseTime.flatMap { Calendar.current.date(byAdding: .minute, value: current, to: $0) }
@@ -639,7 +632,7 @@ private struct SettingsAdjustmentRow: View {
             .frame(width: 66, alignment: .trailing)
 
             HStack(spacing: 4) {
-                Button { SettingsManager.shared.setAdjustment(current - 1, for: prayerName) } label: {
+                Button { SettingsManager.shared.setAdjustment(current - 1, for: prayerID) } label: {
                     Image(systemName: "minus.circle.fill").symbolRenderingMode(.hierarchical)
                         .foregroundStyle(current > -60 ? Color.accentColor : .secondary)
                 }
@@ -652,7 +645,7 @@ private struct SettingsAdjustmentRow: View {
                     .frame(width: 32, alignment: .center)
                     .accessibilityLabel("\(prayerName) adjustment: \(current) minutes")
 
-                Button { SettingsManager.shared.setAdjustment(current + 1, for: prayerName) } label: {
+                Button { SettingsManager.shared.setAdjustment(current + 1, for: prayerID) } label: {
                     Image(systemName: "plus.circle.fill").symbolRenderingMode(.hierarchical)
                         .foregroundStyle(current < 60 ? Color.accentColor : .secondary)
                 }

@@ -1,9 +1,10 @@
 import Foundation
+import IqamahCore
 import WidgetKit
 
 struct PrayerEntry: TimelineEntry {
     let date: Date
-    let nextPrayerName: String
+    let nextPrayerID: PrayerID
     let nextPrayerTime: Date
     let cityName: String
     let methodName: String
@@ -14,7 +15,7 @@ struct PrayerEntry: TimelineEntry {
 
     init(
         date: Date,
-        nextPrayerName: String,
+        nextPrayerID: PrayerID,
         nextPrayerTime: Date,
         cityName: String,
         methodName: String,
@@ -22,13 +23,16 @@ struct PrayerEntry: TimelineEntry {
         fastingTriggerRaw: String? = nil
     ) {
         self.date = date
-        self.nextPrayerName = nextPrayerName
+        self.nextPrayerID = nextPrayerID
         self.nextPrayerTime = nextPrayerTime
         self.cityName = cityName
         self.methodName = methodName
         self.fastingActive = fastingActive
         self.fastingTriggerRaw = fastingTriggerRaw
     }
+
+    /// Display text for the next prayer (English until i18n Task 9).
+    var nextPrayerName: String { nextPrayerID.englishName }
 
     /// Apply FastingLabelFormatter relabel when active and within 2h.
     var displayedNextPrayerName: String {
@@ -37,9 +41,9 @@ struct PrayerEntry: TimelineEntry {
             return nextPrayerName
         }
         let newLabel: String
-        switch nextPrayerName {
-        case "Fajr": newLabel = "Suhoor"
-        case "Maghrib": newLabel = "Iftar"
+        switch nextPrayerID {
+        case .fajr: newLabel = "Suhoor"
+        case .maghrib: newLabel = "Iftar"
         default: return nextPrayerName
         }
         let secondsUntil = nextPrayerTime.timeIntervalSince(date)

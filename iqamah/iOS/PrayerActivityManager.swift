@@ -89,7 +89,7 @@
         func scheduleBGRefreshTask(settings: SettingsManager) {
             let (_, following) = findUpcomingPrayers(settings: settings)
             guard let target = following,
-                  settings.isPrayerEnabled(target.name) else { return }
+                  settings.isPrayerEnabled(target.id) else { return }
             let fireDate = target.time.addingTimeInterval(-3600 + 300) // T-55min
             guard fireDate > Date() else { return }
             let request = BGAppRefreshTaskRequest(identifier: "com.fablesoft.iqamah.prayerLARefresh")
@@ -98,11 +98,11 @@
         }
 
         private func schedulePreLaunch(
-            for prayer: (name: String, time: Date),
+            for prayer: (id: PrayerID, time: Date),
             settings: SettingsManager
         ) {
             preLaunchTimer?.invalidate()
-            guard settings.isPrayerEnabled(prayer.name) else { return }
+            guard settings.isPrayerEnabled(prayer.id) else { return }
             let fireDate = prayer.time.addingTimeInterval(-3600)
             guard fireDate > Date() else { return } // already inside the 1h window
             let timer = Timer(fire: fireDate, interval: 0, repeats: false) { [weak self] _ in
@@ -115,7 +115,7 @@
         }
 
         func findUpcomingPrayers(settings: SettingsManager)
-            -> (next: (name: String, time: Date)?, following: (name: String, time: Date)?) {
+            -> (next: (id: PrayerID, time: Date)?, following: (id: PrayerID, time: Date)?) {
             guard let coord = settings.activeCoordinate,
                   let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier) else {
                 return (nil, nil)
@@ -125,17 +125,17 @@
                 method: settings.calculationMethod, asrMethod: settings.asrMethod
             )
             let now = Date()
-            var next: (name: String, time: Date)?
-            var following: (name: String, time: Date)?
+            var next: (id: PrayerID, time: Date)?
+            var following: (id: PrayerID, time: Date)?
             for dayOffset in 0 ... 1 {
                 guard let day = Calendar.current.date(byAdding: .day, value: dayOffset, to: now),
                       let times = try? calc.calculate(for: day) else { continue }
-                let upcoming = times.prayers.filter { $0.time > now && $0.name != "Sunrise" }
+                let upcoming = times.prayers.filter { $0.time > now && !$0.id.isSunrise }
                 for prayer in upcoming {
                     if next == nil {
-                        next = (prayer.name, prayer.time)
+                        next = (prayer.id, prayer.time)
                     } else if following == nil {
-                        following = (prayer.name, prayer.time); break
+                        following = (prayer.id, prayer.time); break
                     }
                 }
                 if following != nil {
@@ -168,18 +168,18 @@
                 method: settings.calculationMethod, asrMethod: settings.asrMethod
             )
             let now = Date()
-            var nextPrayer: (name: String, time: Date)?
-            var followingPrayer: (name: String, time: Date)?
+            var nextPrayer: (id: PrayerID, time: Date)?
+            var followingPrayer: (id: PrayerID, time: Date)?
 
             for dayOffset in 0 ... 1 {
                 guard let day = Calendar.current.date(byAdding: .day, value: dayOffset, to: now),
                       let times = try? calc.calculate(for: day) else { continue }
-                let upcoming = times.prayers.filter { $0.time > now && $0.name != "Sunrise" }
+                let upcoming = times.prayers.filter { $0.time > now && !$0.id.isSunrise }
                 for prayer in upcoming {
                     if nextPrayer == nil {
-                        nextPrayer = (prayer.name, prayer.time)
+                        nextPrayer = (prayer.id, prayer.time)
                     } else if followingPrayer == nil {
-                        followingPrayer = (prayer.name, prayer.time)
+                        followingPrayer = (prayer.id, prayer.time)
                         break
                     }
                 }
@@ -201,9 +201,11 @@
             )
 
             return PrayerActivityAttributes.ContentState(
-                nextPrayerName: next.name,
+                // ContentState carries the legacy English name (storageKey) — its Codable
+                // shape is unchanged so in-flight activities and the extension keep working.
+                nextPrayerName: next.id.storageKey,
                 nextPrayerTime: next.time,
-                followingPrayerName: followingPrayer?.name ?? "",
+                followingPrayerName: followingPrayer?.id.storageKey ?? "",
                 moonPhase: moonPhase(for: now),
                 hijriDateString: hijriDateString(for: now, offset: settings.hijriDayOffset),
                 fastingActive: fastingState.isActive,

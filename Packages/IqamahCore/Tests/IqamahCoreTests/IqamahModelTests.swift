@@ -121,7 +121,7 @@ struct PrayerTimesModelTests {
         let pt = makePrayerTimes()
         let expectedNames = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]
         for (i, prayer) in pt.prayers.enumerated() {
-            #expect(prayer.name == expectedNames[i])
+            #expect(prayer.id.storageKey == expectedNames[i])
         }
     }
 
