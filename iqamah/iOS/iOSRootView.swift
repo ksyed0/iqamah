@@ -139,7 +139,7 @@ struct MainTabView: View {
                     ProgressView("Loading…")
                 }
             }
-            .tabItem { Label("Times", systemImage: "clock") }
+            .tabItem { Label("Times", systemImage: "clock").accessibilityIdentifier("tab-times") }
             .tag(0)
 
             NavigationStack {
@@ -151,7 +151,7 @@ struct MainTabView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .tabItem { Label("Qiblah", systemImage: "location.north.line") }
+            .tabItem { Label("Qiblah", systemImage: "location.north.line").accessibilityIdentifier("tab-qiblah") }
             .tag(1)
 
             NavigationStack {
@@ -171,7 +171,7 @@ struct MainTabView: View {
                     ProgressView("Loading…")
                 }
             }
-            .tabItem { Label("Settings", systemImage: "gear") }
+            .tabItem { Label("Settings", systemImage: "gear").accessibilityIdentifier("tab-settings") }
             .tag(2)
         }
     }

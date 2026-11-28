@@ -141,6 +141,7 @@ struct SettingsSheetView: View {
                     Text(c.displayName(language: LaunchLanguage.current)).tag(c as Country?)
                 }
             }
+            .accessibilityIdentifier("settingsCountryPicker")
             if selectedCountry != nil {
                 Picker("City", selection: $selectedCity) {
                     Text("Select a city").tag(nil as City?)

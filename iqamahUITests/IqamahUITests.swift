@@ -25,6 +25,13 @@ final class IqamahUITests: XCTestCase {
         app.descendants(matching: .any)[identifier]
     }
 
+    /// SwiftUI gives `Window(id: "hilalWatch")` an NSWindow identifier such as
+    /// `hilalWatch-AppWindow-1`, so match by prefix rather than exact id.
+    /// NOTE: unverified at runtime (the macOS UI runner hangs in the dev environment).
+    private var hilalWindow: XCUIElement {
+        app.windows.matching(NSPredicate(format: "identifier BEGINSWITH 'hilalWatch'")).firstMatch
+    }
+
     // MARK: setUp / tearDown
 
     override func setUpWithError() throws {
@@ -93,7 +100,7 @@ final class IqamahUITests: XCTestCase {
         let mainWindow = app.windows.firstMatch
         XCTAssertTrue(mainWindow.waitForExistence(timeout: 3),
                       "Main window should appear after 'Open Main Window'")
-        XCTAssertNotEqual(mainWindow.identifier, "hilalWatch",
+        XCTAssertFalse(mainWindow.identifier.hasPrefix("hilalWatch"),
                        "The opened window should not be the Hilal Watch window")
     }
 
@@ -107,7 +114,6 @@ final class IqamahUITests: XCTestCase {
         app.menuItems["menuMoonSighting"].click()
 
         // Hilal Watch window should appear.
-        let hilalWindow = app.windows["hilalWatch"]
         XCTAssertTrue(hilalWindow.waitForExistence(timeout: 4),
                       "Hilal Watch window should open from the menu")
     }
@@ -128,7 +134,6 @@ final class IqamahUITests: XCTestCase {
                       "'Hilal Watch ›' button should be present in the main window")
         hilalBtn.click()
 
-        let hilalWindow = app.windows["hilalWatch"]
         XCTAssertTrue(hilalWindow.waitForExistence(timeout: 4),
                       "Hilal Watch window should open after clicking 'Hilal Watch ›'")
     }

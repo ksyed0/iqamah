@@ -15,6 +15,11 @@
 #   ./scripts/smoke-test.sh ios ipad macos  # multiple
 #   SMOKE_DRY_RUN=1 ./scripts/smoke-test.sh # only resolve simulators; no build/launch
 #
+# Simulator selection (Python re.search against the device name) can be overridden:
+#   SMOKE_MODEL_IPHONE='^iPhone 17$'  SMOKE_MODEL_IPAD='^iPad Pro 11'
+#   SMOKE_MODEL_WATCH='^Apple Watch Series (11|12) \(46mm\)$'
+# e.g. SMOKE_MODEL_IPAD='^iPad Pro 13' ./scripts/smoke-test.sh ipad
+#
 # A run FAILS (exit 1) when a selected platform fails, when a selected platform
 # cannot run because its simulator is not installed, when an unknown platform is
 # named, or when no platform ran at all.  Nothing is ever silently skipped.
@@ -38,9 +43,9 @@ SCHEME_MACOS="iqamah"
 
 # Simulator model patterns (Python re.search against the device name).
 # Anchored so "iPhone 17" does not also match "iPhone 17 Pro" / "iPhone 17e".
-MODEL_IPHONE="^iPhone 17$"
-MODEL_IPAD="^iPad Pro 11"
-MODEL_WATCH="^Apple Watch Series (11|12) \\(46mm\\)$"
+MODEL_IPHONE="${SMOKE_MODEL_IPHONE:-^iPhone 17$}"
+MODEL_IPAD="${SMOKE_MODEL_IPAD:-^iPad Pro 11}"
+MODEL_WATCH="${SMOKE_MODEL_WATCH:-^Apple Watch Series (11|12) \\(46mm\\)$}"
 
 # ── Colours ───────────────────────────────────────────────────────────────────
 RED='\033[0;31m'; GREEN='\033[0;32m'; YELLOW='\033[1;33m'
