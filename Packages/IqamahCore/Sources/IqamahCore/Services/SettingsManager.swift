@@ -181,7 +181,8 @@ public class SettingsManager: ObservableObject {
 
     /// Prayers for which local notifications are enabled. Defaults to the five
     /// canonical prayer times (Sunrise excluded).
-    public static let defaultEnabledPrayers: Set<String> = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
+    /// Values are `PrayerID.storageKey` (legacy English names) — the persisted format.
+    public static let defaultEnabledPrayers: Set<String> = Set(PrayerID.obligatory.map(\.storageKey))
 
     @Published public var enabledPrayers: Set<String> {
         didSet {
@@ -195,6 +196,16 @@ public class SettingsManager: ObservableObject {
     /// Returns true if local notifications are enabled for the given prayer name.
     public func isPrayerEnabled(_ name: String) -> Bool {
         enabledPrayers.contains(name)
+    }
+
+    /// Returns true if local notifications are enabled for the given prayer.
+    public func isPrayerEnabled(_ id: PrayerID) -> Bool {
+        isPrayerEnabled(id.storageKey)
+    }
+
+    /// Enables or disables local notifications for a prayer (persisted by `storageKey`).
+    public func setPrayerEnabled(_ enabled: Bool, for id: PrayerID) {
+        if enabled { enabledPrayers.insert(id.storageKey) } else { enabledPrayers.remove(id.storageKey) }
     }
 
     @Published public var hijriCalendarIdentifier: String {
@@ -691,7 +702,20 @@ public class SettingsManager: ObservableObject {
         return adjustments[prayerName] ?? 0
     }
 
+    /// Persisted by `PrayerID.storageKey` (legacy English name) for cross-version KVS compatibility.
+    public func getAdjustment(for id: PrayerID) -> Int {
+        getAdjustment(for: id.storageKey)
+    }
+
     // MARK: - Adhaan Selection
+
+    public func getAdhaan(for id: PrayerID) -> Adhaan {
+        getAdhaan(for: id.storageKey)
+    }
+
+    public func setAdhaan(_ adhaan: Adhaan, for id: PrayerID) {
+        setAdhaan(adhaan, for: id.storageKey)
+    }
 
     public func getAdhaan(for prayerName: String) -> Adhaan {
         let map = defaults.dictionary(forKey: Keys.prayerAdhaanIds) as? [String: String] ?? [:]
@@ -707,6 +731,18 @@ public class SettingsManager: ObservableObject {
     }
 
     // MARK: - Per-Prayer Mute
+
+    public func isPrayerMuted(_ id: PrayerID) -> Bool {
+        isPrayerMuted(id.storageKey)
+    }
+
+    public func setPrayerMuted(_ muted: Bool, for id: PrayerID) {
+        setPrayerMuted(muted, for: id.storageKey)
+    }
+
+    public func setAdjustment(_ minutes: Int, for id: PrayerID) {
+        setAdjustment(minutes, for: id.storageKey)
+    }
 
     public func isPrayerMuted(_ prayerName: String) -> Bool {
         let arr = defaults.stringArray(forKey: Keys.mutedPrayers) ?? []

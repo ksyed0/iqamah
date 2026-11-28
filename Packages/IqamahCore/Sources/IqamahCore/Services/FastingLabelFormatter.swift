@@ -17,12 +17,36 @@ public enum FastingLabelFormatter {
         currentTime: Date,
         state: FastingDayState
     ) -> String {
+        relabel(
+            prayerName: prayerName, id: PrayerID(legacyName: prayerName),
+            prayerTime: prayerTime, currentTime: currentTime, state: state
+        )
+    }
+
+    /// `PrayerID`-keyed variant; the un-relabeled text is the prayer's English name.
+    public static func relabel(
+        prayer id: PrayerID,
+        prayerTime: Date,
+        currentTime: Date,
+        state: FastingDayState
+    ) -> String {
+        relabel(prayerName: id.englishName, id: id, prayerTime: prayerTime,
+                currentTime: currentTime, state: state)
+    }
+
+    private static func relabel(
+        prayerName: String,
+        id: PrayerID?,
+        prayerTime: Date,
+        currentTime: Date,
+        state: FastingDayState
+    ) -> String {
         guard state.isActive, state.trigger != nil else { return prayerName }
 
         let newLabel: String
-        switch prayerName {
-        case "Fajr": newLabel = "Suhoor"
-        case "Maghrib": newLabel = "Iftar"
+        switch id {
+        case .fajr: newLabel = "Suhoor"
+        case .maghrib: newLabel = "Iftar"
         default: return prayerName
         }
 

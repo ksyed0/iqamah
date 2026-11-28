@@ -30,6 +30,19 @@ public struct PrayerTimes {
         ]
     }
 
+    /// Time of a daily row; `nil` for the sunnah IDs (see `sunnahTimes(nextFajr:)`).
+    public func time(for id: PrayerID) -> Date? {
+        switch id {
+        case .fajr: fajr
+        case .sunrise: sunrise
+        case .dhuhr: dhuhr
+        case .asr: asr
+        case .maghrib: maghrib
+        case .isha: isha
+        case .tahajjud, .duha: nil
+        }
+    }
+
     public func formattedTime(for prayer: Date, using formatter: DateFormatter) -> String {
         formatter.string(from: prayer)
     }
