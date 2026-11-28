@@ -15,6 +15,11 @@
         let cityName: String
 
         @StateObject private var headingObserver = QiblahHeadingObserver()
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+        /// Compass height when the panel scrolls (accessibility text sizes), so a tall hero card
+        /// cannot squeeze the compass to nothing.
+        static let scrollingCompassHeight: CGFloat = 260
 
         static let compassIdentifier = "panelQiblaCompass"
         static let bearingIdentifier = "panelQiblaBearing"
@@ -23,17 +28,36 @@
         private var bearing: Double { QiblaBearing.degrees(latitude: latitude, longitude: longitude) }
 
         var body: some View {
-            VStack(spacing: 0) {
-                heroCard
-                if hasValidLocation {
-                    directionSection
-                } else {
-                    Spacer(minLength: 0)
+            content
+                .onAppear { headingObserver.start() }
+                .onDisappear { headingObserver.stop() }
+        }
+
+        /// Default text sizes: the fixed layout as before. Accessibility text sizes: the hero card
+        /// and a minimum-height compass scroll together, so nothing is clipped.
+        @ViewBuilder private var content: some View {
+            if dynamicTypeSize.isAccessibilitySize {
+                ScrollView {
+                    VStack(spacing: 0) {
+                        heroCard
+                        if hasValidLocation {
+                            directionSection
+                                .frame(height: Self.scrollingCompassHeight)
+                        }
+                    }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            } else {
+                VStack(spacing: 0) {
+                    heroCard
+                    if hasValidLocation {
+                        directionSection
+                    } else {
+                        Spacer(minLength: 0)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .onAppear { headingObserver.start() }
-            .onDisappear { headingObserver.stop() }
         }
 
         private var directionSection: some View {
