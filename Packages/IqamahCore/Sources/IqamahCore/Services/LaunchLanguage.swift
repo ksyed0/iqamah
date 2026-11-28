@@ -41,9 +41,37 @@ public enum LaunchLanguage {
     /// Process-wide snapshot. Validated against the IqamahCore catalog's shipped languages
     /// (the same bundle `SettingsManager.applyRemoteLanguage` validates against).
     public static let shared = LanguageSnapshot(
-        source: { stored(in: UserDefaults(suiteName: appGroupID) ?? .standard) ?? "system" },
+        source: {
+            source(
+                arguments: ProcessInfo.processInfo.arguments,
+                stored: { stored(in: UserDefaults(suiteName: appGroupID) ?? .standard) }
+            )
+        },
         supported: { AppLocale.supportedLanguages(bundle: L10n.coreBundle) }
     )
+
+    /// Launch argument that makes UI tests pick the in-app language without touching storage.
+    static let uiTestingArgument = "--uitesting"
+    static let uiLanguagePrefix = "--uilanguage="
+
+    /// The `--uilanguage=<code>` value, honoured ONLY when `--uitesting` is also present
+    /// (a stray flag in a production launch is ignored). Applied in memory: callers feed it to
+    /// the snapshot and never write it to UserDefaults or key-value storage. The code is
+    /// validated against the shipped localizations later, in `resolve`.
+    public static func uiTestLanguage(arguments: [String]) -> String? {
+        guard arguments.contains(uiTestingArgument) else { return nil }
+        for argument in arguments where argument.hasPrefix(uiLanguagePrefix) {
+            let code = String(argument.dropFirst(uiLanguagePrefix.count))
+            return code.isEmpty ? nil : code
+        }
+        return nil
+    }
+
+    /// The unvalidated snapshot source: the UI-test override, else the persisted value, else
+    /// `"system"`.
+    public static func source(arguments: [String], stored: () -> String?) -> String {
+        uiTestLanguage(arguments: arguments) ?? stored() ?? "system"
+    }
 
     /// The process's launch language: `"system"` or a shipped BCP-47 code.
     public static var current: String { shared.value }

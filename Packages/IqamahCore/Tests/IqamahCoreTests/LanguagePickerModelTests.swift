@@ -149,6 +149,38 @@ struct LaunchLanguageTests {
         #expect(LaunchLanguage.resolve(stored: nil, supported: ["en"]) == "system")
     }
 
+    @Test("--uilanguage is honoured only with --uitesting, and never writes defaults")
+    func uiTestLanguageOverride() {
+        let (d, name) = Self.freshDefaults()
+        defer { UserDefaults().removePersistentDomain(forName: name) }
+        let supported = ["en", "ar"]
+
+        let withFlag = LanguageSnapshot(
+            source: { LaunchLanguage.source(arguments: ["--uitesting", "--uilanguage=ar"], stored: { LaunchLanguage.stored(in: d) }) },
+            supported: { supported }
+        )
+        #expect(withFlag.value == "ar")
+        #expect(LaunchLanguage.stored(in: d) == nil, "the override is in memory only")
+
+        let withoutTesting = LanguageSnapshot(
+            source: { LaunchLanguage.source(arguments: ["--uilanguage=ar"], stored: { LaunchLanguage.stored(in: d) }) },
+            supported: { supported }
+        )
+        #expect(withoutTesting.value == "system", "--uilanguage without --uitesting is ignored")
+
+        // Stored value still wins when there is no override.
+        SettingsManager(userDefaults: d).appLanguage = "en"
+        #expect(LaunchLanguage.source(arguments: ["--uitesting"], stored: { LaunchLanguage.stored(in: d) }) == "en")
+
+        // An unsupported override is validated like any other code.
+        let unsupported = LanguageSnapshot(
+            source: { LaunchLanguage.source(arguments: ["--uitesting", "--uilanguage=xx"], stored: { nil }) },
+            supported: { supported }
+        )
+        #expect(unsupported.value == "system")
+        #expect(LaunchLanguage.uiTestLanguage(arguments: ["--uitesting", "--uilanguage="]) == nil)
+    }
+
     @Test("stored() reads the appLanguage key SettingsManager persists")
     func storedReadsSettingsKey() {
         let (d, name) = Self.freshDefaults()
