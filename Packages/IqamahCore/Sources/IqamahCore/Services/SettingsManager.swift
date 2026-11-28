@@ -357,7 +357,7 @@ public class SettingsManager: ObservableObject {
 
         let supported = code == "system" || AppLocale.supportedLanguages(bundle: bundle).contains(code)
         let target = supported ? code : "system"
-        languageFallbackNotice = !supported
+        if languageFallbackNotice != !supported { languageFallbackNotice = !supported }
         if target != appLanguage {
             appLanguage = target
         }

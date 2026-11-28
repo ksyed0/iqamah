@@ -21,12 +21,13 @@ public enum L10n {
     /// Lookup order: best-matching `<language>.lproj` (exact, then base language,
     /// e.g. `ar-MA` → `ar`), then the bundle's development localization `.lproj`
     /// (English source), then the bundle's own default lookup. Returns `key` when no
-    /// table contains it.
+    /// table contains it. `bundle` has no default on purpose: the catalog lives in the
+    /// IqamahCore resource bundle, not `Bundle.main`, so callers must name it.
     public static func string(
         _ key: String,
         language: String,
-        bundle: Bundle = .main,
-        comment: StaticString = ""
+        bundle: Bundle,
+        comment: StaticString
     ) -> String {
         let missing = "\u{0}__l10n_missing__"
         for candidate in lookupBundles(language: language, bundle: bundle) {
