@@ -2,7 +2,9 @@
 
 Logged from competitive analysis (May 2026) and product research. Items are grouped by theme, not priority. See competitive-analysis.md for the feature gap matrix these derive from.
 
-**Implementation status as of 2026-07-23:**
+**Implementation status as of 2026-11-27:**
+- ENH-0028 / ENH-0029 (watchOS + iOS unit test targets) → ✅ Implemented on develop (commits 26e9ca8, 35f6b17, b673369, 3839704). Local run blocked by an IqamahWatch link failure on Xcode 27.2 — see RELEASE_PLAN.md "What's Next"
+- ENH-0017 (Vision Pro placeholder) → ⛔ Superseded by ENH-0021
 - ENH-0008 (Sunnah prayer times) → ✅ Implemented — PR #156, merged 2026-07-20; develop branch
 - ENH-0015 (iPhone/iPad) → ✅ Implemented as EPIC-0010 (PRs #56–60). Released v1.5.0.
 - ENH-0016 (Apple Watch) → ✅ Implemented as EPIC-0012 (PR #67). Released v1.5.0.
@@ -478,13 +480,13 @@ A one-time calculator for annual Zakat based on nisab. Could be a modal or separ
 
 ### ENH-0015 — iPhone & iPad App ✅ Implemented via EPIC-0010 (2026-05-10)
 See the multi-platform migration assessment in this file (below).
-**Status:** Implemented → EPIC-0010 (US-0040–US-0044 shipped in PRs #56–60). IqamahCore extracted, iOS target live, iCloud KVS sync, notifications, widget. US-0045 (Live Activity) deferred to v2.1.
+**Status:** Implemented → EPIC-0010 (US-0040–US-0044 shipped in PRs #56–60). IqamahCore extracted, iOS target live, iCloud KVS sync, notifications, widget. US-0045 (Live Activity) implemented on develop 2026-07-24 (manual device verification pending).
 
 ### ENH-0016 — Apple Watch App ✅ Implemented via EPIC-0012 (2026-05-11)
 See the multi-platform migration assessment in this file (below).
 **Status:** Implemented → EPIC-0012 (US-0053–US-0057, AC-0252–AC-0275, PR #67). Prayer times list, Qibla, settings on-watch, 4 WidgetKit complications, haptic notifications, WCSession sync.
 
-### ENH-0017 — Apple Vision Pro App
+### ENH-0017 — Apple Vision Pro App ⛔ Superseded by ENH-0021
 See ENH-0021 below (expanded from this placeholder).
 
 
@@ -856,7 +858,7 @@ All four app targets (macOS, iOS, watchOS, visionOS) import `IqamahCore`. Platfo
 
 ## Testing & Quality Infrastructure
 
-### ENH-0028 — Add watchOS test target to IqamahWatch scheme
+### ENH-0028 — Add watchOS test target to IqamahWatch scheme ✅ Implemented (2026-07-24)
 **Source:** Multi-platform test suite run, 2026-05-24 (v1.6.0 pre-submission audit)
 **Priority:** Medium — coverage gap rather than user-visible defect
 
@@ -883,7 +885,7 @@ All four app targets (macOS, iOS, watchOS, visionOS) import `IqamahCore`. Platfo
 
 ---
 
-### ENH-0029 — Add iOS-specific unit test target to iqamah-iOS scheme
+### ENH-0029 — Add iOS-specific unit test target to iqamah-iOS scheme ✅ Implemented (2026-07-24)
 **Source:** Multi-platform test suite run, 2026-05-24 (v1.6.0 pre-submission audit)
 **Priority:** Medium — coverage gap rather than user-visible defect
 

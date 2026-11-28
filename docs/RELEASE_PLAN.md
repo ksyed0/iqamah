@@ -33,7 +33,7 @@ Detailed release plan defining MVP and subsequent milestones. Contains Epics, Us
 ### **v1.6.0 — Fasting Mode + Location Detect + Polish Release** *(Submitted 2026-05-25)*
 
 **Build:** 15
-**Status:** 🟡 Under App Store Review (both iOS/watchOS and macOS platform listings)
+**Status:** ✅ Released (submitted 2026-05-25; live on App Store)
 **Platforms:** macOS 14+, iOS 17+, iPadOS 17+, watchOS 26+
 
 **What shipped:**
@@ -85,7 +85,7 @@ Detailed release plan defining MVP and subsequent milestones. Contains Epics, Us
 
 ### **Release 1.7 (Next)**
 
-**Status:** 🟡 In Development (develop branch)
+**Status:** ⏸️ Deferred (2026-11-27) — new features to be added before release; work continues on develop
 **Shipped to develop (not yet PRed to main):**
 - **ENH-0008 — Sunnah prayer times (Tahajjud & Duha)** — PR #156, merged 2026-07-20
 - **EPIC-0018 — visionOS native UI (ENH-0021)** — commit 38e1389 on develop, 2026-07-23
@@ -96,9 +96,40 @@ Detailed release plan defining MVP and subsequent milestones. Contains Epics, Us
 **Remaining candidates for v1.7:**
 - **ENH-0019 — i18n / l10n Phase 1**: convert all user-visible strings to `String(localized:)`, ship English baseline + Arabic. Estimated 3–4 weeks.
 - **EPIC-0015 XCUITest implementation**: write the 49 test cases documented in TC-0074–0122 (PR #154 added documentation; tests themselves not yet written).
-- **BUG-0071 fix**: deterministic stub for `LocationServiceTests.testInitialization()` so CI flake stops requiring manual reruns.
-- **ENH-0028 / ENH-0029**: add watchOS + iOS unit test targets.
-- **US-0045 Live Activity**: 1-hour-before auto-start — design spec complete at `docs/superpowers/specs/2026-07-23-us-0045-live-activity-auto-start.md`; implementation in progress 2026-07-24.
+- ✅ **BUG-0071 fix**: shipped to develop in #160.
+- ✅ **ENH-0028 / ENH-0029**: watchOS + iOS unit test targets added to develop.
+- **US-0045 Live Activity**: 1-hour-before auto-start — design spec complete at `docs/superpowers/specs/2026-07-23-us-0045-live-activity-auto-start.md`; implementation complete 2026-07-24 (TC-0030–0035, TC-0138); on-device manual verification outstanding.
+
+---
+
+### **What's Next** *(updated 2026-11-27)*
+
+**Decisions (2026-11-27):**
+- **v1.7 is deferred.** New features will be added before it is cut. `develop` keeps accumulating; nothing is PRed to `main` yet.
+- **visionOS is simulator-only.** No Vision Pro hardware is available, so the 4 hardware-gated TCs (of TC-0123–0137) stay as documented skips and are not a release blocker. Path 2 (ornament / Qibla volume / immersive Adhan) is verified in the simulator only.
+- **ENH-0019 (i18n) and EPIC-0015 (XCUITest)** are being brainstormed together; the outcome will be written up as EPIC-0019 (and an EPIC-0015 re-plan) once the design is agreed.
+
+**Already done (confirmed 2026-11-27):**
+- **BUG-0071** — fixed in #160 (`dc7f5c6`); `LocationService` only sets `locationError` when a request was pending. `iqamahTests` re-run on macOS 2026-11-27: pass (run with `CODE_SIGNING_ALLOWED=NO`).
+- **ENH-0028 / ENH-0029** — `IqamahWatchTests` (`WatchNotificationSchedulerTests`, `WatchSessionManagerTests`, plus existing Qibla/Timeline tests) and `iqamahIOSTests` (`NotificationScheduler`, `PrayerActivityManager.findUpcomingPrayers`) exist, are wired in `project.pbxproj`, and are attached to the `IqamahWatch` / `iqamah-iOS` scheme test actions (commits `26e9ca8`, `35f6b17`, `b673369`, `3839704`).
+
+**Open work:**
+
+| # | Item | Effort | Notes |
+|---|---|---|---|
+| 1 | **SDK update + xOS 26.x support** — build on latest SDKs (local Xcode 27.2; CI still pins Xcode 26), fix `IqamahWatch` link failure, align CI, test on 26.x and latest. Design: `docs/superpowers/specs/2026-11-27-enh-0019-i18n-and-xcuitest-design.md` | M | Replaces the standalone link-failure item: `xcodebuild build -scheme IqamahWatch` fails with `Undefined symbols: _main` (plus SwiftUICore / CoreAudioTypes linker warnings). Blocks `IqamahWatchTests` and, because the iOS app embeds the watch app, `iqamahIOSTests` via the `iqamah-iOS` scheme. **Root cause found:** commit `3839704` removed `IqamahWatchApp.swift` and four other files from the IqamahWatch target's Sources phase (not an Xcode 27 issue); fix = re-add the five build-file entries (verified in a scratch copy) |
+| 2 | **Manual verification of US-0045** on a physical iPhone (TC-0030–0035, TC-0138) | S | Live Activity is System UI and cannot be automated; last step before US-0045 is marked ✅. Needs a device with Dynamic Island |
+| 3 | **iPhone Duo support** (simulator-only verification; min OS unchanged) — audit, inner-screen layout, posture handling, Duo UI smoke tests. Spec: `docs/superpowers/specs/2026-11-27-enh-0019-i18n-and-xcuitest-design.md` | M | iPhone Duo simulator is installed; iPhone layout is portrait-only today, so expect letterboxing until audited |
+| 3b | **New v1.7 features** | TBD | To be defined — log each as an ENH → EPIC/US before starting |
+| 4 | **ENH-0019 i18n (~30 languages, Beta-labelled until native review; iCloud-synced language setting; report-translation link) + EPIC-0015 XCUITest** | L | Design written: `docs/superpowers/specs/2026-11-27-enh-0019-i18n-and-xcuitest-design.md`; follows item 1; awaiting owner approval |
+| 5 | **v1.7 release prep** (when features land) | M | Version bump to 1.7.0; `develop` → `main`; `RELEASE_NOTES_v1.7.0.md`; `docs/app-store/v1.7.0-build*/` copy; enable the visionOS toggle in App Store Connect (Path 1 compat, sim-verified) |
+
+**Deferred / needs a product decision (not scheduled):**
+- **ENH-0026** push-driven Live Activity — blocked on a backend-ops commitment; spec is ready.
+- **ENH-0020** tvOS and **ENH-0027** cross-platform — Release 2.0 / 3.0+ as above.
+- **Backlog ENHs not yet in any release:** ENH-0003 Hijri events, ENH-0005 DND mode, ENH-0007 habit tracker, ENH-0009/0023/0024 (AR Qibla, spatial adhaan, silent-switch bypass), ENH-0010/0011 (voices, preview), ENH-0012–0014 (Hadith, Tasbih, Zakat), ENH-0022 holiday reminders, ENH-0025 per-day alerts. Triage against `competitive-analysis.md` when choosing the new v1.7 features.
+
+**Current totals (as of 2026-11-27):** 18 epics (EPIC-0001–0018), 80 user stories (US-0001–US-0080), 407 acceptance criteria, 138 test cases, 71 bugs, 29 enhancements. The older "Summary Statistics" blocks below are historical snapshots.
 
 ---
 
@@ -107,7 +138,7 @@ Detailed release plan defining MVP and subsequent milestones. Contains Epics, Us
 **Status:** 🔴 Backlog
 **Description:** Apple-platform matrix completion + push-driven notifications.
 - **ENH-0020 — Apple TV (tvOS) app**: prayer times for shared family screen.
-- **ENH-0021 — visionOS app**: prayer times in Vision Pro environment.
+- ~~**ENH-0021 — visionOS app**~~: moved to v1.7 as EPIC-0018 (see above).
 - **ENH-0026 — Background-reliable Live Activity + push notifications**: only if backend ops commitment is made; otherwise stays deferred. Full design spec already exists; ready to implement when product decision allows.
 
 ---
@@ -1109,7 +1140,7 @@ rm adhaan_4_original_backup.mp3
 **Description:** Expand Iqamah from a macOS-only app into a universal app that also runs on iOS 17.0+. Share all calculation, model, and service code between platforms via a local Swift Package (`IqamahCore`); replace the macOS menu-bar paradigm on iOS with native equivalents (local notifications, Home/Lock Screen widget, Live Activity / Dynamic Island); sync user settings across devices via iCloud key-value storage. Ship as a universal purchase under the existing bundle ID `com.fablesoft.iqamah`.
 
 **Release Target:** v2.0 ✅ Shipped
-**Status:** ✅ Implemented — PRs #56–60 (US-0040–US-0044 shipped; US-0045 deferred)
+**Status:** ✅ Implemented — PRs #56–60 (US-0040–US-0044 shipped v1.5.0); US-0045 implemented on develop 2026-07-24, manual device verification pending
 **Dependencies:** EPIC-0001, EPIC-0002, EPIC-0003 (existing macOS feature surface stable)
 
 **Architectural Decisions:**
@@ -1278,7 +1309,7 @@ rm adhaan_4_original_backup.mp3
 
 **Priority:** Medium
 **Estimate:** 5 Story Points
-**Status:** 🟡 In Progress — design spec at `docs/superpowers/specs/2026-07-23-us-0045-live-activity-auto-start.md`; implementation 2026-07-24
+**Status:** 🟡 Implemented on develop (commit `a8c4164`, 2026-07-24) — awaiting manual device verification (TC-0030–0035, TC-0138). Spec: `docs/superpowers/specs/2026-07-23-us-0045-live-activity-auto-start.md`
 **Dependencies:** US-0044
 
 **Scope:**
@@ -1595,7 +1626,7 @@ rm adhaan_4_original_backup.mp3
 
 ## EPIC-0015 — Test Automation (Incremental)
 
-**Status:** 🟡 Planned  
+**Status:** 🟡 Partially done — US-0064/0065 (smoke + snapshot tests) shipped; US-0066–0069 XCUITest suites + nightly CI gate documented (TC-0074–0122) but not yet written. Under re-planning (2026-11-27)  
 **Version Target:** v1.5.x onwards (parallel to feature work)  
 **Goal:** Build a cross-platform automation safety net incrementally, starting with the highest-ROI layers (smoke tests, snapshots) before investing in full UI test suites. Each user story is independently shippable and adds compounding value.
 
@@ -1739,7 +1770,7 @@ rm adhaan_4_original_backup.mp3
 **Estimated effort:** 7–10 developer-days  
 ## EPIC-0016 — ENH-0001 GPS Accuracy Finish-Up
 
-**Status:** 🟡 Planned
+**Status:** ✅ Done (shipped v1.6.0)
 **Version Target:** v1.6
 **Cross-references:** ENH-0001 in `docs/ENHANCEMENTS.md`; spec at `docs/superpowers/specs/2026-05-21-enh-001-finish-up-design.md`; plan at `docs/superpowers/plans/2026-05-21-enh-001-finish-up.md`
 
@@ -1851,3 +1882,27 @@ rm adhaan_4_original_backup.mp3
 **Estimated effort:** 2–3 developer-weeks.
 
 **Last Updated:** 2026-05-23 (EPIC-0017 closed — Fasting Mode shipped: 5 user stories, 26 ACs, Ja'fari method, 7-day debounced notification window on macOS/iOS/watchOS)
+
+---
+
+## EPIC-0018 — visionOS Native UI (ENH-0021)
+
+**Status:** 🟡 Implemented on develop (commit `36f3175`, #157, 2026-07-23); **simulator-verified only** (no Vision Pro hardware available — decision 2026-11-27)
+**Version Target:** v1.7 (deferred)
+**Cross-references:** ENH-0021 in `docs/ENHANCEMENTS.md`; design spec `docs/superpowers/specs/2026-07-20-enh-0021-visionos-design.md` (full AC wording lives there); TC-0123–TC-0137 in `docs/TEST_CASES.md` (11 pass, 4 hardware-gated skips in the simulator).
+
+**Goal:** Run Iqamah on Apple Vision Pro, first via iPad compatibility mode (Path 1), then with native spatial surfaces (Path 2): a persistent ornament, a 3D Qibla volume with ARKit calibration, and an immersive Adhan space with spatial audio.
+
+| Story | Scope | Priority | Effort | ACs | State |
+|---|---|---|---|---|---|
+| US-0076 — Path 1 visionOS compat | `UIRequiresFullScreen = NO`; iOS binary runs in a floating window | High | XS | AC-0383–0387 | AC-0383 ✅; AC-0384–0386 verified on visionOS 26.5 sim (2026-07-23); AC-0387 (enable visionOS in App Store Connect) pending next submission |
+| US-0077 — Ornament + Fasting parity | Bottom ornament: next prayer, countdown, Hijri date; Suhoor/Iftar relabel | High | S | AC-0388–0391 | Built (`NextPrayerOrnament`); sim-verified |
+| US-0078 — Spatial Qibla volume | Volumetric window, 3D arrow, ARKit North calibration, bearing label, GPS-unavailable fallback | High | L | AC-0392–0397 | Built (`QiblaVolumeView`, `QiblaCalibrationState`); calibration accuracy **not** verifiable in sim (synthetic anchors) |
+| US-0079 — Immersive Adhan space | "Open in Space" from the Adhan banner; mixed-mode ImmersiveSpace; spatial audio source; auto-dismiss after 30 s; Digital Crown exit | Medium | M | AC-0398–0403 | Built (`AdhanImmersiveView`, `SpatialAdhanPlayer`); head-tracked spatial audio and ≥90 fps **hardware-gated** |
+| US-0080 — Hilal Watch sizing + Liquid Glass | 900×700 Hilal Watch window; `.glassBackgroundEffect()` / `.glassEffect()` chrome | Low | XS | AC-0404–0407 | Built; sim-verified |
+
+**Total:** 5 stories, 25 acceptance criteria (AC-0383–AC-0407).
+
+**Known limitation:** ARKit calibration accuracy, spatial-audio localisation and frame rate (AC-0394, AC-0400, AC-0401) can only be confirmed on Vision Pro hardware. These remain open until hardware is available; they do not block release.
+
+**Last Updated:** 2026-11-27

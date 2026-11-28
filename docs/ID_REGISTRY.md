@@ -28,4 +28,4 @@ Single source of truth for the next available ID in each artefact sequence. Upda
 
 ---
 
-**Last Updated:** 2026-07-24 (US-0045 Live Activity auto-start — implementation complete. TC-0030–TC-0035 updated, TC-0138 added for BGTask simulation path. Unit test coverage limited to existing PrayerCalculatorTests; ActivityKit/BGTaskScheduler not mockable.)
+**Last Updated:** 2026-11-27 (docs reconciliation — EPIC-0018 / US-0076–0080 / AC-0383–0407 now formally defined in RELEASE_PLAN.md; no new IDs assigned). Previous: 2026-07-24 (US-0045 Live Activity auto-start — implementation complete. TC-0030–TC-0035 updated, TC-0138 added for BGTask simulation path. Unit test coverage limited to existing PrayerCalculatorTests; ActivityKit/BGTaskScheduler not mockable.)
