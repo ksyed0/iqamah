@@ -199,19 +199,16 @@ public class PrayerCalculator {
 // MARK: - Hijri Date Conversion
 
 extension Date {
-    public func hijriDate() -> (day: Int, month: Int, year: Int, monthName: String) {
+    /// `monthName` follows `language` (i18n Task 15d, F3): the app's English spelling for
+    /// `"system"`/English, Foundation's Umm al-Qura month name for an explicit language.
+    public func hijriDate(language: String = "system", systemLocale: Locale = .current)
+        -> (day: Int, month: Int, year: Int, monthName: String) {
         let hijriCalendar = Calendar(identifier: .islamicUmmAlQura)
         let components = hijriCalendar.dateComponents([.day, .month, .year], from: self)
 
-        // TODO(i18n Task 9): use localised Hijri month names. Foundation's English names differ
-        // (e.g. "Rabiʻ I"), so this array stays to keep English output identical.
-        let monthNames = [
-            "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
-            "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
-            "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah",
-        ]
-
-        let monthName = components.month.map { monthNames[$0 - 1] } ?? ""
+        let monthName = components.month.map {
+            HijriMonthNames.name(month: $0, language: language, systemLocale: systemLocale)
+        } ?? ""
 
         return (
             day: components.day ?? 1,
@@ -221,15 +218,20 @@ extension Date {
         )
     }
 
-    public func formattedGregorianDate() -> String {
+    /// English (`"system"`/en): "Saturday, November 28, 2026" exactly as before. An explicit
+    /// language uses its own Gregorian pattern (i18n Task 15d, F2).
+    public func formattedGregorianDate(language: String = "system", systemLocale: Locale = .current) -> String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "EEEE, MMMM d, yyyy"
-        formatter.locale = Locale(identifier: "en_US") // TODO(i18n Task 9): use selected app locale
+        DisplayLocale.configureDate(formatter, englishFormat: "EEEE, MMMM d, yyyy", template: "EEEEMMMMdyyyy",
+                                    language: language, systemLocale: systemLocale)
         return formatter.string(from: self)
     }
 
-    public func formattedHijriDate() -> String {
-        let hijri = hijriDate()
-        return "\(hijri.day) \(hijri.monthName) \(hijri.year) AH"
+    public func formattedHijriDate(language: String = "system", systemLocale: Locale = .current) -> String {
+        guard DisplayLocale.followsLanguage(language) else {
+            let hijri = hijriDate()
+            return "\(hijri.day) \(hijri.monthName) \(hijri.year) AH"
+        }
+        return HijriDateText.string(for: self, offset: 0, language: language, withEra: true, systemLocale: systemLocale)
     }
 }

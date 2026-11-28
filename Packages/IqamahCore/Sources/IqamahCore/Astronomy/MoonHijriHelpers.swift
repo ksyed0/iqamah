@@ -15,20 +15,13 @@ public func moonPhase(for date: Date) -> Double {
 
 /// Returns a formatted Hijri date string, e.g. "9 Dhu al-Hijjah 1447".
 /// The `offset` parameter shifts the displayed day without affecting astronomy —
-/// matches SettingsManager.hijriDayOffset.
-public func hijriDateString(for date: Date, offset: Int = 0) -> String {
-    let cal = Calendar(identifier: .islamicUmmAlQura)
-    var comps = cal.dateComponents([.day, .month, .year], from: date)
-    comps.day = (comps.day ?? 1) + offset
-
-    // TODO(i18n Task 9): use localised Hijri month names. Foundation's English names differ
-    // (e.g. "Rabiʻ I"), so this array stays to keep English output identical.
-    let monthNames = [
-        "Muharram", "Safar", "Rabi' al-Awwal", "Rabi' al-Thani",
-        "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Sha'ban",
-        "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah",
-    ]
-    let monthIndex = (comps.month ?? 1) - 1
-    let monthName = monthIndex >= 0 && monthIndex < 12 ? monthNames[monthIndex] : ""
-    return "\(comps.day ?? 1) \(monthName) \(comps.year ?? 1446)"
+/// matches SettingsManager.hijriDayOffset. `language` (validated) follows i18n Task 15d (F3):
+/// `"system"`/English keep this exact English text; an explicit language gets its own.
+public func hijriDateString(
+    for date: Date,
+    offset: Int = 0,
+    language: String = "system",
+    systemLocale: Locale = .current
+) -> String {
+    HijriDateText.string(for: date, offset: offset, language: language, withEra: false, systemLocale: systemLocale)
 }
