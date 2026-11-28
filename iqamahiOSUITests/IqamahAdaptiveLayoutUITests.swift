@@ -19,13 +19,18 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
     private var deviceName: String { env["SIMULATOR_DEVICE_NAME"] ?? "" }
     private var isDuo: Bool { modelIdentifier == Self.duoModelIdentifier }
     private var isIPad: Bool { modelIdentifier.hasPrefix("iPad") || deviceName.hasPrefix("iPad") }
+    /// An ordinary iPhone (not the Duo). This suite also runs in the visionOS iPad-compat window
+    /// (model "RealityDevice…"), where none of these idiom- or orientation-based tests apply.
+    private var isOrdinaryIPhone: Bool { modelIdentifier.hasPrefix("iPhone") && !isDuo }
+    /// XCUIDevice orientation only means something on a phone or iPad.
+    private var canRotate: Bool { isIPad || isDuo || isOrdinaryIPhone }
 
     override func setUpWithError() throws {
         continueAfterFailure = false
     }
 
     override func tearDownWithError() throws {
-        XCUIDevice.shared.orientation = .portrait
+        if canRotate { XCUIDevice.shared.orientation = .portrait }
         app?.terminate()
         app = nil
     }
@@ -87,6 +92,18 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
                        "Times tab must not reuse the Qiblah tab compass identifier", file: file, line: line)
     }
 
+    /// Two-panel layouts show Today and Tomorrow; only today's table may carry NEXT.
+    private func assertExactlyOneNextBadge(file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(app.staticTexts["nextBadge"].firstMatch.waitForExistence(timeout: 5),
+                      "Today's next prayer should show NEXT", file: file, line: line)
+        XCTAssertEqual(app.staticTexts.matching(identifier: "nextBadge").count, 1,
+                       "Exactly one NEXT badge (today)", file: file, line: line)
+        XCTAssertEqual(app.staticTexts.matching(identifier: "nextBadge-tomorrow").count, 0,
+                       "Tomorrow's table must never show NEXT", file: file, line: line)
+        XCTAssertTrue(element("prayerRow-Fajr-tomorrow").exists,
+                      "Tomorrow's table should be present", file: file, line: line)
+    }
+
     // MARK: - iPad
 
     func testIPadMiniPortraitStacksPanels() throws {
@@ -97,6 +114,7 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
                       "iPad mini portrait (\(windowSize)) should stack the two panels")
         assertStacked()
         assertNowPanelContent()
+        assertExactlyOneNextBadge()
     }
 
     func testIPadLandscapeSideBySide() throws {
@@ -107,6 +125,7 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
                       "iPad landscape (\(windowSize)) should place the panels side by side")
         assertSideBySide()
         assertNowPanelContent()
+        assertExactlyOneNextBadge()
         // Rotating back keeps the app on the Times tab, now stacked.
         XCUIDevice.shared.orientation = .portrait
         XCTAssertTrue(arrangement("stacked").waitForExistence(timeout: 8),
@@ -140,6 +159,7 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
                       "Duo inner screen portrait (\(windowSize)) should stack the panels")
         assertStacked()
         assertNowPanelContent()
+        assertExactlyOneNextBadge()
         // The inner screen may rotate (shorter side ≥ 600 pt) and then goes side by side, full-screen.
         XCUIDevice.shared.orientation = .landscapeLeft
         XCTAssertTrue(arrangement("sideBySide").waitForExistence(timeout: 8),
@@ -161,7 +181,7 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
     // MARK: - iPhone
 
     func testOrdinaryIPhoneStaysPortrait() throws {
-        try XCTSkipIf(isIPad || isDuo, "Ordinary-iPhone check (got \(deviceName))")
+        try XCTSkipUnless(isOrdinaryIPhone, "Ordinary-iPhone check (got \(modelIdentifier) \(deviceName))")
         launch()
         XCTAssertTrue(arrangement("single").exists, "iPhone keeps the one-column layout")
         XCUIDevice.shared.orientation = .landscapeLeft

@@ -172,8 +172,13 @@ public struct PrayerTimesTable: View {
         settingsManager.setAdjustment(newAdjustment, for: id)
     }
 
+    /// Only today's table may mark a prayer as next. The two-panel Tomorrow table would otherwise
+    /// highlight tomorrow's Fajr all day beside today's real next prayer (i18n Task 13).
+    static func canMarkNext(dayOffset: Int) -> Bool { dayOffset == 0 }
+
     // BUG-0015: use `now` (parent timer) so NEXT badge advances automatically.
     private func isNextPrayer(adjustedTime: Date) -> Bool {
+        guard Self.canMarkNext(dayOffset: dayOffset) else { return false }
         for prayer in prayerTimes.prayers {
             guard !prayer.id.isSunrise else { continue } // Sunrise is not a prayer
             let adj = self.adjustedTime(for: prayer)

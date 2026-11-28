@@ -606,13 +606,15 @@ struct PrayerTimesView: View {
 // MARK: - PrayerTimesView+Two-Panel (iPad, iPhone Duo inner screen, visionOS compat)
 
 #if os(iOS)
-    /// Section ids for the lifted scroll position (`.scrollPosition(id:)`).
-    enum ScrollAnchor {
-        static let header = "header"
-        static let hero = "hero"
-        static let today = "today"
-        static let tomorrow = "tomorrow"
-        static let sunnah = "sunnah"
+    extension PrayerTimesView {
+        /// Section ids for the lifted scroll position (`.scrollPosition(id:)`).
+        enum ScrollAnchor {
+            static let header = "header"
+            static let hero = "hero"
+            static let today = "today"
+            static let tomorrow = "tomorrow"
+            static let sunnah = "sunnah"
+        }
     }
 
     private extension PrayerTimesView {

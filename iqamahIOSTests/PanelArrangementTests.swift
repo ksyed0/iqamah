@@ -107,3 +107,13 @@ struct OrientationPolicyTests {
         #expect(OrientationPolicy.mask(idiom: .pad, windowSize: CGSize(width: 320, height: 1000)) == .all)
     }
 }
+
+/// i18n Task 13 review: in the two-panel layout only today's table may show NEXT.
+@Suite("Next-prayer highlight gating")
+struct NextHighlightGatingTests {
+    @Test("today's table may mark next; tomorrow's never does")
+    func onlyTodayMarksNext() {
+        #expect(PrayerTimesTable.canMarkNext(dayOffset: 0))
+        #expect(!PrayerTimesTable.canMarkNext(dayOffset: 1))
+    }
+}
