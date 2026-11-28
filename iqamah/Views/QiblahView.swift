@@ -7,27 +7,16 @@ struct QiblahView: View {
     let longitude: Double
     let cityName: String // AC-0134
 
-    private let kaabahLat = 21.4225
-    private let kaabahLon = 39.8262
-
     private var isValidCoordinate: Bool {
-        latitude.isFinite && longitude.isFinite &&
-            latitude >= -90 && latitude <= 90 &&
-            longitude >= -180 && longitude <= 180
+        QiblaBearing.isValid(latitude: latitude, longitude: longitude)
     }
 
     private var qiblahBearing: Double {
-        let lat1 = latitude * .pi / 180
-        let lat2 = kaabahLat * .pi / 180
-        let deltaLon = (kaabahLon - longitude) * .pi / 180
-        let y = sin(deltaLon) * cos(lat2)
-        let x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(deltaLon)
-        return (atan2(y, x) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
+        QiblaBearing.degrees(latitude: latitude, longitude: longitude)
     }
 
     private var cardinalDirection: String {
-        let directions = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
-        return qiblahCardinalLabel(directions[Int((qiblahBearing + 22.5).truncatingRemainder(dividingBy: 360) / 45)])
+        QiblaBearing.cardinalLabel(for: qiblahBearing)
     }
 
     private func cardinalDirection(for bearing: Double) -> String {
@@ -535,6 +524,37 @@ struct PrayerMatIcon: View {
         }
     }
 #endif
+
+// MARK: - Shared bearing maths
+
+/// Great-circle initial bearing to the Ka'bah, shared by `QiblahView` and the iOS two-panel
+/// layout's `NowAndDirectionPanel` (spec §6.7: share the compass, no fork of `QiblahView`).
+enum QiblaBearing {
+    static let kaabahLatitude = 21.4225
+    static let kaabahLongitude = 39.8262
+
+    static func isValid(latitude: Double, longitude: Double) -> Bool {
+        latitude.isFinite && longitude.isFinite &&
+            latitude >= -90 && latitude <= 90 &&
+            longitude >= -180 && longitude <= 180
+    }
+
+    /// Bearing in degrees clockwise from true north, in [0, 360).
+    static func degrees(latitude: Double, longitude: Double) -> Double {
+        let lat1 = latitude * .pi / 180
+        let lat2 = kaabahLatitude * .pi / 180
+        let deltaLon = (kaabahLongitude - longitude) * .pi / 180
+        let y = sin(deltaLon) * cos(lat2)
+        let x = cos(lat1) * sin(lat2) - sin(lat1) * cos(lat2) * cos(deltaLon)
+        return (atan2(y, x) * 180 / .pi + 360).truncatingRemainder(dividingBy: 360)
+    }
+
+    /// Localised 8-point compass abbreviation for `bearing`.
+    static func cardinalLabel(for bearing: Double) -> String {
+        let directions = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+        return qiblahCardinalLabel(directions[Int((bearing + 22.5).truncatingRemainder(dividingBy: 360) / 45)])
+    }
+}
 
 /// Localised compass-point abbreviation for a fixed English code (`"N"`, `"NE"`, …).
 /// The code itself stays the identity (e.g. `label == "N"` picks the red north label).

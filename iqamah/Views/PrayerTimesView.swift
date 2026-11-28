@@ -10,7 +10,6 @@ struct PrayerTimesView: View {
     let asrMethod: AsrJuristicMethod
     let onSettingsSaved: (City, CalculationMethod, AsrJuristicMethod) -> Void
 
-    @Environment(\.horizontalSizeClass) private var hSizeClass
     @State private var currentDate = Date()
     @State private var prayerTimes: PrayerTimes?
     @State private var tomorrowPrayerTimes: PrayerTimes? = nil
@@ -19,6 +18,13 @@ struct PrayerTimesView: View {
     @State private var showAbout = false
     @State private var timerSubscription: Cancellable?
     @State private var expandedRowID: PrayerRowID? = nil
+    #if os(iOS)
+        /// Last resolved panel arrangement — the `previous` that gives `PanelArrangement` its hysteresis.
+        @State private var lastArrangement: PanelArrangement?
+        /// Scroll position, lifted here so it survives a switch between the one-column and
+        /// two-panel bodies (both scroll views bind to it; section ids are shared where they exist).
+        @State private var scrollAnchor: String?
+    #endif
     @ObservedObject private var settingsStore = SettingsManager.shared
     @ObservedObject private var player = AdhaaanPlayer.shared
 
@@ -38,13 +44,22 @@ struct PrayerTimesView: View {
     var body: some View {
         #if os(iOS)
             GeometryReader { geo in
-                let isLandscape = geo.size.width > geo.size.height
-                let isRegular = hSizeClass == .regular
-                if isRegular, isLandscape {
-                    iPadLandscapeBody
-                } else {
-                    portraitBody
+                // Resolve from the window size (content + safe-area insets such as the tab bar),
+                // not size class: the phone-idiom iPhone Duo is compact in portrait (spec §6.7).
+                let windowSize = CGSize(
+                    width: geo.size.width + geo.safeAreaInsets.leading + geo.safeAreaInsets.trailing,
+                    height: geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom
+                )
+                let arrangement = PanelArrangement.resolve(size: windowSize, previous: lastArrangement)
+                Group {
+                    if arrangement == .single {
+                        portraitBody
+                    } else {
+                        twoPanelBody(arrangement: arrangement, width: geo.size.width)
+                    }
                 }
+                .onChange(of: arrangement, initial: true) { _, new in lastArrangement = new }
+                .onChange(of: windowSize) { _, _ in refreshSupportedOrientations() }
             }
             .sheet(isPresented: $showAbout) {
                 AboutView()
@@ -67,22 +82,11 @@ struct PrayerTimesView: View {
         private var portraitBody: some View {
             ScrollView {
                 VStack(spacing: 0) {
-                    primaryHeader
+                    primaryHeader.id(ScrollAnchor.header)
                     secondaryToolbarAboutOnly
                     if let times = prayerTimes {
                         let tz = TimeZone(identifier: city.timezone) ?? .current
-                        PrayerHeroCard(
-                            moonPhase: currentMoonPhase,
-                            hijriDateLabel: hijriDateLabel,
-                            moonPhaseSubtitle: moonPhaseSubtitle,
-                            isHilalWatchEvening: isHilalWatchEvening,
-                            nextPrayerTime: nextPrayerTime,
-                            onHilalWatch: openHilalWatch,
-                            fastingPrayerTimes: times,
-                            fastingSettings: SettingsManager.shared.fastingModeSettings,
-                            fastingCalculationMethod: calculationMethod,
-                            fastingTimezone: tz
-                        )
+                        heroCard(times: times, timezone: tz).id(ScrollAnchor.hero)
                         Text(currentDate.formattedGregorianDate())
                             .font(.subheadline.bold())
                             .padding(.vertical, 8)
@@ -97,6 +101,7 @@ struct PrayerTimesView: View {
                         )
                         .padding(.horizontal, 12)
                         .padding(.bottom, settingsStore.showSunnahTimes ? 8 : 16)
+                        .id(ScrollAnchor.today)
 
                         if settingsStore.showSunnahTimes, let nextFajr = tomorrowPrayerTimes?.fajr {
                             SunnahSection(
@@ -105,13 +110,44 @@ struct PrayerTimesView: View {
                             )
                             .padding(.horizontal, 12)
                             .padding(.bottom, 16)
+                            .id(ScrollAnchor.sunnah)
                         }
                     } else {
                         ProgressView().padding(.vertical, 40)
                     }
                 }
+                .scrollTargetLayout()
             }
+            .scrollPosition(id: $scrollAnchor)
             .background(.regularMaterial)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier(PanelArrangement.single.accessibilityID)
+        }
+
+        /// Shared by the one-column body and Panel 2 so both show the same hero.
+        func heroCard(times: PrayerTimes, timezone tz: TimeZone) -> PrayerHeroCard {
+            PrayerHeroCard(
+                moonPhase: currentMoonPhase,
+                hijriDateLabel: hijriDateLabel,
+                moonPhaseSubtitle: moonPhaseSubtitle,
+                isHilalWatchEvening: isHilalWatchEvening,
+                nextPrayerTime: nextPrayerTime,
+                onHilalWatch: openHilalWatch,
+                fastingPrayerTimes: times,
+                fastingSettings: SettingsManager.shared.fastingModeSettings,
+                fastingCalculationMethod: calculationMethod,
+                fastingTimezone: tz
+            )
+        }
+
+        /// Asks UIKit to re-query `supportedInterfaceOrientationsFor` after the window changes size
+        /// (e.g. the iPhone Duo moving between its outer and inner screens).
+        func refreshSupportedOrientations() {
+            for scene in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) {
+                for window in scene.windows {
+                    window.rootViewController?.setNeedsUpdateOfSupportedInterfaceOrientations()
+                }
+            }
         }
 
         private var primaryHeader: some View {
@@ -567,134 +603,114 @@ struct PrayerTimesView: View {
     }
 #endif
 
-// MARK: - PrayerTimesView+iPad Landscape
+// MARK: - PrayerTimesView+Two-Panel (iPad, iPhone Duo inner screen, visionOS compat)
 
 #if os(iOS)
+    /// Section ids for the lifted scroll position (`.scrollPosition(id:)`).
+    enum ScrollAnchor {
+        static let header = "header"
+        static let hero = "hero"
+        static let today = "today"
+        static let tomorrow = "tomorrow"
+        static let sunnah = "sunnah"
+    }
+
     private extension PrayerTimesView {
+        /// Replaces the old regular-width-landscape Today|Tomorrow body (EPIC-0014). Panel 1 keeps
+        /// Tomorrow and the Sunnah section; Panel 2 adds Qibla to the hero card (spec §6.7).
         @ViewBuilder
-        var iPadLandscapeBody: some View {
+        func twoPanelBody(arrangement: PanelArrangement, width: CGFloat) -> some View {
             let tz = TimeZone(identifier: city.timezone) ?? .current
+            // Panel 1 is the full width when stacked, about half when side by side. Today and
+            // Tomorrow sit in two columns only when that leaves each column room for a row.
+            let listWidth = arrangement == .sideBySide ? width / 2 : width
             VStack(spacing: 0) {
-                // Full-width landscape header
-                HStack(spacing: 16) {
-                    Image("AppIcon").resizable().frame(width: 36, height: 36)
-                        .shadow(color: Color.primary.opacity(0.10), radius: 2)
-                    Text("Iqamah")
-                        .font(.system(size: min(titleFontSize, 20), weight: .bold, design: .serif))
-                        .foregroundStyle(LinearGradient(
-                            colors: [Color.appGoldDim, Color(red: 0.85, green: 0.65, blue: 0.13)],
-                            startPoint: .topLeading, endPoint: .bottomTrailing
-                        ))
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(displayCityName)
-                            .font(.callout.weight(.semibold))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.75)
-                            .accessibilityIdentifier("locationLabel")
-                        Text(calculationMethod.shortName(language: LaunchLanguage.current))
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                            .lineLimit(1)
+                primaryHeader
+                secondaryToolbarAboutOnly
+                if let times = prayerTimes {
+                    TwoPanelPrayerLayout(
+                        arrangement: arrangement,
+                        nowPanel: NowAndDirectionPanel(
+                            heroCard: heroCard(times: times, timezone: tz),
+                            latitude: city.latitude,
+                            longitude: city.longitude,
+                            cityName: displayCityName
+                        )
+                    ) {
+                        prayerListPanel(times: times, timezone: tz, twoColumns: listWidth >= 700)
                     }
-                    .frame(maxWidth: 150)
-                    Spacer()
-                    // Moon + Hijri + Hilal Watch button grouped together
-                    HStack(spacing: 8) {
-                        MoonPhaseView(phase: currentMoonPhase, size: 32)
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(hijriDateLabel)
-                                .font(.caption.weight(.medium))
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.75)
-                                .accessibilityIdentifier("hijriDateLabel")
-                            Text(moonPhaseSubtitle)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                                .lineLimit(1)
-                        }
-                        .frame(maxWidth: 140)
-                        Button(action: openHilalWatch) {
-                            Text("Hilal Watch ›")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(Color.appGoldDim)
-                                .padding(.horizontal, 8).padding(.vertical, 4)
-                                .background(Capsule().fill(Color.appGoldDim.opacity(0.10)))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("hilalWatchButton")
-                    }
-                    if let nextTime = nextPrayerTime {
-                        VStack(alignment: .trailing, spacing: 1) {
-                            Text(nextTime, style: .timer)
-                                .font(.title3.bold().monospacedDigit())
-                                .foregroundStyle(Color.appGoldDim)
-                                .accessibilityLabel("Time until next prayer")
-                            Text("until next").font(.caption2).foregroundStyle(.secondary)
-                                .accessibilityHidden(true)
-                        }
-                    }
-                    Button(action: { AdhaaanPlayer.shared.toggleMute() }) {
-                        Image(systemName: AdhaaanPlayer.shared.isMuted
-                            ? "speaker.slash.fill" : "speaker.wave.2.fill")
-                            .font(.body)
-                            .foregroundColor(AdhaaanPlayer.shared.isMuted ? .secondary : .accentColor)
-                            .symbolRenderingMode(.hierarchical)
-                    }
-                    .buttonStyle(.plain)
+                } else {
+                    ProgressView().padding(.vertical, 40)
+                    Spacer(minLength: 0)
                 }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 10)
-                .background { Rectangle().fill(.ultraThinMaterial) }
-
-                // Two columns: today | tomorrow
-                HStack(alignment: .top, spacing: 0) {
-                    // Today
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 0) {
-                            sectionHeader("Today · \(currentDate.formattedGregorianDate())")
-                            if let times = prayerTimes {
-                                PrayerTimesTable(
-                                    prayerTimes: times,
-                                    timezone: tz,
-                                    dayOffset: 0,
-                                    expandedRowID: $expandedRowID,
-                                    now: currentDate
-                                )
-                                .padding(.horizontal, 12).padding(.bottom, 12)
-                            }
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-
-                    Divider()
-
-                    // Tomorrow
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 0) {
-                            let tomorrow = Calendar.current.date(
-                                byAdding: .day, value: 1, to: currentDate
-                            ) ?? currentDate
-                            sectionHeader("Tomorrow · \(tomorrow.formattedGregorianDate())")
-                            if let times = tomorrowPrayerTimes {
-                                PrayerTimesTable(
-                                    prayerTimes: times,
-                                    timezone: tz,
-                                    dayOffset: 1,
-                                    expandedRowID: $expandedRowID,
-                                    now: currentDate
-                                )
-                                .padding(.horizontal, 12).padding(.bottom, 12)
-                            } else {
-                                ProgressView().padding(.vertical, 20)
-                            }
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(.regularMaterial)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier(arrangement.accessibilityID)
+        }
+
+        @ViewBuilder
+        func prayerListPanel(times: PrayerTimes, timezone tz: TimeZone, twoColumns: Bool) -> some View {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    if twoColumns {
+                        HStack(alignment: .top, spacing: 0) {
+                            todayColumn(times: times, timezone: tz).frame(maxWidth: .infinity)
+                            Divider()
+                            tomorrowColumn(timezone: tz).frame(maxWidth: .infinity)
+                        }
+                        .id(ScrollAnchor.today)
+                    } else {
+                        todayColumn(times: times, timezone: tz).id(ScrollAnchor.today)
+                        tomorrowColumn(timezone: tz).id(ScrollAnchor.tomorrow)
+                    }
+                    if settingsStore.showSunnahTimes, let nextFajr = tomorrowPrayerTimes?.fajr {
+                        SunnahSection(
+                            sunnahTimes: times.sunnahTimes(nextFajr: nextFajr),
+                            formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime)
+                        )
+                        .padding(.horizontal, 12)
+                        .padding(.bottom, 16)
+                        .id(ScrollAnchor.sunnah)
+                    }
+                }
+                .scrollTargetLayout()
+            }
+            .scrollPosition(id: $scrollAnchor)
+        }
+
+        func todayColumn(times: PrayerTimes, timezone tz: TimeZone) -> some View {
+            VStack(alignment: .leading, spacing: 0) {
+                sectionHeader("Today · \(currentDate.formattedGregorianDate())")
+                PrayerTimesTable(
+                    prayerTimes: times,
+                    timezone: tz,
+                    dayOffset: 0,
+                    expandedRowID: $expandedRowID,
+                    now: currentDate
+                )
+                .padding(.horizontal, 12).padding(.bottom, 12)
+            }
+        }
+
+        func tomorrowColumn(timezone tz: TimeZone) -> some View {
+            VStack(alignment: .leading, spacing: 0) {
+                let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: currentDate) ?? currentDate
+                sectionHeader("Tomorrow · \(tomorrow.formattedGregorianDate())")
+                if let times = tomorrowPrayerTimes {
+                    PrayerTimesTable(
+                        prayerTimes: times,
+                        timezone: tz,
+                        dayOffset: 1,
+                        expandedRowID: $expandedRowID,
+                        now: currentDate
+                    )
+                    .padding(.horizontal, 12).padding(.bottom, 12)
+                } else {
+                    ProgressView().padding(.vertical, 20)
+                }
+            }
         }
 
         func sectionHeader(_ text: LocalizedStringKey) -> some View {

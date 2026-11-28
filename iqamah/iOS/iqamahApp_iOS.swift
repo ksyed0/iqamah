@@ -7,6 +7,7 @@ import WidgetKit
 
 @main
 struct IqamahiOSApp: App {
+    @UIApplicationDelegateAdaptor(IqamahAppDelegate.self) private var appDelegate
     @StateObject private var settings = SettingsManager.shared
     @Environment(\.scenePhase) private var scenePhase
     // BUG-0069: held strongly so the one-shot CLLocationManager callback fires.
@@ -242,5 +243,35 @@ enum WatchSettingsPayload {
             info["selectedCityTimezone"] = city.timezone
         }
         return info
+    }
+}
+
+// MARK: - Orientation (spec §6.7)
+
+/// Lets the iPhone Duo's inner screen (≈669×951 pt) rotate while ordinary iPhones stay
+/// portrait-only. Info.plist lists landscape left/right for iPhone; this narrows it at runtime.
+final class IqamahAppDelegate: NSObject, UIApplicationDelegate {
+    func application(_: UIApplication,
+                     supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask
+    {
+        // The window's own size; before the first layout pass it can be zero, so fall back to its screen.
+        let windowSize = window.map(\.bounds.size).flatMap { $0 == .zero ? nil : $0 }
+        return OrientationPolicy.mask(idiom: UIDevice.current.userInterfaceIdiom,
+                                      windowSize: windowSize ?? window?.windowScene?.screen.bounds.size)
+    }
+}
+
+/// Pure so tests can check it without a window.
+enum OrientationPolicy {
+    /// Shorter side (points) at or above which a phone-idiom screen may rotate to landscape.
+    static let landscapeMinShortSide: CGFloat = 600
+
+    static func mask(idiom: UIUserInterfaceIdiom, windowSize: CGSize?) -> UIInterfaceOrientationMask {
+        // iPad (and the visionOS iPad-compat window) keeps its Info.plist `~ipad` set.
+        guard idiom == .phone else { return .all }
+        guard let size = windowSize, min(size.width, size.height) >= landscapeMinShortSide else {
+            return .portrait
+        }
+        return [.portrait, .landscapeLeft, .landscapeRight]
     }
 }
