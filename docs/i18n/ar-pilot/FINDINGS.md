@@ -82,6 +82,16 @@ A user on System Language whose device is Arabic sees the Arabic UI. The Beta ma
 - **iPhone Qibla rotation:** `.rotationEffect(-heading)` in `QiblahView.swift` (~113 portrait, ~131 iPad landscape) is applied outside `QiblahCompassView`'s left-to-right pin. A rotation should not mirror, but this has not been verified with a real heading under `ar`. It needs a device pass.
 - **English plural bug kept on purpose:** `moon.phase.a11y` reads "Full, 1 days old" in English (the `one` form says "days"). It is preserved byte-identical for Step 0 and must be fixed deliberately later, together with its snapshot and VoiceOver check.
 
+## F9: Strings that stay English under Arabic (BUG-0086)
+- Adhaan and alert-tone names (`Adhaan.swift` ~L54–85) are English literals.
+- `IqamahError` messages (`ModelsIqamahError.swift` ~L49–95) are English literals.
+- The adhaan/alert pill VoiceOver labels in `PrayerRowMobileView.swift` (~L157, ~L161) put the English adhaan name into a translated sentence.
+
+The Arabic UI therefore mixes languages in these places. Registered as BUG-0086; not fixed in the pilot.
+
+## F10: Qibla heading in landscape (BUG-0084)
+`QiblahHeadingObserver` now sets `headingOrientation` from the interface orientation, for both the Qiblah tab and the iPad two-panel compass. The mapping is unit-tested, but the landscape heading has not been checked on a device.
+
 ## Verified OK
 - Prayer rows mirror (also covered by `testArabicLaunchShowsArabicAndMirrors`).
 - The iPad mini two panels mirror: today is on the right.

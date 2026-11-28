@@ -4,18 +4,18 @@ All bugs and defects tracked here with BUG-XXXX identifiers and status.
 
 ---
 
-**Total Active Bugs:** 10 (as of 2026-11-28)
+**Total Active Bugs:** 11 (as of 2026-11-28)
 **Critical:** 0
 **High:** 1 (BUG-0073)
 **Medium:** 3 (BUG-0074, BUG-0082, BUG-0084)
-**Low:** 6 (BUG-0072, BUG-0075, BUG-0076, BUG-0077, BUG-0078, BUG-0085)
+**Low:** 7 (BUG-0072, BUG-0075, BUG-0076, BUG-0077, BUG-0078, BUG-0085, BUG-0086)
 
 > **Resolved:**
 > - **BUG-0001 through BUG-0070:** resolved as of 2026-05-24.
 > - **BUG-0071** (LocationServiceTests flake): fixed 2026-07-24.
 > - **BUG-0079, BUG-0080, BUG-0081, BUG-0083:** fixed on the unpushed branch `feat/enh-0028-0029-test-coverage` (2026-11-27/28). BUG-0079 is still unverified on a hosted runner.
 >
-> **Totals:** 85 bugs registered (BUG-0001–BUG-0085); 75 resolved, 10 active.
+> **Totals:** 86 bugs registered (BUG-0001–BUG-0086); 75 resolved, 11 active.
 
 ---
 
@@ -219,7 +219,10 @@ RELEASE_PLAN.md EPIC-0018 and ENHANCEMENTS.md ENH-0021 were corrected on 2026-11
 
 **Severity:** 🟡 P2 — Medium (suspected Qibla-direction error in landscape; unverified on device)
 **Reported:** 2026-11-28. Task 13 review minor.
-**Status:** 🔴 Open. Needs device verification.
+**Status:** 🟠 Fix implemented (whole-branch review fix wave); needs device verification.
+- `QiblahHeadingObserver` (shared by the Qiblah tab and `NowAndDirectionPanel`) now sets `headingOrientation` from the active window scene's interface orientation at `start()` and on every `UIDevice.orientationDidChangeNotification`. Portrait keeps the default `.portrait`.
+- The mapping `UIInterfaceOrientation → CLDeviceOrientation` (landscape names swapped; unknown → portrait) is unit-tested for every case in `iqamahIOSTests/HeadingOrientationTests.swift`.
+- **Still unverified on a device:** the actual landscape heading on an iPad or Duo against a known bearing, and iPad multitasking/Stage Manager window changes that do not rotate the device.
 
 **Evidence:**
 - `QiblahHeadingObserver` (`iqamah/Views/QiblahView.swift` ~L508) never assigns `CLLocationManager.headingOrientation`, which defaults to portrait.
@@ -242,6 +245,21 @@ RELEASE_PLAN.md EPIC-0018 and ENHANCEMENTS.md ENH-0021 were corrected on 2026-11
 - The Arabic path shifts the date, so it crosses month boundaries correctly. The two languages can therefore disagree on boundary days.
 
 **Suggested fix:** shift the date by `offset` days before taking the components, as the localised path does. Re-record any affected snapshot.
+
+---
+
+**BUG-0086 (iOS/macOS, Arabic and future languages): Adhaan names, error messages and some VoiceOver labels stay English, so the UI mixes languages**
+
+**Severity:** 🟢 P3 — Low (cosmetic or accessibility inconsistency; meaning is kept)
+**Reported:** 2026-11-28. Whole-branch review (M4); recorded in `docs/i18n/ar-pilot/FINDINGS.md`.
+**Status:** 🔴 Open
+
+**Evidence:**
+- `Packages/IqamahCore/Sources/IqamahCore/Models/Adhaan.swift` ~L54–85: adhaan and alert-tone display names are English literals ("Glass Bell", "Gentle Breeze", "Adhaan 2", "Fajr Adhaan 1", …) and never go through `L10n`.
+- `Packages/IqamahCore/Sources/IqamahCore/Models/ModelsIqamahError.swift` ~L49–95: every `errorDescription`, failure reason and recovery suggestion is an English literal.
+- `iqamah/iOS/PrayerRowMobileView.swift` ~L157 and ~L161: the adhaan/alert pill VoiceOver labels interpolate the English `selectedAdhaan.displayName` into a translated sentence.
+
+**Suggested fix:** move the names and messages into the IqamahCore catalog with comments, translate them in each language wave. Re-run `check_catalogs.py`.
 
 ---
 
