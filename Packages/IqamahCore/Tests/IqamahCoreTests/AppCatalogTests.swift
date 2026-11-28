@@ -9,6 +9,7 @@ import Testing
 @Suite("App catalog")
 struct AppCatalogTests {
     /// Repo root: …/Packages/IqamahCore/Tests/IqamahCoreTests/AppCatalogTests.swift → up 5.
+    /// Repo files are read via `#filePath`, so this breaks if the package moves within the repo.
     private static let repoRoot = URL(fileURLWithPath: #filePath)
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         .deletingLastPathComponent().deletingLastPathComponent()
@@ -40,7 +41,7 @@ struct AppCatalogTests {
                     guard let key = Range(match.range(at: 1), in: source),
                           let bundle = Range(match.range(at: 3), in: source),
                           source[bundle] == ".main" else { continue }
-                    keys[String(source[key])] = url.lastPathComponent
+                    keys[String(source[key])] = String(url.path.dropFirst(repoRoot.path.count + 1))
                 }
             }
         }
@@ -86,10 +87,22 @@ struct AppCatalogTests {
         }
     }
 
-    @Test("every L10n key used with bundle: .main in app and watch sources is in the app catalog")
+    @Test("no source outside iqamah/** uses bundle: .main (those targets do not bundle the app catalog)")
+    func noMainBundleKeysOutsideAppTargets() throws {
+        // Only iqamah/** compiles into iqamah + iqamah-iOS, which bundle iqamah/Localizable.xcstrings.
+        // In the watch app and extensions `.main` is their own bundle: the raw key would show.
+        let outside = try Self.mainBundleKeys(
+            in: ["IqamahWatch", "IqamahWidget", "IqamahLiveActivity", "IqamahWatchWidget"]
+        )
+        for (key, file) in outside.sorted(by: { $0.key < $1.key }) {
+            Issue.record("\(file) uses L10n key \(key.debugDescription) with bundle: .main outside the app targets")
+        }
+    }
+
+    @Test("every L10n key used with bundle: .main in iqamah/** is in the app catalog")
     func appSourceKeysInCatalog() throws {
         let strings = try Self.appCatalog()
-        let used = try Self.mainBundleKeys(in: ["iqamah", "IqamahWatch"])
+        let used = try Self.mainBundleKeys(in: ["iqamah"])
         #expect(used.count >= 50, "regex found only \(used.count) keys — scan broken?")
         for (key, file) in used.sorted(by: { $0.key < $1.key }) {
             #expect(strings[key] != nil, "\(file) uses L10n key \(key.debugDescription) missing from iqamah/Localizable.xcstrings")

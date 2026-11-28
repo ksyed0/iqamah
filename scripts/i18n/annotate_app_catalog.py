@@ -16,6 +16,9 @@ catalog, so the flow is:
        - marks NO_TRANSLATE keys `shouldTranslate: false`;
        - exits non-zero if any entry still lacks a comment.
 
+Translations are preserved: only the `en` localization of an entry is ever written, so
+re-running after fr/ar/… values exist keeps them. A second run is byte-identical.
+
 Usage: python3 scripts/i18n/annotate_app_catalog.py [repo-root]
 """
 import json
@@ -23,9 +26,9 @@ import pathlib
 import re
 import sys
 
-ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parents[2])
-CATALOG = ROOT / "iqamah" / "Localizable.xcstrings"
-SOURCE_DIRS = [ROOT / "iqamah", ROOT / "IqamahWatch"]
+DEFAULT_ROOT = pathlib.Path(__file__).resolve().parents[2]
+# Only iqamah/** compiles into the targets that bundle this catalog (iqamah, iqamah-iOS).
+SOURCE_SUBDIRS = ["iqamah"]
 
 # English values for manual (L10n.string, bundle: .main) keys.
 MANUAL_EN = {
@@ -333,27 +336,35 @@ CALL = re.compile(
 )
 
 
-def main() -> int:
-    catalog = json.loads(CATALOG.read_text())
-    strings = catalog["strings"]
-
+def manual_keys(root: pathlib.Path) -> dict:
+    """`L10n.string(…, bundle: .main, comment: …)` keys → call-site comment."""
     manual = {}
-    for directory in SOURCE_DIRS:
-        for path in sorted(directory.rglob("*.swift")):
+    for sub in SOURCE_SUBDIRS:
+        for path in sorted((root / sub).rglob("*.swift")):
             for m in CALL.finditer(path.read_text()):
                 if re.search(r"bundle:\s*\.main\b", m.group("args")):
                     manual[m.group("key")] = m.group("comment").replace('\\"', '"')
+    return manual
 
-    missing_en = sorted(k for k in manual if k not in MANUAL_EN)
-    if missing_en:
-        print("No English value in MANUAL_EN for:", ", ".join(missing_en), file=sys.stderr)
-        return 1
 
+def dump(catalog: dict) -> str:
+    return json.dumps(catalog, indent=2, ensure_ascii=False, sort_keys=True).replace('": ', '" : ') + "\n"
+
+
+def annotate(catalog: dict, manual: dict, manual_en: dict = MANUAL_EN) -> list:
+    """Annotates `catalog` in place; returns keys still lacking a comment.
+
+    Writes only the `en` localization of any entry; other languages are never touched.
+    """
+    strings = catalog["strings"]
     for key, comment in manual.items():
         entry = strings.setdefault(key, {})
         entry["comment"] = comment
         entry["extractionState"] = "manual"
-        entry["localizations"] = {"en": {"stringUnit": {"state": "translated", "value": MANUAL_EN[key]}}}
+        locs = entry.setdefault("localizations", {})
+        unit = locs.setdefault("en", {}).setdefault("stringUnit", {})
+        unit["value"] = manual_en[key]
+        unit.setdefault("state", "translated")
 
     for key, entry in strings.items():
         if key in manual:
@@ -366,9 +377,24 @@ def main() -> int:
         if "en" not in locs:
             locs["en"] = {"stringUnit": {"state": "translated", "value": key}}
 
-    uncommented = sorted(k for k, e in strings.items() if not e.get("comment"))
-    CATALOG.write_text(json.dumps(catalog, indent=2, ensure_ascii=False, sort_keys=True)
-                       .replace('": ', '" : ') + "\n")
+    return sorted(k for k, e in strings.items() if not e.get("comment"))
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    root = pathlib.Path(argv[0]) if argv else DEFAULT_ROOT
+    catalog_path = root / "iqamah" / "Localizable.xcstrings"
+    catalog = json.loads(catalog_path.read_text())
+    strings = catalog["strings"]
+    manual = manual_keys(root)
+
+    missing_en = sorted(k for k in manual if k not in MANUAL_EN)
+    if missing_en:
+        print("No English value in MANUAL_EN for:", ", ".join(missing_en), file=sys.stderr)
+        return 1
+
+    uncommented = annotate(catalog, manual)
+    catalog_path.write_text(dump(catalog))
     if uncommented:
         print("Entries without a comment:", *map(repr, uncommented), sep="\n  ", file=sys.stderr)
         return 1
