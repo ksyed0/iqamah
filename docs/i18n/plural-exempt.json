@@ -5,7 +5,6 @@
   "iqamah/Localizable.xcstrings::Iftar lead time: %lld min": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
   "iqamah/Localizable.xcstrings::Suhoor lead time: %lld min": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
   "iqamah/Localizable.xcstrings::Step %lld of %lld": "position (step 2 of 5): ordinal context, no counted noun",
-  "iqamah/Localizable.xcstrings::prayerRow.a11y.adjusted": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
   "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings::notification.fasting.iftar.body": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
   "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings::notification.fasting.iftar.bodyWithTime": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
   "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings::notification.fasting.suhoor.body": "unit abbreviation ('min'): count-neutral; translators use the locale's count-neutral abbreviation (ar: د), not the full noun",
