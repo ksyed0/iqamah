@@ -86,3 +86,111 @@ the full list is the generated [`../NEEDS_REVIEW.ar.md`](../NEEDS_REVIEW.ar.md).
 | iqamah | `sunnah.duha.subtitle` | Morning Prayer | نافلة الصباح | 'Morning Prayer' under الضحى: نافلة الصباح avoids صلاة الصبح (which means Fajr). Unsure. |
 | iqamah | `sunnah.tahajjud.subtitle` | Night Prayer | قيام الليل | 'Night Prayer' → قيام الليل (the established term) rather than the literal صلاة الليل. |
 | iqamah | `until next` | until next | حتى التالية | حتى التالية (feminine, implied صلاة). |
+
+> The "Entries" table above records the Task 15a wording. Where the 15b review changed a string, the current catalog value is the one listed below.
+
+## Independent review (15b) outcomes
+
+The review is in `.superpowers/sdd/2026-11-27-i18n-sdk-duo-xcuitest/task-15b-review.md`. It was done by a different model that saw only the source and the translation. Task 15c applied it.
+
+Every `ar` entry stays `needs_review`: this review is not a native review. "LRM" below means a literal U+200E character in the catalog value. "NBSP" means a literal U+00A0.
+
+### Must-fix: 5 of 5 applied
+| catalog | key | applied Arabic |
+|---|---|---|
+| iqamah | `Shia tradition: commemoration day` | عند الشيعة: يوم لإحياء الذكرى |
+| IqamahWatch | `Configure triggers + reminders on iPhone or Mac` | اضبط أيام الصيام والتذكيرات من iPhone أو Mac |
+| iqamah | `prayerRow.a11y.adjusted` | six forms of «معدَّل بمقدار %lld …»: two = دقيقتين, few = دقائق, zero/one/many/other = دقيقة |
+| iqamah | `Hijri day offset: %@%lld` | تعديل اليوم الهجري: LRM%1$@%2$lld |
+| IqamahWatch | `%@: %@%lldm` | %1$@: LRM%2$@%3$lld د |
+
+### Should-improve: 24 of 24 applied
+1. `OK` → موافق
+2. `Auto-detect if I move > 25 km` → تحديد الموقع تلقائيًا إذا ابتعدت أكثر من 25 كم (app and watch copies are identical)
+3. `Iftar at` → موعد الإفطار
+4. `Receive a notification ~30 min before sunset on the 29th of the Hijri month` → إشعار قبل غروب الشمس بنحو 30 دقيقة في يوم 29 من الشهر الهجري
+5. `Iqamah is free and open source. …` → reviewer wording. The string starts with تطبيق, not the Latin brand.
+6. `asr.method.standard` → الجمهور (الشافعية والمالكية والحنابلة). The glossary has new alts for the plural school names.
+7. `calc.recommendedFor` → موصى بها في %@ (feminine, agreeing with طريقة)
+8. `hilal.sighting.arcl` → قوس النور
+9. Yallop description → قوس النور; the rest of the string is unchanged.
+10. `complication.countdown.hoursMinutes` → %1$lld س %2$lld د
+11. `complication.countdown.minutes` → %lld د
+12. `compass.NE` → ش NBSP ق
+13. `compass.NW` → ش NBSP غ
+14. `compass.SE` → ج NBSP ق
+15. `compass.SW` → ج NBSP غ. The gates pass: `untranslatable.json` does not list the compass keys for ar, and Arabic letters satisfy `wrong-script`.
+16. `watch.qibla.face` → اتجه إلى %1$.0f° %2$@
+17. `Prayer haptics` → الاهتزاز عند وقت الصلاة
+18. `Decrease %@ adjustment` → إنقاص تعديل %@
+19. `Adj` → التعديل
+20. `Annual: 15 Sha'ban — Laylat al-Bara'ah` → سنوي: 15 شعبان — ليلة النصف من شعبان. The glossary term was swapped to match.
+21. `fasting.prohibited.tashriq11` / `tashriq12` / `tashriq13` → «N ذي الحجة (من أيام التشريق)»
+22. `Asr Method` → طريقة حساب العصر
+23. `A valid location is required …` → يلزم تحديد موقع صحيح لحساب اتجاه القبلة.
+24. The remaining four, applied as written:
+    - `Approve in Login Items` → الموافقة من عناصر تسجيل الدخول
+    - `watch.locationSetup.enableInSettings` → فعِّل خدمات الموقع من إعدادات الساعة
+    - `Friday alone is discouraged. …` → «… يُستحسن إضافة الخميس أو السبت.»
+    - `Saturday alone is discouraged. …` → «… يُستحسن إضافة الجمعة.»
+
+None were skipped. (The review lists 24 rows. Counted by catalog key, that is 30 keys: the compass row covers 4 keys and the Tashriq row covers 3.)
+
+### Optional polish: all applied
+- `Global Visibility` → إمكانية الرؤية حول العالم
+- `Visibility Scale` → مقياس إمكانية الرؤية
+- `calc.method.tehran.name` → معهد الجيوفيزياء بجامعة طهران
+- **One verb, تغيير, for "Switch" in the app and the watch:**
+  - `Switch` (both catalogs, identical) → تغيير
+  - The app alert already used «هل تريد تغيير مدينة مواقيت الصلاة؟»
+  - The watch alert `You appear to be in %@, ~%@ from %@. Switch?` now ends «هل تريد تغيير المدينة؟».
+
+### Cross-cutting
+- **Space before the abbreviation:** «%lld د» / «%lld س» now has a regular space in every key. The watch adjustment and the two complication keys were changed; the fasting keys already had it.
+- **Plural substitutions: all six forms re-checked.**
+  - **`%@ adjustment: %lld minutes`** (signed)
+    - Value: «تعديل %1$@ بمقدار %2$#@minutes@».
+    - Every form keeps %arg.
+    - two = دقيقتين, genitive after بمقدار; few = دقائق; zero, one, many and other = دقيقة.
+  - **`Current adjustment: %lld minutes`** (signed)
+    - Value: «التعديل الحالي: %#@minutes@».
+    - two = دقيقتان: nominative, because the count is the predicate after the colon. The reviewer's دقيقتين fits only after a preposition.
+    - few = دقائق; the rest = دقيقة.
+  - **`%lld minute adjustment`** (absolute)
+    - one = دقيقة واحدة, two = دقيقتين, few = %arg دقائق.
+    - zero, many and other = %arg دقيقة.
+  - **`moon.phase.a11y`**
+    - two = يومان: nominative predicate of «عمر القمر».
+    - few = %arg أيام; many (11–99) = %arg يومًا.
+    - other (100+, and fractions) = %arg يوم. The reviewer suggested يومًا for `other` too, but after 100 or more the counted noun is genitive singular (١٠٠ يوم), so يوم is kept.
+  - These keys are spoken VoiceOver labels, so no LRM was added to them.
+- **Digit policy:** digits that are literal in the English source stay ASCII; formatted numbers follow the locale. This is stated once in glossary.md rule 8, whose example now uses an ASCII digit.
+- **Arrows:** unchanged.
+- **Optional LRMs:**
+  - `Hi-res (3072 × 2304)` → دقة عالية (LRM3072 × 2304)
+  - Odeh description: LRM added after «f(W)» and before the final full stop.
+  - The gates pass with both.
+- **اضغط / انقر:** not changed, as the review said.
+
+### Glossary changes (glossary.json + glossary.md)
+- **Brand `iqamah`:** fixed as Latin "Iqamah" (term Iqamah, no alts). الإقامة and إقامة were dropped; the owner may revisit.
+- **School names:** `hanbali`, `shafii`, `maliki` and `asr-hanafi` gained the alts الحنابلة, الشافعية, المالكية and الحنفية.
+- **`laylat-al-baraah`:** term ليلة النصف من شعبان, alt ليلة البراءة.
+- **`moon-sighting`:** added alts ترائي الهلال and رصد الهلال.
+- **`live-activity`:** the note now says the singular النشاط المباشر is deliberate.
+- **`mabath`:** added alt البعثة النبوية.
+- **`sunni`:** added alt أهل السنة والجماعة.
+- **glossary.md rule 8:** now states the single digit policy.
+
+### Could not judge: for a native reviewer
+- **Dynamic Island:** الجزيرة الديناميكية vs الجزيرة التفاعلية vs Latin "Dynamic Island".
+- **Hijri calendar options:** Civil (المدني) and Tabular (الجدولي).
+- **Bidi needs a device pass under ar-SA and ar-AE:** signed numbers with LRM, Latin brand mid-sentence, the formula string and the compass NBSP pairs.
+- **Fiqh framing, for the owner or a scholar:**
+  - the 15 Sha'ban fast
+  - the Hajj exception to the Tashriq prohibition
+  - the Sunni vs Shia framing of Tasu'a
+- **Watch wording:** the bare الجمهور on the watch, which has no school gloss.
+- **`sunnah.duha.subtitle`:** «نافلة الصباح».
+- **Section title:** «أوقات السنن» vs «أوقات النوافل».
+- **Compass abbreviations:** ش/ج/ق/غ and the NBSP pairs.
