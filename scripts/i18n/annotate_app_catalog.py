@@ -18,7 +18,8 @@ bundled by its own target(s) and is fed only by the sources those targets compil
   3. run this script, which
        - adds every `L10n.string("key", …, bundle: .main, comment: "…")` key found in the
          app sources as a manual entry (comment taken from the call site, English value from
-         MANUAL_EN below — fails if a key has no English value);
+         MANUAL_EN below — fails if a key has no English value; a dict value is the whole
+         `en` localization, used for plural substitutions);
        - fills an explicit `en` value (= the key) on extracted entries that have none;
        - applies COMMENTS to extracted entries that have no comment yet (never overwrites);
        - marks NO_TRANSLATE keys `shouldTranslate: false`;
@@ -30,6 +31,7 @@ re-running after fr/ar/… values exist keeps them. A second run is byte-identic
 Usage: python3 scripts/i18n/annotate_app_catalog.py [repo-root] [--catalog <relative path>]
 (default: every catalog in CATALOGS that exists under repo-root)
 """
+import copy
 import json
 import pathlib
 import re
@@ -86,7 +88,18 @@ MANUAL_EN = {
     "menu.openMainWindow": "Open Main Window",
     "menu.quit": "Quit Iqamah",
     "menu.settings": "Settings",
-    "moon.phase.a11y": "%1$@, %2$lld days old",
+    # Plural substitution (Task 14 fix round 1): one/other are both today's text, so English
+    # output is unchanged; translators fill every CLDR category their language needs.
+    "moon.phase.a11y": {
+        "stringUnit": {"state": "translated", "value": "%1$@, %2$#@days@"},
+        "substitutions": {"days": {
+            "argNum": 2, "formatSpecifier": "lld",
+            "variations": {"plural": {
+                "one": {"stringUnit": {"state": "translated", "value": "%arg days old"}},
+                "other": {"stringUnit": {"state": "translated", "value": "%arg days old"}},
+            }},
+        }},
+    },
     "moon.phase.firstQuarter": "First Quarter",
     "moon.phase.fullMoon": "Full Moon",
     "moon.phase.lastQuarter": "Last Quarter",
@@ -511,6 +524,9 @@ def annotate(catalog: dict, manual: dict, manual_en: dict = MANUAL_EN, comments:
         entry["comment"] = comment
         entry["extractionState"] = "manual"
         locs = entry.setdefault("localizations", {})
+        if isinstance(manual_en[key], dict):  # full en localization, e.g. a plural substitution
+            locs["en"] = copy.deepcopy(manual_en[key])
+            continue
         unit = locs.setdefault("en", {}).setdefault("stringUnit", {})
         unit["value"] = manual_en[key]
         unit.setdefault("state", "translated")

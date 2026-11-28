@@ -68,14 +68,14 @@ keys. Long keys/values are truncated here with "…". Re-annotate with
 | key | English | file | sub-task |
 |---|---|---|---|
 | `` |  | HilalWatchView.swift | 9b |
-| `%@ adjustment: %lld minutes` | %1$@ adjustment: %2$lld minutes | SettingsSheetView.swift | 9b |
+| `%@ adjustment: %lld minutes` | %1$@ adjustment: %2$#@minutes@ (plural: %arg minutes) | SettingsSheetView.swift | 9b |
 | `%@ · finished` | %@ · finished | AdhaanBannerView.swift | 9b |
 | `%@ · playing` | %@ · playing | AdhaanBannerView.swift | 9b |
 | `%@ – %@` | %1$@ – %2$@ | PrayerTimesComponents.swift | 9b |
 | `%@, %@. Window: %@ to %@` | %1$@, %2$@. Window: %3$@ to %4$@ | PrayerTimesComponents.swift | 9b |
 | `%@: %@, %@` | %1$@: %2$@, %3$@ | QiblahView.swift | 9b |
 | `%lld` | %lld | PrayerTimesComponents.swift, SettingsSheetView.swift | 9b |
-| `%lld minute adjustment` | %lld minute adjustment | PrayerTimesComponents.swift | 9b |
+| `%lld minute adjustment` | %#@minutes@ adjustment (plural: %arg minute) | PrayerTimesComponents.swift | 9b |
 | `%lld%%` | %lld%% | SettingsSheetView.swift | 9b |
 | `+%lld` | +%lld | PrayerTimesComponents.swift, SettingsSheetView.swift | 9b |
 | `24-Hour Time` | 24-Hour Time | SettingsSheetView.swift | 9b |
@@ -127,7 +127,7 @@ keys. Long keys/values are truncated here with "…". Re-annotate with
 | `Crescent visibility follows a characteristic S-shaped band across the globe. …` | Crescent visibility follows a characteristic S-shaped band across the globe. … | AboutHilalWatchCard.swift | 9b |
 | `Criterion` | Criterion | HilalCriterionPicker.swift | 9b |
 | `Current Location: %@` | Current Location: %@ | LocationSetupView.swift, SettingsSheetView.swift | 9b |
-| `Current adjustment: %lld minutes` | Current adjustment: %lld minutes | PrayerTimesComponents.swift | 9b |
+| `Current adjustment: %lld minutes` | Current adjustment: %#@minutes@ (plural: %arg minutes) | PrayerTimesComponents.swift | 9b |
 | `Current moon phase` | Current moon phase | MenuBarPopoverView.swift | 9b |
 | `Day-before time` | Day-before time | FastingModeSection.swift | 9b |
 | `Decrease %@ adjustment` | Decrease %@ adjustment | SettingsSheetView.swift | 9b |
@@ -306,7 +306,7 @@ keys. Long keys/values are truncated here with "…". Re-annotate with
 | `menu.openMainWindow` | Open Main Window | AppDelegate.swift | 9b |
 | `menu.quit` | Quit Iqamah | AppDelegate.swift | 9b |
 | `menu.settings` | Settings | AppDelegate.swift | 9b |
-| `moon.phase.a11y` | %1$@, %2$lld days old | PrayerTimesView.swift | 9b |
+| `moon.phase.a11y` | %1$@, %2$#@days@ (plural: %arg days old) | PrayerTimesView.swift | 9b |
 | `moon.phase.firstQuarter` | First Quarter | PrayerTimesView.swift | 9b |
 | `moon.phase.fullMoon` | Full Moon | PrayerTimesView.swift | 9b |
 | `moon.phase.lastQuarter` | Last Quarter | PrayerTimesView.swift | 9b |

@@ -144,6 +144,8 @@ class ManualEnglishTests(unittest.TestCase):
 
     def test_multi_placeholder_values_are_positional(self):
         for key, value in annotate_app_catalog.MANUAL_EN.items():
+            if isinstance(value, dict):  # full en localization (plural substitution)
+                value = value["stringUnit"]["value"]
             specs = [m for m in self.SPEC.finditer(value) if not m.group(0).endswith("%")]
             if len(specs) < 2:
                 continue
@@ -155,6 +157,31 @@ class ManualEnglishTests(unittest.TestCase):
         self.assertEqual(annotate_app_catalog.MANUAL_EN["complication.countdown.hoursMinutes"], "%1$lldh %2$lldm")
         # Single placeholder: stays non-positional, matching its call-site comment.
         self.assertEqual(annotate_app_catalog.MANUAL_EN["watch.qibla.distance"], "Makkah · %.0f km")
+
+
+class ManualPluralTests(unittest.TestCase):
+    """Fix round 1: a MANUAL_EN value may be a full en localization (plural substitution)."""
+
+    def test_dict_value_replaces_en_and_keeps_translations(self):
+        loc = annotate_app_catalog.MANUAL_EN["moon.phase.a11y"]
+        self.assertIsInstance(loc, dict)
+        catalog = {"strings": {"moon.phase.a11y": {"localizations": {
+            "en": {"stringUnit": {"state": "translated", "value": "%1$@, %2$lld days old"}},
+            "ar": {"stringUnit": {"state": "needs_review", "value": "س"}}}}}}
+        annotate_app_catalog.annotate(catalog, {"moon.phase.a11y": "Moon a11y."})
+        locs = catalog["strings"]["moon.phase.a11y"]["localizations"]
+        self.assertEqual(locs["en"], loc)
+        self.assertEqual(locs["ar"]["stringUnit"]["value"], "س")
+        first = annotate_app_catalog.dump(catalog)
+        annotate_app_catalog.annotate(catalog, {"moon.phase.a11y": "Moon a11y."})
+        self.assertEqual(annotate_app_catalog.dump(catalog), first)
+
+    def test_moon_english_output_unchanged(self):
+        loc = annotate_app_catalog.MANUAL_EN["moon.phase.a11y"]
+        self.assertEqual(loc["stringUnit"]["value"], "%1$@, %2$#@days@")
+        forms = loc["substitutions"]["days"]["variations"]["plural"]
+        self.assertEqual({k: v["stringUnit"]["value"] for k, v in forms.items()},
+                         {"one": "%arg days old", "other": "%arg days old"})
 
 
 if __name__ == "__main__":
