@@ -11,7 +11,7 @@ struct PrayerTimelineProvider: TimelineProvider {
     }
 
     func placeholder(in _: Context) -> PrayerEntry {
-        placeholder()
+        placeholder(language: SettingsManager(userDefaults: defaults).appLanguage)
     }
 
     func getSnapshot(in _: Context, completion: @escaping (PrayerEntry) -> Void) {
@@ -25,13 +25,14 @@ struct PrayerTimelineProvider: TimelineProvider {
 
     // MARK: - Internal (internal for testability)
 
-    func placeholder() -> PrayerEntry {
+    func placeholder(language: String = "system") -> PrayerEntry {
         PrayerEntry(
             date: Date(),
             nextPrayerID: .asr,
             nextPrayerTime: Date().addingTimeInterval(3600),
             cityName: "—",
-            methodName: "—"
+            methodName: "—",
+            language: language
         )
     }
 
@@ -39,7 +40,7 @@ struct PrayerTimelineProvider: TimelineProvider {
         let settings = SettingsManager(userDefaults: defaults)
         guard let coord = settings.activeCoordinate,
               let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier)
-        else { return [placeholder()] }
+        else { return [placeholder(language: settings.appLanguage)] }
 
         let calc = PrayerCalculator(
             coordinate: coord,
@@ -48,7 +49,8 @@ struct PrayerTimelineProvider: TimelineProvider {
             asrMethod: settings.asrMethod
         )
         let cityName = settings.activeCityName.isEmpty ? "—" : settings.activeCityName
-        let methodName = settings.calculationMethod.shortName
+        let language = settings.appLanguage
+        let methodName = settings.calculationMethod.shortName(language: language)
 
         var entries: [PrayerEntry] = []
         var cursor = now
@@ -74,13 +76,14 @@ struct PrayerTimelineProvider: TimelineProvider {
                     cityName: cityName,
                     methodName: methodName,
                     fastingActive: fastingState.isActive,
-                    fastingTriggerRaw: fastingState.trigger?.rawValue
+                    fastingTriggerRaw: fastingState.trigger?.rawValue,
+                    language: language
                 ))
                 cursor = prayer.time
             }
         }
 
-        return entries.isEmpty ? [placeholder()] : entries
+        return entries.isEmpty ? [placeholder(language: language)] : entries
     }
 
     func refreshPolicy(for entries: [PrayerEntry]) -> TimelineReloadPolicy {

@@ -403,3 +403,103 @@ Core catalog: no additions in 9c.
 | `•` | • | NextPrayerOrnament.swift | 9c |
 | `🔔 Alert tones` | 🔔 Alert tones | PrayerRowMobileView.swift | 9c |
 | `🕌 Adhaan` | 🕌 Adhaan | PrayerRowMobileView.swift | 9c |
+
+## 9d — extensions and watch (each target bundles its own catalog)
+
+### `IqamahWidget/Localizable.xcstrings`
+
+| key | English | file | sub-task |
+|---|---|---|---|
+| `%@ at %@` | %1$@ at %2$@ | InlineWidgetView.swift | 9d |
+| `%@ · %@` | %1$@ · %2$@ | macOSLargeWidgetView.swift | 9d |
+| `IQAMAH` | IQAMAH | LargeWidgetView.swift | 9d |
+| `IQAMAH · %@` | IQAMAH · %@ | macOSLargeWidgetView.swift | 9d |
+| `Iqamah` | Iqamah | IqamahWidget.swift | 9d |
+| `Next prayer countdown for your location.` | Next prayer countdown for your location. | IqamahWidget.swift | 9d |
+| `widget.prayer.dhuhrShort` | Zuhr | IqamahWidget.swift | 9d |
+
+### `IqamahLiveActivity/Localizable.xcstrings`
+
+| key | English | file | sub-task |
+|---|---|---|---|
+| `Open Iqamah` | Open Iqamah | PrayerLiveActivityView.swift | 9d |
+| `at %@ · %@` | at %1$@ · %2$@ | PrayerLiveActivityView.swift | 9d |
+| `fasting.label.iftar` | Iftar | PrayerLiveActivityView.swift | 9d |
+| `fasting.label.suhoor` | Suhoor | PrayerLiveActivityView.swift | 9d |
+| `prayer.asr` | Asr | PrayerLiveActivityView.swift | 9d |
+| `prayer.dhuhr` | Dhuhr | PrayerLiveActivityView.swift | 9d |
+| `prayer.duha` | Duha | PrayerLiveActivityView.swift | 9d |
+| `prayer.fajr` | Fajr | PrayerLiveActivityView.swift | 9d |
+| `prayer.isha` | Isha | PrayerLiveActivityView.swift | 9d |
+| `prayer.maghrib` | Maghrib | PrayerLiveActivityView.swift | 9d |
+| `prayer.sunrise` | Sunrise | PrayerLiveActivityView.swift | 9d |
+| `prayer.tahajjud` | Tahajjud | PrayerLiveActivityView.swift | 9d |
+
+### `IqamahWatch/Localizable.xcstrings`
+
+| key | English | file | sub-task |
+|---|---|---|---|
+| `%@ – %@` | %1$@ – %2$@ | PrayerTimesTab.swift | 9d |
+| `%@: %@%lldm` | %1$@: %2$@%3$lldm | SettingsTab.swift | 9d |
+| `24-hour time` | 24-hour time | SettingsTab.swift | 9d |
+| `Adjustments` | Adjustments | SettingsTab.swift | 9d |
+| `All Cities` | All Cities | SettingsTab.swift | 9d |
+| `Auto-detect if I move > 25 km` | Auto-detect if I move > 25 km | SettingsTab.swift | 9d |
+| `City` | City | SettingsTab.swift | 9d |
+| `Configure triggers + reminders on iPhone or Mac` | Configure triggers + reminders on iPhone or Mac | SettingsTab.swift | 9d |
+| `Country` | Country | SettingsTab.swift | 9d |
+| `Current Location` | Current Location | SettingsTab.swift | 9d |
+| `Display` | Display | SettingsTab.swift | 9d |
+| `Enable` | Enable | SettingsTab.swift | 9d |
+| `Fasting Mode` | Fasting Mode | SettingsTab.swift | 9d |
+| `Hanafi` | Hanafi | SettingsTab.swift | 9d |
+| `Have you moved?` | Have you moved? | IqamahWatchApp.swift | 9d |
+| `Heading unavailable` | Heading unavailable | QiblaTab.swift | 9d |
+| `Loading cities…` | Loading cities… | SettingsTab.swift | 9d |
+| `Location` | Location | SettingsTab.swift | 9d |
+| `Location needed\nfor Qibla` | Location needed\nfor Qibla | QiblaTab.swift | 9d |
+| `Method` | Method | SettingsTab.swift | 9d |
+| `Not now` | Not now | IqamahWatchApp.swift | 9d |
+| `Notifications` | Notifications | SettingsTab.swift | 9d |
+| `Prayer Times` | Prayer Times | SettingsTab.swift | 9d |
+| `Prayer haptics` | Prayer haptics | SettingsTab.swift | 9d |
+| `Set City Manually` | Set City Manually | SettingsTab.swift | 9d |
+| `Standard` | Standard | SettingsTab.swift | 9d |
+| `Sunnah` | Sunnah | PrayerTimesTab.swift | 9d |
+| `Sunnah Times` | Sunnah Times | PrayerTimesTab.swift | 9d |
+| `Switch` | Switch | IqamahWatchApp.swift | 9d |
+| `Update via GPS` | Update via GPS | SettingsTab.swift | 9d |
+| `Updating…` | Updating… | SettingsTab.swift | 9d |
+| `You appear to be in %@, ~%@ from %@. Switch?` | You appear to be in %1$@, ~%2$@ from %3$@. Switch? | IqamahWatchApp.swift | 9d |
+| `compass.E` | E | QiblaTab.swift | 9d |
+| `compass.N` | N | QiblaTab.swift | 9d |
+| `compass.NE` | NE | QiblaTab.swift | 9d |
+| `compass.NW` | NW | QiblaTab.swift | 9d |
+| `compass.S` | S | QiblaTab.swift | 9d |
+| `compass.SE` | SE | QiblaTab.swift | 9d |
+| `compass.SW` | SW | QiblaTab.swift | 9d |
+| `compass.W` | W | QiblaTab.swift | 9d |
+| `moveAlert.currentLocationFallback` | your current location | IqamahWatchApp.swift | 9d |
+| `watch.location.notSet` | Not set | SettingsTab.swift | 9d |
+| `watch.locationSetup.detecting` | Detecting your location… | IqamahWatchApp.swift | 9d |
+| `watch.locationSetup.enableInSettings` | Enable location in Watch Settings | IqamahWatchApp.swift | 9d |
+| `watch.locationSetup.timedOut` | Couldn't detect location — open Settings to choose a city. | IqamahWatchApp.swift | 9d |
+| `watch.locationSetup.unavailable` | Location unavailable — tap to retry | IqamahWatchApp.swift | 9d |
+| `watch.qibla.distance` | Makkah · %.0f km | QiblaTab.swift | 9d |
+| `watch.qibla.face` | Face %.0f° %@ | QiblaTab.swift | 9d |
+| `watch.qibla.facing` | You're facing Qibla ✓ | QiblaTab.swift | 9d |
+| `watch.qibla.turnLeft` | Turn %.0f° left | QiblaTab.swift | 9d |
+| `watch.qibla.turnRight` | Turn %.0f° right | QiblaTab.swift | 9d |
+
+### `IqamahWatchWidget/Localizable.xcstrings`
+
+| key | English | file | sub-task |
+|---|---|---|---|
+| `%@ at %@` | %1$@ at %2$@ | IqamahWatchWidget.swift | 9d |
+| `%@ · %@` | %1$@ · %2$@ | IqamahWatchWidget.swift | 9d |
+| `IQAMAH` | IQAMAH | IqamahWatchWidget.swift | 9d |
+| `Iqamah` | Iqamah | IqamahWatchWidget.swift | 9d |
+| `Next prayer countdown on your watch face.` | Next prayer countdown on your watch face. | IqamahWatchWidget.swift | 9d |
+| `complication.countdown.hoursMinutes` | %lldh %lldm | IqamahWatchWidget.swift | 9d |
+| `complication.countdown.minutes` | %lldm | IqamahWatchWidget.swift | 9d |
+| `complication.countdown.now` | Now | IqamahWatchWidget.swift | 9d |

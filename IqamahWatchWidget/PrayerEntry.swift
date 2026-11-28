@@ -12,6 +12,8 @@ struct PrayerEntry: TimelineEntry {
     // keep existing call sites (and TimelineTests) compiling unchanged.
     let fastingActive: Bool
     let fastingTriggerRaw: String?
+    /// The watch's `appLanguage` (its own App Group, via SettingsManager) when the entry was built.
+    let language: String
 
     init(
         date: Date,
@@ -20,7 +22,8 @@ struct PrayerEntry: TimelineEntry {
         cityName: String,
         methodName: String,
         fastingActive: Bool = false,
-        fastingTriggerRaw: String? = nil
+        fastingTriggerRaw: String? = nil,
+        language: String = "system"
     ) {
         self.date = date
         self.nextPrayerID = nextPrayerID
@@ -29,36 +32,30 @@ struct PrayerEntry: TimelineEntry {
         self.methodName = methodName
         self.fastingActive = fastingActive
         self.fastingTriggerRaw = fastingTriggerRaw
+        self.language = language
     }
 
-    /// Display text for the next prayer (English until i18n Task 9).
-    var nextPrayerName: String { nextPrayerID.englishName }
+    /// Localised name of the next prayer (IqamahCore catalog).
+    var nextPrayerName: String { nextPrayerID.displayName(language: language) }
 
     /// Apply FastingLabelFormatter relabel when active and within 2h.
     var displayedNextPrayerName: String {
-        guard fastingActive,
-              let trigger = fastingTriggerRaw, !trigger.isEmpty else {
+        guard fastingActive, let raw = fastingTriggerRaw,
+              let trigger = FastingTriggerKind(rawValue: raw) else {
             return nextPrayerName
         }
-        let newLabel: String
-        switch nextPrayerID {
-        case .fajr: newLabel = "Suhoor"
-        case .maghrib: newLabel = "Iftar"
-        default: return nextPrayerName
-        }
-        let secondsUntil = nextPrayerTime.timeIntervalSince(date)
-        guard (0 ... (2 * 60 * 60)).contains(secondsUntil) else { return nextPrayerName }
-        let glyph = trigger == "autoRamadan" ? "🌙" : "🕗"
-        return "\(glyph) \(newLabel)"
+        let state = FastingDayState(isActive: true, trigger: trigger, prohibition: nil, date: date)
+        return FastingLabelFormatter.relabel(
+            prayer: nextPrayerID, prayerTime: nextPrayerTime, currentTime: date, state: state, language: language
+        )
     }
 
-    /// Formatted relative countdown string, e.g. "2h 14m" or "32m"
-    var countdown: String {
+    /// Time left until the prayer, `nil` once it is due. The text ("2h 14m", "32m", "Now")
+    /// is built in the complication views from the watch widget's catalog: this file is
+    /// also compiled into the unhosted IqamahWatchTests, whose `Bundle.main` has no catalog.
+    var countdownParts: (hours: Int, minutes: Int)? {
         let interval = nextPrayerTime.timeIntervalSince(date)
-        guard interval > 0 else { return "Now" }
-        let hours = Int(interval) / 3600
-        let minutes = (Int(interval) % 3600) / 60
-        if hours > 0 { return "\(hours)h \(minutes)m" }
-        return "\(minutes)m"
+        guard interval > 0 else { return nil }
+        return (Int(interval) / 3600, (Int(interval) % 3600) / 60)
     }
 }

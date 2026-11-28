@@ -48,7 +48,8 @@
                             prayerTime: prayer.time,
                             referenceDate: entry.date,
                             fastingActive: entry.fastingActive,
-                            fastingTriggerRaw: entry.fastingTriggerRaw
+                            fastingTriggerRaw: entry.fastingTriggerRaw,
+                            language: entry.language
                         ))
                         .font(.system(size: 13, weight: isNext ? .bold : .regular))
                         .foregroundStyle(isNext ? gold : .primary)

@@ -49,10 +49,10 @@ struct SettingsTab: View {
             Section("Prayer Times") {
                 Picker("Method", selection: $settings.calculationMethod) {
                     ForEach(CalculationMethod.allCases) { m in
-                        Text(m.shortName).tag(m)
+                        Text(m.shortName(language: settings.appLanguage)).tag(m)
                     }
                 }
-                Picker(PrayerID.asr.englishName, selection: $settings.asrMethod) {
+                Picker(PrayerID.asr.displayName(language: settings.appLanguage), selection: $settings.asrMethod) {
                     Text("Standard").tag(AsrJuristicMethod.standard)
                     Text("Hanafi").tag(AsrJuristicMethod.hanafi)
                 }
@@ -68,7 +68,7 @@ struct SettingsTab: View {
                 ForEach(PrayerID.obligatory, id: \.self) { prayer in
                     Stepper(value: adjustmentBinding(for: prayer), in: -15 ... 15) {
                         let val = settings.getAdjustment(for: prayer)
-                        Text("\(prayer.englishName): \(val > 0 ? "+" : "")\(val)m")
+                        Text("\(prayer.displayName(language: settings.appLanguage)): \(val > 0 ? "+" : "")\(val)m")
                             .font(.caption)
                     }
                 }
@@ -104,7 +104,8 @@ struct SettingsTab: View {
         if let coord = settings.activeCoordinate {
             return String(format: "%.2f°, %.2f°", coord.latitude, coord.longitude)
         }
-        return "Not set"
+        return L10n.string("watch.location.notSet", language: settings.appLanguage, bundle: .main,
+                           comment: "Watch Settings > Location: shown when no city or coordinates are set.")
     }
 
     private func adjustmentBinding(for prayer: PrayerID) -> Binding<Int> {
@@ -125,15 +126,19 @@ struct WatchCountryPicker: View {
     let settings: SettingsManager
     @State private var query = ""
 
+    // Sorted by the cities.json (English) name, as on iPhone/Mac; search matches the shown name.
     private var filtered: [Country] {
         let all = database.countries.sorted { $0.name < $1.name }
-        return query.isEmpty ? all : all.filter { $0.name.localizedCaseInsensitiveContains(query) }
+        let language = settings.appLanguage
+        return query.isEmpty ? all : all.filter {
+            $0.displayName(language: language).localizedCaseInsensitiveContains(query)
+        }
     }
 
     var body: some View {
         List {
             ForEach(filtered) { country in
-                NavigationLink(country.name) {
+                NavigationLink(country.displayName(language: settings.appLanguage)) {
                     WatchCityPicker(
                         cities: database.cities(forCountryCode: country.code),
                         settings: settings

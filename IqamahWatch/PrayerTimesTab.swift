@@ -32,7 +32,9 @@ struct PrayerTimesTab: View {
                     }
 
                     if settings.showSunnahTimes, let sunnah = sunnahTimes {
-                        NavigationLink(destination: SunnahTimesWatchView(sunnahTimes: sunnah, use24Hour: settings.use24HourTime)) {
+                        NavigationLink(destination: SunnahTimesWatchView(
+                            sunnahTimes: sunnah, use24Hour: settings.use24HourTime, language: settings.appLanguage
+                        )) {
                             HStack {
                                 Text("Sunnah Times")
                                     .font(.system(size: 12, weight: .medium))
@@ -81,7 +83,8 @@ struct PrayerTimesTab: View {
             prayer: prayer.id,
             prayerTime: prayer.time,
             currentTime: Date(),
-            state: state
+            state: state,
+            language: settings.appLanguage
         )
     }
 
@@ -156,6 +159,7 @@ private struct PrayerRow: View {
 struct SunnahTimesWatchView: View {
     let sunnahTimes: SunnahTimes
     let use24Hour: Bool
+    let language: String
 
     private var formatter: DateFormatter {
         let f = DateFormatter()
@@ -168,14 +172,14 @@ struct SunnahTimesWatchView: View {
         ScrollView {
             VStack(spacing: 8) {
                 SunnahWatchRow(
-                    name: PrayerID.tahajjud.englishName,
+                    name: PrayerID.tahajjud.displayName(language: language),
                     icon: "moon.zzz.fill",
                     start: sunnahTimes.tahajjudStart,
                     end: sunnahTimes.tahajjudEnd,
                     formatter: formatter
                 )
                 SunnahWatchRow(
-                    name: PrayerID.duha.englishName,
+                    name: PrayerID.duha.displayName(language: language),
                     icon: "sun.haze.fill",
                     start: sunnahTimes.duhaStart,
                     end: sunnahTimes.duhaEnd,

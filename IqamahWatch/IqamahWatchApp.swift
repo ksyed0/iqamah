@@ -61,7 +61,8 @@ struct IqamahWatchApp: App {
                 }
             } message: { payload in
                 let whereText = payload.detectedLocality.isEmpty
-                    ? "your current location"
+                    ? L10n.string("moveAlert.currentLocationFallback", language: settings.appLanguage, bundle: .main,
+                                  comment: "Inserted into the 'Have you moved?' alert when the detected place has no name: 'You appear to be in your current location, …'.")
                     : payload.detectedLocality
                 Text("You appear to be in \(whereText), ~\(payload.distanceKmString) from \(payload.savedCityName). Switch?")
             }
@@ -95,9 +96,23 @@ struct MainWatchView: View {
 @MainActor
 final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published var isReady = false
-    @Published var statusMessage: String = "Detecting your location…"
+    @Published var statusMessage: String
     private let manager = CLLocationManager()
     private var settingsRef: SettingsManager?
+
+    /// The watch's `appLanguage` (its own App Group via SettingsManager).
+    private var language: String { (settingsRef ?? SettingsManager.shared).appLanguage }
+
+    override init() {
+        statusMessage = L10n.string("watch.locationSetup.detecting", language: SettingsManager.shared.appLanguage,
+                                    bundle: .main, comment: "Watch first-launch screen while GPS finds the user's location.")
+        super.init()
+    }
+
+    private var enableLocationMessage: String {
+        L10n.string("watch.locationSetup.enableInSettings", language: language, bundle: .main,
+                    comment: "Watch first-launch screen when location permission is denied: where to turn it on.")
+    }
 
     func start(settings: SettingsManager) {
         settingsRef = settings
@@ -116,7 +131,7 @@ final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDel
         case .authorizedWhenInUse, .authorizedAlways:
             manager.requestLocation()
         case .denied, .restricted:
-            statusMessage = "Enable location in Watch Settings"
+            statusMessage = enableLocationMessage
             isReady = true
             return
         default: // .notDetermined — show the permission prompt
@@ -129,7 +144,8 @@ final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDel
             try? await Task.sleep(for: .seconds(20))
             await MainActor.run {
                 guard !isReady else { return }
-                statusMessage = "Couldn't detect location — open Settings to choose a city."
+                statusMessage = L10n.string("watch.locationSetup.timedOut", language: language, bundle: .main,
+                                            comment: "Watch first-launch screen after GPS gave no fix in 20 s; the app's Settings tab has a city picker.")
                 isReady = true
             }
         }
@@ -141,7 +157,7 @@ final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDel
             case .authorizedWhenInUse, .authorizedAlways:
                 manager.requestLocation()
             case .denied, .restricted:
-                statusMessage = "Enable location in Watch Settings"
+                statusMessage = enableLocationMessage
                 isReady = true
             default:
                 break
@@ -195,7 +211,8 @@ final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDel
 
     nonisolated func locationManager(_: CLLocationManager, didFailWithError _: Error) {
         Task { @MainActor in
-            statusMessage = "Location unavailable — tap to retry"
+            statusMessage = L10n.string("watch.locationSetup.unavailable", language: language, bundle: .main,
+                                        comment: "Watch first-launch screen when the location request failed.")
             isReady = true
         }
     }

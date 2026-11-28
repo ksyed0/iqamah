@@ -13,29 +13,78 @@
     // IqamahCore is intentionally not linked into the Live Activity extension to
     // keep the extension binary small. The relabel logic is tiny — mirror it here
     // rather than pull in the framework. Stays in sync with
-    // FastingLabelFormatter.relabel(...) in IqamahCore. `PrayerID` is available
-    // here because PrayerID.swift (Foundation-only) is compiled directly into this
-    // extension via multi-target membership in iqamah.xcodeproj.
+    // FastingLabelFormatter.relabel(...) in IqamahCore. `PrayerID` and `L10n` are
+    // available here because PrayerID.swift and L10n.swift (Foundation-only) are
+    // compiled directly into this extension via multi-target membership in
+    // iqamah.xcodeproj.
     private let liveActivityRelabelWindow: TimeInterval = 2 * 60 * 60
+
+    // MARK: - Localisation (i18n Task 9d)
+
+    /// The in-app language chosen in the app: the `appLanguage` key that SettingsManager
+    /// writes to the App Group, `"system"` when unset. Read on every render, so a running
+    /// activity follows a language change on its next update.
+    private var liveActivityLanguage: String {
+        UserDefaults(suiteName: "group.com.fablesoft.iqamah")?.string(forKey: "appLanguage") ?? "system"
+    }
+
+    /// Localised prayer name for the English `storageKey` that ContentState carries.
+    /// Strings come from this extension's own catalog (IqamahLiveActivity/Localizable.xcstrings).
+    /// Unknown names are shown as received.
+    private func localizedPrayerName(_ storageKey: String, language: String) -> String {
+        guard let id = PrayerID(legacyName: storageKey) else { return storageKey }
+        switch id {
+        case .fajr:
+            return L10n.string("prayer.fajr", language: language, bundle: .main,
+                               comment: "Prayer name: Fajr, the pre-dawn prayer.")
+        case .sunrise:
+            return L10n.string("prayer.sunrise", language: language, bundle: .main,
+                               comment: "Time marker: sunrise (not a prayer; the end of Fajr time).")
+        case .dhuhr:
+            return L10n.string("prayer.dhuhr", language: language, bundle: .main,
+                               comment: "Prayer name: Dhuhr, the midday prayer.")
+        case .asr:
+            return L10n.string("prayer.asr", language: language, bundle: .main,
+                               comment: "Prayer name: Asr, the afternoon prayer.")
+        case .maghrib:
+            return L10n.string("prayer.maghrib", language: language, bundle: .main,
+                               comment: "Prayer name: Maghrib, the sunset prayer.")
+        case .isha:
+            return L10n.string("prayer.isha", language: language, bundle: .main,
+                               comment: "Prayer name: Isha, the night prayer.")
+        case .tahajjud:
+            return L10n.string("prayer.tahajjud", language: language, bundle: .main,
+                               comment: "Optional night prayer name: Tahajjud.")
+        case .duha:
+            return L10n.string("prayer.duha", language: language, bundle: .main,
+                               comment: "Optional mid-morning prayer name: Duha.")
+        }
+    }
 
     private func displayedNextPrayerName(
         _ context: ActivityViewContext<PrayerActivityAttributes>
     ) -> String {
+        let language = liveActivityLanguage
+        let prayerName = localizedPrayerName(context.state.nextPrayerName, language: language)
         guard context.state.fastingActive == true,
               let triggerRaw = context.state.fastingTriggerRaw,
               !triggerRaw.isEmpty else {
-            return context.state.nextPrayerName
+            return prayerName
         }
         let newLabel: String
         // ContentState carries the legacy English name (PrayerID.storageKey).
         switch PrayerID(legacyName: context.state.nextPrayerName) {
-        case .fajr: newLabel = "Suhoor"
-        case .maghrib: newLabel = "Iftar"
-        default: return context.state.nextPrayerName
+        case .fajr:
+            newLabel = L10n.string("fasting.label.suhoor", language: language, bundle: .main,
+                                   comment: "Short label replacing 'Fajr' within 2h of it while fasting: the pre-dawn meal.")
+        case .maghrib:
+            newLabel = L10n.string("fasting.label.iftar", language: language, bundle: .main,
+                                   comment: "Short label replacing 'Maghrib' within 2h of it while fasting: the fast-breaking meal.")
+        default: return prayerName
         }
         let secondsUntil = context.state.nextPrayerTime.timeIntervalSinceNow
         guard (0 ... liveActivityRelabelWindow).contains(secondsUntil) else {
-            return context.state.nextPrayerName
+            return prayerName
         }
         let glyph = triggerRaw == "autoRamadan" ? "🌙" : "🕗"
         return "\(glyph) \(newLabel)"
@@ -111,7 +160,8 @@
                         .foregroundStyle(.white)
                         .frame(maxWidth: 44)
                 } minimal: {
-                    Text(String(context.state.nextPrayerName.prefix(1)))
+                    Text(String(localizedPrayerName(context.state.nextPrayerName,
+                                                    language: liveActivityLanguage).prefix(1)))
                         .font(.system(size: 14, weight: .bold))
                         .foregroundStyle(activityGold)
                 }

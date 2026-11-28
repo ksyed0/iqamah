@@ -4,8 +4,9 @@ import Testing
 
 /// 9b: the app String Catalog (`iqamah/Localizable.xcstrings`, shared by the macOS and
 /// iOS app targets) is complete and annotated, and every `L10n.string(…, bundle: .main, …)`
-/// key used by app or watch sources exists in it. Parses the repo files directly so it runs
-/// under `swift test` with no app bundle.
+/// key used by app sources exists in it. 9d: the same holds for each extension / watch
+/// catalog, which its own target bundles (there `Bundle.main` is that target's bundle).
+/// Parses the repo files directly so it runs under `swift test` with no app bundle.
 @Suite("App catalog")
 struct AppCatalogTests {
     /// Repo root: …/Packages/IqamahCore/Tests/IqamahCoreTests/AppCatalogTests.swift → up 5.
@@ -14,8 +15,23 @@ struct AppCatalogTests {
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         .deletingLastPathComponent().deletingLastPathComponent()
 
+    /// Source directory → the catalog bundled by every target that compiles it (see
+    /// `iqamah.xcodeproj`: IqamahWidget/Localizable.xcstrings is in IqamahWidget and
+    /// IqamahWidgetMac Resources, the others in their own target only).
+    static let catalogBySourceDirectory: [String: String] = [
+        "iqamah": "iqamah/Localizable.xcstrings",
+        "IqamahWidget": "IqamahWidget/Localizable.xcstrings",
+        "IqamahLiveActivity": "IqamahLiveActivity/Localizable.xcstrings",
+        "IqamahWatch": "IqamahWatch/Localizable.xcstrings",
+        "IqamahWatchWidget": "IqamahWatchWidget/Localizable.xcstrings",
+    ]
+
     private static func appCatalog() throws -> [String: [String: Any]] {
-        let url = repoRoot.appendingPathComponent("iqamah/Localizable.xcstrings")
+        try catalog("iqamah/Localizable.xcstrings")
+    }
+
+    private static func catalog(_ path: String) throws -> [String: [String: Any]] {
+        let url = repoRoot.appendingPathComponent(path)
         let json = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         #expect(json["sourceLanguage"] as? String == "en")
         return try #require(json["strings"] as? [String: [String: Any]])
@@ -48,16 +64,26 @@ struct AppCatalogTests {
         return keys
     }
 
-    @Test("every catalog entry has a translator comment and an English value")
+    @Test("every entry of every catalog has a translator comment and an English value")
     func everyEntryAnnotated() throws {
-        let strings = try Self.appCatalog()
-        #expect(strings.count > 200)
-        for (key, entry) in strings {
-            let comment = entry["comment"] as? String ?? ""
-            #expect(!comment.isEmpty, "app catalog key \(key.debugDescription) needs a comment")
-            let en = ((entry["localizations"] as? [String: Any])?["en"] as? [String: Any])?["stringUnit"]
-                as? [String: Any]
-            #expect(en?["value"] is String, "app catalog key \(key.debugDescription) needs an en value")
+        // Floors catch an emptied or unparsed catalog (counts at 9d: 316 / 7 / 12 / 51 / 8).
+        let minimumEntries = [
+            "iqamah/Localizable.xcstrings": 200,
+            "IqamahWidget/Localizable.xcstrings": 5,
+            "IqamahLiveActivity/Localizable.xcstrings": 10,
+            "IqamahWatch/Localizable.xcstrings": 40,
+            "IqamahWatchWidget/Localizable.xcstrings": 5,
+        ]
+        for path in Self.catalogBySourceDirectory.values.sorted() {
+            let strings = try Self.catalog(path)
+            #expect(strings.count >= minimumEntries[path] ?? 1, "\(path) has only \(strings.count) entries")
+            for (key, entry) in strings {
+                let comment = entry["comment"] as? String ?? ""
+                #expect(!comment.isEmpty, "\(path) key \(key.debugDescription) needs a comment")
+                let en = ((entry["localizations"] as? [String: Any])?["en"] as? [String: Any])?["stringUnit"]
+                    as? [String: Any]
+                #expect(en?["value"] is String, "\(path) key \(key.debugDescription) needs an en value")
+            }
         }
     }
 
@@ -87,16 +113,39 @@ struct AppCatalogTests {
         }
     }
 
-    @Test("no source outside iqamah/** uses bundle: .main (those targets do not bundle the app catalog)")
-    func noMainBundleKeysOutsideAppTargets() throws {
-        // Only iqamah/** compiles into iqamah + iqamah-iOS, which bundle iqamah/Localizable.xcstrings.
-        // In the watch app and extensions `.main` is their own bundle: the raw key would show.
-        let outside = try Self.mainBundleKeys(
-            in: ["IqamahWatch", "IqamahWidget", "IqamahLiveActivity", "IqamahWatchWidget"]
-        )
-        for (key, file) in outside.sorted(by: { $0.key < $1.key }) {
-            Issue.record("\(file) uses L10n key \(key.debugDescription) with bundle: .main outside the app targets")
+    @Test("each extension's bundle: .main keys are in that extension's own catalog")
+    func extensionKeysInOwnCatalog() throws {
+        // In the watch app and extensions `.main` is their own bundle, so a key that is only in
+        // another target's catalog would show raw. Floors catch a broken scan (9d: 1/10/19/3).
+        let minimumKeys = ["IqamahWidget": 1, "IqamahLiveActivity": 10, "IqamahWatch": 15, "IqamahWatchWidget": 3]
+        for (directory, minimum) in minimumKeys.sorted(by: { $0.key < $1.key }) {
+            let path = try #require(Self.catalogBySourceDirectory[directory])
+            let strings = try Self.catalog(path)
+            let used = try Self.mainBundleKeys(in: [directory])
+            #expect(used.count >= minimum, "\(directory): regex found only \(used.count) keys — scan broken?")
+            for (key, file) in used.sorted(by: { $0.key < $1.key }) {
+                #expect(strings[key] != nil, "\(file) uses L10n key \(key.debugDescription) missing from \(path)")
+                #expect(strings[key]?["extractionState"] as? String == "manual",
+                        "\(path) key \(key.debugDescription) should be a manual entry")
+            }
         }
+    }
+
+    @Test("Live Activity prayer and fasting keys keep the Core English values")
+    func liveActivityMirrorsCoreEnglish() throws {
+        // IqamahLiveActivity does not link IqamahCore, so it carries its own copy of these keys.
+        let la = try Self.catalog("IqamahLiveActivity/Localizable.xcstrings")
+        func en(_ key: String) -> String? {
+            let unit = ((la[key]?["localizations"] as? [String: Any])?["en"] as? [String: Any])?["stringUnit"]
+            return (unit as? [String: Any])?["value"] as? String
+        }
+        for id in PrayerID.allCases {
+            #expect(en("prayer.\(id.rawValue)") == id.displayName(language: "en"), "prayer.\(id.rawValue)")
+        }
+        #expect(en("fasting.label.suhoor") == L10n.string("fasting.label.suhoor", language: "en",
+                                                          bundle: L10n.coreBundle, comment: "test"))
+        #expect(en("fasting.label.iftar") == L10n.string("fasting.label.iftar", language: "en",
+                                                         bundle: L10n.coreBundle, comment: "test"))
     }
 
     @Test("every L10n key used with bundle: .main in iqamah/** is in the app catalog")

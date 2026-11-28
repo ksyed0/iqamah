@@ -1,7 +1,100 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-
+    "%@ at %@" : {
+      "comment" : "Inline watch complication: %1$@ next prayer name, %2$@ its time, e.g. 'Asr at 3:42 PM'.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "comment" : "Rectangular watch complication: %1$@ city name, %2$@ calculation method short name. Not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "IQAMAH" : {
+      "comment" : "Rectangular watch complication header: app name (brand) in capitals; not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IQAMAH"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Iqamah" : {
+      "comment" : "Watch complication gallery name: the app name (brand); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iqamah"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Next prayer countdown on your watch face." : {
+      "comment" : "Watch complication gallery description.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next prayer countdown on your watch face."
+          }
+        }
+      }
+    },
+    "complication.countdown.hoursMinutes" : {
+      "comment" : "Watch complication countdown to the next prayer, e.g. '2h 14m': %1$lld hours, %2$lld minutes. Keep it very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldh %lldm"
+          }
+        }
+      }
+    },
+    "complication.countdown.minutes" : {
+      "comment" : "Watch complication countdown under one hour, e.g. '32m': %lld minutes. Keep it very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lldm"
+          }
+        }
+      }
+    },
+    "complication.countdown.now" : {
+      "comment" : "Watch complication countdown once the prayer time has arrived.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now"
+          }
+        }
+      }
+    }
   },
   "version" : "1.0"
 }

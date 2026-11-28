@@ -16,17 +16,11 @@ struct PrayerEntry: TimelineEntry {
     // AC-0370: Fasting Mode state for the moment this entry becomes active.
     let fastingActive: Bool
     let fastingTriggerRaw: String?
+    /// The app's `appLanguage` (App Group, via SettingsManager) when the entry was built.
+    let language: String
 
-    /// Display text for the next prayer, "—" when none (English until i18n Task 9).
-    var nextPrayerName: String { nextPrayerID?.englishName ?? "—" }
-
-    var countdown: String {
-        let interval = nextPrayerTime.timeIntervalSince(date)
-        guard interval > 0 else { return "Now" }
-        let hours = Int(interval) / 3600
-        let minutes = (Int(interval) % 3600) / 60
-        return hours > 0 ? "\(hours)h \(minutes)m" : "\(minutes)m"
-    }
+    /// Display text for the next prayer, "—" when none.
+    var nextPrayerName: String { nextPrayerID?.displayName(language: language) ?? "—" }
 }
 
 // MARK: - Timeline provider
@@ -49,7 +43,8 @@ struct PrayerTimelineProvider: TimelineProvider {
             hijriDateString: "9 Dhu al-Hijjah 1447",
             sunriseTime: Date().addingTimeInterval(-5400),
             fastingActive: false,
-            fastingTriggerRaw: nil
+            fastingTriggerRaw: nil,
+            language: SettingsManager.shared.appLanguage
         )
     }
 
@@ -94,7 +89,8 @@ struct PrayerTimelineProvider: TimelineProvider {
         else {
             return PrayerEntry(date: date, nextPrayerID: nil, nextPrayerTime: date,
                                cityName: "—", methodName: "", todaysPrayers: [], hijriDateString: "",
-                               sunriseTime: nil, fastingActive: false, fastingTriggerRaw: nil)
+                               sunriseTime: nil, fastingActive: false, fastingTriggerRaw: nil,
+                               language: settings.appLanguage)
         }
 
         let calc = PrayerCalculator(
@@ -105,7 +101,8 @@ struct PrayerTimelineProvider: TimelineProvider {
         )
 
         let cityName = settings.activeCityName.isEmpty ? "—" : settings.activeCityName
-        let methodName = settings.calculationMethod.shortName
+        let language = settings.appLanguage
+        let methodName = settings.calculationMethod.shortName(language: language)
         let hijri = hijriDateString(for: date, offset: settings.hijriDayOffset)
 
         // Full day prayer list (excluding Sunrise) + capture sunrise separately
@@ -139,7 +136,8 @@ struct PrayerTimelineProvider: TimelineProvider {
                     hijriDateString: hijri,
                     sunriseTime: sunriseTime,
                     fastingActive: fastingState.isActive,
-                    fastingTriggerRaw: fastingState.trigger?.rawValue
+                    fastingTriggerRaw: fastingState.trigger?.rawValue,
+                    language: language
                 )
             }
         }
@@ -149,17 +147,17 @@ struct PrayerTimelineProvider: TimelineProvider {
                            todaysPrayers: todaysPrayers, hijriDateString: hijri,
                            sunriseTime: sunriseTime,
                            fastingActive: fastingState.isActive,
-                           fastingTriggerRaw: fastingState.trigger?.rawValue)
+                           fastingTriggerRaw: fastingState.trigger?.rawValue,
+                           language: language)
     }
 }
 
 // MARK: - Fasting Mode relabel helper (AC-0370)
 
 //
-// Widgets carry PrayerIDs; we re-derive the relabel using the
-// engine's contract — Fajr→Suhoor / Maghrib→Iftar within a 2h window when
-// `fastingActive` is true.
-private let widgetRelabelWindow: TimeInterval = 2 * 60 * 60
+// Widgets carry PrayerIDs plus the entry's fasting state; the relabel itself
+// (Fajr→Suhoor / Maghrib→Iftar within 2h while fasting) is
+// FastingLabelFormatter's, so the localised names come from the IqamahCore catalog.
 
 /// `id == nil` renders "—" (no upcoming prayer).
 func displayedPrayerName(
@@ -167,22 +165,18 @@ func displayedPrayerName(
     prayerTime: Date,
     referenceDate: Date,
     fastingActive: Bool,
-    fastingTriggerRaw: String?
+    fastingTriggerRaw: String?,
+    language: String
 ) -> String {
-    let prayerName = id?.englishName ?? "—"
-    guard fastingActive, let trigger = fastingTriggerRaw, !trigger.isEmpty else {
-        return prayerName
+    guard let id else { return "—" }
+    guard fastingActive, let raw = fastingTriggerRaw,
+          let trigger = FastingTriggerKind(rawValue: raw) else {
+        return id.displayName(language: language)
     }
-    let newLabel: String
-    switch id {
-    case .fajr: newLabel = "Suhoor"
-    case .maghrib: newLabel = "Iftar"
-    default: return prayerName
-    }
-    let secondsUntil = prayerTime.timeIntervalSince(referenceDate)
-    guard (0 ... widgetRelabelWindow).contains(secondsUntil) else { return prayerName }
-    let glyph = trigger == "autoRamadan" ? "🌙" : "🕗"
-    return "\(glyph) \(newLabel)"
+    let state = FastingDayState(isActive: true, trigger: trigger, prohibition: nil, date: referenceDate)
+    return FastingLabelFormatter.relabel(
+        prayer: id, prayerTime: prayerTime, currentTime: referenceDate, state: state, language: language
+    )
 }
 
 // MARK: - Widget views
@@ -228,7 +222,8 @@ struct IqamahWidgetView: View {
                 prayerTime: entry.nextPrayerTime,
                 referenceDate: entry.date,
                 fastingActive: entry.fastingActive,
-                fastingTriggerRaw: entry.fastingTriggerRaw
+                fastingTriggerRaw: entry.fastingTriggerRaw,
+                language: entry.language
             ))
             .font(.title3.bold())
             Text(entry.nextPrayerTime, style: .relative)
@@ -276,7 +271,7 @@ struct IqamahWidgetView: View {
                             Image(systemName: "sunrise.fill")
                                 .font(.system(size: 10))
                                 .foregroundStyle(.yellow.opacity(0.85))
-                            Text(PrayerID.sunrise.englishName)
+                            Text(PrayerID.sunrise.displayName(language: entry.language))
                                 .font(.system(size: 10, weight: .medium))
                                 .foregroundStyle(.secondary)
                         }
@@ -301,10 +296,15 @@ struct IqamahWidgetView: View {
                         prayerTime: prayer.time,
                         referenceDate: entry.date,
                         fastingActive: entry.fastingActive,
-                        fastingTriggerRaw: entry.fastingTriggerRaw
+                        fastingTriggerRaw: entry.fastingTriggerRaw,
+                        language: entry.language
                     )
                     VStack(spacing: 2) {
-                        Text(relabeled == prayer.id.englishName && prayer.id == .dhuhr ? "Zuhr" : relabeled)
+                        // Dhuhr never relabels; the medium widget uses its short spelling.
+                        Text(prayer.id == .dhuhr ? L10n.string(
+                            "widget.prayer.dhuhrShort", language: entry.language, bundle: .main,
+                            comment: "Medium widget column header for the midday prayer Dhuhr, short spelling 'Zuhr' (narrow column)."
+                        ) : relabeled)
                             .font(.system(size: 9, weight: .semibold))
                             .foregroundStyle(isNext ? gold : .secondary)
                         Text(timeFmt.string(from: prayer.time))
@@ -331,7 +331,8 @@ struct IqamahWidgetView: View {
                 prayerTime: entry.nextPrayerTime,
                 referenceDate: entry.date,
                 fastingActive: entry.fastingActive,
-                fastingTriggerRaw: entry.fastingTriggerRaw
+                fastingTriggerRaw: entry.fastingTriggerRaw,
+                language: entry.language
             ))
             .font(.headline)
             Spacer()

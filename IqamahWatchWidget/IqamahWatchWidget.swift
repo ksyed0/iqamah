@@ -2,6 +2,29 @@ import IqamahCore
 import SwiftUI
 import WidgetKit
 
+// MARK: - Countdown text
+
+/// "2h 14m" / "32m" / "Now" for `entry`, from this extension's catalog
+/// (IqamahWatchWidget/Localizable.xcstrings) in the entry's language.
+func countdownText(_ entry: PrayerEntry) -> String {
+    guard let parts = entry.countdownParts else {
+        return L10n.string("complication.countdown.now", language: entry.language, bundle: .main,
+                           comment: "Watch complication countdown once the prayer time has arrived.")
+    }
+    if parts.hours > 0 {
+        return String(
+            format: L10n.string("complication.countdown.hoursMinutes", language: entry.language, bundle: .main,
+                                comment: "Watch complication countdown to the next prayer, e.g. '2h 14m': %1$lld hours, %2$lld minutes. Keep it very short."),
+            Int64(parts.hours), Int64(parts.minutes) // %lld is 64-bit; Int is 32-bit on arm64_32 watches
+        )
+    }
+    return String(
+        format: L10n.string("complication.countdown.minutes", language: entry.language, bundle: .main,
+                            comment: "Watch complication countdown under one hour, e.g. '32m': %lld minutes. Keep it very short."),
+        Int64(parts.minutes)
+    )
+}
+
 // MARK: - Rectangular
 
 struct RectangularComplicationView: View {
@@ -16,7 +39,7 @@ struct RectangularComplicationView: View {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(entry.displayedNextPrayerName)
                     .font(.system(size: 15, weight: .bold))
-                Text(entry.countdown)
+                Text(countdownText(entry))
                     .font(.system(size: 15, weight: .bold))
                     .foregroundStyle(Color(red: 1.0, green: 0.839, blue: 0.039))
                     .widgetAccentable()
@@ -43,7 +66,7 @@ struct CircularComplicationView: View {
             VStack(spacing: 0) {
                 Text(String(entry.nextPrayerName.prefix(3)))
                     .font(.system(size: 11, weight: .semibold))
-                Text(entry.countdown)
+                Text(countdownText(entry))
                     .font(.system(size: 9))
                     .foregroundStyle(.secondary)
             }
@@ -78,7 +101,7 @@ struct CornerComplicationView: View {
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Color(red: 1.0, green: 0.839, blue: 0.039))
                     .widgetAccentable()
-                Text(entry.countdown)
+                Text(countdownText(entry))
                     .font(.system(size: 8))
                     .foregroundStyle(.secondary)
             }

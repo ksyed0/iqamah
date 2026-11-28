@@ -11,7 +11,8 @@ struct InlineWidgetView: View {
             prayerTime: entry.nextPrayerTime,
             referenceDate: entry.date,
             fastingActive: entry.fastingActive,
-            fastingTriggerRaw: entry.fastingTriggerRaw
+            fastingTriggerRaw: entry.fastingTriggerRaw,
+            language: entry.language
         )
         Label {
             Text("\(labeledName) at \(entry.nextPrayerTime.formatted(.dateTime.hour().minute()))")
