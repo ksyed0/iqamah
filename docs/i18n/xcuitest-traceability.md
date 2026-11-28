@@ -4,7 +4,7 @@ Task 17 (ENH-0019 spec §6.5). Every UI query is by accessibility identifier (ke
 `PrayerID.storageKey`) or by element type. None uses visible text. Where a TC is worded in terms
 of text or colour, the row gives the identifier that stands in for it.
 
-Paths are relative to the repository root. The meanings of **Kind**:
+Paths are relative to the repository root. `IqamahiOSUITests` skips on the iPhone Duo (`iPhone19,4`), whose layout `IqamahAdaptiveLayoutUITests` covers. The meanings of **Kind**:
 - **existing**: the test was already there before Task 17.
 - **added**: Task 17 wrote the test.
 - **strengthened**: the test existed, and Task 17 added assertions the TC requires.
@@ -72,8 +72,8 @@ Vision Pro iPad-compat window.
 | TC-0118 | AC-0344 | `needs` chain: every `smoke-*` → `snapshot-tests` → `ui-tests-macos` → `ui-tests-ios` → `ui-tests-watchos` | workflow property | The TC's names (smoke-test, snapshot-test, ui-test-*) map to these job ids |
 | TC-0119 | AC-0345 | `fail-fast: false` on every matrix, plus `if: always()` on every downstream stage | workflow property | Also applied to ci.yml matrices |
 | TC-0120 | AC-0346 | `summary`: `if: always()`, needs every job, writes `$GITHUB_STEP_SUMMARY` and names each `needs.<job>.result` | workflow property (static half) | This check caught the old summary, which indexed `needs[job]` with a shell variable and so always printed an empty result. The runtime half (a forced failure shows up in the summary) needs a real run. |
-| TC-0121 | AC-0347 | ci.yml jobs = baseline {code-quality, build, test, catalog-gates, pr-title} + `snapshot-tests` only. CI runs on pull_request, names no UI-test target, and the `iqamah` / `IqamahWatch` schemes keep their UI testables skipped. | workflow property | "Snapshot job takes about 3 min" is a runtime property. |
-| TC-0122 | AC-0348 | nightly wall-clock < 20 min | manual | A runtime property, not enforced. The checker prints the critical-path sum of `timeout-minutes` for information: 67 min at the time of writing. |
+| TC-0121 | AC-0347 | ci.yml jobs = baseline {code-quality, build, test, catalog-gates, pr-title} + `snapshot-tests` only. CI declares a pull_request trigger, names no UI-test target, and the `iqamah` / `IqamahWatch` schemes keep their UI testables skipped. | workflow property (static half) | Not run: the snapshot job actually running on a PR, and its ~3 min duration, are runtime properties. |
+| TC-0122 | AC-0348 | nightly wall-clock < 20 min | manual, **open** | A runtime property, not enforced. The checker prints the critical-path sum of `timeout-minutes`: the longest smoke job plus the four chained stages, 92 min now that `ui-tests-ios` has a 40-minute timeout. |
 | (ledger) | — | Every piped `xcodebuild` / `swift test` step has `set -o pipefail` (or `shell: bash`, or `PIPESTATUS`). Every `-only-testing` / `-skip-testing` Target/Class/method exists. A skipped scheme testable is enabled before it runs. | workflow property | These catch the Task 12 ledger items: false-green pipes and the nonexistent iPad selector. They also catch the exit-70 failure of `-only-testing` on a skipped testable. |
 
 ## Locales in the nightly (US-0069 step 2)
@@ -84,3 +84,18 @@ Vision Pro iPad-compat window.
 - The whole suite is not multiplied by locale: the identifier tests are locale-neutral, and the forced-RTL tests already run in `en`.
 - The ar steps run when the en step fails (`if: success() || failure()`), so both locales are always reported.
 - watchOS stays best-effort: if the runner has no watch simulator, both watch steps are skipped.
+
+## Time budgets: owner decision needed
+
+The nightly critical path is long:
+- `ui-tests-ios` runs a cold build, the iPhone `en` suite, the `ar` steps and the iPad step. Its `timeout-minutes` is 40, so it is not killed before the iPad step.
+- The critical-path timeout sum is 92 min.
+
+Measured suite times exceed the AC budgets (BUG-0072):
+- TC-0109: iPhone 346 s against 90 s, and iPad mini 383 s.
+- TC-0116: watch 92 s against 60 s.
+- TC-0099 (macOS) is unmeasured.
+- TC-0122 is open.
+
+These budgets need an **owner decision**: either re-baseline them, or split the suites/jobs (for example, take the visionOS-compat suite out of the iPhone run). Task 17 did not split jobs.
+

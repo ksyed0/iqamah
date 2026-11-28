@@ -44,6 +44,16 @@ All bugs and defects tracked here with BUG-XXXX identifiers and status.
 
 The budgets in the ACs were set before these suites existed; this needs an owner decision.
 
+**Nightly critical path:** the nightly `ui-tests-ios` job's `timeout-minutes` was raised from 15 to 40, because it runs:
+- a cold build;
+- the iPhone `en` target, about 6 minutes of tests;
+- the `ar` steps;
+- the iPad step, which boots a second simulator.
+
+The critical-path timeout sum is now 92 min: the longest smoke job plus the four chained stages. That is far above TC-0122's 20-minute target.
+
+Budgets TC-0099 (macOS < 60 s, unmeasured), TC-0109, TC-0116 and TC-0122 all await an **owner decision**: re-baseline them, or split the suites/jobs. The jobs were deliberately not split in Task 17.
+
 ---
 
 ## Session — 2026-05-25 (Post-submission audit — v1.6.0 in review)

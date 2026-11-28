@@ -1110,14 +1110,14 @@ Type: Functional · Preconditions: ci.yml present
 Steps:
   1. Inspect `.github/workflows/ci.yml` job list
 Expected: A `snapshot-test` job exists and runs on PR; no UI test job on PR; snapshot job completes ≈3 minutes
-Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `check_workflow_properties.py` (ci.yml jobs = baseline {code-quality, build, test, catalog-gates, pr-title} + `snapshot-tests`; runs on pull_request; no UI-test target; UI testables stay skipped in the iqamah / IqamahWatch schemes). Snapshot job duration (≈3 min) not measured (no push). (Task 17)
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Static half automated and passing in `scripts/check_workflow_properties.py`: ci.yml jobs = baseline {code-quality, build, test, catalog-gates, pr-title} + `snapshot-tests`; a pull_request trigger is declared; no UI-test target; UI testables stay skipped in the iqamah / IqamahWatch schemes. Runtime half not run (no push): the snapshot job actually running on a PR and its ≈3 min duration. (Task 17)
 
 **TC-0122 (AC-0348) — Nightly wall-clock under 20 minutes**
 Type: Performance · Preconditions: A clean nightly run
 Steps:
   1. Inspect nightly workflow duration in the GitHub Actions UI
 Expected: Total wall-clock time < 1200 seconds
-Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Manual/runtime property, not enforced. The checker prints the critical-path sum of `timeout-minutes` (67 min), well above 20 min; actual wall-clock needs a real nightly run. (Task 17)
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: BUG-0072 · Notes: OPEN. A manual/runtime property, not enforced. The checker prints the critical-path sum of `timeout-minutes`: 92 min (longest smoke job + snapshot 10 + macOS 15 + iOS 40 + watch 15). That is far above 20 min. The actual wall-clock needs a real nightly run, and the budget needs an owner decision: re-baseline, or split (BUG-0072). (Task 17)
 
 ---
 
