@@ -97,7 +97,7 @@ struct LocationSetupView: View {
                             Picker("Country", selection: $selectedCountry) {
                                 Text("Select a country").tag(nil as Country?)
                                 ForEach(database.countries.sorted { $0.name < $1.name }) { country in
-                                    Text(country.name).tag(country as Country?)
+                                    Text(country.displayName(language: SettingsManager.shared.appLanguage)).tag(country as Country?)
                                 }
                             }
                             .labelsHidden()

@@ -56,3 +56,301 @@ Catalog: `Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings
 | `prayer.tahajjud` | Tahajjud | PrayerID+DisplayName.swift | 9a |
 | `settings.language.title` | Language | (Task 8 placeholder; used by 9b-9c views) | 8 |
 | `settings.language.system` | System Language | (Task 8 placeholder; used by 9b-9c views) | 8 |
+
+
+## 9b — app catalog (`iqamah/Localizable.xcstrings`, macOS + iOS app targets)
+
+Extracted keys are the English text itself (SwiftUI `LocalizedStringKey` literals, synced from
+`.stringsdata` with `xcstringstool sync`); dotted keys are manual `L10n.string(…, bundle: .main)`
+keys. Long keys/values are truncated here with "…". Re-annotate with
+`scripts/i18n/annotate_app_catalog.py`.
+
+| key | English | file | sub-task |
+|---|---|---|---|
+| `` |  | HilalWatchView.swift | 9b |
+| `%@ adjustment: %lld minutes` | %1$@ adjustment: %2$lld minutes | SettingsSheetView.swift | 9b |
+| `%@ · finished` | %@ · finished | AdhaanBannerView.swift | 9b |
+| `%@ · playing` | %@ · playing | AdhaanBannerView.swift | 9b |
+| `%@ – %@` | %1$@ – %2$@ | PrayerTimesComponents.swift | 9b |
+| `%@, %@. Window: %@ to %@` | %1$@, %2$@. Window: %3$@ to %4$@ | PrayerTimesComponents.swift | 9b |
+| `%@: %@, %@` | %1$@: %2$@, %3$@ | QiblahView.swift | 9b |
+| `%lld` | %lld | PrayerTimesComponents.swift, SettingsSheetView.swift | 9b |
+| `%lld minute adjustment` | %lld minute adjustment | PrayerTimesComponents.swift | 9b |
+| `%lld%%` | %lld%% | SettingsSheetView.swift | 9b |
+| `+%lld` | +%lld | PrayerTimesComponents.swift, SettingsSheetView.swift | 9b |
+| `24-Hour Time` | 24-Hour Time | SettingsSheetView.swift | 9b |
+| `29th` | 29th | HilalWatchView.swift | 9b |
+| `30th` | 30th | HilalWatchView.swift | 9b |
+| `A Free App for the Community` | A Free App for the Community | AboutView.swift | 9b |
+| `A valid location is required to calculate the Qiblah direction.` | A valid location is required to calculate the Qiblah direction. | QiblahView.swift | 9b |
+| `About` | About | PrayerTimesView.swift | 9b |
+| `About Hilal Watch` | About Hilal Watch | AboutHilalWatchCard.swift, HilalWatchView.swift | 9b |
+| `About Iqamah` | About Iqamah | PrayerTimesView.swift | 9b |
+| `Adhaan for %@: %@. Tap to change.` | Adhaan for %1$@: %2$@. Tap to change. | PrayerTimesComponents.swift | 9b |
+| `Adhaan muted — tap to unmute` | Adhaan muted — tap to unmute | PrayerTimesView.swift | 9b |
+| `Adhaan on — tap to mute` | Adhaan on — tap to mute | PrayerTimesView.swift | 9b |
+| `Adhaan: %@ — tap to change` | Adhaan: %@ — tap to change | PrayerTimesComponents.swift | 9b |
+| `Adj` | Adj | SettingsSheetView.swift | 9b |
+| `Adjustments` | Adjustments | SettingsSheetView.swift | 9b |
+| `Alert for Sunrise: %@. Tap to change.` | Alert for Sunrise: %@. Tap to change. | PrayerTimesComponents.swift | 9b |
+| `Alert tone` | Alert tone | PrayerTimesComponents.swift | 9b |
+| `All sounds` | All sounds | MenuBarPopoverView.swift | 9b |
+| `Annual: 15 Sha'ban — Laylat al-Bara'ah` | Annual: 15 Sha'ban — Laylat al-Bara'ah | FastingModeSection.swift | 9b |
+| `Annual: 27 Rajab — Mab'ath an-Nabi` | Annual: 27 Rajab — Mab'ath an-Nabi | FastingModeSection.swift | 9b |
+| `Annual: 6 days of Shawwal` | Annual: 6 days of Shawwal | FastingModeSection.swift | 9b |
+| `Annual: Ashura (9+10 Muharram)` | Annual: Ashura (9+10 Muharram) | FastingModeSection.swift | 9b |
+| `Annual: Day of Arafah (9 Dhul-Hijjah)` | Annual: Day of Arafah (9 Dhul-Hijjah) | FastingModeSection.swift | 9b |
+| `Annual: First 9 of Dhul-Hijjah` | Annual: First 9 of Dhul-Hijjah | FastingModeSection.swift | 9b |
+| `Annual: Tasu'a (9 Muharram)` | Annual: Tasu'a (9 Muharram) | FastingModeSection.swift | 9b |
+| `Appearance` | Appearance | SettingsSheetView.swift | 9b |
+| `Approve in Login Items` | Approve in Login Items | SettingsSheetView.swift | 9b |
+| `Asr Calculation` | Asr Calculation | CalculationMethodView.swift, SettingsSheetView.swift | 9b |
+| `Asr Method` | Asr Method | CalculationMethodView.swift | 9b |
+| `Audio unavailable` | Audio unavailable | AdhaanBannerView.swift | 9b |
+| `Auto-detect if I move > 25 km` | Auto-detect if I move > 25 km | AutoDetectMoveToggle.swift | 9b |
+| `Auto-enable during Ramadan` | Auto-enable during Ramadan | FastingModeSection.swift | 9b |
+| `Back` | Back | CalculationMethodView.swift, LocationSetupView.swift | 9b |
+| `CLOSE` | CLOSE | AdhaanBannerView.swift | 9b |
+| `Calc'd` | Calc'd | SettingsSheetView.swift | 9b |
+| `Calc'd → adj → Final` | Calc'd → adj → Final | SettingsSheetView.swift | 9b |
+| `Calculation` | Calculation | SettingsSheetView.swift | 9b |
+| `Calculation Method` | Calculation Method | CalculationMethodView.swift | 9b |
+| `Calculation Settings` | Calculation Settings | CalculationMethodView.swift | 9b |
+| `Cancel` | Cancel | HilalShareSheet.swift, SettingsSheetView.swift | 9b |
+| `City` | City | LocationSetupView.swift, SettingsSheetView.swift | 9b |
+| `Civil` | Civil | SettingsSheetView.swift | 9b |
+| `Clear all ± minute adjustments and return to calculated times` | Clear all ± minute adjustments and return to calculated times | PrayerTimesComponents.swift | 9b |
+| `Close` | Close | AboutView.swift, ContentView.swift | 9b |
+| `Computing…` | Computing… | HilalWatchView.swift | 9b |
+| `Continue` | Continue | CalculationMethodView.swift, LocationSetupView.swift | 9b |
+| `Country` | Country | LocationSetupView.swift, SettingsSheetView.swift | 9b |
+| `Crescent visibility follows a characteristic S-shaped band across the globe. …` | Crescent visibility follows a characteristic S-shaped band across the globe. … | AboutHilalWatchCard.swift | 9b |
+| `Criterion` | Criterion | HilalCriterionPicker.swift | 9b |
+| `Current Location: %@` | Current Location: %@ | LocationSetupView.swift, SettingsSheetView.swift | 9b |
+| `Current adjustment: %lld minutes` | Current adjustment: %lld minutes | PrayerTimesComponents.swift | 9b |
+| `Current moon phase` | Current moon phase | MenuBarPopoverView.swift | 9b |
+| `Day-before time` | Day-before time | FastingModeSection.swift | 9b |
+| `Decrease %@ adjustment` | Decrease %@ adjustment | SettingsSheetView.swift | 9b |
+| `Decrease %@ by 1 minute` | Decrease %@ by 1 minute | PrayerTimesComponents.swift | 9b |
+| `Decrease %@ time by 1 minute` | Decrease %@ time by 1 minute | PrayerTimesComponents.swift | 9b |
+| `Decrease display size` | Decrease display size | SettingsSheetView.swift | 9b |
+| `Detect my location` | Detect my location | SettingsSheetView.swift | 9b |
+| `Detecting location…` | Detecting location… | LocationSetupView.swift | 9b |
+| `Different organisations use different angles for Fajr and Isha.` | Different organisations use different angles for Fajr and Isha. | CalculationMethodView.swift | 9b |
+| `Dismiss` | Dismiss | AdhaanBannerView.swift | 9b |
+| `Display` | Display | SettingsSheetView.swift | 9b |
+| `Display Size` | Display Size | SettingsSheetView.swift | 9b |
+| `Display size %lld percent` | Display size %lld percent | SettingsSheetView.swift | 9b |
+| `Done` | Done | QiblahView.swift | 9b |
+| `Easily visible` | Easily visible | LocalSightingCardView.swift | 9b |
+| `Enable Fasting Mode` | Enable Fasting Mode | FastingModeSection.swift | 9b |
+| `Export ALL Watch Variants` | Export ALL Watch Variants | ContentView.swift | 9b |
+| `Export App Icons` | Export App Icons | ContentView.swift | 9b |
+| `Export Watch — %@` | Export Watch — %@ | ContentView.swift | 9b |
+| `Export iOS Icons` | Export iOS Icons | ContentView.swift | 9b |
+| `Fasting Mode` | Fasting Mode | FastingModeSection.swift | 9b |
+| `Fasting is forbidden today` | Fasting is forbidden today | FastingBanner.swift | 9b |
+| `Final` | Final | SettingsSheetView.swift | 9b |
+| `Friday alone is discouraged. Consider adding Thursday or Saturday.` | Friday alone is discouraged. Consider adding Thursday or Saturday. | FastingModeSection.swift | 9b |
+| `Generating…` | Generating… | HilalShareSheet.swift | 9b |
+| `GitHub` | GitHub | AboutView.swift | 9b |
+| `Have you moved?` | Have you moved? | ContentView.swift | 9b |
+| `Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value form…` | Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value form… | AboutHilalWatchCard.swift | 9b |
+| `Hi-res (3072 × 2304)` | Hi-res (3072 × 2304) | HilalShareSheet.swift | 9b |
+| `Hijri Calendar` | Hijri Calendar | SettingsSheetView.swift | 9b |
+| `Hijri day offset: %@%lld` | Hijri day offset: %1$@%2$lld | SettingsSheetView.swift | 9b |
+| `Hilal Watch` | Hilal Watch | AppDelegate.swift, HilalWatchView.swift, SettingsSheetView.swift, iqamahApp.swift | 9b |
+| `Hilal Watch ›` | Hilal Watch › | PrayerTimesView.swift | 9b |
+| `Iftar at` | Iftar at | FastingBanner.swift | 9b |
+| `Iftar lead time: %lld min` | Iftar lead time: %lld min | FastingModeSection.swift | 9b |
+| `Implemented by` | Implemented by | AboutView.swift | 9b |
+| `Increase %@ adjustment` | Increase %@ adjustment | SettingsSheetView.swift | 9b |
+| `Increase %@ by 1 minute` | Increase %@ by 1 minute | PrayerTimesComponents.swift | 9b |
+| `Increase %@ time by 1 minute` | Increase %@ time by 1 minute | PrayerTimesComponents.swift | 9b |
+| `Increase display size` | Increase display size | SettingsSheetView.swift | 9b |
+| `Iqamah` | Iqamah | AboutView.swift, AppDelegate.swift, PrayerTimesView.swift | 9b |
+| `Iqamah is free and open source. If it brings you benefit, please consider don…` | Iqamah is free and open source. If it brings you benefit, please consider don… | AboutView.swift | 9b |
+| `Iqamah v1.6 uses your exact GPS position and authoritative timezone for praye…` | Iqamah v1.6 uses your exact GPS position and authoritative timezone for praye… | ContentView.swift | 9b |
+| `It looks like you're in %@, about %@ from %@. Switch your prayer-times city?` | It looks like you're in %1$@, about %2$@ from %3$@. Switch your prayer-times … | ContentView.swift | 9b |
+| `Ka'bah direction marker` | Ka'bah direction marker | QiblahView.swift | 9b |
+| `Kamal Syed` | Kamal Syed | AboutView.swift | 9b |
+| `Keep current` | Keep current | ContentView.swift | 9b |
+| `Launch at Login` | Launch at Login | SettingsSheetView.swift | 9b |
+| `Live Activity (Dynamic Island)` | Live Activity (Dynamic Island) | SettingsSheetView.swift | 9b |
+| `Loading cities…` | Loading cities… | SettingsSheetView.swift | 9b |
+| `Local Sighting` | Local Sighting | LocalSightingCardView.swift | 9b |
+| `Location` | Location | SettingsSheetView.swift | 9b |
+| `Location Unavailable` | Location Unavailable | QiblahView.swift | 9b |
+| `Location accuracy improved` | Location accuracy improved | ContentView.swift | 9b |
+| `Location detected` | Location detected | LocationSetupView.swift | 9b |
+| `Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretch…` | Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretch… | AboutHilalWatchCard.swift | 9b |
+| `Method` | Method | SettingsSheetView.swift | 9b |
+| `Monthly: Ayyam al-Beed (13–15)` | Monthly: Ayyam al-Beed (13–15) | FastingModeSection.swift | 9b |
+| `Mute` | Mute | PrayerTimesView.swift | 9b |
+| `Mute %@ adhaan` | Mute %@ adhaan | MenuBarPopoverView.swift, PrayerTimesComponents.swift | 9b |
+| `Mute Adhaan` | Mute Adhaan | PrayerTimesView.swift | 9b |
+| `Mute all adhaan` | Mute all adhaan | MenuBarPopoverView.swift | 9b |
+| `Mute all adhaan sounds` | Mute all adhaan sounds | MenuBarPopoverView.swift | 9b |
+| `NEXT` | NEXT | PrayerTimesComponents.swift | 9b |
+| `No adhaan set for %@. Tap to set.` | No adhaan set for %@. Tap to set. | PrayerTimesComponents.swift | 9b |
+| `No alert for Sunrise. Tap to set.` | No alert for Sunrise. Tap to set. | PrayerTimesComponents.swift | 9b |
+| `No upcoming prayer` | No upcoming prayer | MenuBarPopoverView.swift | 9b |
+| `Not now` | Not now | ContentView.swift | 9b |
+| `Not visible` | Not visible | LocalSightingCardView.swift | 9b |
+| `Notify me on Hilal Watch evening` | Notify me on Hilal Watch evening | SettingsSheetView.swift | 9b |
+| `Notify night before fasting day` | Notify night before fasting day | FastingModeSection.swift | 9b |
+| `OK` | OK | SettingsSheetView.swift | 9b |
+| `On launch, check your current location and offer to switch cities if you've m…` | On launch, check your current location and offer to switch cities if you've m… | AutoDetectMoveToggle.swift | 9b |
+| `On launch, check your current location and prompt to switch cities if you've …` | On launch, check your current location and prompt to switch cities if you've … | AutoDetectMoveToggle.swift | 9b |
+| `Open Watch Icons Folder in Finder` | Open Watch Icons Folder in Finder | ContentView.swift | 9b |
+| `Open main window →` | Open main window → | MenuBarPopoverView.swift | 9b |
+| `Open settings` | Open settings | PrayerTimesView.swift | 9b |
+| `Prayer` | Prayer | MenuBarPopoverView.swift, SettingsSheetView.swift | 9b |
+| `Prayer mat facing Qiblah direction` | Prayer mat facing Qiblah direction | QiblahView.swift | 9b |
+| `Privacy` | Privacy | AboutView.swift | 9b |
+| `Qibla compass` | Qibla compass | QiblahView.swift | 9b |
+| `Qiblah` | Qiblah | PrayerTimesView.swift | 9b |
+| `Qiblah Direction` | Qiblah Direction | QiblahView.swift | 9b |
+| `Qiblah direction` | Qiblah direction | PrayerTimesView.swift | 9b |
+| `Re-detect` | Re-detect | ContentView.swift | 9b |
+| `Receive a notification ~30 min before sunset on the 29th of the Hijri month` | Receive a notification ~30 min before sunset on the 29th of the Hijri month | SettingsSheetView.swift | 9b |
+| `Reset` | Reset | SettingsSheetView.swift | 9b |
+| `Reset adjustments` | Reset adjustments | PrayerTimesComponents.swift | 9b |
+| `Reset all adjustments` | Reset all adjustments | SettingsSheetView.swift | 9b |
+| `Reset display size to default` | Reset display size to default | SettingsSheetView.swift | 9b |
+| `STOP` | STOP | AdhaanBannerView.swift | 9b |
+| `Saturday alone is discouraged. Consider adding Friday.` | Saturday alone is discouraged. Consider adding Friday. | FastingModeSection.swift | 9b |
+| `Save` | Save | SettingsSheetView.swift | 9b |
+| `Select Your Location` | Select Your Location | LocationSetupView.swift | 9b |
+| `Select a city` | Select a city | LocationSetupView.swift, SettingsSheetView.swift | 9b |
+| `Select a country` | Select a country | LocationSetupView.swift, SettingsSheetView.swift | 9b |
+| `Select adhaan for %@` | Select adhaan for %@ | PrayerTimesComponents.swift | 9b |
+| `Select the calculation method used in your region.` | Select the calculation method used in your region. | CalculationMethodView.swift | 9b |
+| `Send system notifications` | Send system notifications | FastingModeSection.swift | 9b |
+| `Settings` | Settings | PrayerTimesView.swift, SettingsSheetView.swift | 9b |
+| `Share` | Share | HilalShareSheet.swift | 9b |
+| `Share Hilal Map` | Share Hilal Map | HilalShareSheet.swift, HilalWatchView.swift | 9b |
+| `Shia tradition: commemoration day` | Shia tradition: commemoration day | FastingModeSection.swift | 9b |
+| `Show Qiblah direction` | Show Qiblah direction | PrayerTimesView.swift | 9b |
+| `Show Sunnah Times` | Show Sunnah Times | SettingsSheetView.swift | 9b |
+| `Shows prayer countdown in Dynamic Island and on the lock screen all day` | Shows prayer countdown in Dynamic Island and on the lock screen all day | SettingsSheetView.swift | 9b |
+| `Sound` | Sound | MenuBarPopoverView.swift | 9b |
+| `Start Iqamah automatically when you log in` | Start Iqamah automatically when you log in | SettingsSheetView.swift | 9b |
+| `Step %lld of %lld` | Step %1$lld of %2$lld | StepIndicatorView.swift | 9b |
+| `Stop` | Stop | PrayerTimesComponents.swift | 9b |
+| `Stop adhaan` | Stop adhaan | AdhaanBannerView.swift | 9b |
+| `Suhoor ends` | Suhoor ends | FastingBanner.swift | 9b |
+| `Suhoor lead time: %lld min` | Suhoor lead time: %lld min | FastingModeSection.swift | 9b |
+| `Sunnah Times` | Sunnah Times | PrayerTimesComponents.swift | 9b |
+| `Sunnah Times, collapsed. Tap to expand.` | Sunnah Times, collapsed. Tap to expand. | PrayerTimesComponents.swift | 9b |
+| `Sunnah Times, expanded. Tap to collapse.` | Sunnah Times, expanded. Tap to collapse. | PrayerTimesComponents.swift | 9b |
+| `Sunni Sunnah fast` | Sunni Sunnah fast | FastingModeSection.swift | 9b |
+| `Sunrise at %@` | Sunrise at %@ | PrayerTimesComponents.swift | 9b |
+| `Support` | Support | AboutView.swift | 9b |
+| `Switch` | Switch | ContentView.swift | 9b |
+| `TIME FOR PRAYER` | TIME FOR PRAYER | AdhaanBannerView.swift | 9b |
+| `Tabular` | Tabular | SettingsSheetView.swift | 9b |
+| `Tahajjud and Duha prayer windows` | Tahajjud and Duha prayer windows | SettingsSheetView.swift | 9b |
+| `Tap to set adhaan for %@` | Tap to set adhaan for %@ | PrayerTimesComponents.swift | 9b |
+| `The Hanafi school uses a different shadow length calculation.` | The Hanafi school uses a different shadow length calculation. | CalculationMethodView.swift | 9b |
+| `The S-Curve` | The S-Curve | AboutHilalWatchCard.swift | 9b |
+| `Time` | Time | MenuBarPopoverView.swift | 9b |
+| `Time until %@: %@` | Time until %1$@: %2$@ | MenuBarPopoverView.swift | 9b |
+| `Time until next prayer` | Time until next prayer | PrayerTimesView.swift | 9b |
+| `Today · %@` | Today · %@ | PrayerTimesView.swift | 9b |
+| `Tomorrow · %@` | Tomorrow · %@ | PrayerTimesView.swift | 9b |
+| `Try Again` | Try Again | LocationSetupView.swift | 9b |
+| `Umm Al-Qura` | Umm Al-Qura | SettingsSheetView.swift | 9b |
+| `Unmute` | Unmute | PrayerTimesView.swift | 9b |
+| `Unmute %@ adhaan` | Unmute %@ adhaan | MenuBarPopoverView.swift, PrayerTimesComponents.swift | 9b |
+| `Unmute Adhaan` | Unmute Adhaan | PrayerTimesView.swift | 9b |
+| `Unmute all adhaan` | Unmute all adhaan | MenuBarPopoverView.swift | 9b |
+| `Unmute all adhaan sounds` | Unmute all adhaan sounds | MenuBarPopoverView.swift | 9b |
+| `Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) co…` | Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) co… | AboutHilalWatchCard.swift | 9b |
+| `Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against …` | Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against … | AboutHilalWatchCard.swift | 9b |
+| `Version %@` | Version %@ | AboutView.swift | 9b |
+| `Visibility Scale` | Visibility Scale | LocalSightingCardView.swift | 9b |
+| `Watch Icon Variants — BUG-0068` | Watch Icon Variants — BUG-0068 | ContentView.swift | 9b |
+| `We'll use your location to calculate accurate prayer times.` | We'll use your location to calculate accurate prayer times. | LocationSetupView.swift | 9b |
+| `Weekly schedule` | Weekly schedule | FastingModeSection.swift | 9b |
+| `adhaan.option.noAdhaan` | No adhaan | PrayerTimesComponents.swift | 9b |
+| `adhaan.option.noAlert` | No alert | PrayerTimesComponents.swift | 9b |
+| `banner.arc.maghribShort` | Mghrb | AdhaanBannerView.swift | 9b |
+| `compass.E` | E | QiblahView.swift | 9b |
+| `compass.N` | N | QiblahView.swift | 9b |
+| `compass.NE` | NE | QiblahView.swift | 9b |
+| `compass.NW` | NW | QiblahView.swift | 9b |
+| `compass.S` | S | QiblahView.swift | 9b |
+| `compass.SE` | SE | QiblahView.swift | 9b |
+| `compass.SW` | SW | QiblahView.swift | 9b |
+| `compass.W` | W | QiblahView.swift | 9b |
+| `e.g. 13:30` | e.g. 13:30 | SettingsSheetView.swift | 9b |
+| `e.g. 1:30 PM` | e.g. 1:30 PM | SettingsSheetView.swift | 9b |
+| `from %@` | from %@ | QiblahView.swift | 9b |
+| `hilal.criterion.hmnao` | HMNAO | HilalCriterionPicker.swift | 9b |
+| `hilal.criterion.odeh` | Odeh | HilalCriterionPicker.swift | 9b |
+| `hilal.criterion.yallop` | Yallop | HilalCriterionPicker.swift | 9b |
+| `hilal.monthLabel` | %@ — Confirms start of next Hijri month | HilalWatchView.swift | 9b |
+| `hilal.picker.criterion` | Criterion | HilalWatchView.swift | 9b |
+| `hilal.picker.evening` | Evening | HilalWatchView.swift | 9b |
+| `hilal.share.encodeFailed` | Could not encode image. | HilalShareSheet.swift | 9b |
+| `hilal.share.snapshotFailed` | Could not generate map snapshot. | HilalShareSheet.swift | 9b |
+| `hilal.sighting.arcl` | Arc of Light | LocalSightingCardView.swift | 9b |
+| `hilal.sighting.arcv` | Arc of Vision | LocalSightingCardView.swift | 9b |
+| `hilal.sighting.width` | Crescent Width | LocalSightingCardView.swift | 9b |
+| `i` | i | ContentView.swift | 9b |
+| `iOS Icons Exported` | iOS Icons Exported | ContentView.swift | 9b |
+| `main.hilalWatchTonight` | Hilal Watch tonight | PrayerTimesView.swift | 9b |
+| `menu.about` | About Iqamah | AppDelegate.swift | 9b |
+| `menu.moonSighting` | Moon Sighting… | AppDelegate.swift | 9b |
+| `menu.openMainWindow` | Open Main Window | AppDelegate.swift | 9b |
+| `menu.quit` | Quit Iqamah | AppDelegate.swift | 9b |
+| `menu.settings` | Settings | AppDelegate.swift | 9b |
+| `moon.phase.a11y` | %1$@, %2$lld days old | PrayerTimesView.swift | 9b |
+| `moon.phase.firstQuarter` | First Quarter | PrayerTimesView.swift | 9b |
+| `moon.phase.fullMoon` | Full Moon | PrayerTimesView.swift | 9b |
+| `moon.phase.lastQuarter` | Last Quarter | PrayerTimesView.swift | 9b |
+| `moon.phase.newMoon` | New Moon | PrayerTimesView.swift | 9b |
+| `moon.phase.waningCrescent` | Waning Crescent | PrayerTimesView.swift | 9b |
+| `moon.phase.waningGibbous` | Waning Gibbous | PrayerTimesView.swift | 9b |
+| `moon.phase.waxingCrescent` | Waxing Crescent | PrayerTimesView.swift | 9b |
+| `moon.phase.waxingGibbous` | Waxing Gibbous | PrayerTimesView.swift | 9b |
+| `moveAlert.currentLocationFallback` | your current location | ContentView.swift | 9b |
+| `popover.moon.firstQuarter` | 1st Qtr | MenuBarPopoverView.swift | 9b |
+| `popover.moon.full` | Full | MenuBarPopoverView.swift | 9b |
+| `popover.moon.lastQuarter` | 3rd Qtr | MenuBarPopoverView.swift | 9b |
+| `popover.moon.new` | New | MenuBarPopoverView.swift | 9b |
+| `popover.moon.waning` | Waning | MenuBarPopoverView.swift | 9b |
+| `popover.moon.waxing` | Waxing | MenuBarPopoverView.swift | 9b |
+| `prayerRow.a11y.adjusted` | adjusted %lld min | PrayerTimesComponents.swift | 9b |
+| `prayerRow.a11y.atTime` | %1$@ at %2$@ | PrayerTimesComponents.swift | 9b |
+| `prayerRow.a11y.muted` | muted | PrayerTimesComponents.swift | 9b |
+| `prayerRow.a11y.nextPrayer` | next prayer | PrayerTimesComponents.swift | 9b |
+| `qiblah.panel.bearing` | Bearing | QiblahView.swift | 9b |
+| `qiblah.panel.from` | From | QiblahView.swift | 9b |
+| `qiblah.panel.makkah` | Makkah al-Mukarramah | QiblahView.swift | 9b |
+| `qiblah.panel.to` | To | QiblahView.swift | 9b |
+| `settings.launchAtLogin.approvalInfo` | Iqamah is asking to launch at login. Please approve in System Settings → Gene… | SettingsSheetView.swift | 9b |
+| `settings.launchAtLogin.error` | Couldn't enable start at login: %@. Try opening System Settings → General → L… | SettingsSheetView.swift | 9b |
+| `settings.location.unavailable` | Location unavailable — select city manually | SettingsSheetView.swift | 9b |
+| `sunnah.duha.subtitle` | Morning Prayer | PrayerTimesComponents.swift | 9b |
+| `sunnah.tahajjud.subtitle` | Night Prayer | PrayerTimesComponents.swift | 9b |
+| `until %@ at %@` | until %1$@ at %2$@ | MenuBarPopoverView.swift | 9b |
+| `until next` | until next | PrayerTimesView.swift | 9b |
+| `±0` | ±0 | SettingsSheetView.swift | 9b |
+| `·` | · | AboutView.swift | 9b |
+| `إقامة` | إقامة | AboutView.swift, SplashScreenView.swift | 9b |
+| `—` | — | SettingsSheetView.swift | 9b |
+| `⚠️` | ⚠️ | FastingBanner.swift | 9b |
+| `✅ Exported` | ✅ Exported | ContentView.swift | 9b |
+| `✕` | ✕ | AdhaanBannerView.swift | 9b |
+| `📍 %@` | 📍 %@ | LocationSetupView.swift | 9b |
+| `📍 %@ · %@` | 📍 %1$@ · %2$@ | AppDelegate.swift | 9b |
+
+Core catalog additions in 9b:
+
+| key | English | file | sub-task |
+|---|---|---|---|
+| `appearance.dark` | Dark | SettingsManager.swift | 9b |
+| `appearance.light` | Light | SettingsManager.swift | 9b |
+| `appearance.system` | System | SettingsManager.swift | 9b |

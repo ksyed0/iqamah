@@ -28,11 +28,20 @@ public enum AppAppearance: String, CaseIterable {
         }
     }
 
-    public var displayName: String {
+    public var displayName: String { displayName(language: "system") }
+
+    /// Localised name for the Settings appearance picker (literal keys for catalog extraction).
+    public func displayName(language: String) -> String {
         switch self {
-        case .system: "System"
-        case .light: "Light"
-        case .dark: "Dark"
+        case .system:
+            L10n.string("appearance.system", language: language, bundle: L10n.coreBundle,
+                        comment: "Settings > Appearance segmented picker: follow the system light/dark setting.")
+        case .light:
+            L10n.string("appearance.light", language: language, bundle: L10n.coreBundle,
+                        comment: "Settings > Appearance segmented picker: always light mode.")
+        case .dark:
+            L10n.string("appearance.dark", language: language, bundle: L10n.coreBundle,
+                        comment: "Settings > Appearance segmented picker: always dark mode.")
         }
     }
 }

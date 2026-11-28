@@ -73,14 +73,14 @@ struct AboutHilalWatchCard: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
     }
 
-    private func aboutSection(title: String, body: String) -> some View {
+    private func aboutSection(title: LocalizedStringKey, body: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.headline)
             Text(body).font(.body).foregroundStyle(.secondary)
         }
     }
 
-    private func criterionSection(name: String, desc: String, color: Color) -> some View {
+    private func criterionSection(name: String, desc: LocalizedStringKey, color: Color) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(name)
                 .font(.subheadline.bold())

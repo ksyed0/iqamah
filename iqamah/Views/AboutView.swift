@@ -124,11 +124,9 @@ struct AboutView: View {
                         .font(.headline)
                         .multilineTextAlignment(.center)
 
-                    Text(
-                        "Iqamah is free and open source. If it brings you benefit, please consider " +
-                            "donating to a worthy cause in your community — your local mosque, " +
-                            "a food bank, or any charity you trust."
-                    )
+                    // One literal (not `+`-joined) so it is a LocalizedStringKey and reaches the catalog.
+                    // swiftlint:disable:next line_length
+                    Text("Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.")
                     .font(.callout)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)

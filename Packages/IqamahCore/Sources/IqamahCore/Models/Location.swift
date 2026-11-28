@@ -11,6 +11,17 @@ public struct Country: Codable, Identifiable, Hashable {
     }
 
     public var id: String { code }
+
+    /// Country name for display in `language` (`"system"` or a language code), i18n spec §6.2.
+    ///
+    /// English keeps the `cities.json` name so English UI is unchanged (Foundation's
+    /// English names differ for some codes, e.g. `TR` → "Türkiye"); other languages use
+    /// `Locale.localizedString(forRegionCode:)`, falling back to the data name.
+    public func displayName(language: String) -> String {
+        let resolved = L10n.resolvedLanguage(language)
+        guard L10n.baseLanguageCode(resolved) != "en" else { return name }
+        return Locale(identifier: resolved).localizedString(forRegionCode: code) ?? name
+    }
 }
 
 public struct City: Codable, Identifiable, Hashable {

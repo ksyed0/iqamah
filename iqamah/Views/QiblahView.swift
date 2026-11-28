@@ -1,4 +1,5 @@
 import CoreLocation
+import IqamahCore
 import SwiftUI
 
 struct QiblahView: View {
@@ -26,12 +27,12 @@ struct QiblahView: View {
 
     private var cardinalDirection: String {
         let directions = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
-        return directions[Int((qiblahBearing + 22.5).truncatingRemainder(dividingBy: 360) / 45)]
+        return qiblahCardinalLabel(directions[Int((qiblahBearing + 22.5).truncatingRemainder(dividingBy: 360) / 45)])
     }
 
     private func cardinalDirection(for bearing: Double) -> String {
         let dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
-        return dirs[Int((bearing + 22.5) / 45) % 8]
+        return qiblahCardinalLabel(dirs[Int((bearing + 22.5) / 45) % 8])
     }
 
     @Environment(\.dismiss) private var dismiss
@@ -145,14 +146,22 @@ struct QiblahView: View {
                 // Info panel
                 VStack(alignment: .leading, spacing: 20) {
                     Spacer()
-                    infoPanelRow(label: "Bearing",
+                    infoPanelRow(label: L10n.string("qiblah.panel.bearing", language: SettingsManager.shared.appLanguage,
+                                                    bundle: .main,
+                                                    comment: "Qiblah info panel (iPad/wide): label above the compass bearing in degrees. Shown uppercased."),
                                  value: String(format: "%.1f°", qiblahBearing),
                                  detail: cardinalDirection)
-                    infoPanelRow(label: "From",
+                    infoPanelRow(label: L10n.string("qiblah.panel.from", language: SettingsManager.shared.appLanguage,
+                                                    bundle: .main,
+                                                    comment: "Qiblah info panel: label above the user's city (the starting point). Shown uppercased."),
                                  value: cityName.isEmpty ? "—" : cityName,
                                  detail: String(format: "%.4f°N · %.4f°E", latitude, longitude))
-                    infoPanelRow(label: "To",
-                                 value: "Makkah al-Mukarramah",
+                    infoPanelRow(label: L10n.string("qiblah.panel.to", language: SettingsManager.shared.appLanguage,
+                                                    bundle: .main,
+                                                    comment: "Qiblah info panel: label above the destination (Makkah). Shown uppercased."),
+                                 value: L10n.string("qiblah.panel.makkah", language: SettingsManager.shared.appLanguage,
+                                                    bundle: .main,
+                                                    comment: "Qiblah info panel: the destination city's honorific name, Makkah al-Mukarramah (Mecca the Honoured)."),
                                  detail: "21.4225°N · 39.8262°E")
                     Spacer()
                 }
@@ -318,7 +327,7 @@ public struct QiblahCompassView: View {
 
             // ── Cardinal labels ─────────────────────────────────────
             ForEach([("N", 0.0), ("E", 90.0), ("S", 180.0), ("W", 270.0)], id: \.0) { label, angle in
-                Text(label)
+                Text(qiblahCardinalLabel(label))
                     .font(.system(size: max(10, r * 0.088), weight: .bold))
                     .foregroundColor(
                         label == "N"
@@ -522,3 +531,28 @@ struct PrayerMatIcon: View {
         }
     }
 #endif
+
+/// Localised compass-point abbreviation for a fixed English code (`"N"`, `"NE"`, …).
+/// The code itself stays the identity (e.g. `label == "N"` picks the red north label).
+private func qiblahCardinalLabel(_ code: String) -> String {
+    let language = SettingsManager.shared.appLanguage
+    switch code {
+    case "N": return L10n.string("compass.N", language: language, bundle: .main,
+                                 comment: "Compass point abbreviation: North. Keep to 1-2 characters.")
+    case "NE": return L10n.string("compass.NE", language: language, bundle: .main,
+                                  comment: "Compass point abbreviation: North-east. Keep to 2-3 characters.")
+    case "E": return L10n.string("compass.E", language: language, bundle: .main,
+                                 comment: "Compass point abbreviation: East. Keep to 1-2 characters.")
+    case "SE": return L10n.string("compass.SE", language: language, bundle: .main,
+                                  comment: "Compass point abbreviation: South-east. Keep to 2-3 characters.")
+    case "S": return L10n.string("compass.S", language: language, bundle: .main,
+                                 comment: "Compass point abbreviation: South. Keep to 1-2 characters.")
+    case "SW": return L10n.string("compass.SW", language: language, bundle: .main,
+                                  comment: "Compass point abbreviation: South-west. Keep to 2-3 characters.")
+    case "W": return L10n.string("compass.W", language: language, bundle: .main,
+                                 comment: "Compass point abbreviation: West. Keep to 1-2 characters.")
+    case "NW": return L10n.string("compass.NW", language: language, bundle: .main,
+                                  comment: "Compass point abbreviation: North-west. Keep to 2-3 characters.")
+    default: return code
+    }
+}

@@ -32,7 +32,7 @@ struct AdhaanBannerView: View {
                         .foregroundColor(Color.appGold.opacity(0.75))
 
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(prayerID.englishName)
+                        Text(prayerID.displayName(language: SettingsManager.shared.appLanguage))
                             .font(.system(size: 22, weight: .bold))
                             .foregroundColor(.white)
                         Text(formattedTime)
@@ -317,7 +317,11 @@ private struct SunArcView: View {
     }
 
     private func shortName(_ id: PrayerID) -> String {
-        id == .maghrib ? "Mghrb" : id.englishName
+        let language = SettingsManager.shared.appLanguage
+        return id == .maghrib
+            ? L10n.string("banner.arc.maghribShort", language: language, bundle: .main,
+                          comment: "Adhaan banner day-arc label: abbreviated 'Maghrib' (sunset prayer) so it fits under a dot; keep to ~5 characters.")
+            : id.displayName(language: language)
     }
 
     private func clamp(_ v: CGFloat, lo: CGFloat, hi: CGFloat) -> CGFloat {

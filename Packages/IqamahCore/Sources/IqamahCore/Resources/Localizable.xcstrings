@@ -1,6 +1,42 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "appearance.dark" : {
+      "comment" : "Settings > Appearance segmented picker: always dark mode.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark"
+          }
+        }
+      }
+    },
+    "appearance.light" : {
+      "comment" : "Settings > Appearance segmented picker: always light mode.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light"
+          }
+        }
+      }
+    },
+    "appearance.system" : {
+      "comment" : "Settings > Appearance segmented picker: follow the system light/dark setting.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        }
+      }
+    },
     "asr.method.hanafi" : {
       "comment" : "Asr juristic method: Hanafi school (double shadow length).",
       "extractionState" : "manual",

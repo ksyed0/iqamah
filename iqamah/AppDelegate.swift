@@ -226,7 +226,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             prayer: next.id,
             prayerTime: next.time,
             currentTime: now,
-            state: fastingState
+            state: fastingState,
+            language: settings.appLanguage
         )
         let displayText = "\(labeledName) \(formatter.string(from: next.time))"
         let minutesUntil = Int(next.time.timeIntervalSince(now) / 60)
@@ -362,7 +363,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let city = SettingsManager.shared.locationSource == "gps" && !SettingsManager.shared.gpsLocality.isEmpty
             ? SettingsManager.shared.gpsLocality
             : SettingsManager.shared.loadCity()?.name ?? "Iqamah"
-        let method = SettingsManager.shared.calculationMethod.shortName
+        let language = SettingsManager.shared.appLanguage
+        let method = SettingsManager.shared.calculationMethod.shortName(language: language)
         let headerView = NSHostingView(rootView:
             VStack(alignment: .leading, spacing: 2) {
                 Text("Iqamah")
@@ -381,26 +383,41 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         menu.addItem(NSMenuItem.separator())
 
-        let windowItem = NSMenuItem(title: "Open Main Window", action: #selector(showWindow), keyEquivalent: "")
+        let windowItem = NSMenuItem(
+            title: L10n.string("menu.openMainWindow", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: opens the main prayer-times window."),
+            action: #selector(showWindow), keyEquivalent: "")
         windowItem.target = self
         menu.addItem(windowItem)
 
-        let moonItem = NSMenuItem(title: "Moon Sighting…", action: #selector(openHilalWatch), keyEquivalent: "")
+        let moonItem = NSMenuItem(
+            title: L10n.string("menu.moonSighting", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: opens the Hilal Watch (moon sighting) window. Ends with an ellipsis because it opens a window."),
+            action: #selector(openHilalWatch), keyEquivalent: "")
         moonItem.target = self
         menu.addItem(moonItem)
 
-        let settingsItem = NSMenuItem(title: "Settings", action: #selector(openSettingsFromMenu), keyEquivalent: ",")
+        let settingsItem = NSMenuItem(
+            title: L10n.string("menu.settings", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: opens the Settings sheet (Cmd-,)."),
+            action: #selector(openSettingsFromMenu), keyEquivalent: ",")
         settingsItem.keyEquivalentModifierMask = .command
         settingsItem.target = self
         menu.addItem(settingsItem)
 
-        let aboutItem = NSMenuItem(title: "About Iqamah", action: #selector(openAboutFromMenu), keyEquivalent: "")
+        let aboutItem = NSMenuItem(
+            title: L10n.string("menu.about", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: opens the About sheet. 'Iqamah' is the app name; do not translate it."),
+            action: #selector(openAboutFromMenu), keyEquivalent: "")
         aboutItem.target = self
         menu.addItem(aboutItem)
 
         menu.addItem(NSMenuItem.separator())
 
-        let quitItem = NSMenuItem(title: "Quit Iqamah", action: #selector(quitApp), keyEquivalent: "q")
+        let quitItem = NSMenuItem(
+            title: L10n.string("menu.quit", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: quits the app (Cmd-Q). 'Iqamah' is the app name; do not translate it."),
+            action: #selector(quitApp), keyEquivalent: "q")
         quitItem.keyEquivalentModifierMask = .command
         quitItem.target = self
         menu.addItem(quitItem)
@@ -411,7 +428,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     /// The Hilal Watch window title — used to exclude it when searching for the main window.
-    private static let hilalWatchWindowTitle = "Hilal Watch"
+    /// Resolved exactly as SwiftUI resolves `Window("Hilal Watch", …)` in iqamahApp
+    /// (same catalog key, process language), so the comparison holds in every language.
+    private static let hilalWatchWindowTitle = String(localized: "Hilal Watch")
 
     /// Returns the prayer-times main window, explicitly excluding the Hilal Watch window.
     /// Falls back to searching all windows so we never confuse the two.

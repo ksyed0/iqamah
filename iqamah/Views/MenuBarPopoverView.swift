@@ -227,15 +227,28 @@ struct MenuBarPopoverView: View {
 
     private var moonPhaseLabel: String {
         let phase = currentMoonPhase
+        let language = settings.appLanguage
+        let waxing = L10n.string("popover.moon.waxing", language: language, bundle: .main,
+                                 comment: "Menu bar popover: short moon-phase label under the moon icon (waxing moon). Shown uppercased; keep very short.")
+        let waning = L10n.string("popover.moon.waning", language: language, bundle: .main,
+                                 comment: "Menu bar popover: short moon-phase label under the moon icon (waning moon). Shown uppercased; keep very short.")
         switch phase {
-        case 0.0 ..< 0.03, 0.97...: return "New"
-        case 0.03 ..< 0.22: return "Waxing"
-        case 0.22 ..< 0.28: return "1st Qtr"
-        case 0.28 ..< 0.47: return "Waxing"
-        case 0.47 ..< 0.53: return "Full"
-        case 0.53 ..< 0.72: return "Waning"
-        case 0.72 ..< 0.78: return "3rd Qtr"
-        default: return "Waning"
+        case 0.0 ..< 0.03, 0.97...:
+            return L10n.string("popover.moon.new", language: language, bundle: .main,
+                               comment: "Menu bar popover: short moon-phase label (new moon). Shown uppercased; keep very short.")
+        case 0.03 ..< 0.22: return waxing
+        case 0.22 ..< 0.28:
+            return L10n.string("popover.moon.firstQuarter", language: language, bundle: .main,
+                               comment: "Menu bar popover: abbreviated moon-phase label (first quarter). Shown uppercased; keep very short.")
+        case 0.28 ..< 0.47: return waxing
+        case 0.47 ..< 0.53:
+            return L10n.string("popover.moon.full", language: language, bundle: .main,
+                               comment: "Menu bar popover: short moon-phase label (full moon). Shown uppercased; keep very short.")
+        case 0.53 ..< 0.72: return waning
+        case 0.72 ..< 0.78:
+            return L10n.string("popover.moon.lastQuarter", language: language, bundle: .main,
+                               comment: "Menu bar popover: abbreviated moon-phase label (third/last quarter). Shown uppercased; keep very short.")
+        default: return waning
         }
     }
 
@@ -243,7 +256,7 @@ struct MenuBarPopoverView: View {
         let city = settings.locationSource == "gps" && !settings.gpsLocality.isEmpty
             ? settings.gpsLocality
             : settings.loadCity()?.name ?? "—"
-        return "📍 \(city) · \(settings.calculationMethod.shortName)"
+        return "📍 \(city) · \(settings.calculationMethod.shortName(language: settings.appLanguage))"
     }
 
     private var dateBarString: String {
@@ -337,7 +350,7 @@ struct PopoverSunriseRow: View {
     var body: some View {
         HStack(spacing: 0) {
             Color.clear.frame(width: 28 + 8 + 16)
-            Text(PrayerID.sunrise.englishName)
+            Text(PrayerID.sunrise.displayName(language: SettingsManager.shared.appLanguage))
                 .font(.system(size: 11))
                 .foregroundStyle(.quaternary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -362,8 +375,8 @@ struct PopoverRowData: Identifiable {
     let timeString: String
     let isSunrise: Bool
 
-    /// Display text (English until i18n Task 9).
-    var name: String { prayer.englishName }
+    /// Localised display text in the app language.
+    var name: String { prayer.displayName(language: SettingsManager.shared.appLanguage) }
 
     static let icons: [PrayerID: String] = [
         .fajr: "sun.horizon.fill",
@@ -381,8 +394,8 @@ struct PopoverRowData: Identifiable {
 final class PopoverTimerState: ObservableObject {
     @Published var countdownString = "—"
     @Published var nextPrayerID: PrayerID?
-    /// Display text for the next prayer (English until i18n Task 9).
-    var nextPrayerName: String? { nextPrayerID?.englishName }
+    /// Localised display text for the next prayer in the app language.
+    var nextPrayerName: String? { nextPrayerID?.displayName(language: SettingsManager.shared.appLanguage) }
     @Published var nextPrayerTimeString: String?
     @Published var rows: [PopoverRowData] = []
 

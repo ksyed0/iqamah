@@ -134,7 +134,7 @@ struct PrayerTimesView: View {
                         .font(.title3.weight(.semibold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
-                    Text(calculationMethod.shortName)
+                    Text(calculationMethod.shortName(language: settingsStore.appLanguage))
                         .font(.caption.weight(.medium))
                         .foregroundColor(.secondary)
                 }
@@ -191,7 +191,7 @@ struct PrayerTimesView: View {
                         .font(.title3.weight(.semibold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
-                    Text(calculationMethod.shortName)
+                    Text(calculationMethod.shortName(language: settingsStore.appLanguage))
                         .font(.caption.weight(.medium))
                         .foregroundColor(.secondary)
                         .lineLimit(1)
@@ -250,7 +250,10 @@ struct PrayerTimesView: View {
                     .accessibilityLabel(moonPhaseAccessibilityLabel)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(hijriDateLabel).font(.subheadline)
-                    Text(isHilalWatchEvening ? "Hilal Watch tonight" : moonPhaseSubtitle)
+                    Text(isHilalWatchEvening
+                        ? L10n.string("main.hilalWatchTonight", language: settingsStore.appLanguage, bundle: .main,
+                                      comment: "Main window moon row subtitle: tonight is a Hilal Watch (new crescent sighting) evening.")
+                        : moonPhaseSubtitle)
                         .font(.caption)
                         .foregroundStyle(isHilalWatchEvening ? .orange : .secondary)
                 }
@@ -397,19 +400,37 @@ struct PrayerTimesView: View {
 
     private var moonPhaseSubtitle: String {
         switch currentMoonPhase {
-        case 0 ..< 0.03, 0.97...: "New Moon"
-        case 0.03 ..< 0.25: "Waxing Crescent"
-        case 0.25 ..< 0.27: "First Quarter"
-        case 0.27 ..< 0.48: "Waxing Gibbous"
-        case 0.48 ..< 0.52: "Full Moon"
-        case 0.52 ..< 0.73: "Waning Gibbous"
-        case 0.73 ..< 0.75: "Last Quarter"
-        default: "Waning Crescent"
+        case 0 ..< 0.03, 0.97...:
+            L10n.string("moon.phase.newMoon", language: settingsStore.appLanguage, bundle: .main,
+                        comment: "Moon phase name shown under the Hijri date: new moon.")
+        case 0.03 ..< 0.25:
+            L10n.string("moon.phase.waxingCrescent", language: settingsStore.appLanguage, bundle: .main,
+                        comment: "Moon phase name shown under the Hijri date: waxing crescent.")
+        case 0.25 ..< 0.27:
+            L10n.string("moon.phase.firstQuarter", language: settingsStore.appLanguage, bundle: .main,
+                        comment: "Moon phase name shown under the Hijri date: first quarter.")
+        case 0.27 ..< 0.48:
+            L10n.string("moon.phase.waxingGibbous", language: settingsStore.appLanguage, bundle: .main,
+                        comment: "Moon phase name shown under the Hijri date: waxing gibbous.")
+        case 0.48 ..< 0.52:
+            L10n.string("moon.phase.fullMoon", language: settingsStore.appLanguage, bundle: .main,
+                        comment: "Moon phase name shown under the Hijri date: full moon.")
+        case 0.52 ..< 0.73:
+            L10n.string("moon.phase.waningGibbous", language: settingsStore.appLanguage, bundle: .main,
+                        comment: "Moon phase name shown under the Hijri date: waning gibbous.")
+        case 0.73 ..< 0.75:
+            L10n.string("moon.phase.lastQuarter", language: settingsStore.appLanguage, bundle: .main,
+                        comment: "Moon phase name shown under the Hijri date: last quarter.")
+        default:
+            L10n.string("moon.phase.waningCrescent", language: settingsStore.appLanguage, bundle: .main,
+                        comment: "Moon phase name shown under the Hijri date: waning crescent.")
         }
     }
 
     private var moonPhaseAccessibilityLabel: String {
-        "\(moonPhaseSubtitle), \(Int(currentMoonPhase * 29.5)) days old"
+        let format = L10n.string("moon.phase.a11y", language: settingsStore.appLanguage, bundle: .main,
+                                 comment: "VoiceOver label for the moon icon: %1$@ is the moon phase name, %2$lld the moon's age in days.")
+        return String(format: format, moonPhaseSubtitle, Int(currentMoonPhase * 29.5))
     }
 
     private var hijriDateLabel: String {
@@ -485,9 +506,9 @@ struct PrayerTimesView: View {
         @ViewBuilder
         func topBarIconButton(
             systemImage: String,
-            label: String,
-            help: String,
-            accessibilityLabel: String,
+            label: LocalizedStringKey,
+            help: LocalizedStringKey,
+            accessibilityLabel: LocalizedStringKey,
             keyboardShortcut: KeyEquivalent? = nil,
             action: @escaping () -> Void
         ) -> some View {
@@ -565,7 +586,7 @@ struct PrayerTimesView: View {
                             .font(.callout.weight(.semibold))
                             .lineLimit(1)
                             .minimumScaleFactor(0.75)
-                        Text(calculationMethod.shortName)
+                        Text(calculationMethod.shortName(language: settingsStore.appLanguage))
                             .font(.caption)
                             .foregroundColor(.secondary)
                             .lineLimit(1)
@@ -670,7 +691,7 @@ struct PrayerTimesView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
 
-        func sectionHeader(_ text: String) -> some View {
+        func sectionHeader(_ text: LocalizedStringKey) -> some View {
             Text(text)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)

@@ -93,7 +93,7 @@ public struct FastingBanner: View {
         HStack(alignment: .center, spacing: 12) {
             Text("⚠️").font(.system(size: 24))
             VStack(alignment: .leading, spacing: 2) {
-                Text(prohibition.displayName)
+                Text(prohibition.displayName(language: SettingsManager.shared.appLanguage))
                     .font(.subheadline).fontWeight(.semibold)
                     .foregroundStyle(.white)
                 Text("Fasting is forbidden today")

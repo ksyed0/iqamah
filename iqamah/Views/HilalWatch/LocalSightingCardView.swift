@@ -15,9 +15,12 @@ struct LocalSightingCardView: View {
             }
             Divider()
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 4) {
-                row("ARCL", value: values.arcl, unit: "°", desc: "Arc of Light")
-                row("ARCV", value: values.arcv, unit: "°", desc: "Arc of Vision")
-                row("W", value: values.widthArcmin, unit: "′", desc: "Crescent Width")
+                row("ARCL", value: values.arcl, unit: "°", desc: L10n.string("hilal.sighting.arcl", language: SettingsManager.shared.appLanguage, bundle: .main,
+                                                                     comment: "Hilal Watch local sighting card: description of ARCL, the arc of light (Moon-Sun elongation)."))
+                row("ARCV", value: values.arcv, unit: "°", desc: L10n.string("hilal.sighting.arcv", language: SettingsManager.shared.appLanguage, bundle: .main,
+                                                                     comment: "Hilal Watch local sighting card: description of ARCV, the arc of vision (Moon-Sun altitude difference)."))
+                row("W", value: values.widthArcmin, unit: "′", desc: L10n.string("hilal.sighting.width", language: SettingsManager.shared.appLanguage, bundle: .main,
+                                                                            comment: "Hilal Watch local sighting card: description of W, the crescent width in arcminutes."))
                 row(criterionValueLabel, value: values.criterionValue, unit: "", desc: criterionName)
             }
             visibilityScaleBar
@@ -31,7 +34,7 @@ struct LocalSightingCardView: View {
     }
 
     private var categoryBadge: some View {
-        Text(values.category.label)
+        Text(values.category.label(language: SettingsManager.shared.appLanguage))
             .font(.caption.bold())
             .padding(.horizontal, 8)
             .padding(.vertical, 3)
