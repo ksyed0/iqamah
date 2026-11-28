@@ -89,7 +89,10 @@
                         .font(.subheadline.weight(.medium))
                         .lineLimit(1)
 
-                    Text(isHilalWatchEvening ? "Hilal Watch tonight" : moonPhaseSubtitle)
+                    Text(isHilalWatchEvening
+                        ? L10n.string("main.hilalWatchTonight", language: SettingsManager.shared.appLanguage, bundle: .main,
+                                      comment: "Main window moon row subtitle: tonight is a Hilal Watch (new crescent sighting) evening.")
+                        : moonPhaseSubtitle)
                         .font(.caption)
                         .foregroundStyle(isHilalWatchEvening ? Color.orange : Color.secondary)
 

@@ -24,6 +24,18 @@
         }
       }
     },
+    "%@ · %@" : {
+      "comment" : "Hilal Watch share card (iOS): subtitle, %1$@ evening ('29th Evening'), %2$@ criterion name. Not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
     "%@ · finished" : {
       "comment" : "Adhaan banner status line after playback ended: %@ is the adhaan recording name.",
       "localizations" : {
@@ -149,6 +161,17 @@
         }
       }
     },
+    "29th Evening" : {
+      "comment" : "Hilal Watch (iOS): segmented picker option, the 29th evening of the Hijri month.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "29th Evening"
+          }
+        }
+      }
+    },
     "30th" : {
       "comment" : "Hilal Watch header: segmented picker option, the 30th evening of the Hijri month.",
       "localizations" : {
@@ -156,6 +179,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "30th"
+          }
+        }
+      }
+    },
+    "30th Evening" : {
+      "comment" : "Hilal Watch (iOS): segmented picker option, the 30th evening of the Hijri month.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30th Evening"
           }
         }
       }
@@ -259,6 +293,17 @@
         }
       }
     },
+    "Adhaan: %@. Tap to change." : {
+      "comment" : "Prayer row adhaan pill (iOS), VoiceOver label: %@ is the selected adhaan recording name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adhaan: %@. Tap to change."
+          }
+        }
+      }
+    },
     "Adj" : {
       "comment" : "Settings > Adjustments table column header: abbreviation of 'Adjustment' (minutes). Keep very short.",
       "localizations" : {
@@ -299,6 +344,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alert tone"
+          }
+        }
+      }
+    },
+    "Alert: %@. Tap to change." : {
+      "comment" : "Sunrise row alert pill (iOS), VoiceOver label: %@ is the selected alert tone name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert: %@. Tap to change."
           }
         }
       }
@@ -541,6 +597,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Calculation Settings"
+          }
+        }
+      }
+    },
+    "Calibrated" : {
+      "comment" : "visionOS Qibla volume: status shown once the user has set north.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calibrated"
           }
         }
       }
@@ -853,6 +920,28 @@
         }
       }
     },
+    "End Adhan" : {
+      "comment" : "visionOS adhan immersive space: button that stops the adhan and closes the space.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End Adhan"
+          }
+        }
+      }
+    },
+    "Evening" : {
+      "comment" : "Hilal Watch (iOS): segmented picker title for the 29th/30th evening.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evening"
+          }
+        }
+      }
+    },
     "Export ALL Watch Variants" : {
       "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
       "localizations" : {
@@ -877,6 +966,17 @@
       },
       "shouldTranslate" : false
     },
+    "Export Hilal Map" : {
+      "comment" : "Hilal Watch (iOS): VoiceOver label of the export (share) toolbar button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export Hilal Map"
+          }
+        }
+      }
+    },
     "Export Watch — %@" : {
       "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
       "localizations" : {
@@ -900,6 +1000,17 @@
         }
       },
       "shouldTranslate" : false
+    },
+    "Face North, then tap to set Qibla direction" : {
+      "comment" : "visionOS Qibla volume: instruction shown before calibration.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face North, then tap to set Qibla direction"
+          }
+        }
+      }
     },
     "Fasting Mode" : {
       "comment" : "Settings sheet: section header for Fasting Mode.",
@@ -967,6 +1078,50 @@
         }
       },
       "shouldTranslate" : false
+    },
+    "Global Summary" : {
+      "comment" : "Hilal Watch (iOS): list section header for the percentage breakdown of visibility categories.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Global Summary"
+          }
+        }
+      }
+    },
+    "Global Visibility" : {
+      "comment" : "Hilal Watch (iOS): list section header above the global crescent visibility map.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Global Visibility"
+          }
+        }
+      }
+    },
+    "Global crescent visibility · %@" : {
+      "comment" : "Hilal Watch share card (iOS): footer; %@ is today's date.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Global crescent visibility · %@"
+          }
+        }
+      }
+    },
+    "Good conditions" : {
+      "comment" : "Hilal Watch (iOS): visibility category B label in the global summary list.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good conditions"
+          }
+        }
+      }
     },
     "Have you moved?" : {
       "comment" : "Alert title when the app detects the user is far from the saved city.",
@@ -1234,6 +1389,17 @@
         }
       }
     },
+    "Loading…" : {
+      "comment" : "iOS tabs: progress label while the saved city is loading.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading…"
+          }
+        }
+      }
+    },
     "Local Sighting" : {
       "comment" : "Hilal Watch: title of the local crescent sighting card.",
       "localizations" : {
@@ -1377,6 +1543,17 @@
         }
       }
     },
+    "Mute this prayer" : {
+      "comment" : "iOS adhaan chip tray: VoiceOver label of the Mute button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute this prayer"
+          }
+        }
+      }
+    },
     "NEXT" : {
       "comment" : "Prayer row: small uppercase badge marking the next upcoming prayer.",
       "localizations" : {
@@ -1399,6 +1576,17 @@
         }
       }
     },
+    "No adhaan set. Tap to set." : {
+      "comment" : "Prayer row adhaan pill (iOS), VoiceOver label when no adhaan is selected.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No adhaan set. Tap to set."
+          }
+        }
+      }
+    },
     "No alert for Sunrise. Tap to set." : {
       "comment" : "Sunrise row alert pill, VoiceOver label when no alert tone is selected.",
       "localizations" : {
@@ -1406,6 +1594,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No alert for Sunrise. Tap to set."
+          }
+        }
+      }
+    },
+    "No alert set. Tap to set." : {
+      "comment" : "Sunrise row alert pill (iOS), VoiceOver label when no alert tone is selected.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No alert set. Tap to set."
           }
         }
       }
@@ -1498,6 +1697,17 @@
         }
       }
     },
+    "Open Hilal Watch" : {
+      "comment" : "Hilal hero card (iOS): VoiceOver label of the Hilal Watch button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Hilal Watch"
+          }
+        }
+      }
+    },
     "Open Watch Icons Folder in Finder" : {
       "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
       "localizations" : {
@@ -1528,6 +1738,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open settings"
+          }
+        }
+      }
+    },
+    "Optical aid" : {
+      "comment" : "Hilal Watch share card (iOS): visibility category C label (short form of 'Optical aid needed').",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optical aid"
+          }
+        }
+      }
+    },
+    "Optical aid needed" : {
+      "comment" : "Hilal Watch (iOS): visibility category C label in the global summary list; the crescent needs binoculars or a telescope.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optical aid needed"
           }
         }
       }
@@ -1616,6 +1848,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Re-detect"
+          }
+        }
+      }
+    },
+    "Recalibrate" : {
+      "comment" : "visionOS Qibla volume: button that discards the calibration and starts over.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recalibrate"
           }
         }
       }
@@ -1741,6 +1984,17 @@
         }
       }
     },
+    "Select a location first" : {
+      "comment" : "iOS Qiblah tab: placeholder shown when no city is selected.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a location first"
+          }
+        }
+      }
+    },
     "Select adhaan for %@" : {
       "comment" : "Prayer row adhaan chip picker: heading; %@ is the prayer name.",
       "localizations" : {
@@ -1770,6 +2024,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Send system notifications"
+          }
+        }
+      }
+    },
+    "Set Qibla Direction" : {
+      "comment" : "visionOS Qibla volume: button that captures north and sets the Qibla direction.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set Qibla Direction"
           }
         }
       }
@@ -1902,6 +2167,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop adhaan"
+          }
+        }
+      }
+    },
+    "Stop preview" : {
+      "comment" : "iOS adhaan chip tray: button that stops the sound preview.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop preview"
           }
         }
       }
@@ -2104,6 +2380,17 @@
         }
       }
     },
+    "Times" : {
+      "comment" : "iOS tab bar: title of the prayer times tab.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Times"
+          }
+        }
+      }
+    },
     "Today · %@" : {
       "comment" : "iPad landscape: section header for today's prayer list; %@ is the Gregorian date.",
       "localizations" : {
@@ -2203,6 +2490,17 @@
         }
       }
     },
+    "Unmute this prayer" : {
+      "comment" : "iOS adhaan chip tray: VoiceOver label of the Unmute button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unmute this prayer"
+          }
+        }
+      }
+    },
     "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations." : {
       "comment" : "About Hilal Watch card: description of the Yallop criterion (keep ARCL/ARCV/q as symbols).",
       "localizations" : {
@@ -2281,6 +2579,17 @@
         }
       }
     },
+    "Your Location" : {
+      "comment" : "Hilal Watch (iOS): list section header above the local sighting card.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Location"
+          }
+        }
+      }
+    },
     "adhaan.option.noAdhaan" : {
       "comment" : "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer.",
       "extractionState" : "manual",
@@ -2301,6 +2610,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No alert"
+          }
+        }
+      }
+    },
+    "adhaanChip.a11y.selected" : {
+      "comment" : "Adhaan chip VoiceOver label when the chip is the current selection: %@ is the adhaan or alert tone name, e.g. 'Makkah, selected'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, selected"
           }
         }
       }
@@ -2482,6 +2803,30 @@
         }
       }
     },
+    "hilal.evening.d29" : {
+      "comment" : "Hilal Watch share card and share text: the 29th evening of the Hijri month.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "29th Evening"
+          }
+        }
+      }
+    },
+    "hilal.evening.d30" : {
+      "comment" : "Hilal Watch share card and share text: the 30th evening of the Hijri month.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30th Evening"
+          }
+        }
+      }
+    },
     "hilal.monthLabel" : {
       "comment" : "Hilal Watch header subtitle: %@ is the Gregorian month and year of the new moon, e.g. 'March 2026 — Confirms start of next Hijri month'.",
       "extractionState" : "manual",
@@ -2538,6 +2883,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Could not generate map snapshot."
+          }
+        }
+      }
+    },
+    "hilal.share.text" : {
+      "comment" : "Hilal Watch share text (iOS): %1$@ is the evening ('29th Evening'), %2$@ the percentage of the globe where the crescent is easily visible, e.g. '12%'. 'Iqamah' is the app name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilal Watch · %1$@ · %2$@ of globe easily visible · via Iqamah"
           }
         }
       }
@@ -2914,6 +3271,18 @@
         }
       }
     },
+    "qibla.visionOS.worldTrackingUnsupported" : {
+      "comment" : "visionOS Qibla volume: error shown when this device cannot run world tracking.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "World tracking is not supported on this device."
+          }
+        }
+      }
+    },
     "qiblah.panel.bearing" : {
       "comment" : "Qiblah info panel (iPad/wide): label above the compass bearing in degrees. Shown uppercased.",
       "extractionState" : "manual",
@@ -3044,6 +3413,17 @@
         }
       }
     },
+    "until next prayer" : {
+      "comment" : "Hilal hero card (iOS): caption under the countdown timer.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "until next prayer"
+          }
+        }
+      }
+    },
     "±0" : {
       "comment" : "Settings > Adjustments row: zero adjustment indicator. Not translated.",
       "localizations" : {
@@ -3087,6 +3467,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "—"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "•" : {
+      "comment" : "Bullet separator between the prayer countdown and the Hijri date on visionOS; not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "•"
           }
         }
       },
@@ -3146,6 +3538,28 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "📍 %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "🔔 Alert tones" : {
+      "comment" : "iOS adhaan chip tray: heading above the alert tone chips (bell emoji prefix). Shown uppercased.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🔔 Alert tones"
+          }
+        }
+      }
+    },
+    "🕌 Adhaan" : {
+      "comment" : "iOS adhaan chip tray: heading above the adhaan recording chips (mosque emoji prefix). Shown uppercased.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🕌 Adhaan"
           }
         }
       }

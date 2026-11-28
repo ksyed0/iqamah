@@ -103,7 +103,8 @@
                 prayer: next.0,
                 prayerTime: next.1,
                 currentTime: now,
-                state: fastingState
+                state: fastingState,
+                language: settings.appLanguage
             )
             prayerIcon = Self.icon(for: next.0)
 

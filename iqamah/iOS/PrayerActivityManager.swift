@@ -51,7 +51,7 @@
             } else {
                 let attributes = PrayerActivityAttributes(
                     cityName: settings.activeCityName,
-                    methodName: settings.calculationMethod.shortName
+                    methodName: settings.calculationMethod.shortName(language: settings.appLanguage)
                 )
                 do {
                     currentActivity = try Activity.request(

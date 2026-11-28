@@ -354,3 +354,52 @@ Core catalog additions in 9b:
 | `appearance.dark` | Dark | SettingsManager.swift | 9b |
 | `appearance.light` | Light | SettingsManager.swift | 9b |
 | `appearance.system` | System | SettingsManager.swift | 9b |
+
+
+## 9c — iOS and visionOS views (`iqamah/Localizable.xcstrings`)
+
+New keys only; keys already added in 9b and reused by iOS views (e.g. `adhaan.option.noAdhaan`,
+`adhaan.option.noAlert`, `main.hilalWatchTonight`, `moveAlert.currentLocationFallback`, "Done",
+"Mute", "Unmute", "Qiblah", "Hilal Watch") are not repeated. visionOS-only strings were extracted by
+compiling the visionOS files with `swiftc -emit-localized-strings` (no scheme builds them).
+Core catalog: no additions in 9c.
+
+| key | English | file | sub-task |
+|---|---|---|---|
+| `%@ · %@` | %1$@ · %2$@ | HilalWatchSheet.swift | 9c |
+| `29th Evening` | 29th Evening | HilalWatchSheet.swift | 9c |
+| `30th Evening` | 30th Evening | HilalWatchSheet.swift | 9c |
+| `Adhaan: %@. Tap to change.` | Adhaan: %@. Tap to change. | PrayerRowMobileView.swift | 9c |
+| `Alert: %@. Tap to change.` | Alert: %@. Tap to change. | PrayerRowMobileView.swift | 9c |
+| `Calibrated` | Calibrated | QiblaVolumeView.swift | 9c |
+| `End Adhan` | End Adhan | AdhanImmersiveView.swift | 9c |
+| `Evening` | Evening | HilalWatchSheet.swift | 9c |
+| `Export Hilal Map` | Export Hilal Map | HilalWatchSheet.swift | 9c |
+| `Face North, then tap to set Qibla direction` | Face North, then tap to set Qibla direction | QiblaVolumeView.swift | 9c |
+| `Global Summary` | Global Summary | HilalWatchSheet.swift | 9c |
+| `Global Visibility` | Global Visibility | HilalWatchSheet.swift | 9c |
+| `Global crescent visibility · %@` | Global crescent visibility · %@ | HilalWatchSheet.swift | 9c |
+| `Good conditions` | Good conditions | HilalWatchSheet.swift | 9c |
+| `Loading…` | Loading… | iOSRootView.swift | 9c |
+| `Mute this prayer` | Mute this prayer | PrayerRowMobileView.swift | 9c |
+| `No adhaan set. Tap to set.` | No adhaan set. Tap to set. | PrayerRowMobileView.swift | 9c |
+| `No alert set. Tap to set.` | No alert set. Tap to set. | PrayerRowMobileView.swift | 9c |
+| `Open Hilal Watch` | Open Hilal Watch | PrayerHeroCard.swift | 9c |
+| `Optical aid` | Optical aid | HilalWatchSheet.swift | 9c |
+| `Optical aid needed` | Optical aid needed | HilalWatchSheet.swift | 9c |
+| `Recalibrate` | Recalibrate | QiblaVolumeView.swift | 9c |
+| `Select a location first` | Select a location first | iOSRootView.swift | 9c |
+| `Set Qibla Direction` | Set Qibla Direction | QiblaVolumeView.swift | 9c |
+| `Stop preview` | Stop preview | PrayerRowMobileView.swift | 9c |
+| `Times` | Times | iOSRootView.swift | 9c |
+| `Unmute this prayer` | Unmute this prayer | PrayerRowMobileView.swift | 9c |
+| `Your Location` | Your Location | HilalWatchSheet.swift | 9c |
+| `adhaanChip.a11y.selected` | %@, selected | PrayerRowMobileView.swift | 9c |
+| `hilal.evening.d29` | 29th Evening | HilalWatchSheet.swift | 9c |
+| `hilal.evening.d30` | 30th Evening | HilalWatchSheet.swift | 9c |
+| `hilal.share.text` | Hilal Watch · %1$@ · %2$@ of globe easily visible · via Iqamah | HilalWatchSheet.swift | 9c |
+| `qibla.visionOS.worldTrackingUnsupported` | World tracking is not supported on this device. | QiblaCalibrationState.swift | 9c |
+| `until next prayer` | until next prayer | PrayerHeroCard.swift | 9c |
+| `•` | • | NextPrayerOrnament.swift | 9c |
+| `🔔 Alert tones` | 🔔 Alert tones | PrayerRowMobileView.swift | 9c |
+| `🕌 Adhaan` | 🕌 Adhaan | PrayerRowMobileView.swift | 9c |

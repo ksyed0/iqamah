@@ -215,7 +215,12 @@
             let bCount = grid.filter { $0 == Int8(VisibilityCategory.B.rawValue) }.count
             let cCount = grid.filter { $0 == Int8(VisibilityCategory.C.rawValue) }.count
             let dCount = total - aCount - bCount - cCount
-            let evening = selectedEvening == .d29 ? "29th Evening" : "30th Evening"
+            let language = settings.appLanguage
+            let evening = selectedEvening == .d29
+                ? L10n.string("hilal.evening.d29", language: language, bundle: .main,
+                              comment: "Hilal Watch share card and share text: the 29th evening of the Hijri month.")
+                : L10n.string("hilal.evening.d30", language: language, bundle: .main,
+                              comment: "Hilal Watch share card and share text: the 30th evening of the Hijri month.")
 
             // 3. Render summary card to UIImage using ImageRenderer (no Metal GPU involved)
             let card = HilalExportCard(
@@ -228,7 +233,11 @@
             let image = renderer.uiImage
 
             // 4. Build share payload — image + text fallback
-            let text = "Hilal Watch · \(evening) · \(String(format: "%.0f%%", Double(aCount) / Double(total) * 100)) of globe easily visible · via Iqamah"
+            let shareFormat = L10n.string(
+                "hilal.share.text", language: language, bundle: .main,
+                comment: "Hilal Watch share text (iOS): %1$@ is the evening ('29th Evening'), %2$@ the percentage of the globe where the crescent is easily visible, e.g. '12%'. 'Iqamah' is the app name.")
+            let pctText = String(format: "%.0f%%", Double(aCount) / Double(total) * 100)
+            let text = String(format: shareFormat, evening, pctText)
             var items: [Any] = [text]
             if let img = image {
                 items.insert(img, at: 0)
@@ -288,7 +297,7 @@
             .background(Color(white: 0.10), in: RoundedRectangle(cornerRadius: 16))
         }
 
-        private func exportBar(label: String, count: Int, color: Color) -> some View {
+        private func exportBar(label: LocalizedStringKey, count: Int, color: Color) -> some View {
             let pct = total > 0 ? Double(count) / Double(total) : 0
             return HStack(spacing: 10) {
                 Circle().fill(color).frame(width: 9, height: 9)

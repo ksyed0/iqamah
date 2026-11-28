@@ -2,6 +2,8 @@
     import ARKit
     import Combine
     import Foundation
+    import IqamahCore
+    import QuartzCore
     import simd
 
     // MARK: - ARKit-backed Qibla calibration state (AC-0392–AC-0397)
@@ -34,7 +36,9 @@
 
         func startSession() async {
             guard WorldTrackingProvider.isSupported else {
-                authorizationError = "World tracking is not supported on this device."
+                authorizationError = L10n.string(
+                    "qibla.visionOS.worldTrackingUnsupported", language: SettingsManager.shared.appLanguage, bundle: .main,
+                    comment: "visionOS Qibla volume: error shown when this device cannot run world tracking.")
                 return
             }
             let tracking = WorldTrackingProvider()

@@ -1,5 +1,6 @@
 #if os(visionOS)
     import ARKit
+    import IqamahCore
     import RealityKit
     import SwiftUI
 
