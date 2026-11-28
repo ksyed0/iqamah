@@ -33,6 +33,11 @@
 		AA0000000000000000000008 /* LocationSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000018 /* LocationSetupView.swift */; };
 		AA0000000000000000000009 /* CalculationMethodView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000019 /* CalculationMethodView.swift */; };
 		AA000000000000000000000A /* PrayerTimesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001A /* PrayerTimesView.swift */; };
+		LS0000000000000000000W1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = LS0000000000000000000WR /* Localizable.xcstrings */; };
+		LS0000000000000000000W2 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = LS0000000000000000000WR /* Localizable.xcstrings */; };
+		LS0000000000000000000A1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = LS0000000000000000000AR /* Localizable.xcstrings */; };
+		LS0000000000000000000T1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = LS0000000000000000000TR /* Localizable.xcstrings */; };
+		LS0000000000000000000C1 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = LS0000000000000000000CR /* Localizable.xcstrings */; };
 		LS000000000000000000001 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = LS00000000000000000000R /* Localizable.xcstrings */; };
 		LS000000000000000000002 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = LS00000000000000000000R /* Localizable.xcstrings */; };
 		AA000000000000000000000C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000001C /* Assets.xcassets */; };
@@ -79,6 +84,7 @@
 		IC0000000000000000000005 /* IqamahCore in Frameworks */ = {isa = PBXBuildFile; productRef = IC0000000000000000000004 /* IqamahCore */; };
 		LA000000000000000000010 /* PrayerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000010R /* PrayerActivityAttributes.swift */; };
 		LA000000000000000000011 /* PrayerLiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000011R /* PrayerLiveActivityView.swift */; };
+		LA000000000000000000013 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000013R /* L10n.swift */; };
 		LA000000000000000000012 /* PrayerID.swift in Sources */ = {isa = PBXBuildFile; fileRef = LA000000000000000000012R /* PrayerID.swift */; };
 		LA000000000000000000021 /* IqamahLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = LA000000000000000000005 /* IqamahLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		MB000000000000000000BB02 /* MenuBarPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MB000000000000000000BB01 /* MenuBarPopoverView.swift */; };
@@ -308,6 +314,10 @@
 		AA0000000000000000000018 /* LocationSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationSetupView.swift; sourceTree = "<group>"; };
 		AA0000000000000000000019 /* CalculationMethodView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculationMethodView.swift; sourceTree = "<group>"; };
 		AA000000000000000000001A /* PrayerTimesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesView.swift; sourceTree = "<group>"; };
+		LS0000000000000000000WR /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		LS0000000000000000000AR /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		LS0000000000000000000TR /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		LS0000000000000000000CR /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		LS00000000000000000000R /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AA000000000000000000001C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA000000000000000000001D /* iqamah.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iqamah.entitlements; sourceTree = "<group>"; };
@@ -350,6 +360,7 @@
 		LA000000000000000000005 /* IqamahLiveActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.extensionkit-extension"; path = IqamahLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		LA000000000000000000010R /* PrayerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityAttributes.swift; sourceTree = "<group>"; };
 		LA000000000000000000011R /* PrayerLiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLiveActivityView.swift; sourceTree = "<group>"; };
+		LA000000000000000000013R /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = L10n.swift; path = Packages/IqamahCore/Sources/IqamahCore/Services/L10n.swift; sourceTree = SOURCE_ROOT; };
 		LA000000000000000000012R /* PrayerID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PrayerID.swift; path = Packages/IqamahCore/Sources/IqamahCore/Models/PrayerID.swift; sourceTree = SOURCE_ROOT; };
 		MB000000000000000000BB01 /* MenuBarPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPopoverView.swift; sourceTree = "<group>"; };
 		MW00000000000000000002 /* IqamahWidgetMac.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = IqamahWidgetMac.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -698,9 +709,11 @@
 		LA000000000000000000050 /* IqamahLiveActivity */ = {
 			isa = PBXGroup;
 			children = (
+				LS0000000000000000000AR /* Localizable.xcstrings */,
 				LA000000000000000000010R /* PrayerActivityAttributes.swift */,
 				LA000000000000000000011R /* PrayerLiveActivityView.swift */,
 				LA000000000000000000012R /* PrayerID.swift */,
+				LA000000000000000000013R /* L10n.swift */,
 				PI0000000000000000000A06 /* PrivacyInfo.xcprivacy */,
 			);
 			path = IqamahLiveActivity;
@@ -725,6 +738,7 @@
 		WA000000000000000000070 /* IqamahWatch */ = {
 			isa = PBXGroup;
 			children = (
+				LS0000000000000000000TR /* Localizable.xcstrings */,
 				WA000000000000000000061 /* Assets.xcassets */,
 				WA000000000000000000050R /* IqamahWatchApp.swift */,
 				WA000000000000000000011R /* WatchLocationSetupView.swift */,
@@ -741,6 +755,7 @@
 		WG000000000000000000070 /* IqamahWidget */ = {
 			isa = PBXGroup;
 			children = (
+				LS0000000000000000000WR /* Localizable.xcstrings */,
 				WG000000000000000000011 /* IqamahWidget.swift */,
 				WV000000000000000000001R /* LargeWidgetView.swift */,
 				WV000000000000000000002R /* CircularWidgetView.swift */,
@@ -770,6 +785,7 @@
 		WW000000000000000000070 /* IqamahWatchWidget */ = {
 			isa = PBXGroup;
 			children = (
+				LS0000000000000000000CR /* Localizable.xcstrings */,
 				WW000000000000000000040R /* PrayerEntry.swift */,
 				WW000000000000000000041R /* PrayerTimelineProvider.swift */,
 				WW000000000000000000032R /* IqamahWatchWidget.swift */,
@@ -1206,6 +1222,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				LS0000000000000000000A1 /* Localizable.xcstrings in Resources */,
 				PI0000000000000000000B06 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1214,6 +1231,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				LS0000000000000000000W2 /* Localizable.xcstrings in Resources */,
 				PI0000000000000000000B05 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1229,6 +1247,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				LS0000000000000000000T1 /* Localizable.xcstrings in Resources */,
 				WA000000000000000000060 /* Assets.xcassets in Resources */,
 				PI0000000000000000000B03 /* PrivacyInfo.xcprivacy in Resources */,
 			);
@@ -1238,6 +1257,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				LS0000000000000000000W1 /* Localizable.xcstrings in Resources */,
 				PI0000000000000000000B04 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1246,6 +1266,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				LS0000000000000000000C1 /* Localizable.xcstrings in Resources */,
 				PI0000000000000000000B07 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1350,6 +1371,7 @@
 				LA000000000000000000010 /* PrayerActivityAttributes.swift in Sources */,
 				LA000000000000000000011 /* PrayerLiveActivityView.swift in Sources */,
 				LA000000000000000000012 /* PrayerID.swift in Sources */,
+				LA000000000000000000013 /* L10n.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1890,6 +1912,7 @@
 				PRODUCT_NAME = IqamahLiveActivity;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.10;
 			};
 			name = Debug;
@@ -1908,6 +1931,7 @@
 				PRODUCT_NAME = IqamahLiveActivity;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.10;
 			};
 			name = Release;
@@ -2011,6 +2035,7 @@
 				PRODUCT_NAME = IqamahWatch;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.10;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
@@ -2032,6 +2057,7 @@
 				PRODUCT_NAME = IqamahWatch;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.10;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
@@ -2136,6 +2162,7 @@
 				PRODUCT_NAME = IqamahWatchWidget;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.10;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
@@ -2154,6 +2181,7 @@
 				PRODUCT_NAME = IqamahWatchWidget;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.10;
 				WATCHOS_DEPLOYMENT_TARGET = 10.0;
 			};
