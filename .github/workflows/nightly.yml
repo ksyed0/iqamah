@@ -19,6 +19,14 @@ concurrency:
   group: nightly-${{ github.ref }}
   cancel-in-progress: true
 
+# ── Toolchain ────────────────────────────────────────────────────────────────
+# Runner is pinned explicitly (macos-15) instead of macos-latest so Xcode 26 is
+# deterministic. Matrix legs: "stable" (Xcode 26, gating) and "latest"
+# (maxim-lobanov latest-stable, continue-on-error until proven stable). The
+# latest leg stays on macos-15 because a macos-26 hosted image is not confirmed
+# available; switch its `runner` to macos-26 when it is.
+# NOTE: the iPhone Duo simulator is local-only until the hosted image provides it.
+
 env:
   XCODE_VERSION: "26"
 
@@ -31,82 +39,146 @@ env:
 jobs:
 
   smoke-macos:
-    name: Smoke · macOS
-    runs-on: macos-latest
+    name: Smoke · macOS${{ matrix.suffix }}
+    runs-on: ${{ matrix.runner }}
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [stable, latest]
+        include:
+          - toolchain: stable
+            runner: macos-15
+            xcode: "26"
+            suffix: ""
+            experimental: false
+          - toolchain: latest
+            runner: macos-15   # see header comment: swap to macos-26 once GA
+            xcode: latest-stable
+            suffix: " [Xcode latest]"
+            experimental: true
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode ${{ env.XCODE_VERSION }}
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: ${{ env.XCODE_VERSION }}
+          xcode-version: ${{ matrix.xcode }}
       - name: Run macOS smoke test
         run: bash scripts/smoke-test.sh macos
       - name: Upload build log on failure
         uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: smoke-macos-build-log
+          name: smoke-macos-build-log${{ matrix.toolchain == 'latest' && '-latest' || '' }}
           path: /tmp/smoke-macos-build.log
           retention-days: 3
 
   smoke-ios:
-    name: Smoke · iPhone
-    runs-on: macos-latest
+    name: Smoke · iPhone${{ matrix.suffix }}
+    runs-on: ${{ matrix.runner }}
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [stable, latest]
+        include:
+          - toolchain: stable
+            runner: macos-15
+            xcode: "26"
+            suffix: ""
+            experimental: false
+          - toolchain: latest
+            runner: macos-15   # see header comment: swap to macos-26 once GA
+            xcode: latest-stable
+            suffix: " [Xcode latest]"
+            experimental: true
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode ${{ env.XCODE_VERSION }}
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: ${{ env.XCODE_VERSION }}
+          xcode-version: ${{ matrix.xcode }}
       - name: Run iPhone smoke test
         run: bash scripts/smoke-test.sh ios
       - name: Upload build log on failure
         uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: smoke-ios-build-log
+          name: smoke-ios-build-log${{ matrix.toolchain == 'latest' && '-latest' || '' }}
           path: /tmp/smoke-ios-build.log
           retention-days: 3
 
   smoke-ipad:
-    name: Smoke · iPad
-    runs-on: macos-latest
+    name: Smoke · iPad${{ matrix.suffix }}
+    runs-on: ${{ matrix.runner }}
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [stable, latest]
+        include:
+          - toolchain: stable
+            runner: macos-15
+            xcode: "26"
+            suffix: ""
+            experimental: false
+          - toolchain: latest
+            runner: macos-15   # see header comment: swap to macos-26 once GA
+            xcode: latest-stable
+            suffix: " [Xcode latest]"
+            experimental: true
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode ${{ env.XCODE_VERSION }}
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: ${{ env.XCODE_VERSION }}
+          xcode-version: ${{ matrix.xcode }}
       - name: Run iPad smoke test
         run: bash scripts/smoke-test.sh ipad
       - name: Upload build log on failure
         uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: smoke-ipad-build-log
+          name: smoke-ipad-build-log${{ matrix.toolchain == 'latest' && '-latest' || '' }}
           path: /tmp/smoke-ios-build.log
           retention-days: 3
 
   smoke-watch:
-    name: Smoke · watchOS
-    runs-on: macos-latest
+    name: Smoke · watchOS${{ matrix.suffix }}
+    runs-on: ${{ matrix.runner }}
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        toolchain: [stable, latest]
+        include:
+          - toolchain: stable
+            runner: macos-15
+            xcode: "26"
+            suffix: ""
+            experimental: false
+          - toolchain: latest
+            runner: macos-15   # see header comment: swap to macos-26 once GA
+            xcode: latest-stable
+            suffix: " [Xcode latest]"
+            experimental: true
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - name: Select Xcode ${{ env.XCODE_VERSION }}
         uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: ${{ env.XCODE_VERSION }}
+          xcode-version: ${{ matrix.xcode }}
       - name: Run watchOS smoke test
         run: bash scripts/smoke-test.sh watch
       - name: Upload build log on failure
         uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: smoke-watch-build-log
+          name: smoke-watch-build-log${{ matrix.toolchain == 'latest' && '-latest' || '' }}
           path: /tmp/smoke-watch-build.log
           retention-days: 3
 
@@ -116,7 +188,7 @@ jobs:
 
   snapshot-tests:
     name: Snapshot Tests · macOS
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 10
     needs: [smoke-macos, smoke-ios, smoke-ipad, smoke-watch]
     if: always() # run even when smoke tests fail — AC-0345
@@ -158,7 +230,7 @@ jobs:
 
   ui-tests-macos:
     name: XCUITest · macOS
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 15
     needs: [snapshot-tests]
     if: always() # run even when snapshot tests fail — AC-0345
@@ -198,7 +270,7 @@ jobs:
 
   ui-tests-ios:
     name: XCUITest · iPhone
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 15
     needs: [ui-tests-macos]
     if: always() # AC-0345 — run even when macOS UI tests fail
@@ -249,7 +321,7 @@ jobs:
 
   ui-tests-watchos:
     name: XCUITest · watchOS
-    runs-on: macos-latest
+    runs-on: macos-15
     timeout-minutes: 15
     needs: [ui-tests-ios]
     if: always() # AC-0345 — run even when iOS UI tests fail

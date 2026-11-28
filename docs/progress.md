@@ -403,3 +403,14 @@ IqamahCore resource bundle (`IqamahCore_IqamahCore.bundle`) is embedded in: Iqam
 IqamahWatch.app, IqamahWatchWidget.appex, IqamahWidgetMac.appex (Contents/Resources), and
 iqamah-iOS.app. `IqamahLiveActivity.appex` does not link IqamahCore, so it has no bundle
 (relevant for localization of Live Activity strings later).
+
+## CI toolchain (i18n/SDK/Duo/XCUITest plan, Task 3)
+
+`ci.yml` and `nightly.yml` now pin `runs-on: macos-15` (no more `macos-latest`). CI build/test/snapshot jobs
+and the nightly smoke jobs run an Xcode matrix: `stable` (Xcode 26, gating) and `latest` (`latest-stable`,
+`continue-on-error: true`, check names suffixed ` [Xcode latest]`). The latest leg stays on `macos-15` because a
+`macos-26` hosted image is not confirmed; switch its `runner` once available. The iPhone Duo simulator is
+local-only until the hosted image provides it.
+
+**CI verification pending owner push**: YAML validated locally only (ruby `YAML.load_file`); no branch pushed and
+no run triggered. Record the run URL here after the owner pushes and both legs are confirmed.
