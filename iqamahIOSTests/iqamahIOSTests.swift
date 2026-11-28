@@ -41,11 +41,23 @@ final class MockNotificationCenter: NotificationCenterProtocol {
     }
 }
 
+// MARK: - Isolated defaults
+
+extension UserDefaults {
+    /// A fresh, empty suite so tests never share persisted state with each other or with `.standard`.
+    static func isolated() -> UserDefaults {
+        let name = "iqamah.tests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        return defaults
+    }
+}
+
 // MARK: - SettingsManager stub
 
 extension SettingsManager {
     static func iOSStub(cityName: String = "Toronto") -> SettingsManager {
-        let s = SettingsManager()
+        let s = SettingsManager(userDefaults: .isolated())
         if let city = try? City(
             name: cityName, countryCode: "CA",
             latitude: 43.6534, longitude: -79.3834,
@@ -136,7 +148,7 @@ struct PrayerActivityManagerTests {
 
     @Test("returns nil when no city is configured")
     func returnsNilWithoutCity() {
-        let settings = SettingsManager()  // no city saved
+        let settings = SettingsManager(userDefaults: .isolated())  // no city saved
         let (next, following) = PrayerActivityManager.shared.findUpcomingPrayers(settings: settings)
         #expect(next == nil)
         #expect(following == nil)

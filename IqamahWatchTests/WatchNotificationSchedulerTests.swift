@@ -38,7 +38,7 @@ final class MockWatchNotificationCenter: WatchNotificationCenterProtocol, @unche
 
 extension SettingsManager {
     static func watchStub(cityName: String = "Toronto") -> SettingsManager {
-        let s = SettingsManager()
+        let s = SettingsManager(userDefaults: .isolated())
         if let city = try? City(
             name: cityName, countryCode: "CA",
             latitude: 43.6534, longitude: -79.3834,
@@ -49,6 +49,18 @@ extension SettingsManager {
         s.calculationMethod = .isna
         s.asrMethod = .standard
         return s
+    }
+}
+
+// MARK: - Isolated defaults
+
+extension UserDefaults {
+    /// A fresh, empty suite so tests never share persisted state with each other or with `.standard`.
+    static func isolated() -> UserDefaults {
+        let name = "iqamah.tests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        return defaults
     }
 }
 
@@ -80,7 +92,7 @@ struct WatchNotificationSchedulerTests {
     func noRequestsWithoutCity() async {
         let center = MockWatchNotificationCenter()
         let scheduler = WatchNotificationScheduler(center: center)
-        await scheduler.rescheduleAll(settings: SettingsManager())
+        await scheduler.rescheduleAll(settings: SettingsManager(userDefaults: .isolated()))
         #expect(center.addedRequests.isEmpty)
     }
 
