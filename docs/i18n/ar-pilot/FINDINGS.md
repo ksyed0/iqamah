@@ -1,6 +1,6 @@
 # Arabic pilot: findings (Task 15a)
 
-These are findings from wiring and runtime-checking the Arabic (`ar`) pilot. Only F0 is fixed; the rest are listed, not fixed.
+These are findings from wiring and runtime-checking the Arabic (`ar`) pilot. F0 was fixed in Task 15a; F1, F2, F3 and F5 were fixed in Task 15d (1762890, b5d961e, 3f99e35). F4 and F6 stand as listed.
 
 **Runtime setup:**
 - iPhone 17 (57093A00…) and iPad mini (ACFD06D4…).
@@ -22,7 +22,11 @@ These are findings from wiring and runtime-checking the Arabic (`ar`) pilot. Onl
 - **Evidence:** `iphone17-qibla-before-fix.png` vs `iphone17-qibla.png` and `ipadmini-qibla.png`.
 - **Wider risk:** the same bug class affects any forced-RTL or Urdu/Persian launch.
 
-## F1: `String(format:)` with no locale ignores Arabic plural rules
+## F1: `String(format:)` with no locale ignores Arabic plural rules (FIXED in 1762890 + b5d961e, 3f99e35)
+- **Fix:** both call sites now go through `L10n.format(L10n.string(…), language:, arguments:)` (IqamahCore `DisplayLocale.swift`). For an explicit non-English launch language it calls `String(format:locale:)` with `AppLocale.make(...)`; for `system`/English it is the exact old `String(format:)` call, so English stays byte-identical ("Full, 1 days old" included).
+- **Evidence:** Core fixture tests and hosted iOS tests against the production `ar.lproj`: n = 1, 2, 3, 11 give one/two/few/many for `prayerRow.a11y.adjusted` and `moon.phase.a11y`. No other `String(format:)` formats a catalog plural (grep of all targets).
+- **Still not verified:** the three SwiftUI `Text` plural keys (`%lld minute adjustment`, `Current adjustment: …`, `%@ adjustment: …`); they resolve through the injected `\.locale` and were not probed in VoiceOver.
+- **Original finding:**
 - **Call sites:**
   - `prayerRow.a11y.adjusted` in `iqamah/Views/PrayerTimesComponents.swift`
   - `moon.phase.a11y` in `iqamah/Views/PrayerTimesView.swift`
@@ -34,11 +38,17 @@ These are findings from wiring and runtime-checking the Arabic (`ar`) pilot. Onl
   - For `moon.phase.a11y`, a locale-aware format inserts U+2068/U+2069 isolates around `%@` and may localise digits. It needs an English VoiceOver/snapshot check.
 - **Not verified:** keys resolved through SwiftUI `Text` (`%lld minute adjustment`, `Current adjustment: …`, `%@ adjustment: …`). They should follow the environment locale.
 
-## F2: Dates and times use the English format under ar
+## F2: Dates and times use the English format under ar (FIXED in 1762890 + 3f99e35)
+- **Cause:** the Task 5 `en_US` pins, not the in-memory `--uilanguage` path.
+- **Fix:** `DisplayLocale` in IqamahCore. `system` and English keep the exact old output (en_US for fixed patterns, the current locale for `timeStyle` sites); an explicit shipped non-English language uses `AppLocale.make`. Gregorian dates use a localized template (Gregorian calendar forced) on that path only. Every `TODO(i18n Task 9)` date marker is resolved; see `docs/i18n/date-format-audit.md`.
+- **Evidence:** `iphone17-times.png` / `ipadmini-times.png` (re-captured; the iPad mini was in landscape) show «السبت، 28 نوفمبر، 2026» and «6:02 ص». UI test `testArabicLaunchDateHeadersAreArabic` (Arabic, no Latin) and `testEnglishDateHeadersHaveNoArabicScript` pass on iPhone 17 and iPad mini. macOS snapshots are unchanged.
+- **Original finding:**
 - **Seen on the Times tab:** "Saturday, November 28, 2026" and "6:02 AM" (no ص/م), on both devices. Settings shows "مثال: 1:30 م" only because that is a catalog string.
 - **Undecided cause:** either the display formatters don't use `AppLocale` (spec §6.1 / §6.3; Task 5 pinned them to `en_US` with `TODO(i18n Task 9)` markers that were never revisited), or this is an artefact of the in-memory `--uilanguage` path. Needs investigation.
 
-## F3: The Hijri month name is English and truncated
+## F3: The Hijri month name is English and truncated (FIXED in 1762890 + 3f99e35)
+- **Fix:** one Core function, `HijriMonthNames.name(month:language:style:)`, replaces the four arrays (phone/Mac, watch short spellings, PrayerCalculator, MoonHijriHelpers). English returns the old arrays exactly (tested for all 12 months, both styles); an explicit language returns Foundation's Umm al-Qura month symbols. `HijriDateText` formats the full date with the language's pattern and era, so the header reads «18 جمادى الآخرة، 1448 هـ» and fits on the iPhone. The macOS popover, widgets (entry language) and the Live Activity content (live language) use the same functions.
+- **Original finding:**
 - **Seen:** "18 Jumada al-Thani 144…" in the Times header under ar, truncated on the iPhone.
 - **Expected:** spec §6.3 requires Foundation's localised Hijri month names, with no English fallback.
 - **Likely cause:** same as F2 (the hardcoded English Hijri month arrays kept in Task 5).
@@ -50,11 +60,19 @@ These are findings from wiring and runtime-checking the Arabic (`ar`) pilot. Onl
 - **Calculation section header:** the SF Symbol `function` renders as Apple's localised «د(س)». This is expected system behaviour.
 - **Language row:** shows «لغة النظام» plus the next-launch note under the in-memory override. This is expected: the override is never persisted.
 
-## F5: VoiceOver labels are joined with a Latin comma
+## F5: VoiceOver labels are joined with a Latin comma (FIXED in b5d961e)
+- **Fix:** catalog key `a11y.listSeparator` (en ", ", ar «، », needs_review). `ListFormatter` was rejected because it would change English to "a, b, and c". The grep found no other assembled label joined with ", ".
+- **Original finding:**
 `accessibilityDescription` in `PrayerTimesComponents.swift` joins its parts with `", "`. Arabic VoiceOver therefore gets a Latin comma, not «، ». Other assembled labels may do the same.
 
 ## F6: The plural exemption removal reaches other languages
 Removing `prayerRow.a11y.adjusted` from `plural-exempt.json` means ru, fr, es, it, pt-BR and bs must also supply plural forms for it in their waves. This is intended.
+
+## Remaining after Task 15d
+- **Live Activity:** `shortHijri` splits the Hijri string on spaces, so the Arabic text breaks as «18 جمادى» / «الآخرة،». The LA and the inline widget times use `.formatted(.dateTime…)` with `Locale.current`, not the app language. Not checked at runtime.
+- **Hijri day offset:** English keeps the old unwrapped `day + offset` (it can show day 0 or 30/31). Arabic shifts the date, so it can cross a month boundary correctly. The two paths can therefore differ on boundary days with a non-zero offset.
+- **Not visually checked:** the macOS popover, status item and adhaan banner in Arabic. The visionOS ornament does not build and is unverified. The watch has no language source until WCSession carriage (Task 11); its header code is covered by the Core tests only.
+- **`moon.phase.a11y` in Arabic:** the locale-aware format adds U+2068/U+2069 isolates around the phase name. This is expected for Arabic VoiceOver and English is unaffected.
 
 ## Verified OK
 - Prayer rows mirror (also covered by `testArabicLaunchShowsArabicAndMirrors`).
