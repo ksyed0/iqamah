@@ -86,6 +86,7 @@ public class SettingsManager: ObservableObject {
         static let didMigratePrayerIDs = "didMigratePrayerIDs"
         static let autoDetectOnMove = "autoDetectOnMove"
         static let showSunnahTimes = "showSunnahTimes"
+        static let appLanguage = "appLanguage"
     }
 
     // MARK: - BUG-0069 constants
@@ -124,6 +125,7 @@ public class SettingsManager: ObservableObject {
         Keys.fastingModeSettings,
         Keys.autoDetectOnMove,
         Keys.showSunnahTimes,
+        Keys.appLanguage,
     ]
 
     @Published public var hasCompletedSetup: Bool {
@@ -324,6 +326,43 @@ public class SettingsManager: ObservableObject {
         }
     }
 
+    /// In-app display language: `"system"` or a code from `AppLocale.supportedLanguages(bundle:)`
+    /// (i18n spec §6.1). Persisted in the App Group and KVS-synced — the *preference* is synced,
+    /// never an applied state. Remote values go through `applyRemoteLanguage(_:bundle:)`.
+    @Published public var appLanguage: String {
+        didSet {
+            appLanguageWriteCount += 1
+            defaults.set(appLanguage, forKey: Keys.appLanguage)
+            guard !isApplyingRemote else { return }
+            kvs.set(appLanguage, forKey: Keys.appLanguage)
+        }
+    }
+
+    /// Number of `appLanguage` assignments (persist + possible KVS write) since init.
+    /// Test hook for the no-echo-loop guarantee.
+    internal private(set) var appLanguageWriteCount = 0
+
+    /// True when a synced language was not available in this build and the app fell back to
+    /// `"system"`; Settings shows a one-line notice. In-memory only (not persisted, not synced).
+    @Published public var languageFallbackNotice: Bool = false
+
+    /// Applies a language received from another device (KVS, or WCSession on the watch).
+    /// Validates against the bundle's localizations; an unsupported code (version skew)
+    /// falls back to `"system"` and raises `languageFallbackNotice`. A value equal to the
+    /// current one writes nothing. Never writes back to KVS (no echo loop).
+    public func applyRemoteLanguage(_ code: String, bundle: Bundle = .main) {
+        let wasApplyingRemote = isApplyingRemote
+        isApplyingRemote = true
+        defer { isApplyingRemote = wasApplyingRemote }
+
+        let supported = code == "system" || AppLocale.supportedLanguages(bundle: bundle).contains(code)
+        let target = supported ? code : "system"
+        languageFallbackNotice = !supported
+        if target != appLanguage {
+            appLanguage = target
+        }
+    }
+
     /// Fasting Mode user-configurable settings. Persisted as JSON blob; KVS-synced.
     @Published public var fastingModeSettings: FastingModeSettings {
         didSet {
@@ -452,6 +491,7 @@ public class SettingsManager: ObservableObject {
         }
         didShowFastingModePromo = userDefaults.bool(forKey: Keys.didShowFastingModePromo)
         didMigratePrayerIDs = userDefaults.bool(forKey: Keys.didMigratePrayerIDs)
+        appLanguage = userDefaults.string(forKey: Keys.appLanguage) ?? "system"
 
         // BUG-0069: default true when key has never been written.
         if userDefaults.object(forKey: Keys.autoDetectOnMove) == nil {
@@ -594,6 +634,8 @@ public class SettingsManager: ObservableObject {
             }
         case Keys.showSunnahTimes:
             showSunnahTimes = kvs.bool(forKey: key)
+        case Keys.appLanguage:
+            if let v = kvs.string(forKey: key) { applyRemoteLanguage(v) }
         default:
             break
         }
