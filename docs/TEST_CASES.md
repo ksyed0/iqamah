@@ -1138,6 +1138,15 @@ The "2026-11-28 runs" are the Task 17 fix-round verification:
 
 `check_catalogs.py` and the script tests were re-run in Task 18 (exit 0 / 102 OK).
 
+For the UI-test Pass statuses below, the per-test result was confirmed as **passed, not skipped**, in the Task 17 logs:
+- iPhone 17 and iPad mini: `testArabicLaunch*`, `testSystemLanguageArabicDeviceDateHeadersAreArabic`, `testEnglishDateHeadersHaveNoArabicScript`, `testPrayerRowMirrorsUnderForcedRTL`.
+- iPad mini only: `testIPadMiniPortraitStacksPanels`.
+- iPad mini and iPad Pro 11: `testIPadLandscapeSideBySide`.
+- iPhone 17: `testOrdinaryIPhoneStaysPortrait`.
+- Watch: `testArabicLaunchShowsArabicAndMirrors`, `testPrayerRowMirrorsUnderForcedRTL`.
+
+The Duo outer/half-open passes come from the Task 13 run. These statuses are inherited from those runs; Task 18 did not re-run the UI suites.
+
 #### US-0084 — Adaptive two-panel layout + iPhone Duo
 
 **TC-0139 (AC-0430) — PanelArrangement rules and hysteresis**
@@ -1232,7 +1241,7 @@ Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-
 **TC-0146 (AC-0429) — "system" uses one effective-language resolver**
 Type: Regression · Preconditions: IqamahCore package; iOS UI on iPhone 17
 Steps:
-  1. `swift test --filter EffectiveLanguageTests`, which runs the `EffectiveLanguageTests`, `SystemStringTests` and `SystemDisplayTests` suites.
+  1. `swift test --filter "EffectiveLanguageTests|SystemStringTests|SystemDisplayTests"` (three suites in `EffectiveLanguageTests.swift`).
   2. Run `IqamahvisionOSUITests/testSystemLanguageArabicDeviceDateHeadersAreArabic` (in `iqamahiOSUITests`) on iPhone 17.
 Expected:
 - English preferences resolve to `en`, with byte-identical dates, times, Hijri and plurals.

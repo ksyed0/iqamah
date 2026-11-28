@@ -104,7 +104,7 @@ Budgets TC-0099 (macOS < 60 s, unmeasured), TC-0109, TC-0116 and TC-0122 all awa
 
 RELEASE_PLAN.md EPIC-0018 and ENHANCEMENTS.md ENH-0021 were corrected on 2026-11-28.
 
-**Lesson:** LESSONS.md, Testing, "Record unverified-at-runtime items as unverified".
+**Lesson:** LESSONS.md, Testing, "Unverified at runtime".
 
 ---
 
@@ -209,9 +209,9 @@ RELEASE_PLAN.md EPIC-0018 and ENHANCEMENTS.md ENH-0021 were corrected on 2026-11
    - Live Activity;
    - the menu bar in RTL.
 
-**Suggested fix:** work through `docs/i18n/OWNER_DECISIONS.md` items 7–8. Then run each item and tick the matching AC/TC.
+**Suggested fix:** work through `docs/i18n/OWNER_DECISIONS.md` items 7, 8 and 10. Then run each item and tick the matching AC/TC.
 
-**Lesson:** LESSONS.md, Testing, "Record unverified-at-runtime items as unverified".
+**Lesson:** LESSONS.md, Testing, "Unverified at runtime".
 
 ---
 
@@ -287,7 +287,7 @@ RELEASE_PLAN.md EPIC-0018 and ENHANCEMENTS.md ENH-0021 were corrected on 2026-11
 
 **Fix:** re-add the five `PBXBuildFile` entries to the IqamahWatch Sources phase, with Xcode closed. It was verified in a scratch copy, then in the repo: IqamahWatch builds and IqamahWatchTests pass.
 
-**Lesson:** LESSONS.md, Build & Project Files.
+**Lesson:** LESSONS.md, Build & Project Files, "Sources-phase regression".
 
 ---
 

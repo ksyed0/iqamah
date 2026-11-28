@@ -2066,7 +2066,9 @@ The budgets (TC-0099/0109/0116/0122) await an owner decision.
 - [x] AC-0425: Settings → Language lists endonyms. A **Beta** badge is driven by the checked-in `nativeReviewed` set, which is empty; English is the source and is never Beta. A "Report a translation issue" `mailto:` carries the language, the app version and the string key. *(LanguagePickerModelTests, LanguagePickerProductionTests; screenshot `docs/i18n/ar-pilot/iphone17-settings.png`)*
 - [x] AC-0426: A language change reschedules notifications immediately and applies to the UI at the next launch. *(LanguageChangeRescheduleTests)*
 - [ ] AC-0427: macOS shows a "restart to apply" prompt and the status item/menu follow the new language after relaunch. *(Built; **not verified at runtime**: the macOS UI runner hangs on the development machine.)*
-- [x] AC-0428: The watch receives `appLanguage` over WCSession, writes it to its own App Group for the watch widget, and reschedules its notifications on change. The phone widget and Live Activity read the App Group. *(WatchSessionManagerTests; Task 11 review clean)*
+- [x] AC-0428: The watch receives `appLanguage` over WCSession, writes it to its own App Group for the watch widget, and reschedules its notifications on change (guarded: no prompt for users with no prayer notifications). *(WatchSessionManagerTests, WatchNotificationMigrationTests; Task 11 review clean.)*
+  - On a language change, the phone and watch also call `WidgetCenter.reloadAllTimelines()`, and running Live Activities update via `startOrUpdateActivity` (Task 10/11).
+  - That widget/Live Activity refresh is wired, but **not runtime-checked**: see AC-0447.
 - [x] AC-0429: `"system"` resolves through **one** effective-language resolver (`L10n.effectiveLanguage`, the shipped localization that best matches the OS preferences) for strings, dates, times, Hijri month names and plurals. Users whose effective language is English get byte-identical output. *(EffectiveLanguageTests; `a170c1f`)*
 
 ### US-0084 (EPIC-0019): As an iPad, iPad mini or iPhone Duo user, I want prayer times and the Now/Qibla panel side by side or stacked when my screen is large, so that the space is used well in every posture.
@@ -2124,7 +2126,7 @@ The budgets (TC-0099/0109/0116/0122) await an owner decision.
   - VoiceOver plurals and list separators are correct (F1/F5);
   - the compass does not mirror (F0).
 
-  This holds for an explicit in-app choice and for a system-Arabic device. *(TC-0150; screenshots in `docs/i18n/ar-pilot/`)*
+  This holds for an explicit in-app choice. For a system-Arabic device (System Language), only the Arabic date headers are UI-tested (`testSystemLanguageArabicDeviceDateHeadersAreArabic`). Strings, plurals and dates on that path are unit-tested in EffectiveLanguageTests. *(TC-0150, TC-0146; screenshots in `docs/i18n/ar-pilot/`)*
 - [x] AC-0446: Arabic is labelled **Beta** in the picker (`nativeReviewed` is empty, ruling R4).
 - [ ] AC-0447: RTL and truncation are checked in the macOS window, popover and status item, the watch UI, widgets, the Live Activity, the Duo inner screen and the visionOS ornament. *(Not checked at runtime. The watch passes `testArabicLaunchShowsArabicAndMirrors`, TC-0151, but its header/layout was not reviewed visually. macOS has never run (TC-0152). Live Activity issues are known: BUG-0077.)*
 - [ ] AC-0448: A native-speaker review is recorded, and Arabic drops the Beta label. *(No native reviewer is available: owner decision.)*
