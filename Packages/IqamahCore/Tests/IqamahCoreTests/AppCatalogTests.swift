@@ -96,14 +96,20 @@ struct AppCatalogTests {
         }
     }
 
-    @Test("Country.displayName keeps the cities.json name in English, localises otherwise")
+    @Test("Country.displayName follows shipped localizations; English keeps the cities.json name")
     func countryDisplayName() {
         let turkey = Country(name: "Turkey", code: "TR")
+        let germany = Country(name: "Germany", code: "DE")
         #expect(turkey.displayName(language: "en") == "Turkey")
         #expect(turkey.displayName(language: "en-GB") == "Turkey")
-        let french = Country(name: "Germany", code: "DE").displayName(language: "fr")
+        // English-only catalogs today: a French user still sees English (no Step 0 change).
+        #expect(germany.displayName(language: "fr") == "Germany")
+        #expect(germany.displayName(language: "fr", shipped: ["en", "Base"]) == "Germany")
+        // Once French ships, Foundation's name is used.
+        let french = germany.displayName(language: "fr", shipped: ["en", "fr"])
         #expect(french == Locale(identifier: "fr").localizedString(forRegionCode: "DE"))
         #expect(french != "Germany")
+        #expect(turkey.displayName(language: "en", shipped: ["en", "fr"]) == "Turkey")
     }
 
     @Test("AppAppearance.displayName(en) is unchanged")
