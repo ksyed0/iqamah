@@ -307,8 +307,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             content.body = "It is time for \(prayer.id.englishName)"
             content.interruptionLevel = .timeSensitive
             let req = UNNotificationRequest(
-                // Identifier format unchanged (legacy English name); i18n Task 7 migrates it.
-                identifier: "macos.prayer.\(prayer.id.storageKey).\(dateKey(prayer.id.storageKey))",
+                identifier: notificationIdentifier(
+                    prayer.id, dayKey: MachineDateFormat.dayKey(now, timeZone: .current), platform: "macos."
+                ),
                 content: content, trigger: nil
             )
             UNUserNotificationCenter.current().add(req, withCompletionHandler: nil)

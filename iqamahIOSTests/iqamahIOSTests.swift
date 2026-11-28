@@ -125,17 +125,20 @@ struct NotificationSchedulerTests {
         let center = MockNotificationCenter()
         let scheduler = NotificationScheduler(center: center)
         await scheduler.rescheduleAll()
-        let sunriseRequests = center.addedRequests.filter { $0.identifier.contains("Sunrise") }
+        let sunriseRequests = center.addedRequests.filter { $0.identifier.contains(".sunrise.") }
         #expect(sunriseRequests.isEmpty)
     }
 
-    @Test("prayer identifiers follow the prayer.Name.date pattern")
+    @Test("prayer identifiers follow the prayer.<rawValue>.date pattern")
     func identifiersFollowPattern() async {
         let center = MockNotificationCenter()
         let scheduler = NotificationScheduler(center: center)
-        await scheduler.rescheduleAll()
+        await scheduler.rescheduleAll(settings: .iOSStub())
+        #expect(!center.addedRequests.isEmpty)
         for request in center.addedRequests {
-            #expect(request.identifier.hasPrefix("prayer."), "Unexpected id: \(request.identifier)")
+            let parts = request.identifier.split(separator: ".").map(String.init)
+            #expect(parts.count == 3 && parts[0] == "prayer" && PrayerID(rawValue: parts[1]) != nil,
+                    "Unexpected id: \(request.identifier)")
         }
     }
 }

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		943D60863014006E00BD085C /* WatchSessionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943D60853014006E00BD085C /* WatchSessionManagerTests.swift */; };
+		WT000000000000000000030B /* WatchNotificationMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = WT000000000000000000030R /* WatchNotificationMigrationTests.swift */; };
 		943D60873014006E00BD085C /* WatchNotificationSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 943D60843014006E00BD085C /* WatchNotificationSchedulerTests.swift */; };
 		944B0D992F635A0500EC6A01 /* TestsAdditionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 944B0D982F635A0500EC6A01 /* TestsAdditionalTests.swift */; };
 		94594CE62FB2C01D00D1AD1C /* IqamahCore in Frameworks */ = {isa = PBXBuildFile; productRef = IC0000000000000000000002 /* IqamahCore */; };
@@ -266,6 +267,7 @@
 
 /* Begin PBXFileReference section */
 		943D607B3013FA1500BD085C /* iqamahIOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iqamahIOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		WT000000000000000000030R /* WatchNotificationMigrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchNotificationMigrationTests.swift; sourceTree = "<group>"; };
 		943D60843014006E00BD085C /* WatchNotificationSchedulerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchNotificationSchedulerTests.swift; sourceTree = "<group>"; };
 		943D60853014006E00BD085C /* WatchSessionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionManagerTests.swift; sourceTree = "<group>"; };
 		944B0D7D2F6340DD00EC6A01 /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
@@ -753,6 +755,7 @@
 			isa = PBXGroup;
 			children = (
 				943D60843014006E00BD085C /* WatchNotificationSchedulerTests.swift */,
+				WT000000000000000000030R /* WatchNotificationMigrationTests.swift */,
 				943D60853014006E00BD085C /* WatchSessionManagerTests.swift */,
 				WT000000000000000000010R /* TimelineTests.swift */,
 				WT000000000000000000020R /* QiblaTests.swift */,
@@ -1402,6 +1405,7 @@
 				94F429B5302B5DD900F0F88E /* TimelineTests.swift in Sources */,
 				943D60863014006E00BD085C /* WatchSessionManagerTests.swift in Sources */,
 				943D60873014006E00BD085C /* WatchNotificationSchedulerTests.swift in Sources */,
+				WT000000000000000000030B /* WatchNotificationMigrationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -101,7 +101,7 @@ struct WatchNotificationSchedulerTests {
         let center = MockWatchNotificationCenter()
         let scheduler = WatchNotificationScheduler(center: center)
         await scheduler.rescheduleAll(settings: .watchStub())
-        let sunriseRequests = center.addedRequests.filter { $0.identifier.contains("Sunrise") }
+        let sunriseRequests = center.addedRequests.filter { $0.identifier.contains(".sunrise.") }
         #expect(sunriseRequests.isEmpty)
     }
 

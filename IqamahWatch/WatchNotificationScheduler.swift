@@ -22,13 +22,15 @@ final class WatchNotificationScheduler {
         self.center = center
     }
 
-    func rescheduleAll(settings: SettingsManager) async {
+    /// - Returns: `true` when authorization was granted and the window was rebuilt.
+    @discardableResult
+    func rescheduleAll(settings: SettingsManager) async -> Bool {
         let granted = await (try? center.requestAuthorization(options: [.alert, .sound])) ?? false
-        guard granted else { return }
+        guard granted else { return false }
         center.removeAllPendingNotificationRequests()
 
         guard let coord = settings.activeCoordinate,
-              let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier) else { return }
+              let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier) else { return true }
 
         let calc = PrayerCalculator(
             coordinate: coord,
@@ -54,8 +56,9 @@ final class WatchNotificationScheduler {
                 content.sound = .default
                 content.interruptionLevel = .timeSensitive
 
-                // Identifier keeps the legacy English name for now; i18n Task 7 migrates it.
-                let id = "watch.prayer.\(prayer.id.storageKey).\(MachineDateFormat.dayKey(day, timeZone: .current))"
+                let id = notificationIdentifier(
+                    prayer.id, dayKey: MachineDateFormat.dayKey(day, timeZone: .current), platform: "watch."
+                )
                 let comps = calendar.dateComponents(
                     [.year, .month, .day, .hour, .minute], from: prayer.time
                 )
@@ -64,6 +67,18 @@ final class WatchNotificationScheduler {
                     UNNotificationRequest(identifier: id, content: content, trigger: trigger)
                 )
             }
+        }
+        return true
+    }
+
+    /// One-time launch hook (i18n Task 7): identifiers moved from the English name
+    /// (`watch.prayer.Fajr.<date>`) to `PrayerID.rawValue`. `rescheduleAll` clears all
+    /// pending requests first, so one run removes legacy IDs and re-adds the new set.
+    /// The flag is set only after a successful run, so a denied-permission launch retries.
+    func migrateLegacyIdentifiersIfNeeded(settings: SettingsManager) async {
+        guard !settings.didMigratePrayerIDs else { return }
+        if await rescheduleAll(settings: settings) {
+            settings.didMigratePrayerIDs = true
         }
     }
 

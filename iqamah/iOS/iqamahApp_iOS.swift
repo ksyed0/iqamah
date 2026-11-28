@@ -60,6 +60,7 @@ struct IqamahiOSApp: App {
                 .onAppear {
                     activateWCSession()
                     NotificationScheduler.shared.requestFastingReschedule()
+                    migratePrayerNotificationIDs()
                     performAutoDetectMoveCheck()
                 }
                 .onChange(of: settings.fastingModeSettings) { _, _ in
@@ -173,6 +174,16 @@ struct IqamahiOSApp: App {
             } catch {
                 autoDetectLocationService = nil
             }
+        }
+    }
+
+    /// One-time (flag-guarded) rebuild of pending prayer notifications under PrayerID identifiers.
+    /// `rescheduleAll` clears every pending request, so fasting reminders are re-queued afterwards.
+    private func migratePrayerNotificationIDs() {
+        guard !settings.didMigratePrayerIDs else { return }
+        Task {
+            await NotificationScheduler.shared.migrateLegacyIdentifiersIfNeeded(settings: settings)
+            NotificationScheduler.shared.requestFastingReschedule()
         }
     }
 

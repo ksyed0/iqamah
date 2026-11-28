@@ -35,6 +35,14 @@ struct IqamahWatchApp: App {
                 locationSetup.start(settings: settings)
                 WatchSessionManager.shared.activate(settings: settings)
                 WatchNotificationScheduler.shared.requestFastingReschedule()
+                // One-time (flag-guarded) rebuild under PrayerID identifiers; it clears all
+                // pending requests, so fasting reminders are re-queued afterwards.
+                if !settings.didMigratePrayerIDs {
+                    Task {
+                        await WatchNotificationScheduler.shared.migrateLegacyIdentifiersIfNeeded(settings: settings)
+                        WatchNotificationScheduler.shared.requestFastingReschedule()
+                    }
+                }
                 moveDetector.startIfNeeded(settings: settings)
             }
             .alert(

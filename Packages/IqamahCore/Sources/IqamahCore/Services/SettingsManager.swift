@@ -83,6 +83,7 @@ public class SettingsManager: ObservableObject {
         static let didShowGPSReDetectPromptV16 = "didShowGPSReDetectPromptV16"
         static let fastingModeSettings = "fastingModeSettings"
         static let didShowFastingModePromo = "didShowFastingModePromo"
+        static let didMigratePrayerIDs = "didMigratePrayerIDs"
         static let autoDetectOnMove = "autoDetectOnMove"
         static let showSunnahTimes = "showSunnahTimes"
     }
@@ -354,6 +355,14 @@ public class SettingsManager: ObservableObject {
         }
     }
 
+    /// True once pending prayer notifications were rescheduled under the PrayerID-based
+    /// identifiers (i18n Task 7). Device-local — NOT KVS-synced; each device migrates its own queue.
+    @Published public var didMigratePrayerIDs: Bool {
+        didSet {
+            defaults.set(didMigratePrayerIDs, forKey: Keys.didMigratePrayerIDs)
+        }
+    }
+
     /// True once the v1.6 GPS re-detect prompt has been shown (or dismissed).
     /// Stored in UserDefaults only — NOT KVS-synced; the prompt should fire once per device.
     @Published public var didShowGPSReDetectPromptV16: Bool {
@@ -442,6 +451,7 @@ public class SettingsManager: ObservableObject {
             fastingModeSettings = FastingModeSettings()
         }
         didShowFastingModePromo = userDefaults.bool(forKey: Keys.didShowFastingModePromo)
+        didMigratePrayerIDs = userDefaults.bool(forKey: Keys.didMigratePrayerIDs)
 
         // BUG-0069: default true when key has never been written.
         if userDefaults.object(forKey: Keys.autoDetectOnMove) == nil {

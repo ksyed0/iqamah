@@ -54,14 +54,16 @@
         // MARK: - Scheduling
 
         /// Cancels all pending prayer notifications and reschedules 7 days ahead.
-        func rescheduleAll() async {
-            guard await requestAuthorizationIfNeeded() else { return }
+        /// - Returns: `true` when authorization was granted and the window was rebuilt
+        ///   (even if no city is configured, so nothing was scheduled).
+        @discardableResult
+        func rescheduleAll(settings: SettingsManager = .shared) async -> Bool {
+            guard await requestAuthorizationIfNeeded() else { return false }
             center.removeAllPendingNotificationRequests()
 
-            let settings = SettingsManager.shared
-            guard let coord = settings.activeCoordinate else { return }
+            guard let coord = settings.activeCoordinate else { return true }
             let timezoneId = settings.activeTimezoneIdentifier
-            guard let timezone = TimeZone(identifier: timezoneId) else { return }
+            guard let timezone = TimeZone(identifier: timezoneId) else { return true }
 
             let calc = PrayerCalculator(
                 coordinate: coord,
@@ -84,6 +86,19 @@
                     try? await center.add(request)
                 }
             }
+            return true
+        }
+
+        /// One-time launch hook (i18n Task 7): notification identifiers moved from the
+        /// English name (`prayer.Fajr.<date>`) to `PrayerID.rawValue` (`prayer.fajr.<date>`).
+        /// `rescheduleAll` clears every pending request first, so a single run both removes
+        /// the legacy IDs and re-adds the new ones with no duplicates. The flag is set only
+        /// after a successful run, so a denied-permission launch retries next time.
+        func migrateLegacyIdentifiersIfNeeded(settings: SettingsManager = .shared) async {
+            guard !settings.didMigratePrayerIDs else { return }
+            if await rescheduleAll(settings: settings) {
+                settings.didMigratePrayerIDs = true
+            }
         }
 
         // MARK: - Request construction
@@ -94,13 +109,16 @@
             day: Date,
             settings: SettingsManager
         ) -> UNNotificationRequest {
-            // Identifier keeps the legacy English name for now; i18n Task 7 migrates it.
-            let id = "prayer.\(prayer.storageKey).\(MachineDateFormat.dayKey(day, timeZone: .current))"
+            let id = notificationIdentifier(
+                prayer, dayKey: MachineDateFormat.dayKey(day, timeZone: .current), platform: ""
+            )
 
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
             content.body = "It is time for \(prayer.englishName)"
             content.sound = resolveSound(for: prayer, settings: settings)
+            // userInfo keeps the legacy English name: the tap handler only checks presence,
+            // and older builds / pending payloads on-device still carry this shape.
             content.userInfo = ["prayerName": prayer.storageKey]
             // Break through Focus/DND — prayer times are time-bound obligations.
             // .timeSensitive doesn't need a special Apple entitlement (unlike .critical).
