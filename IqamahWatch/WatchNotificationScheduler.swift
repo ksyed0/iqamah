@@ -72,11 +72,28 @@ final class WatchNotificationScheduler {
     }
 
     /// One-time launch hook (i18n Task 7): identifiers moved from the English name
-    /// (`watch.prayer.Fajr.<date>`) to `PrayerID.rawValue`. `rescheduleAll` clears all
-    /// pending requests first, so one run removes legacy IDs and re-adds the new set.
-    /// The flag is set only after a successful run, so a denied-permission launch retries.
+    /// (`watch.prayer.Fajr.<date>`) to `PrayerID.rawValue`.
+    ///
+    /// The watch only ever scheduled prayer notifications from the hilal toggle, so this must
+    /// not introduce notifications (or a permission prompt) for users who had none:
+    /// - no legacy pending requests: set the flag and do nothing else;
+    /// - legacy pending + `hilalNotificationEnabled`: `rescheduleAll` (clears all pending, re-adds
+    ///   under the new IDs); the flag is set only after a granted run so a denial retries;
+    /// - legacy pending + hilal off: just remove the legacy requests and set the flag.
     func migrateLegacyIdentifiersIfNeeded(settings: SettingsManager) async {
         guard !settings.didMigratePrayerIDs else { return }
+        let legacy = await center.pendingNotificationRequests()
+            .map(\.identifier)
+            .filter { $0.hasPrefix("watch.") && isLegacyPrayerNotificationIdentifier($0) }
+        guard !legacy.isEmpty else {
+            settings.didMigratePrayerIDs = true
+            return
+        }
+        guard settings.hilalNotificationEnabled else {
+            center.removePendingNotificationRequests(withIdentifiers: legacy)
+            settings.didMigratePrayerIDs = true
+            return
+        }
         if await rescheduleAll(settings: settings) {
             settings.didMigratePrayerIDs = true
         }

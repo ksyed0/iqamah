@@ -59,7 +59,7 @@ struct NotificationMigrationTests {
     func deniedDoesNotSetFlag() async {
         let settings = SettingsManager.iOSStub()
         let center = MockNotificationCenter()
-        center.authorizationGranted = false
+        center.authorizationStatus = .denied
         await NotificationScheduler(center: center).migrateLegacyIdentifiersIfNeeded(settings: settings)
         #expect(settings.didMigratePrayerIDs == false)
     }

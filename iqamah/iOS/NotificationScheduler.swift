@@ -6,7 +6,7 @@
     // MARK: - Protocol for dependency injection (enables unit testing without live UNUserNotificationCenter)
 
     protocol NotificationCenterProtocol {
-        func notificationSettings() async -> UNNotificationSettings
+        func currentAuthorizationStatus() async -> UNAuthorizationStatus
         func requestAuthorization(options: UNAuthorizationOptions) async throws -> Bool
         func add(_ request: UNNotificationRequest) async throws
         func removeAllPendingNotificationRequests()
@@ -14,7 +14,11 @@
         func pendingNotificationRequests() async -> [UNNotificationRequest]
     }
 
-    extension UNUserNotificationCenter: NotificationCenterProtocol {}
+    extension UNUserNotificationCenter: NotificationCenterProtocol {
+        func currentAuthorizationStatus() async -> UNAuthorizationStatus {
+            await notificationSettings().authorizationStatus
+        }
+    }
 
     /// Schedules local prayer-time notifications for the next 7 days.
     ///
@@ -38,8 +42,7 @@
         /// Requests notification authorisation if not yet determined.
         /// Returns true if authorised (or already authorised).
         func requestAuthorizationIfNeeded() async -> Bool {
-            let settings = await center.notificationSettings()
-            switch settings.authorizationStatus {
+            switch await center.currentAuthorizationStatus() {
             case .notDetermined:
                 return await (try? center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
             case .authorized, .provisional, .ephemeral:
@@ -94,6 +97,8 @@
         /// `rescheduleAll` clears every pending request first, so a single run both removes
         /// the legacy IDs and re-adds the new ones with no duplicates. The flag is set only
         /// after a successful run, so a denied-permission launch retries next time.
+        /// iOS keeps the unconditional reschedule: it already reschedules on every scenePhase
+        /// `.active`, so this adds no new permission prompt or alerts (unlike the watch).
         func migrateLegacyIdentifiersIfNeeded(settings: SettingsManager = .shared) async {
             guard !settings.didMigratePrayerIDs else { return }
             if await rescheduleAll(settings: settings) {

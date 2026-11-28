@@ -13,9 +13,11 @@ final class MockNotificationCenter: NotificationCenterProtocol {
     var removedIdentifiers: [String] = []
     var authorizationGranted = true
 
-    func notificationSettings() async -> UNNotificationSettings {
-        // UNNotificationSettings has no public initializer; use the live center for the struct
-        await UNUserNotificationCenter.current().notificationSettings()
+    /// Deterministic status so tests never depend on the host's real notification permission.
+    var authorizationStatus: UNAuthorizationStatus = .notDetermined
+
+    func currentAuthorizationStatus() async -> UNAuthorizationStatus {
+        authorizationStatus
     }
 
     func requestAuthorization(options _: UNAuthorizationOptions) async throws -> Bool {

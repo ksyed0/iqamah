@@ -10,9 +10,11 @@ final class MockWatchNotificationCenter: WatchNotificationCenterProtocol, @unche
     var removeAllCallCount = 0
     var removedIdentifiers: [String] = []
     var authorizationGranted = true
+    var requestAuthorizationCallCount = 0
 
     func requestAuthorization(options _: UNAuthorizationOptions) async throws -> Bool {
-        authorizationGranted
+        requestAuthorizationCallCount += 1
+        return authorizationGranted
     }
 
     func add(_ request: UNNotificationRequest) async throws {
