@@ -541,7 +541,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Face %.0f° %@"
+            "value" : "Face %1$.0f° %2$@"
           }
         }
       }

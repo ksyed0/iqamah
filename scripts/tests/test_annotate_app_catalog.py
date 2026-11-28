@@ -137,5 +137,25 @@ class ExtensionCatalogTests(unittest.TestCase):
         self.assertEqual(cat.read_text(), first, "second run must be byte-identical")
 
 
+class ManualEnglishTests(unittest.TestCase):
+    """Task 14 cleanup: translators can only reorder arguments if the source is positional."""
+
+    SPEC = __import__("re").compile(r"%(?:(\d+)\$)?[-+ #0]*\d*(?:\.\d+)?(?:hh|h|ll|l|q|z|t|j|L)?[@dDiuUxXoOfFeEgGcCsSpaA%]")
+
+    def test_multi_placeholder_values_are_positional(self):
+        for key, value in annotate_app_catalog.MANUAL_EN.items():
+            specs = [m for m in self.SPEC.finditer(value) if not m.group(0).endswith("%")]
+            if len(specs) < 2:
+                continue
+            with self.subTest(key=key):
+                self.assertTrue(all(m.group(1) for m in specs), f"{key}: {value!r} must use %1$… %2$…")
+
+    def test_cleaned_up_keys(self):
+        self.assertEqual(annotate_app_catalog.MANUAL_EN["watch.qibla.face"], "Face %1$.0f° %2$@")
+        self.assertEqual(annotate_app_catalog.MANUAL_EN["complication.countdown.hoursMinutes"], "%1$lldh %2$lldm")
+        # Single placeholder: stays non-positional, matching its call-site comment.
+        self.assertEqual(annotate_app_catalog.MANUAL_EN["watch.qibla.distance"], "Makkah · %.0f km")
+
+
 if __name__ == "__main__":
     unittest.main()

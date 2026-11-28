@@ -486,7 +486,7 @@ Core catalog: no additions in 9c.
 | `watch.locationSetup.timedOut` | Couldn't detect location — open Settings to choose a city. | IqamahWatchApp.swift | 9d |
 | `watch.locationSetup.unavailable` | Location unavailable — tap to retry | IqamahWatchApp.swift | 9d |
 | `watch.qibla.distance` | Makkah · %.0f km | QiblaTab.swift | 9d |
-| `watch.qibla.face` | Face %.0f° %@ | QiblaTab.swift | 9d |
+| `watch.qibla.face` | Face %1$.0f° %2$@ | QiblaTab.swift | 9d |
 | `watch.qibla.facing` | You're facing Qibla ✓ | QiblaTab.swift | 9d |
 | `watch.qibla.turnLeft` | Turn %.0f° left | QiblaTab.swift | 9d |
 | `watch.qibla.turnRight` | Turn %.0f° right | QiblaTab.swift | 9d |
@@ -500,7 +500,7 @@ Core catalog: no additions in 9c.
 | `IQAMAH` | IQAMAH | IqamahWatchWidget.swift | 9d |
 | `Iqamah` | Iqamah | IqamahWatchWidget.swift | 9d |
 | `Next prayer countdown on your watch face.` | Next prayer countdown on your watch face. | IqamahWatchWidget.swift | 9d |
-| `complication.countdown.hoursMinutes` | %lldh %lldm | IqamahWatchWidget.swift | 9d |
+| `complication.countdown.hoursMinutes` | %1$lldh %2$lldm | IqamahWatchWidget.swift | 9d |
 | `complication.countdown.minutes` | %lldm | IqamahWatchWidget.swift | 9d |
 | `complication.countdown.now` | Now | IqamahWatchWidget.swift | 9d |
 

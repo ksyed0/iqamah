@@ -104,6 +104,26 @@ struct AppCatalogTests {
         #expect(strings["menu.openMainWindow"]?["extractionState"] as? String == "manual")
     }
 
+    @Test("positional watch formats render byte-identical English to the pre-Task-14 strings")
+    func positionalWatchFormatsUnchanged() throws {
+        func en(_ path: String, _ key: String) throws -> String {
+            let strings = try Self.catalog(path)
+            let unit = ((strings[key]?["localizations"] as? [String: Any])?["en"] as? [String: Any])?["stringUnit"]
+            return try #require((unit as? [String: Any])?["value"] as? String, "\(path) \(key)")
+        }
+        let face = try en("IqamahWatch/Localizable.xcstrings", "watch.qibla.face")
+        #expect(face == "Face %1$.0f° %2$@")
+        for bearing in [0.0, 57.6, 359.4] {
+            #expect(String(format: face, bearing, "NE") == String(format: "Face %.0f° %@", bearing, "NE"))
+        }
+        let hm = try en("IqamahWatchWidget/Localizable.xcstrings", "complication.countdown.hoursMinutes")
+        #expect(hm == "%1$lldh %2$lldm")
+        for (h, m) in [(Int64(2), Int64(14)), (Int64(11), Int64(0))] {
+            #expect(String(format: hm, h, m) == String(format: "%lldh %lldm", h, m))
+        }
+        #expect(String(format: hm, Int64(2), Int64(14)) == "2h 14m")
+    }
+
     @Test("SwiftUI literal keys were extracted (interpolations become format keys)")
     func extractedLiteralKeys() throws {
         let strings = try Self.appCatalog()
