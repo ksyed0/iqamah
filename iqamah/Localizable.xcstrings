@@ -1,0 +1,3155 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+      "comment" : "Empty picker title (label hidden); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ""
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@ adjustment: %lld minutes" : {
+      "comment" : "Settings > Adjustments row, VoiceOver label: %1$@ is the prayer name, %2$lld the signed minute adjustment.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ adjustment: %2$lld minutes"
+          }
+        }
+      }
+    },
+    "%@ · finished" : {
+      "comment" : "Adhaan banner status line after playback ended: %@ is the adhaan recording name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · finished"
+          }
+        }
+      }
+    },
+    "%@ · playing" : {
+      "comment" : "Adhaan banner status line while the adhaan plays: %@ is the adhaan recording name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · playing"
+          }
+        }
+      }
+    },
+    "%@ – %@" : {
+      "comment" : "Sunnah Times row: time window, %1$@ start time, %2$@ end time (en dash). Not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ – %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@, %@. Window: %@ to %@" : {
+      "comment" : "Sunnah Times row, VoiceOver label: %1$@ prayer name (Tahajjud/Duha), %2$@ its subtitle, %3$@ start time, %4$@ end time.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@. Window: %3$@ to %4$@"
+          }
+        }
+      }
+    },
+    "%@: %@, %@" : {
+      "comment" : "Qiblah info panel row, VoiceOver label: %1$@ row label (Bearing/From/To), %2$@ value, %3$@ detail.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "comment" : "Prayer row adjustment badge: negative minute adjustment, e.g. -2. Not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%lld minute adjustment" : {
+      "comment" : "Prayer row adjustment badge, VoiceOver label: %lld is the absolute number of minutes adjusted.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld minute adjustment"
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "comment" : "Settings > Display size: current UI scale in percent, e.g. 110%. Not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "+%lld" : {
+      "comment" : "Prayer row adjustment badge: positive minute adjustment, e.g. +2. Not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "24-Hour Time" : {
+      "comment" : "Settings > Display: toggle title for showing times in 24-hour format.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24-Hour Time"
+          }
+        }
+      }
+    },
+    "29th" : {
+      "comment" : "Hilal Watch header: segmented picker option, the 29th evening of the Hijri month.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "29th"
+          }
+        }
+      }
+    },
+    "30th" : {
+      "comment" : "Hilal Watch header: segmented picker option, the 30th evening of the Hijri month.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30th"
+          }
+        }
+      }
+    },
+    "A Free App for the Community" : {
+      "comment" : "About sheet: heading of the charity message.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Free App for the Community"
+          }
+        }
+      }
+    },
+    "A valid location is required to calculate the Qiblah direction." : {
+      "comment" : "Qiblah sheet: explanation shown when no location is set.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A valid location is required to calculate the Qiblah direction."
+          }
+        }
+      }
+    },
+    "About" : {
+      "comment" : "Main window toolbar button title: opens the About sheet.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About"
+          }
+        }
+      }
+    },
+    "About Hilal Watch" : {
+      "comment" : "Hilal Watch: title of the explanatory card / VoiceOver label of its info button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About Hilal Watch"
+          }
+        }
+      }
+    },
+    "About Iqamah" : {
+      "comment" : "Main window toolbar About button tooltip and VoiceOver label. 'Iqamah' is the app name; do not translate it.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About Iqamah"
+          }
+        }
+      }
+    },
+    "Adhaan for %@: %@. Tap to change." : {
+      "comment" : "Prayer row adhaan pill, VoiceOver label: %1$@ prayer name, %2$@ selected adhaan recording name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Adhaan for %1$@: %2$@. Tap to change."
+          }
+        }
+      }
+    },
+    "Adhaan muted — tap to unmute" : {
+      "comment" : "Main window mute button VoiceOver label while all adhaan sounds are muted.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adhaan muted — tap to unmute"
+          }
+        }
+      }
+    },
+    "Adhaan on — tap to mute" : {
+      "comment" : "Main window mute button VoiceOver label while adhaan sounds are on.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adhaan on — tap to mute"
+          }
+        }
+      }
+    },
+    "Adhaan: %@ — tap to change" : {
+      "comment" : "Prayer row adhaan pill tooltip: %@ is the selected adhaan recording name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adhaan: %@ — tap to change"
+          }
+        }
+      }
+    },
+    "Adj" : {
+      "comment" : "Settings > Adjustments table column header: abbreviation of 'Adjustment' (minutes). Keep very short.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adj"
+          }
+        }
+      }
+    },
+    "Adjustments" : {
+      "comment" : "Settings sheet: section header for per-prayer minute adjustments.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustments"
+          }
+        }
+      }
+    },
+    "Alert for Sunrise: %@. Tap to change." : {
+      "comment" : "Sunrise row alert pill, VoiceOver label: %@ is the selected alert tone name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert for Sunrise: %@. Tap to change."
+          }
+        }
+      }
+    },
+    "Alert tone" : {
+      "comment" : "Sunrise row: label above the alert-tone chip picker.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert tone"
+          }
+        }
+      }
+    },
+    "All sounds" : {
+      "comment" : "Menu bar popover: caption under the global mute button (applies to all adhaan). Shown uppercased.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All sounds"
+          }
+        }
+      }
+    },
+    "Annual: 15 Sha'ban — Laylat al-Bara'ah" : {
+      "comment" : "Settings > Fasting Mode: toggle for the annual 15 Sha'ban fast (Laylat al-Bara'ah). Keep Islamic terms transliterated per glossary.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annual: 15 Sha'ban — Laylat al-Bara'ah"
+          }
+        }
+      }
+    },
+    "Annual: 27 Rajab — Mab'ath an-Nabi" : {
+      "comment" : "Settings > Fasting Mode (Shia methods): toggle for the annual 27 Rajab fast (Mab'ath an-Nabi).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annual: 27 Rajab — Mab'ath an-Nabi"
+          }
+        }
+      }
+    },
+    "Annual: 6 days of Shawwal" : {
+      "comment" : "Settings > Fasting Mode: toggle for the six voluntary fasts in the month of Shawwal.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annual: 6 days of Shawwal"
+          }
+        }
+      }
+    },
+    "Annual: Ashura (9+10 Muharram)" : {
+      "comment" : "Settings > Fasting Mode (Sunni methods): toggle for the Ashura fast on 9 and 10 Muharram.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annual: Ashura (9+10 Muharram)"
+          }
+        }
+      }
+    },
+    "Annual: Day of Arafah (9 Dhul-Hijjah)" : {
+      "comment" : "Settings > Fasting Mode: toggle for the Day of Arafah fast (9 Dhul-Hijjah).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annual: Day of Arafah (9 Dhul-Hijjah)"
+          }
+        }
+      }
+    },
+    "Annual: First 9 of Dhul-Hijjah" : {
+      "comment" : "Settings > Fasting Mode: toggle for fasting the first nine days of Dhul-Hijjah.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annual: First 9 of Dhul-Hijjah"
+          }
+        }
+      }
+    },
+    "Annual: Tasu'a (9 Muharram)" : {
+      "comment" : "Settings > Fasting Mode (Shia methods): toggle for the Tasu'a observance on 9 Muharram.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annual: Tasu'a (9 Muharram)"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "comment" : "Settings > Display: picker title for light/dark/system appearance.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        }
+      }
+    },
+    "Approve in Login Items" : {
+      "comment" : "macOS Settings > Launch at Login: alert title asking the user to approve the login item in System Settings.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approve in Login Items"
+          }
+        }
+      }
+    },
+    "Asr Calculation" : {
+      "comment" : "Calculation settings: heading / picker title for the Asr juristic method (Standard vs Hanafi).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asr Calculation"
+          }
+        }
+      }
+    },
+    "Asr Method" : {
+      "comment" : "Onboarding calculation step: hidden picker title for the Asr juristic method.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asr Method"
+          }
+        }
+      }
+    },
+    "Audio unavailable" : {
+      "comment" : "Adhaan banner: shown when the adhaan audio file could not be played.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio unavailable"
+          }
+        }
+      }
+    },
+    "Auto-detect if I move > 25 km" : {
+      "comment" : "Settings > Location: toggle title; re-detect the city on launch when the user has moved more than 25 km.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-detect if I move > 25 km"
+          }
+        }
+      }
+    },
+    "Auto-enable during Ramadan" : {
+      "comment" : "Settings > Fasting Mode: toggle to turn Fasting Mode on automatically during Ramadan.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-enable during Ramadan"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "comment" : "Onboarding: button that returns to the previous step.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        }
+      }
+    },
+    "CLOSE" : {
+      "comment" : "Adhaan banner: uppercase button title that dismisses the banner after the adhaan finished.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CLOSE"
+          }
+        }
+      }
+    },
+    "Calc'd" : {
+      "comment" : "Settings > Adjustments table column header: abbreviation of 'Calculated' (time before adjustment). Keep very short.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calc'd"
+          }
+        }
+      }
+    },
+    "Calc'd → adj → Final" : {
+      "comment" : "Settings > Adjustments: legend explaining the columns (calculated time, adjustment, final time).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calc'd → adj → Final"
+          }
+        }
+      }
+    },
+    "Calculation" : {
+      "comment" : "Settings sheet: section header for calculation method settings.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculation"
+          }
+        }
+      }
+    },
+    "Calculation Method" : {
+      "comment" : "Calculation settings: heading / picker title for the prayer-time calculation method.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculation Method"
+          }
+        }
+      }
+    },
+    "Calculation Settings" : {
+      "comment" : "Onboarding calculation step: screen title.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculation Settings"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Generic Cancel button (sheets and dialogs).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "City" : {
+      "comment" : "Location pickers: label / picker title for the city.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "City"
+          }
+        }
+      }
+    },
+    "Civil" : {
+      "comment" : "Settings > Hilal Watch > Hijri Calendar picker option: the civil (arithmetical) Islamic calendar.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Civil"
+          }
+        }
+      }
+    },
+    "Clear all ± minute adjustments and return to calculated times" : {
+      "comment" : "Prayer table: tooltip of the Reset adjustments button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear all ± minute adjustments and return to calculated times"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "Generic Close button (About sheet, dialogs).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Computing…" : {
+      "comment" : "Hilal Watch: progress label while the visibility map is computed.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Computing…"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "comment" : "Onboarding: button that goes to the next step.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        }
+      }
+    },
+    "Country" : {
+      "comment" : "Location pickers: label / picker title for the country.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Country"
+          }
+        }
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated." : {
+      "comment" : "About Hilal Watch card: body text of 'The S-Curve' section (astronomy explanation).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated."
+          }
+        }
+      }
+    },
+    "Criterion" : {
+      "comment" : "Hilal Watch: picker title for the crescent-visibility criterion.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criterion"
+          }
+        }
+      }
+    },
+    "Current Location: %@" : {
+      "comment" : "Location city picker: first option, the GPS-detected locality; %@ is the locality name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Location: %@"
+          }
+        }
+      }
+    },
+    "Current adjustment: %lld minutes" : {
+      "comment" : "Prayer row ± buttons, VoiceOver hint: %lld is the current signed minute adjustment.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current adjustment: %lld minutes"
+          }
+        }
+      }
+    },
+    "Current moon phase" : {
+      "comment" : "Menu bar popover: VoiceOver label of the moon-phase icon.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current moon phase"
+          }
+        }
+      }
+    },
+    "Day-before time" : {
+      "comment" : "Settings > Fasting Mode: label of the time picker for the night-before reminder.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day-before time"
+          }
+        }
+      }
+    },
+    "Decrease %@ adjustment" : {
+      "comment" : "Settings > Adjustments row minus button, VoiceOver label: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease %@ adjustment"
+          }
+        }
+      }
+    },
+    "Decrease %@ by 1 minute" : {
+      "comment" : "Prayer row minus button tooltip: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease %@ by 1 minute"
+          }
+        }
+      }
+    },
+    "Decrease %@ time by 1 minute" : {
+      "comment" : "Prayer row minus button VoiceOver label: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease %@ time by 1 minute"
+          }
+        }
+      }
+    },
+    "Decrease display size" : {
+      "comment" : "Settings > Display size: VoiceOver label of the minus button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decrease display size"
+          }
+        }
+      }
+    },
+    "Detect my location" : {
+      "comment" : "Settings > Location: button that detects the location via GPS.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detect my location"
+          }
+        }
+      }
+    },
+    "Detecting location…" : {
+      "comment" : "Location setup: progress label while GPS detection runs.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detecting location…"
+          }
+        }
+      }
+    },
+    "Different organisations use different angles for Fajr and Isha." : {
+      "comment" : "Calculation settings: explanation under the Calculation Method heading.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Different organisations use different angles for Fajr and Isha."
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "comment" : "Adhaan banner: tooltip of the close button after playback ended.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "comment" : "Settings sheet: section header for display options.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display"
+          }
+        }
+      }
+    },
+    "Display Size" : {
+      "comment" : "Settings > Display: label of the UI scale control.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display Size"
+          }
+        }
+      }
+    },
+    "Display size %lld percent" : {
+      "comment" : "Settings > Display size: VoiceOver label of the current scale; %lld is the percentage.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display size %lld percent"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "Generic Done button that closes a sheet.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "Easily visible" : {
+      "comment" : "Hilal Watch local sighting card: right end of the visibility scale legend.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Easily visible"
+          }
+        }
+      }
+    },
+    "Enable Fasting Mode" : {
+      "comment" : "Settings > Fasting Mode: master toggle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable Fasting Mode"
+          }
+        }
+      }
+    },
+    "Export ALL Watch Variants" : {
+      "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export ALL Watch Variants"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Export App Icons" : {
+      "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export App Icons"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Export Watch — %@" : {
+      "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export Watch — %@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Export iOS Icons" : {
+      "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export iOS Icons"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Fasting Mode" : {
+      "comment" : "Settings sheet: section header for Fasting Mode.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fasting Mode"
+          }
+        }
+      }
+    },
+    "Fasting is forbidden today" : {
+      "comment" : "Fasting banner: shown on days when fasting is prohibited (e.g. Eid).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fasting is forbidden today"
+          }
+        }
+      }
+    },
+    "Final" : {
+      "comment" : "Settings > Adjustments table column header: final (adjusted) prayer time.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Final"
+          }
+        }
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday." : {
+      "comment" : "Settings > Fasting Mode: warning when only Friday is chosen in the weekly schedule.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friday alone is discouraged. Consider adding Thursday or Saturday."
+          }
+        }
+      }
+    },
+    "Generating…" : {
+      "comment" : "Hilal Watch share dialog: Share button title while the image is generated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generating…"
+          }
+        }
+      }
+    },
+    "GitHub" : {
+      "comment" : "About sheet: link to the GitHub project page (product name; not translated).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GitHub"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Have you moved?" : {
+      "comment" : "Alert title when the app detects the user is far from the saved city.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have you moved?"
+          }
+        }
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates." : {
+      "comment" : "About Hilal Watch card: description of the HMNAO criterion.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates."
+          }
+        }
+      }
+    },
+    "Hi-res (3072 × 2304)" : {
+      "comment" : "Hilal Watch share dialog: toggle for exporting a high-resolution image (pixel size).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi-res (3072 × 2304)"
+          }
+        }
+      }
+    },
+    "Hijri Calendar" : {
+      "comment" : "Settings > Hilal Watch: picker title for the Hijri calendar variant.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hijri Calendar"
+          }
+        }
+      }
+    },
+    "Hijri day offset: %@%lld" : {
+      "comment" : "Settings > Hilal Watch: stepper label; %1$@ is '+' for positive values or empty, %2$lld the day offset (-2…+2).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Hijri day offset: %1$@%2$lld"
+          }
+        }
+      }
+    },
+    "Hilal Watch" : {
+      "comment" : "Name of the Hilal Watch (new-crescent sighting) feature: window title, section and screen headers.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilal Watch"
+          }
+        }
+      }
+    },
+    "Hilal Watch ›" : {
+      "comment" : "Main window: button that opens Hilal Watch (chevron indicates navigation).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilal Watch ›"
+          }
+        }
+      }
+    },
+    "Iftar at" : {
+      "comment" : "Fasting banner: label before the iftar (fast-breaking, sunset) time.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iftar at"
+          }
+        }
+      }
+    },
+    "Iftar lead time: %lld min" : {
+      "comment" : "Settings > Fasting Mode: stepper label; %lld minutes before iftar to notify.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iftar lead time: %lld min"
+          }
+        }
+      }
+    },
+    "Implemented by" : {
+      "comment" : "About sheet: label before the developer's name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Implemented by"
+          }
+        }
+      }
+    },
+    "Increase %@ adjustment" : {
+      "comment" : "Settings > Adjustments row plus button, VoiceOver label: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase %@ adjustment"
+          }
+        }
+      }
+    },
+    "Increase %@ by 1 minute" : {
+      "comment" : "Prayer row plus button tooltip: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase %@ by 1 minute"
+          }
+        }
+      }
+    },
+    "Increase %@ time by 1 minute" : {
+      "comment" : "Prayer row plus button VoiceOver label: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase %@ time by 1 minute"
+          }
+        }
+      }
+    },
+    "Increase display size" : {
+      "comment" : "Settings > Display size: VoiceOver label of the plus button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Increase display size"
+          }
+        }
+      }
+    },
+    "Iqamah" : {
+      "comment" : "App name (brand); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iqamah"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust." : {
+      "comment" : "About sheet: charity message body. 'Iqamah' is the app name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust."
+          }
+        }
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?" : {
+      "comment" : "One-time alert after upgrading to v1.6 (message). 'Iqamah' is the app name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?"
+          }
+        }
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?" : {
+      "comment" : "'Have you moved?' alert message: %1$@ detected place, %2$@ distance (e.g. '42 km'), %3$@ saved city name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It looks like you're in %1$@, about %2$@ from %3$@. Switch your prayer-times city?"
+          }
+        }
+      }
+    },
+    "Ka'bah direction marker" : {
+      "comment" : "Qiblah compass: VoiceOver label of the Ka'bah marker on the ring.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ka'bah direction marker"
+          }
+        }
+      }
+    },
+    "Kamal Syed" : {
+      "comment" : "About sheet: developer's name; not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamal Syed"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Keep current" : {
+      "comment" : "Upgrade alert: cancel button that keeps the current city.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep current"
+          }
+        }
+      }
+    },
+    "Launch at Login" : {
+      "comment" : "macOS Settings > Display: toggle title and error alert title for starting the app at login.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Launch at Login"
+          }
+        }
+      }
+    },
+    "Live Activity (Dynamic Island)" : {
+      "comment" : "Settings > Hilal Watch (iOS): toggle for the prayer countdown Live Activity.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live Activity (Dynamic Island)"
+          }
+        }
+      }
+    },
+    "Loading cities…" : {
+      "comment" : "Settings > Location: progress label while the city list loads.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading cities…"
+          }
+        }
+      }
+    },
+    "Local Sighting" : {
+      "comment" : "Hilal Watch: title of the local crescent sighting card.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local Sighting"
+          }
+        }
+      }
+    },
+    "Location" : {
+      "comment" : "Settings sheet: section header for location settings.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location"
+          }
+        }
+      }
+    },
+    "Location Unavailable" : {
+      "comment" : "Qiblah sheet: title shown when no location is set.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location Unavailable"
+          }
+        }
+      }
+    },
+    "Location accuracy improved" : {
+      "comment" : "One-time alert title after upgrading to v1.6.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location accuracy improved"
+          }
+        }
+      }
+    },
+    "Location detected" : {
+      "comment" : "Location setup: badge shown after GPS detection when no locality name is known.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location detected"
+          }
+        }
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate." : {
+      "comment" : "About Hilal Watch card: footnote about the map grid.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate."
+          }
+        }
+      }
+    },
+    "Method" : {
+      "comment" : "Settings > Calculation: picker title for the calculation method.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Method"
+          }
+        }
+      }
+    },
+    "Monthly: Ayyam al-Beed (13–15)" : {
+      "comment" : "Settings > Fasting Mode: toggle for the monthly 'white days' fasts (13th-15th of each Hijri month).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly: Ayyam al-Beed (13–15)"
+          }
+        }
+      }
+    },
+    "Mute" : {
+      "comment" : "Main window mute button caption (tap to mute all adhaan).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute"
+          }
+        }
+      }
+    },
+    "Mute %@ adhaan" : {
+      "comment" : "Per-prayer mute button tooltip / VoiceOver label: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute %@ adhaan"
+          }
+        }
+      }
+    },
+    "Mute Adhaan" : {
+      "comment" : "Main window mute button tooltip.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute Adhaan"
+          }
+        }
+      }
+    },
+    "Mute all adhaan" : {
+      "comment" : "Menu bar popover: tooltip of the global mute button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute all adhaan"
+          }
+        }
+      }
+    },
+    "Mute all adhaan sounds" : {
+      "comment" : "Menu bar popover: VoiceOver label of the global mute button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mute all adhaan sounds"
+          }
+        }
+      }
+    },
+    "NEXT" : {
+      "comment" : "Prayer row: small uppercase badge marking the next upcoming prayer.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEXT"
+          }
+        }
+      }
+    },
+    "No adhaan set for %@. Tap to set." : {
+      "comment" : "Prayer row adhaan pill, VoiceOver label when no adhaan is selected: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No adhaan set for %@. Tap to set."
+          }
+        }
+      }
+    },
+    "No alert for Sunrise. Tap to set." : {
+      "comment" : "Sunrise row alert pill, VoiceOver label when no alert tone is selected.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No alert for Sunrise. Tap to set."
+          }
+        }
+      }
+    },
+    "No upcoming prayer" : {
+      "comment" : "Menu bar popover: VoiceOver label of the countdown when there is no next prayer.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No upcoming prayer"
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "comment" : "'Have you moved?' alert: cancel button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        }
+      }
+    },
+    "Not visible" : {
+      "comment" : "Hilal Watch local sighting card: left end of the visibility scale legend.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not visible"
+          }
+        }
+      }
+    },
+    "Notify me on Hilal Watch evening" : {
+      "comment" : "Settings > Hilal Watch: toggle for the crescent-sighting evening notification.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify me on Hilal Watch evening"
+          }
+        }
+      }
+    },
+    "Notify night before fasting day" : {
+      "comment" : "Settings > Fasting Mode: toggle for a reminder the evening before a fasting day.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify night before fasting day"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "comment" : "Generic OK button that dismisses an alert.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved." : {
+      "comment" : "Settings > Location: caption under the auto-detect toggle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On launch, check your current location and offer to switch cities if you've moved."
+          }
+        }
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city." : {
+      "comment" : "Settings > Location: tooltip of the auto-detect toggle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city."
+          }
+        }
+      }
+    },
+    "Open Watch Icons Folder in Finder" : {
+      "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Watch Icons Folder in Finder"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Open main window →" : {
+      "comment" : "Menu bar popover footer: button that opens the main window (arrow indicates navigation).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open main window →"
+          }
+        }
+      }
+    },
+    "Open settings" : {
+      "comment" : "Main window toolbar Settings button VoiceOver label.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open settings"
+          }
+        }
+      }
+    },
+    "Prayer" : {
+      "comment" : "Menu bar popover: column header for the prayer name. Shown uppercased.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer"
+          }
+        }
+      }
+    },
+    "Prayer mat facing Qiblah direction" : {
+      "comment" : "Qiblah compass: VoiceOver label of the prayer-mat image.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer mat facing Qiblah direction"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "comment" : "About sheet: link to the privacy policy.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        }
+      }
+    },
+    "Qibla compass" : {
+      "comment" : "Qiblah sheet: VoiceOver label of the whole compass.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qibla compass"
+          }
+        }
+      }
+    },
+    "Qiblah" : {
+      "comment" : "Main window toolbar button title: opens the Qiblah direction sheet.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qiblah"
+          }
+        }
+      }
+    },
+    "Qiblah Direction" : {
+      "comment" : "Qiblah sheet: title.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qiblah Direction"
+          }
+        }
+      }
+    },
+    "Qiblah direction" : {
+      "comment" : "Main window toolbar Qiblah button tooltip.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qiblah direction"
+          }
+        }
+      }
+    },
+    "Re-detect" : {
+      "comment" : "Upgrade alert: button that re-detects the location now.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Re-detect"
+          }
+        }
+      }
+    },
+    "Receive a notification ~30 min before sunset on the 29th of the Hijri month" : {
+      "comment" : "Settings > Hilal Watch: tooltip of the Hilal Watch notification toggle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Receive a notification ~30 min before sunset on the 29th of the Hijri month"
+          }
+        }
+      }
+    },
+    "Reset" : {
+      "comment" : "Settings > Display size: button that resets the UI scale to 100%.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset"
+          }
+        }
+      }
+    },
+    "Reset adjustments" : {
+      "comment" : "Prayer table: button that clears all per-prayer minute adjustments.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset adjustments"
+          }
+        }
+      }
+    },
+    "Reset all adjustments" : {
+      "comment" : "Settings > Adjustments: button that clears all per-prayer minute adjustments.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset all adjustments"
+          }
+        }
+      }
+    },
+    "Reset display size to default" : {
+      "comment" : "Settings > Display size: VoiceOver label of the Reset button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset display size to default"
+          }
+        }
+      }
+    },
+    "STOP" : {
+      "comment" : "Adhaan banner: uppercase button title that stops the playing adhaan.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STOP"
+          }
+        }
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday." : {
+      "comment" : "Settings > Fasting Mode: warning when only Saturday is chosen in the weekly schedule.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saturday alone is discouraged. Consider adding Friday."
+          }
+        }
+      }
+    },
+    "Save" : {
+      "comment" : "Settings sheet: button that saves changes.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Select Your Location" : {
+      "comment" : "Onboarding location step: screen title.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select Your Location"
+          }
+        }
+      }
+    },
+    "Select a city" : {
+      "comment" : "Location city picker: placeholder option when no city is chosen.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a city"
+          }
+        }
+      }
+    },
+    "Select a country" : {
+      "comment" : "Location country picker: placeholder option when no country is chosen.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a country"
+          }
+        }
+      }
+    },
+    "Select adhaan for %@" : {
+      "comment" : "Prayer row adhaan chip picker: heading; %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select adhaan for %@"
+          }
+        }
+      }
+    },
+    "Select the calculation method used in your region." : {
+      "comment" : "Onboarding calculation step: subtitle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select the calculation method used in your region."
+          }
+        }
+      }
+    },
+    "Send system notifications" : {
+      "comment" : "Settings > Fasting Mode: toggle for suhoor/iftar notifications.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send system notifications"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "comment" : "Settings: toolbar button title / tooltip, sheet title.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "comment" : "Hilal Watch share dialog: button that shares the map image.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        }
+      }
+    },
+    "Share Hilal Map" : {
+      "comment" : "Hilal Watch: share dialog title / VoiceOver label of the share button.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Hilal Map"
+          }
+        }
+      }
+    },
+    "Shia tradition: commemoration day" : {
+      "comment" : "Settings > Fasting Mode (Shia methods): caption under the Tasu'a toggle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shia tradition: commemoration day"
+          }
+        }
+      }
+    },
+    "Show Qiblah direction" : {
+      "comment" : "Main window toolbar Qiblah button VoiceOver label.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Qiblah direction"
+          }
+        }
+      }
+    },
+    "Show Sunnah Times" : {
+      "comment" : "Settings > Display: toggle for showing the Sunnah Times section.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Sunnah Times"
+          }
+        }
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day" : {
+      "comment" : "Settings (iOS): tooltip of the Live Activity toggle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows prayer countdown in Dynamic Island and on the lock screen all day"
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "comment" : "Menu bar popover: column header for the per-prayer sound (mute) button. Shown uppercased.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound"
+          }
+        }
+      }
+    },
+    "Start Iqamah automatically when you log in" : {
+      "comment" : "macOS Settings > Launch at Login: caption. 'Iqamah' is the app name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Iqamah automatically when you log in"
+          }
+        }
+      }
+    },
+    "Step %lld of %lld" : {
+      "comment" : "Onboarding step indicator: %1$lld current step, %2$lld total steps.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "comment" : "Prayer row adhaan chip picker: button that stops the adhaan preview.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
+    "Stop adhaan" : {
+      "comment" : "Adhaan banner: tooltip of the stop button while the adhaan plays.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop adhaan"
+          }
+        }
+      }
+    },
+    "Suhoor ends" : {
+      "comment" : "Fasting banner: label before the suhoor end (Fajr) time.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suhoor ends"
+          }
+        }
+      }
+    },
+    "Suhoor lead time: %lld min" : {
+      "comment" : "Settings > Fasting Mode: stepper label; %lld minutes before suhoor ends to notify.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suhoor lead time: %lld min"
+          }
+        }
+      }
+    },
+    "Sunnah Times" : {
+      "comment" : "Main window: header of the collapsible Sunnah Times (Tahajjud/Duha) section. Shown uppercased.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunnah Times"
+          }
+        }
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand." : {
+      "comment" : "Sunnah Times header, VoiceOver label while collapsed.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunnah Times, collapsed. Tap to expand."
+          }
+        }
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse." : {
+      "comment" : "Sunnah Times header, VoiceOver label while expanded.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunnah Times, expanded. Tap to collapse."
+          }
+        }
+      }
+    },
+    "Sunni Sunnah fast" : {
+      "comment" : "Settings > Fasting Mode (Sunni methods): caption under the Ashura toggle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunni Sunnah fast"
+          }
+        }
+      }
+    },
+    "Sunrise at %@" : {
+      "comment" : "Sunrise row VoiceOver label: %@ is the sunrise time.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunrise at %@"
+          }
+        }
+      }
+    },
+    "Support" : {
+      "comment" : "About sheet: link to the support page.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
+          }
+        }
+      }
+    },
+    "Switch" : {
+      "comment" : "'Have you moved?' alert: button that switches to the detected city.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch"
+          }
+        }
+      }
+    },
+    "TIME FOR PRAYER" : {
+      "comment" : "Adhaan banner: uppercase eyebrow title above the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TIME FOR PRAYER"
+          }
+        }
+      }
+    },
+    "Tabular" : {
+      "comment" : "Settings > Hilal Watch > Hijri Calendar picker option: the tabular Islamic calendar.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabular"
+          }
+        }
+      }
+    },
+    "Tahajjud and Duha prayer windows" : {
+      "comment" : "Settings > Display: caption under the Show Sunnah Times toggle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tahajjud and Duha prayer windows"
+          }
+        }
+      }
+    },
+    "Tap to set adhaan for %@" : {
+      "comment" : "Prayer row adhaan pill tooltip when no adhaan is selected: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to set adhaan for %@"
+          }
+        }
+      }
+    },
+    "The Hanafi school uses a different shadow length calculation." : {
+      "comment" : "Calculation settings: explanation under the Asr Calculation heading.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Hanafi school uses a different shadow length calculation."
+          }
+        }
+      }
+    },
+    "The S-Curve" : {
+      "comment" : "About Hilal Watch card: section title about the S-shaped visibility band.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The S-Curve"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "comment" : "Menu bar popover: column header for the prayer time. Shown uppercased.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        }
+      }
+    },
+    "Time until %@: %@" : {
+      "comment" : "Menu bar popover countdown VoiceOver label: %1$@ next prayer name, %2$@ remaining time.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Time until %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Time until next prayer" : {
+      "comment" : "iPad landscape header: VoiceOver label of the countdown timer.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time until next prayer"
+          }
+        }
+      }
+    },
+    "Today · %@" : {
+      "comment" : "iPad landscape: section header for today's prayer list; %@ is the Gregorian date.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today · %@"
+          }
+        }
+      }
+    },
+    "Tomorrow · %@" : {
+      "comment" : "iPad landscape: section header for tomorrow's prayer list; %@ is the Gregorian date.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomorrow · %@"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "comment" : "Location setup: button that retries GPS detection after an error.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        }
+      }
+    },
+    "Umm Al-Qura" : {
+      "comment" : "Settings > Hilal Watch > Hijri Calendar picker option: the Umm al-Qura calendar (Saudi Arabia).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umm Al-Qura"
+          }
+        }
+      }
+    },
+    "Unmute" : {
+      "comment" : "Main window mute button caption (tap to unmute all adhaan).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unmute"
+          }
+        }
+      }
+    },
+    "Unmute %@ adhaan" : {
+      "comment" : "Per-prayer mute button tooltip / VoiceOver label while muted: %@ is the prayer name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unmute %@ adhaan"
+          }
+        }
+      }
+    },
+    "Unmute Adhaan" : {
+      "comment" : "Main window mute button tooltip while muted.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unmute Adhaan"
+          }
+        }
+      }
+    },
+    "Unmute all adhaan" : {
+      "comment" : "Menu bar popover: tooltip of the global mute button while muted.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unmute all adhaan"
+          }
+        }
+      }
+    },
+    "Unmute all adhaan sounds" : {
+      "comment" : "Menu bar popover: VoiceOver label of the global mute button while muted.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unmute all adhaan sounds"
+          }
+        }
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations." : {
+      "comment" : "About Hilal Watch card: description of the Yallop criterion (keep ARCL/ARCV/q as symbols).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations."
+          }
+        }
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W)." : {
+      "comment" : "About Hilal Watch card: description of the Odeh criterion (keep W/ARCV/V/ICOP as symbols).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W)."
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "comment" : "About sheet: app version line; %@ is the version, e.g. '1.6 (42)'.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        }
+      }
+    },
+    "Visibility Scale" : {
+      "comment" : "Hilal Watch local sighting card: heading of the A-D visibility scale legend.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visibility Scale"
+          }
+        }
+      }
+    },
+    "Watch Icon Variants — BUG-0068" : {
+      "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Watch Icon Variants — BUG-0068"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "We'll use your location to calculate accurate prayer times." : {
+      "comment" : "Onboarding location step: subtitle.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We'll use your location to calculate accurate prayer times."
+          }
+        }
+      }
+    },
+    "Weekly schedule" : {
+      "comment" : "Settings > Fasting Mode: heading above the weekday chips.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekly schedule"
+          }
+        }
+      }
+    },
+    "adhaan.option.noAdhaan" : {
+      "comment" : "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No adhaan"
+          }
+        }
+      }
+    },
+    "adhaan.option.noAlert" : {
+      "comment" : "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No alert"
+          }
+        }
+      }
+    },
+    "banner.arc.maghribShort" : {
+      "comment" : "Adhaan banner day-arc label: abbreviated 'Maghrib' (sunset prayer) so it fits under a dot; keep to ~5 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mghrb"
+          }
+        }
+      }
+    },
+    "compass.E" : {
+      "comment" : "Compass point abbreviation: East. Keep to 1-2 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E"
+          }
+        }
+      }
+    },
+    "compass.N" : {
+      "comment" : "Compass point abbreviation: North. Keep to 1-2 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N"
+          }
+        }
+      }
+    },
+    "compass.NE" : {
+      "comment" : "Compass point abbreviation: North-east. Keep to 2-3 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NE"
+          }
+        }
+      }
+    },
+    "compass.NW" : {
+      "comment" : "Compass point abbreviation: North-west. Keep to 2-3 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NW"
+          }
+        }
+      }
+    },
+    "compass.S" : {
+      "comment" : "Compass point abbreviation: South. Keep to 1-2 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S"
+          }
+        }
+      }
+    },
+    "compass.SE" : {
+      "comment" : "Compass point abbreviation: South-east. Keep to 2-3 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SE"
+          }
+        }
+      }
+    },
+    "compass.SW" : {
+      "comment" : "Compass point abbreviation: South-west. Keep to 2-3 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SW"
+          }
+        }
+      }
+    },
+    "compass.W" : {
+      "comment" : "Compass point abbreviation: West. Keep to 1-2 characters.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W"
+          }
+        }
+      }
+    },
+    "e.g. 13:30" : {
+      "comment" : "Settings > Display: example caption under the 24-Hour Time toggle when it is on.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. 13:30"
+          }
+        }
+      }
+    },
+    "e.g. 1:30 PM" : {
+      "comment" : "Settings > Display: example caption under the 24-Hour Time toggle when it is off.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. 1:30 PM"
+          }
+        }
+      }
+    },
+    "from %@" : {
+      "comment" : "Qiblah sheet: subtitle under the bearing; %@ is the user's city.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "from %@"
+          }
+        }
+      }
+    },
+    "hilal.criterion.hmnao" : {
+      "comment" : "Hilal Watch criterion picker segment: HMNAO, abbreviation of HM Nautical Almanac Office. Usually kept as-is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HMNAO"
+          }
+        }
+      }
+    },
+    "hilal.criterion.odeh" : {
+      "comment" : "Hilal Watch criterion picker segment: Odeh, surname of the astronomer whose crescent-visibility criterion this is. Transliterate the name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odeh"
+          }
+        }
+      }
+    },
+    "hilal.criterion.yallop" : {
+      "comment" : "Hilal Watch criterion picker segment: Yallop, surname of the astronomer whose crescent-visibility criterion this is. Transliterate the name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yallop"
+          }
+        }
+      }
+    },
+    "hilal.monthLabel" : {
+      "comment" : "Hilal Watch header subtitle: %@ is the Gregorian month and year of the new moon, e.g. 'March 2026 — Confirms start of next Hijri month'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ — Confirms start of next Hijri month"
+          }
+        }
+      }
+    },
+    "hilal.picker.criterion" : {
+      "comment" : "Hilal Watch header: small label above the visibility-criterion picker. Shown uppercased.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Criterion"
+          }
+        }
+      }
+    },
+    "hilal.picker.evening" : {
+      "comment" : "Hilal Watch header: small label above the 29th/30th evening picker. Shown uppercased.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Evening"
+          }
+        }
+      }
+    },
+    "hilal.share.encodeFailed" : {
+      "comment" : "Hilal Watch share dialog: error shown when the rendered map could not be saved as a PNG image.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not encode image."
+          }
+        }
+      }
+    },
+    "hilal.share.snapshotFailed" : {
+      "comment" : "Hilal Watch share dialog: error shown when the map image could not be rendered.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not generate map snapshot."
+          }
+        }
+      }
+    },
+    "hilal.sighting.arcl" : {
+      "comment" : "Hilal Watch local sighting card: description of ARCL, the arc of light (Moon-Sun elongation).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arc of Light"
+          }
+        }
+      }
+    },
+    "hilal.sighting.arcv" : {
+      "comment" : "Hilal Watch local sighting card: description of ARCV, the arc of vision (Moon-Sun altitude difference).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arc of Vision"
+          }
+        }
+      }
+    },
+    "hilal.sighting.width" : {
+      "comment" : "Hilal Watch local sighting card: description of W, the crescent width in arcminutes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crescent Width"
+          }
+        }
+      }
+    },
+    "i" : {
+      "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "i"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "iOS Icons Exported" : {
+      "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS Icons Exported"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "main.hilalWatchTonight" : {
+      "comment" : "Main window moon row subtitle: tonight is a Hilal Watch (new crescent sighting) evening.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilal Watch tonight"
+          }
+        }
+      }
+    },
+    "menu.about" : {
+      "comment" : "Menu bar status item menu: opens the About sheet. 'Iqamah' is the app name; do not translate it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About Iqamah"
+          }
+        }
+      }
+    },
+    "menu.moonSighting" : {
+      "comment" : "Menu bar status item menu: opens the Hilal Watch (moon sighting) window. Ends with an ellipsis because it opens a window.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moon Sighting…"
+          }
+        }
+      }
+    },
+    "menu.openMainWindow" : {
+      "comment" : "Menu bar status item menu: opens the main prayer-times window.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Main Window"
+          }
+        }
+      }
+    },
+    "menu.quit" : {
+      "comment" : "Menu bar status item menu: quits the app (Cmd-Q). 'Iqamah' is the app name; do not translate it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit Iqamah"
+          }
+        }
+      }
+    },
+    "menu.settings" : {
+      "comment" : "Menu bar status item menu: opens the Settings sheet (Cmd-,).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "moon.phase.a11y" : {
+      "comment" : "VoiceOver label for the moon icon: %1$@ is the moon phase name, %2$lld the moon's age in days.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, %2$lld days old"
+          }
+        }
+      }
+    },
+    "moon.phase.firstQuarter" : {
+      "comment" : "Moon phase name shown under the Hijri date: first quarter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First Quarter"
+          }
+        }
+      }
+    },
+    "moon.phase.fullMoon" : {
+      "comment" : "Moon phase name shown under the Hijri date: full moon.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full Moon"
+          }
+        }
+      }
+    },
+    "moon.phase.lastQuarter" : {
+      "comment" : "Moon phase name shown under the Hijri date: last quarter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last Quarter"
+          }
+        }
+      }
+    },
+    "moon.phase.newMoon" : {
+      "comment" : "Moon phase name shown under the Hijri date: new moon.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Moon"
+          }
+        }
+      }
+    },
+    "moon.phase.waningCrescent" : {
+      "comment" : "Moon phase name shown under the Hijri date: waning crescent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waning Crescent"
+          }
+        }
+      }
+    },
+    "moon.phase.waningGibbous" : {
+      "comment" : "Moon phase name shown under the Hijri date: waning gibbous.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waning Gibbous"
+          }
+        }
+      }
+    },
+    "moon.phase.waxingCrescent" : {
+      "comment" : "Moon phase name shown under the Hijri date: waxing crescent.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waxing Crescent"
+          }
+        }
+      }
+    },
+    "moon.phase.waxingGibbous" : {
+      "comment" : "Moon phase name shown under the Hijri date: waxing gibbous.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waxing Gibbous"
+          }
+        }
+      }
+    },
+    "moveAlert.currentLocationFallback" : {
+      "comment" : "'Have you moved?' alert: stands in for the place name when the detected locality is unknown; inserted mid-sentence as 'It looks like you're in your current location, …'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "your current location"
+          }
+        }
+      }
+    },
+    "popover.moon.firstQuarter" : {
+      "comment" : "Menu bar popover: abbreviated moon-phase label (first quarter). Shown uppercased; keep very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1st Qtr"
+          }
+        }
+      }
+    },
+    "popover.moon.full" : {
+      "comment" : "Menu bar popover: short moon-phase label (full moon). Shown uppercased; keep very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full"
+          }
+        }
+      }
+    },
+    "popover.moon.lastQuarter" : {
+      "comment" : "Menu bar popover: abbreviated moon-phase label (third/last quarter). Shown uppercased; keep very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3rd Qtr"
+          }
+        }
+      }
+    },
+    "popover.moon.new" : {
+      "comment" : "Menu bar popover: short moon-phase label (new moon). Shown uppercased; keep very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New"
+          }
+        }
+      }
+    },
+    "popover.moon.waning" : {
+      "comment" : "Menu bar popover: short moon-phase label under the moon icon (waning moon). Shown uppercased; keep very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waning"
+          }
+        }
+      }
+    },
+    "popover.moon.waxing" : {
+      "comment" : "Menu bar popover: short moon-phase label under the moon icon (waxing moon). Shown uppercased; keep very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waxing"
+          }
+        }
+      }
+    },
+    "prayerRow.a11y.adjusted" : {
+      "comment" : "Prayer row VoiceOver label part: %lld is the signed minute adjustment, e.g. 'adjusted -2 min'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "adjusted %lld min"
+          }
+        }
+      }
+    },
+    "prayerRow.a11y.atTime" : {
+      "comment" : "Prayer row VoiceOver label, first part: %1$@ is the prayer name, %2$@ its time, e.g. 'Fajr at 5:12 AM'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "prayerRow.a11y.muted" : {
+      "comment" : "Prayer row VoiceOver label part: this prayer's adhaan is muted.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "muted"
+          }
+        }
+      }
+    },
+    "prayerRow.a11y.nextPrayer" : {
+      "comment" : "Prayer row VoiceOver label part: this is the next upcoming prayer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "next prayer"
+          }
+        }
+      }
+    },
+    "qiblah.panel.bearing" : {
+      "comment" : "Qiblah info panel (iPad/wide): label above the compass bearing in degrees. Shown uppercased.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearing"
+          }
+        }
+      }
+    },
+    "qiblah.panel.from" : {
+      "comment" : "Qiblah info panel: label above the user's city (the starting point). Shown uppercased.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From"
+          }
+        }
+      }
+    },
+    "qiblah.panel.makkah" : {
+      "comment" : "Qiblah info panel: the destination city's honorific name, Makkah al-Mukarramah (Mecca the Honoured).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makkah al-Mukarramah"
+          }
+        }
+      }
+    },
+    "qiblah.panel.to" : {
+      "comment" : "Qiblah info panel: label above the destination (Makkah). Shown uppercased.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To"
+          }
+        }
+      }
+    },
+    "settings.launchAtLogin.approvalInfo" : {
+      "comment" : "macOS Settings > Launch at Login: alert message when macOS needs the user to approve the login item. Keep the System Settings path as macOS names it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iqamah is asking to launch at login. Please approve in System Settings → General → Login Items."
+          }
+        }
+      }
+    },
+    "settings.launchAtLogin.error" : {
+      "comment" : "macOS Settings > Launch at Login: alert message when registering the login item failed; %@ is the system error description.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't enable start at login: %@. Try opening System Settings → General → Login Items to enable Iqamah."
+          }
+        }
+      }
+    },
+    "settings.location.unavailable" : {
+      "comment" : "Settings > Location: inline status after GPS detection failed; the user should pick a city from the list.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location unavailable — select city manually"
+          }
+        }
+      }
+    },
+    "sunnah.duha.subtitle" : {
+      "comment" : "Sunnah Times section: subtitle under 'Duha' describing it as the mid-morning prayer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morning Prayer"
+          }
+        }
+      }
+    },
+    "sunnah.tahajjud.subtitle" : {
+      "comment" : "Sunnah Times section: subtitle under 'Tahajjud' describing it as the night prayer.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night Prayer"
+          }
+        }
+      }
+    },
+    "until %@ at %@" : {
+      "comment" : "Menu bar popover: line under the countdown; %1$@ next prayer name, %2$@ its time.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "until %1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "until next" : {
+      "comment" : "iPad landscape header: caption under the countdown timer.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "until next"
+          }
+        }
+      }
+    },
+    "±0" : {
+      "comment" : "Settings > Adjustments row: zero adjustment indicator. Not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "±0"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "·" : {
+      "comment" : "Separator dot between links; not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "·"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "إقامة" : {
+      "comment" : "App name in Arabic script (brand); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إقامة"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "—" : {
+      "comment" : "Em-dash placeholder for a missing value; not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "—"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "⚠️" : {
+      "comment" : "Warning emoji glyph; not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚠️"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "✅ Exported" : {
+      "comment" : "Developer-only icon exporter (debug UI, not shipped to users); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✅ Exported"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "✕" : {
+      "comment" : "Close glyph on the adhaan banner; not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✕"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "📍 %@" : {
+      "comment" : "Location setup badge: %@ is the detected locality name (pin emoji prefix).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "📍 %@"
+          }
+        }
+      }
+    },
+    "📍 %@ · %@" : {
+      "comment" : "Status menu header: %1$@ city name, %2$@ calculation method short name.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "📍 %1$@ · %2$@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
