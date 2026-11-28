@@ -344,6 +344,10 @@ public class SettingsManager: ObservableObject {
             guard appLanguage != oldValue else { return }
             appLanguageWriteCount += 1
             defaults.set(appLanguage, forKey: Keys.appLanguage)
+            // Local and remote changes alike: observers (macOS AppDelegate → fasting reminders,
+            // iOS → Live Activity) re-run with the new language (i18n Task 10). `object: self`
+            // still reaches every `object: nil` observer.
+            NotificationCenter.default.post(name: .settingsDidChange, object: self)
             guard !isApplyingRemote else { return }
             // A local choice supersedes any earlier fallback notice.
             if languageFallbackNotice { languageFallbackNotice = false }
