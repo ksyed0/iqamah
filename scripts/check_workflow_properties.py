@@ -22,13 +22,18 @@ Properties checked
              testables skipped (that is what keeps UI tests off PRs).
              `catalog-gates` runs this checker.
   both
-    - a step that pipes xcodebuild / swift test must fail when they fail: `set -o pipefail`,
-      `shell: bash` (GitHub runs `bash -eo pipefail`), or `exit ${PIPESTATUS[0]}`.
+    - a step that pipes xcodebuild / swift test must fail when they fail: `set -o pipefail`
+      BEFORE the step's first pipe, `shell: bash` (GitHub runs `bash -eo pipefail`), or
+      `exit ${PIPESTATUS[0]}`.
+    - each UI-test job sets env TEST_RUNNER_CI (forwarded to test runners as CI) so the Arabic
+      pilot tests fail instead of skipping when the catalog cannot be read.
     - every `-only-testing:` / `-skip-testing:` Target/Class/method exists in the sources.
     - nightly: a test target skipped in its scheme is enabled (enable_scheme_testable.py) in the
       same job before it runs; otherwise xcodebuild exits 70 ("isn't a member of the scheme").
-  TC-0122 (nightly wall-clock < 20 min) is a runtime property: it is reported, not enforced
-  (the critical-path sum of `timeout-minutes` is printed for information).
+  TC-0122 (nightly wall-clock < 20 min) is a runtime property: it is reported, not enforced.
+  The critical-path sum of `timeout-minutes` (longest smoke job + the four chained stages) is
+  printed for information; it is far above 20 min, and the budget is an open owner decision
+  (re-baseline or split; BUG-0072).
 
 Usage: python3 scripts/check_workflow_properties.py [--repo PATH]   (exit 1 on any violation)
 """
@@ -265,7 +270,11 @@ def check_pipefail(wf, label: str) -> list[str]:
             shell = step.get("shell") or job_shell or default_shell
             if shell == "bash" or (isinstance(shell, str) and "pipefail" in shell):
                 continue
-            if re.search(r"set -[a-z]*o pipefail|set -o pipefail", run) or "PIPESTATUS" in run:
+            if "PIPESTATUS" in run:
+                continue
+            first_pipe = re.search(r"(?<!\|)\|(?!\|)", run)
+            setting = re.search(r"set -[a-z]*o pipefail", run)
+            if setting and first_pipe and setting.start() < first_pipe.start():
                 continue
             errs.append(f"{label}: step '{_step_label(job_id, step)}' pipes xcodebuild/swift test "
                         f"without pipefail (failures would be reported green)")
@@ -396,6 +405,9 @@ def check_nightly(wf, repo: pathlib.Path) -> list[str]:
                         f"expressions are expanded before the shell runs, so the result is empty")
 
     for job_id in ("ui-tests-macos", "ui-tests-ios", "ui-tests-watchos"):
+        if job_id in jobs and str((jobs[job_id].get("env") or {}).get("TEST_RUNNER_CI", "")) not in ("true", "1"):
+            errs.append(f"US-0069 {label}: {job_id} must set env TEST_RUNNER_CI so the Arabic pilot tests "
+                        f"fail (not skip) on CI when the catalog cannot be read")
         if job_id in jobs and ARABIC_PILOT_TEST not in "\n".join(_run(s) for s in _steps(jobs[job_id])):
             errs.append(f"US-0069 {label}: {job_id} does not run the Arabic pilot ({ARABIC_PILOT_TEST})")
 
@@ -473,8 +485,8 @@ def main(argv=None) -> int:
     for e in errors:
         print(f"::error::{e}" if "GITHUB_ACTIONS" in __import__("os").environ else f"ERROR: {e}")
     minutes = nightly_critical_path_minutes(_load(repo, "nightly.yml"))
-    print(f"info: TC-0122 nightly critical-path timeout budget = {minutes} min "
-          f"(the < 20 min wall-clock target is measured on a real run, not enforced here)")
+    print(f"info: TC-0122 nightly critical-path timeout budget = {minutes} min; the < 20 min "
+          f"wall-clock target is OPEN (needs a real run and an owner decision, BUG-0072), not enforced here")
     print("workflow properties: OK" if not errors else f"workflow properties: {len(errors)} violation(s)")
     return 1 if errors else 0
 

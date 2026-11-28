@@ -49,6 +49,8 @@ jobs:
   ui-tests-macos:
     needs: [snapshot-tests]
     if: always()
+    env:
+      TEST_RUNNER_CI: "true"
     steps:
       - name: Enable
         run: python3 scripts/enable_scheme_testable.py iqamah iqamahUITests
@@ -63,6 +65,8 @@ jobs:
   ui-tests-ios:
     needs: [ui-tests-macos]
     if: always()
+    env:
+      TEST_RUNNER_CI: "true"
     steps:
       - name: Run iPhone XCUITests
         run: |
@@ -75,6 +79,8 @@ jobs:
   ui-tests-watchos:
     needs: [ui-tests-ios]
     if: always()
+    env:
+      TEST_RUNNER_CI: "true"
     steps:
       - name: Enable
         run: python3 scripts/enable_scheme_testable.py IqamahWatch IqamahWatchUITests
@@ -277,6 +283,43 @@ class NightlyChecksTests(unittest.TestCase):
                                    "          xcodebuild test -only-testing:iqamahTests/SnapA")
         errs = self.errors(bad)
         self.assertTrue(any("pipefail" in e and "snapshot-tests" in e for e in errs), errs)
+
+    def test_pipefail_set_after_the_first_pipe_fails(self):
+        bad = GOOD_NIGHTLY.replace(
+            "          set -o pipefail\n          xcodebuild test -only-testing:iqamahTests/SnapA 2>&1 | tee /tmp/x.log | tail -5\n",
+            "          xcodebuild test -only-testing:iqamahTests/SnapA 2>&1 | tee /tmp/x.log | tail -5\n          set -o pipefail\n")
+        self.assertNotEqual(bad, GOOD_NIGHTLY)
+        errs = self.errors(bad)
+        self.assertTrue(any("pipefail" in e and "snapshot-tests" in e for e in errs), errs)
+
+    def test_ui_job_without_test_runner_ci_fails(self):
+        bad = GOOD_NIGHTLY.replace("    needs: [snapshot-tests]\n    if: always()\n    env:\n      TEST_RUNNER_CI: \"true\"\n",
+                                   "    needs: [snapshot-tests]\n    if: always()\n")
+        self.assertNotEqual(bad, GOOD_NIGHTLY)
+        errs = self.errors(bad)
+        self.assertTrue(any("TEST_RUNNER_CI" in e and "ui-tests-macos" in e for e in errs), errs)
+
+    def test_tc0122_critical_path_sums_longest_smoke_and_the_chain(self):
+        wf = y("""
+            jobs:
+              smoke-a:
+                timeout-minutes: 8
+              smoke-b:
+                timeout-minutes: 12
+              snapshot-tests:
+                timeout-minutes: 10
+              ui-tests-macos:
+                timeout-minutes: 15
+              ui-tests-ios:
+                timeout-minutes: 40
+              ui-tests-watchos:
+                timeout-minutes: 15
+            """)
+        self.assertEqual(cwp.nightly_critical_path_minutes(wf), 92)
+
+    def test_tc0122_is_reported_not_enforced(self):
+        self.assertGreater(cwp.nightly_critical_path_minutes(y(GOOD_NIGHTLY)), 20)
+        self.assertEqual(self.errors(), [])
 
     def test_only_testing_unknown_class_fails(self):
         bad = GOOD_NIGHTLY.replace("iqamahiOSUITests/PhoneUI/testArabicLaunchShowsArabicAndMirrors | tail\n  ui-tests-watchos",

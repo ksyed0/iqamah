@@ -234,6 +234,8 @@ jobs:
     name: XCUITest · macOS
     runs-on: macos-15
     timeout-minutes: 15
+    env:
+      TEST_RUNNER_CI: "true" # forwarded to the test runner as CI: ar tests fail, not skip
     needs: [snapshot-tests]
     if: always() # run even when snapshot tests fail — AC-0345
     steps:
@@ -300,7 +302,12 @@ jobs:
   ui-tests-ios:
     name: XCUITest · iPhone
     runs-on: macos-15
-    timeout-minutes: 15
+    # Cold build + iPhone en (~6 min of tests locally) + ar + iPad (second simulator boot).
+    # The nightly critical path is long; the budgets (TC-0099/0109/0116/0122) await an owner
+    # decision (re-baseline or split), see BUG-0072.
+    timeout-minutes: 40
+    env:
+      TEST_RUNNER_CI: "true" # forwarded to simulator test runners as CI: ar tests fail, not skip
     needs: [ui-tests-macos]
     if: always() # AC-0345 — run even when macOS UI tests fail
     steps:
@@ -349,13 +356,11 @@ jobs:
         run: |
           set -o pipefail
           # Same model rule as scripts/smoke-test.sh (SMOKE_MODEL_IPAD, default ^iPad Pro 11), so the
-          # step does not depend on the runner image's exact chip suffix (M4 / M5).
+          # step does not depend on the runner image's exact chip suffix (M4 / M5); newest runtime.
+          MODEL="${SMOKE_MODEL_IPAD:-^iPad Pro 11}"
           SIM=$(xcrun simctl list devices available --json \
-            | python3 -c "import sys,json,re; d=json.load(sys.stdin); \
-              sims=[v for k,vs in d['devices'].items() if 'iOS' in k \
-                    for v in vs if v['isAvailable'] and re.search(r'^iPad Pro 11', v['name'])]; \
-              print(sims[0]['udid'] if sims else '')")
-          if [ -z "$SIM" ]; then echo "::error::No iPad Pro 11 simulator on this runner"; exit 1; fi
+            | python3 scripts/pick_simulator.py --platform iOS --model "$MODEL" || true)
+          if [ -z "$SIM" ]; then echo "::error::No simulator matching $MODEL on this runner"; exit 1; fi
           xcodebuild test \
             -project iqamah.xcodeproj \
             -scheme iqamah-iOS \
@@ -387,6 +392,8 @@ jobs:
     name: XCUITest · watchOS
     runs-on: macos-15
     timeout-minutes: 15
+    env:
+      TEST_RUNNER_CI: "true" # forwarded to simulator test runners as CI: ar tests fail, not skip
     needs: [ui-tests-ios]
     if: always() # AC-0345 — run even when iOS UI tests fail
     steps:
@@ -407,11 +414,9 @@ jobs:
       - name: Run watchOS XCUITests
         run: |
           set -o pipefail   # xcodebuild's status, not tail's, decides the step
+          # Newest watchOS runtime (any watch model); same picker as the iPad step.
           SIM=$(xcrun simctl list devices available --json \
-            | python3 -c "import sys,json; d=json.load(sys.stdin); \
-              sims=[v for k,vs in d['devices'].items() if 'watchOS' in k \
-                    for v in vs if v['isAvailable']]; \
-              print(sims[0]['udid'] if sims else '')")
+            | python3 scripts/pick_simulator.py --platform watchOS || true)
           if [ -z "$SIM" ]; then echo "No watchOS simulator — skipping"; exit 0; fi
           echo "WATCH_SIM=$SIM" >> "$GITHUB_ENV"
           xcodebuild test \
