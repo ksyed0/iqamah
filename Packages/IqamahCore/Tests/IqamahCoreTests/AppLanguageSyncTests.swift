@@ -83,6 +83,45 @@ struct AppLanguageSyncTests {
         #expect(s.appLanguageWriteCount == writesBefore)
     }
 
+    @Test("default validation bundle is coreBundle, not Bundle.main")
+    func defaultBundleIsCoreBundle() {
+        let (d, name) = Self.freshDefaults()
+        defer { UserDefaults().removePersistentDomain(forName: name) }
+        #expect(AppLocale.supportedLanguages(bundle: L10n.coreBundle).contains("en"))
+        let s = SettingsManager(userDefaults: d)
+        s.applyRemoteLanguage("en") // no bundle argument -> production default
+        #expect(s.appLanguage == "en")
+        #expect(s.languageFallbackNotice == false)
+        s.applyRemoteLanguage("zz")
+        #expect(s.appLanguage == "system")
+        #expect(s.languageFallbackNotice == true)
+    }
+
+    @Test("a local appLanguage change clears a stale fallback notice")
+    func localChangeClearsNotice() {
+        let (d, name) = Self.freshDefaults()
+        defer { UserDefaults().removePersistentDomain(forName: name) }
+        let s = SettingsManager(userDefaults: d)
+        s.applyRemoteLanguage("zz")
+        #expect(s.languageFallbackNotice == true)
+        s.appLanguage = "en"
+        #expect(s.languageFallbackNotice == false)
+    }
+
+    @Test("local assignment equal to the current value writes nothing")
+    func localEqualAssignmentNoWrite() {
+        let (d, name) = Self.freshDefaults()
+        defer { UserDefaults().removePersistentDomain(forName: name) }
+        let s = SettingsManager(userDefaults: d)
+        s.appLanguage = "system"
+        #expect(s.appLanguageWriteCount == 0)
+        #expect(d.object(forKey: Self.key) == nil)
+        s.appLanguage = "ar"
+        #expect(s.appLanguageWriteCount == 1)
+        s.appLanguage = "ar"
+        #expect(s.appLanguageWriteCount == 1)
+    }
+
     @Test("system is always accepted")
     func systemAccepted() {
         let (d, name) = Self.freshDefaults()

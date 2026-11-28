@@ -41,6 +41,18 @@ struct L10nTests {
         #expect(L10n.string("greeting", language: "fr", bundle: bundle, comment: "test") == "Hello")
     }
 
+    @Test("key present in en but missing in ar falls back to English")
+    func partialTranslationFallsBack() {
+        #expect(L10n.string("fixture.english.only", language: "ar", bundle: bundle, comment: "test") == "English only")
+    }
+
+    @Test("coreBundle is the IqamahCore resource bundle holding the production catalog")
+    func coreBundle() {
+        #expect(L10n.coreBundle != Bundle.main)
+        #expect(AppLocale.supportedLanguages(bundle: L10n.coreBundle).contains("en"))
+        #expect(L10n.string("settings.language.title", language: "en", bundle: L10n.coreBundle, comment: "test") == "Language")
+    }
+
     @Test("missing key returns the key itself")
     func missingKey() {
         #expect(L10n.string("no.such.key", language: "ar", bundle: bundle, comment: "test") == "no.such.key")

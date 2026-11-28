@@ -18,8 +18,10 @@ public enum AppLocale {
     /// - Parameters:
     ///   - language: `"system"` or a BCP-47 / `ll_RR` code. Only language + script are used.
     ///   - systemLocale: normally `Locale.current`; supplies region and any explicit numbering override.
-    ///   - use24HourTime: the app's `use24HourTime`; `nil` leaves the CLDR default for
-    ///     (language, region). The system's own hour-cycle override is deliberately ignored.
+    ///   - use24HourTime: the app's `use24HourTime`. **Production callers must pass
+    ///     `SettingsManager.use24HourTime`** — the hour cycle is an app setting. `nil` exists
+    ///     only for callers that do not format times; it leaves the CLDR default for
+    ///     (language, region). The system's own hour-cycle override is always ignored.
     public static func make(language: String, systemLocale: Locale, use24HourTime: Bool? = nil) -> Locale {
         let selected: Locale.Language = language == "system"
             ? systemLocale.language

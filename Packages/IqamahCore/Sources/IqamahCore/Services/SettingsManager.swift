@@ -331,14 +331,18 @@ public class SettingsManager: ObservableObject {
     /// never an applied state. Remote values go through `applyRemoteLanguage(_:bundle:)`.
     @Published public var appLanguage: String {
         didSet {
+            // An assignment equal to the current value writes nothing (no defaults/KVS churn).
+            guard appLanguage != oldValue else { return }
             appLanguageWriteCount += 1
             defaults.set(appLanguage, forKey: Keys.appLanguage)
             guard !isApplyingRemote else { return }
+            // A local choice supersedes any earlier fallback notice.
+            if languageFallbackNotice { languageFallbackNotice = false }
             kvs.set(appLanguage, forKey: Keys.appLanguage)
         }
     }
 
-    /// Number of `appLanguage` assignments (persist + possible KVS write) since init.
+    /// Number of `appLanguage` writes (persist + possible KVS write) since init.
     /// Test hook for the no-echo-loop guarantee.
     internal private(set) var appLanguageWriteCount = 0
 
@@ -347,10 +351,11 @@ public class SettingsManager: ObservableObject {
     @Published public var languageFallbackNotice: Bool = false
 
     /// Applies a language received from another device (KVS, or WCSession on the watch).
-    /// Validates against the bundle's localizations; an unsupported code (version skew)
+    /// Validates against `bundle`'s localizations — by default `L10n.coreBundle`, the IqamahCore
+    /// resource bundle that holds the catalog's `.lproj` folders (not `Bundle.main`). An unsupported code (version skew)
     /// falls back to `"system"` and raises `languageFallbackNotice`. A value equal to the
     /// current one writes nothing. Never writes back to KVS (no echo loop).
-    public func applyRemoteLanguage(_ code: String, bundle: Bundle = .main) {
+    public func applyRemoteLanguage(_ code: String, bundle: Bundle = L10n.coreBundle) {
         let wasApplyingRemote = isApplyingRemote
         isApplyingRemote = true
         defer { isApplyingRemote = wasApplyingRemote }
@@ -635,7 +640,7 @@ public class SettingsManager: ObservableObject {
         case Keys.showSunnahTimes:
             showSunnahTimes = kvs.bool(forKey: key)
         case Keys.appLanguage:
-            if let v = kvs.string(forKey: key) { applyRemoteLanguage(v) }
+            if let v = kvs.string(forKey: key) { applyRemoteLanguage(v, bundle: L10n.coreBundle) }
         default:
             break
         }
