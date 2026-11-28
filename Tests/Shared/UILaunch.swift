@@ -26,4 +26,21 @@ enum UILaunch {
         }
         return args
     }
+
+    /// True when the checked-in IqamahCore catalog ships a `language` value for `prayer.fajr`,
+    /// i.e. the build is expected to contain `<language>.lproj`. Read from the repository (the
+    /// simulator and the macOS runner can read host paths), so a skip tracks the source, not what
+    /// the app happens to display: a build that ships `ar` but still shows English fails instead
+    /// of skipping. `nil` when the catalog cannot be read. `testFile` must be a file one folder
+    /// below the repository root (every UI-test target's sources are).
+    static func catalogShips(language: String, testFile: StaticString = #filePath) -> Bool? {
+        let repo = URL(fileURLWithPath: "\(testFile)").deletingLastPathComponent().deletingLastPathComponent()
+        let url = repo.appendingPathComponent("Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings")
+        guard let data = try? Data(contentsOf: url),
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let strings = json["strings"] as? [String: Any],
+              let fajr = strings["prayer.fajr"] as? [String: Any],
+              let locs = fajr["localizations"] as? [String: Any] else { return nil }
+        return locs[language] != nil
+    }
 }

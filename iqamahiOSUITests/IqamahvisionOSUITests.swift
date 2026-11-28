@@ -334,14 +334,7 @@ final class IqamahvisionOSUITests: XCTestCase {
     /// host paths), so the skip tracks the source, not what the app happens to display: an `ar`
     /// build that still shows English fails instead of skipping.
     private static func catalogShipsArabic(file: StaticString = #filePath) -> Bool? {
-        let repo = URL(fileURLWithPath: "\(file)").deletingLastPathComponent().deletingLastPathComponent()
-        let url = repo.appendingPathComponent("Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings")
-        guard let data = try? Data(contentsOf: url),
-              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let strings = json["strings"] as? [String: Any],
-              let fajr = strings["prayer.fajr"] as? [String: Any],
-              let locs = fajr["localizations"] as? [String: Any] else { return nil }
-        return locs["ar"] != nil
+        UILaunch.catalogShips(language: "ar", testFile: file)
     }
 
     func testArabicLaunchShowsArabicAndMirrors() throws {

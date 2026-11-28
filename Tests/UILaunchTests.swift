@@ -35,4 +35,11 @@ final class UILaunchTests: XCTestCase {
         }
         XCTAssertEqual(args.filter { $0 == "YES" }.count, 3)
     }
+
+    func testCatalogShipsReadsTheRepositoryCatalog() {
+        // Tests/ is one folder below the repository root, like every UI-test target's sources.
+        XCTAssertEqual(UILaunch.catalogShips(language: "ar"), true, "ar ships in the IqamahCore catalog")
+        XCTAssertEqual(UILaunch.catalogShips(language: "xx"), false, "an unknown language does not")
+        XCTAssertNil(UILaunch.catalogShips(language: "ar", testFile: "/nonexistent/dir/File.swift"))
+    }
 }

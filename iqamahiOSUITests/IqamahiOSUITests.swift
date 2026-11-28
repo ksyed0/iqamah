@@ -1,0 +1,171 @@
+// IqamahiOSUITests.swift
+// TC-0101–TC-0107 (AC-0327–AC-0333, US-0067, EPIC-0015) — iPhone / iPad XCUITests.
+//
+// Every query is by accessibility identifier (keyed on `PrayerID.storageKey`, never on the
+// displayed, translatable text) or by element type. Where a TC is worded in terms of text or
+// colour, the identifier that encodes the same fact is asserted and the mapping is documented in
+// docs/i18n/xcuitest-traceability.md:
+//   - TC-0104 "amber pill labelled No alert": the Sunrise row renders `alertPill-Sunrise` (the
+//     amber alert-tone pill) instead of `adhaanPill-Sunrise`; colour is covered by snapshots.
+//   - TC-0105 "Global Visibility map section": the MapKit view is found by element type (`maps`).
+//   - TC-0107 "mat and Ka'bah icon": the compass is ONE accessibility element (children ignored,
+//     a VoiceOver design choice), so the mat and Ka'bah images are not in the tree; the test
+//     asserts the compass element and its square geometry, and the images are covered by the
+//     QiblahCompassView snapshot (TC-0084).
+// TC-0108 (iPad two-panel layout) lives in IqamahAdaptiveLayoutUITests.testIPadLandscapeSideBySide.
+//
+// The suite applies to iPhone and iPad only: on the Vision Pro iPad-compat window (model
+// "RealityDevice…") every test skips, as IqamahvisionOSUITests covers visionOS.
+
+import XCTest
+
+final class IqamahiOSUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    private var env: [String: String] { ProcessInfo.processInfo.environment }
+    private var modelIdentifier: String { env["SIMULATOR_MODEL_IDENTIFIER"] ?? "" }
+    private var deviceName: String { env["SIMULATOR_DEVICE_NAME"] ?? "" }
+    private var isIPhoneOrIPad: Bool {
+        // On a physical device there is no SIMULATOR_* environment: treat it as applicable.
+        if modelIdentifier.isEmpty, deviceName.isEmpty {
+            return true
+        }
+        return modelIdentifier.hasPrefix("iPhone") || modelIdentifier.hasPrefix("iPad")
+            || deviceName.hasPrefix("iPhone") || deviceName.hasPrefix("iPad")
+    }
+
+    private var isSimulator: Bool { env["SIMULATOR_DEVICE_NAME"] != nil }
+
+    private static let allPrayerKeys = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"]
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        try XCTSkipUnless(isIPhoneOrIPad, "iPhone/iPad suite (got \(modelIdentifier) \(deviceName))")
+        XCUIDevice.shared.orientation = .portrait
+    }
+
+    override func tearDownWithError() throws {
+        app?.terminate()
+        app = nil
+    }
+
+    // MARK: - Helpers
+
+    private func launch(extraArguments: [String] = []) {
+        app = XCUIApplication()
+        app.launchArguments = UILaunch.arguments(language: nil, forceRTL: false, pseudo: false) + extraArguments
+        app.launch()
+    }
+
+    private func launchOnTimes(file: StaticString = #filePath, line: UInt = #line) {
+        launch()
+        XCTAssertTrue(element("prayerRow-Fajr").waitForExistence(timeout: 15),
+                      "Times tab should load with --uitesting", file: file, line: line)
+    }
+
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any)[identifier].firstMatch
+    }
+
+    private func elements(withIdentifierPrefix prefix: String) -> XCUIElementQuery {
+        app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
+    }
+
+    private func openHilalWatch(file: StaticString = #filePath, line: UInt = #line) {
+        launchOnTimes(file: file, line: line)
+        let button = app.buttons["hilalWatchButton"].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 5), "hilalWatchButton missing", file: file, line: line)
+        button.tap()
+        XCTAssertTrue(app.buttons["exportHilalButton"].waitForExistence(timeout: 10),
+                      "Hilal Watch sheet should open (exportHilalButton in its toolbar)", file: file, line: line)
+    }
+
+    // MARK: - TC-0101 (AC-0327): all six prayer rows visible without scrolling
+
+    func testAllSixPrayersVisible() {
+        launchOnTimes()
+        for key in Self.allPrayerKeys {
+            let row = element("prayerRow-\(key)")
+            XCTAssertTrue(row.waitForExistence(timeout: 4), "prayerRow-\(key) should exist")
+            XCTAssertTrue(row.isHittable, "prayerRow-\(key) should be on screen without scrolling")
+        }
+    }
+
+    // MARK: - TC-0102 (AC-0328): exactly one row carries the NEXT badge
+
+    func testNextPrayerHighlightedInGold() {
+        launchOnTimes()
+        XCTAssertTrue(app.staticTexts["nextBadge"].firstMatch.waitForExistence(timeout: 5),
+                      "Today's next prayer should carry the NEXT badge")
+        XCTAssertEqual(app.staticTexts.matching(identifier: "nextBadge").count, 1,
+                       "Exactly one row carries the NEXT badge")
+    }
+
+    // MARK: - TC-0103 (AC-0329): tapping Asr expands the chip tray (alert tones + adhaan)
+
+    func testTappingPrayerRowExpandsChipTray() {
+        launchOnTimes()
+        XCTAssertEqual(elements(withIdentifierPrefix: "adhaanOption-").count, 0,
+                       "No chip tray is open at launch")
+        let asr = element("prayerRow-Asr")
+        XCTAssertTrue(asr.waitForExistence(timeout: 4))
+        asr.tap()
+        XCTAssertTrue(elements(withIdentifierPrefix: "adhaanOption-tone_").firstMatch.waitForExistence(timeout: 4),
+                      "Asr tray should offer at least one alert-tone chip")
+        XCTAssertTrue(elements(withIdentifierPrefix: "adhaanOption-adhaan_").firstMatch.exists,
+                      "Asr tray should offer at least one adhaan chip")
+    }
+
+    // MARK: - TC-0104 (AC-0330): Sunrise shows the alert pill and an alert-only tray
+
+    func testSunriseRowShowsAmberPill() {
+        launchOnTimes()
+        let pill = element("alertPill-Sunrise")
+        XCTAssertTrue(pill.waitForExistence(timeout: 4),
+                      "Sunrise should show the (amber) alert-tone pill")
+        XCTAssertFalse(element("adhaanPill-Sunrise").exists, "Sunrise must not show an adhaan pill")
+        XCTAssertFalse(pill.label.isEmpty, "The alert pill should carry a label")
+
+        element("prayerRow-Sunrise").tap()
+        XCTAssertTrue(elements(withIdentifierPrefix: "adhaanOption-tone_").firstMatch.waitForExistence(timeout: 4),
+                      "Sunrise tray should offer alert tones")
+        XCTAssertEqual(elements(withIdentifierPrefix: "adhaanOption-adhaan_").count, 0,
+                       "Sunrise tray must offer no adhaan recordings")
+    }
+
+    // MARK: - TC-0105 (AC-0331): Hilal Watch sheet opens with the map
+
+    func testHilalWatchSheetOpens() {
+        openHilalWatch()
+        XCTAssertTrue(app.maps.firstMatch.waitForExistence(timeout: 20),
+                      "Hilal Watch should show the global visibility map")
+        XCTAssertFalse(element("prayerRow-Fajr").isHittable,
+                       "The Hilal Watch cover should be full screen over the Times tab")
+    }
+
+    // MARK: - TC-0106 (AC-0332): Export opens the share sheet
+
+    func testHilalWatchExportOpensShareSheet() {
+        openHilalWatch()
+        // Let the map settle before exporting (the sheet hides the live map while exporting).
+        _ = app.maps.firstMatch.waitForExistence(timeout: 20)
+        app.buttons["exportHilalButton"].tap()
+        // UIActivityViewController's own (system, non-localised) identifier.
+        let share = app.otherElements["ActivityListView"].firstMatch
+        XCTAssertTrue(share.waitForExistence(timeout: 5),
+                      "The share sheet should appear after Export (TC budget 3 s; 2 s simulator headroom)")
+        XCTAssertEqual(app.state, .runningForeground, "The app should not crash while sharing")
+    }
+
+    // MARK: - TC-0107 (AC-0333): Qiblah tab compass
+
+    func testQiblaCompassVisible() {
+        launch(extraArguments: ["--startTab=1"])
+        let compass = element("qiblahCompass")
+        XCTAssertTrue(compass.waitForExistence(timeout: 10), "Qiblah tab should show the compass")
+        XCTAssertTrue(element("qiblahBearing").exists, "The bearing label accompanies the compass")
+        let frame = compass.frame
+        XCTAssertGreaterThan(min(frame.width, frame.height), 150, "Compass should be drawn at a usable size")
+        XCTAssertFalse(compass.label.isEmpty, "Compass is one labelled accessibility element")
+    }
+}

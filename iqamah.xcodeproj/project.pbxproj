@@ -76,6 +76,7 @@
 		TP000000000000000000004 /* TwoPanelPrayerLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = TP000000000000000000003 /* TwoPanelPrayerLayout.swift */; };
 		TP000000000000000000006 /* NowAndDirectionPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = TP000000000000000000005 /* NowAndDirectionPanel.swift */; };
 		TP000000000000000000008 /* IqamahAdaptiveLayoutUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TP000000000000000000007 /* IqamahAdaptiveLayoutUITests.swift */; };
+		UT1700000000000000000002 /* IqamahiOSUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = UT1700000000000000000001 /* IqamahiOSUITests.swift */; };
 		HC000000000000000000004 /* PrayerRowMobileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = HC000000000000000000003 /* PrayerRowMobileView.swift */; };
 		HL000000000000000000002 /* HilalWatchPreloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = HL000000000000000000001 /* HilalWatchPreloader.swift */; };
 		HW000000000000000000011 /* HilalPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW000000000000000000001 /* HilalPalette.swift */; };
@@ -367,6 +368,7 @@
 		TP000000000000000000003 /* TwoPanelPrayerLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TwoPanelPrayerLayout.swift; sourceTree = "<group>"; };
 		TP000000000000000000005 /* NowAndDirectionPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowAndDirectionPanel.swift; sourceTree = "<group>"; };
 		TP000000000000000000007 /* IqamahAdaptiveLayoutUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IqamahAdaptiveLayoutUITests.swift; sourceTree = "<group>"; };
+		UT1700000000000000000001 /* IqamahiOSUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IqamahiOSUITests.swift; sourceTree = "<group>"; };
 		HC000000000000000000003 /* PrayerRowMobileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerRowMobileView.swift; sourceTree = "<group>"; };
 		HL000000000000000000001 /* HilalWatchPreloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HilalWatchPreloader.swift; sourceTree = "<group>"; };
 		HW000000000000000000001 /* HilalPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HilalPalette.swift; sourceTree = "<group>"; };
@@ -852,6 +854,7 @@
 				947E50F3300EAE0B00CD805D /* IqamahvisionOSUITests.swift */,
 				947E50F4300EAE0B00CD805D /* IqamahvisionOSUITestsLaunchTests.swift */,
 				TP000000000000000000007 /* IqamahAdaptiveLayoutUITests.swift */,
+				UT1700000000000000000001 /* IqamahiOSUITests.swift */,
 			);
 			path = iqamahiOSUITests;
 			sourceTree = "<group>";
@@ -1552,6 +1555,7 @@
 				UI000000000000000000012 /* IqamahvisionOSUITests.swift in Sources */,
 				UI000000000000000000013 /* IqamahvisionOSUITestsLaunchTests.swift in Sources */,
 				TP000000000000000000008 /* IqamahAdaptiveLayoutUITests.swift in Sources */,
+				UT1700000000000000000002 /* IqamahiOSUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

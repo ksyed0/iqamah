@@ -148,6 +148,8 @@
                                       lineWidth: 0.5)
                 )
                 .accessibilityLabel(adhaanPillAccessibilityLabel(isSet: isSet))
+                // XCUITest identifier (AC-0330, US-0067): adhaan pill vs Sunrise alert pill
+                .accessibilityIdentifier("adhaanPill-\(id.storageKey)\(identifierSuffix)")
         }
 
         // LocalizedStringKey return types keep these literals visible to string extraction.
@@ -171,6 +173,7 @@
                 .background(Capsule().fill(Color.orange.opacity(0.08)))
                 .overlay(Capsule().strokeBorder(Color.orange.opacity(0.20), lineWidth: 0.5))
                 .accessibilityLabel(alertPillAccessibilityLabel(isSet: isSet))
+                .accessibilityIdentifier("alertPill-\(id.storageKey)\(identifierSuffix)")
         }
 
         private var iconName: String {

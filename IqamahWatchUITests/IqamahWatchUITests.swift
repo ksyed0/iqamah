@@ -132,4 +132,20 @@ final class IqamahWatchUITests: XCTestCase {
         let rtl = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (RTL)")
         XCTAssertGreaterThan(rtl.name, rtl.time, "RTL: mirrored row, name.minX > time.minX")
     }
+
+    // MARK: - Arabic pilot: real `ar` launch (no forced RTL) shows Arabic and mirrors
+
+    func testArabicLaunchShowsArabicAndMirrors() throws {
+        guard let shipsArabic = UILaunch.catalogShips(language: "ar") else {
+            throw XCTSkip("IqamahCore catalog not readable from the test runner; cannot tell whether ar ships")
+        }
+        try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: "ar", forceRTL: false, pseudo: false)
+        app.launch()
+        let rows = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (ar)")
+        XCTAssertEqual(element("prayerName-Fajr").label, "الفجر", "Fajr row should show the Arabic prayer name")
+        XCTAssertGreaterThan(rows.name, rows.time, "ar: layoutDirection is RTL, so name.minX > time.minX")
+    }
 }
