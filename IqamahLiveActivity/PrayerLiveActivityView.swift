@@ -207,7 +207,11 @@
                     Text(context.state.nextPrayerTime, style: .timer)
                         .font(.system(size: 13, weight: .semibold).monospacedDigit())
                         .foregroundStyle(.white)
-                        .frame(maxWidth: 44)
+                        // H:MM:SS (an hour or more away) needs ~56 pt at 13 pt; the old 44 pt cap
+                        // truncated it to "2:11…". Shrink rather than truncate if it still doesn't fit.
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: 58)
                         .modifier(LiveActivityLanguageEnvironment())
                 } minimal: {
                     Text(String(localizedNextPrayerName(context.state, language: liveActivityLanguage).prefix(1)))
@@ -249,7 +253,10 @@
                 Text(context.state.nextPrayerTime, style: .timer)
                     .font(.system(size: 28, weight: .bold).monospacedDigit())
                     .foregroundStyle(.white)
-                    .frame(maxWidth: 90, alignment: .trailing)
+                    // H:MM:SS at 28 pt is wider than the old 90 pt cap and wrapped to two lines.
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .padding(.trailing, 4)
         }
