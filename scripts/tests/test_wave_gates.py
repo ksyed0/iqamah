@@ -64,13 +64,12 @@ class LanguageRegistryTests(unittest.TestCase):
             self.assertIsNotNone(check_catalogs.required_plurals(code, PLURALS["languages"]), code)
             self.assertIsNotNone(check_catalogs.scripts_for(code), code)
 
-    def test_every_target_has_a_cognates_file_with_a_valid_empty_schema(self):
+    def test_every_target_has_a_cognates_file_with_a_valid_schema(self):
         for code in TARGETS:
             path = DOCS / "cognates" / f"{code}.json"
             self.assertTrue(path.exists(), str(path))
             data = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(check_catalogs.validate_cognates(data), [], code)
-            self.assertEqual((data["values"], data["keys"]), ([], []), f"{code}: starts empty")
 
     def test_cldr_plurals_records_its_source(self):
         verified = PLURALS["verified"]

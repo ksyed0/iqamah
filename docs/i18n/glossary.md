@@ -101,7 +101,7 @@ each glossary term T that has `translations[L]`:
 3. **Normalise the translation and the candidates** (`term` + `alt`): NFC;
    remove Arabic tashkeel (U+064B–U+0652, U+0670) and tatweel (U+0640); fold
    أ إ آ ٱ to ا, ى to ي, ة to ه, ئ and ؤ to ء (for matching only); casefold.
-   **Other languages:** every language also gets invisible format characters
+   **Other languages** (`ar` keeps the rule above exactly): every other language also gets invisible format characters
    (ZWSP, ZWNJ, ZWJ, LRM, RLM, bidi embeddings and isolates) removed, NBSP read as
    a space, and apostrophe variants (’ ʼ ʻ ‘ ` ´) folded to '. Persian, Urdu and
    Pashto (`fa ur ps`) additionally fold ی ې ۍ ے ۓ to ي, ک to ك and ہ ھ ۀ ە ۃ to ه.

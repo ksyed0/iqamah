@@ -343,13 +343,16 @@ def norm_source(text: str) -> str:
 
 
 def norm_target(text: str, lang: str = "ar") -> str:
-    """Matching form of a translation or glossary candidate for language `lang`: NFC, no
-    tashkeel/tatweel, Arabic letter folds, invisible format characters removed, NBSP → space,
-    apostrophe variants → ', casefold. ur/fa/ps also fold Persian/Urdu yeh, keh and heh forms; Latin-script
-    languages are also diacritic-insensitive (İkindi = Ikindi); other scripts keep their marks
-    (Devanagari matras are combining marks)."""
-    text = unicodedata.normalize("NFC", text).replace("\u00a0", " ")
-    text = TASHKEEL.sub("", text).translate(ARABIC_FOLD).translate(INVISIBLES).translate(APOSTROPHES)
+    """Matching form of a translation or glossary candidate for language `lang`. `ar` keeps its original
+    rule exactly: NFC, no tashkeel/tatweel, Arabic letter folds, casefold. Every other language also gets
+    invisible format characters removed, NBSP read as a space and apostrophe variants folded to '; ur/fa/ps
+    additionally fold Persian/Urdu yeh, keh and heh forms; Latin-script languages are also
+    diacritic-insensitive (İkindi = Ikindi); other scripts keep their marks (Devanagari matras are
+    combining marks)."""
+    text = TASHKEEL.sub("", unicodedata.normalize("NFC", text)).translate(ARABIC_FOLD)
+    if base_language(lang) == "ar":
+        return text.casefold()
+    text = text.replace("\u00a0", " ").translate(INVISIBLES).translate(APOSTROPHES)
     if base_language(lang) in EXTRA_FOLD_LANGUAGES:
         text = text.translate(ARABIC_SCRIPT_EXTRA_FOLD)
     text = text.casefold()

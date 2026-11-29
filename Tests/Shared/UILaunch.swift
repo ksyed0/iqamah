@@ -76,7 +76,9 @@ enum UILaunch {
               let entry = strings[key] as? [String: Any] else { return nil }
         let locs = entry["localizations"] as? [String: Any]
         let unit = (locs?[language] as? [String: Any])?["stringUnit"] as? [String: Any]
-        if let value = unit?["value"] as? String { return value }
+        if let value = unit?["value"] as? String {
+            return value
+        }
         return language == "en" ? key : nil
     }
 

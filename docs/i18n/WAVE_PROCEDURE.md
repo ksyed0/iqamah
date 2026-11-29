@@ -203,10 +203,19 @@ Launch smoke (locale-independent: identifiers plus the catalog's own values): th
 TEST_RUNNER_WAVE_LANGUAGE=<code> xcodebuild test -project iqamah.xcodeproj -scheme iqamah-iOS \
   -destination 'platform=iOS Simulator,id=57093A00-4A83-41B5-973C-0B6A7925BB6A' \
   -only-testing:iqamahiOSUITests/IqamahvisionOSUITests/testWaveSmokeLaunchTabsTitlesAndDirection CODE_SIGNING_ALLOWED=NO
-# macOS
-TEST_RUNNER_WAVE_LANGUAGE=<code> xcodebuild test -project iqamah.xcodeproj -scheme iqamah \
-  -destination 'platform=macOS' -only-testing:iqamahUITests/IqamahUITests/testWaveSmokeLaunchTitlesAndDirection CODE_SIGNING_ALLOWED=NO
+# macOS: the shared `iqamah` scheme skips iqamahUITests, so enable it first (what nightly.yml does), run, then revert
+python3 scripts/enable_scheme_testable.py iqamah iqamahUITests
+TEST_RUNNER_WAVE_LANGUAGE=<code> xcodebuild test -project iqamah.xcodeproj -scheme iqamah -configuration Debug \
+  -destination 'platform=macOS' -only-testing:iqamahUITests/IqamahUITests/testWaveSmokeLaunchTitlesAndDirection \
+  CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO ENABLE_HARDENED_RUNTIME=NO
+git checkout -- iqamah.xcodeproj/xcshareddata/xcschemes/iqamah.xcscheme   # revert; never stage the scheme
 ```
+
+Without the `enable_scheme_testable.py` step the macOS command exits 70 ("iqamahUITests isn't a member of the
+specified test plan or scheme"). **Known limitation:** on the development Mac the macOS XCUITest runner hangs ("The test runner hung before
+establishing connection", observed 2026-11-29 after enabling the scheme as above; see also the note in
+`iqamahUITests/IqamahUITests.swift`), so the macOS smoke is compile-checked here and runs in the nightly (`nightly.yml`, which also runs the whole `iqamahUITests` target
+in `en`); the iPhone smoke above is the per-language gate that has been run for real.
 
 The test fails (not skips) when the requested language is not shipped by the catalog.
 

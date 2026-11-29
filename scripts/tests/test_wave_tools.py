@@ -39,25 +39,41 @@ def _unique_plain_key():
 UNIQUE_KEY = _unique_plain_key()
 
 
-def make_root(strip=("ar",)):
-    """Temp repo root with the real catalogs (languages in `strip` removed) and docs/i18n.
-    Returns (tmp dir object, root, {catalog: {key: removed node of the first stripped language}})."""
+def make_root(with_ar=False):
+    """Temp repo root holding the real catalogs reduced to English plus nothing else (every translation
+    removed, so the fixture is the same whichever waves have shipped), with docs/i18n whose glossary keeps
+    only the Arabic entries. With `with_ar` the catalogs keep the real Arabic nodes (an export fixture); by
+    default they are removed too (an apply fixture). Returns (tmp dir object, root, removed, expected) where `removed` maps
+    {catalog: {key: the real ar node}} and `expected` maps {catalog: the text of that catalog with only en
+    and ar, i.e. what re-applying `removed` must reproduce byte for byte}."""
     tmp = tempfile.TemporaryDirectory()
     root = pathlib.Path(tmp.name)
     shutil.copytree(REPO / "docs" / "i18n", root / "docs" / "i18n", ignore=shutil.ignore_patterns("waves", "ar-pilot", "duo-audit"))
-    removed = {}
+    glossary = wavelib.load_json(root / "docs/i18n/glossary.json")
+    for term in glossary["terms"]:
+        term["translations"] = {k: v for k, v in term["translations"].items() if k == "ar"}
+    wavelib.write_text(root / "docs/i18n/glossary.json", wavelib.dump_glossary(glossary))
+    removed, expected = {}, {}
     for catalog in CATALOGS:
         data = wavelib.load_json(REPO / catalog)
         removed[catalog] = {}
         for key, entry in data["strings"].items():
             localizations = entry.get("localizations")
-            for lang in strip:
-                if localizations and lang in localizations:
-                    node = localizations.pop(lang)
-                    if lang == strip[0]:
-                        removed[catalog][key] = node
-        wavelib.write_text(root / catalog, wavelib.dump_catalog(data))
-    return tmp, root, removed
+            if not localizations:
+                continue
+            for lang in [k for k in localizations if k != "en"]:
+                node = localizations.pop(lang)
+                if lang == "ar":
+                    removed[catalog][key] = node
+        stripped = wavelib.dump_catalog(data)
+        full = copy.deepcopy(data)
+        for key, node in removed[catalog].items():
+            localizations = full["strings"][key]["localizations"]
+            localizations["ar"] = node
+            full["strings"][key]["localizations"] = {k: localizations[k] for k in sorted(localizations)}
+        expected[catalog] = wavelib.dump_catalog(full)
+        wavelib.write_text(root / catalog, expected[catalog] if with_ar else stripped)
+    return tmp, root, removed, expected
 
 
 def run(module, argv):
@@ -92,7 +108,12 @@ class FormattingTests(unittest.TestCase):
 class ExportTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pkg = {code: export_tool.build(code, REPO) for code in ("ru", "ja", "tr")}
+        cls.tmp, root, _, _ = make_root(with_ar=True)
+        cls.pkg = {code: export_tool.build(code, root) for code in ("ru", "ja", "tr")}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
 
     def test_deterministic_bytes(self):
         tmp = tempfile.TemporaryDirectory()
@@ -103,7 +124,7 @@ class ExportTests(unittest.TestCase):
         self.assertEqual(a.read_bytes(), b.read_bytes())
 
     def test_default_output_path_is_the_waves_folder(self):
-        tmp, root, _ = make_root()
+        tmp, root, _, _ = make_root(with_ar=True)
         self.addCleanup(tmp.cleanup)
         self.assertEqual(run(export_tool, ["ru", "--root", str(root)])[0], 0)
         self.assertTrue((root / "docs/i18n/waves/ru/work.json").exists())
@@ -184,7 +205,7 @@ class ExportTests(unittest.TestCase):
             self.assertEqual(section["side_file"], f"docs/i18n/waves/{code}/glossary.json")
 
     def test_required_false_terms_are_not_listed(self):
-        tmp, root, _ = make_root()
+        tmp, root, _, _ = make_root(with_ar=True)
         self.addCleanup(tmp.cleanup)
         glossary = wavelib.load_json(root / "docs/i18n/glossary.json")
         glossary["terms"][0]["required"] = False
@@ -195,7 +216,7 @@ class ExportTests(unittest.TestCase):
 
 class ApplyTests(unittest.TestCase):
     def setUp(self):
-        self.tmp, self.root, self.removed = make_root()
+        self.tmp, self.root, self.removed, self.expected = make_root()
         self.addCleanup(self.tmp.cleanup)
         self.original = {c: (self.root / c).read_text(encoding="utf-8") for c in CATALOGS}
 
@@ -206,7 +227,7 @@ class ApplyTests(unittest.TestCase):
         return run(apply_tool, [code, "--root", str(self.root), *flags])
 
     def test_round_trip_with_the_real_arabic_nodes_is_byte_identical(self):
-        full = {c: (REPO / c).read_text(encoding="utf-8") for c in CATALOGS}
+        full = self.expected
         write_side(self.root, "ar", "translations.json", self.removed)
         code, out, err = self.apply("--check")
         self.assertEqual(code, 0, err)
@@ -224,7 +245,7 @@ class ApplyTests(unittest.TestCase):
         write_side(self.root, "ar", "translations.json", translations)
         self.assertEqual(self.apply()[0], 0)
         for catalog in CATALOGS:
-            self.assertEqual(self.text(catalog), (REPO / catalog).read_text(encoding="utf-8"), catalog)
+            self.assertEqual(self.text(catalog), self.expected[catalog], catalog)
 
     def test_idempotent_and_no_changes_reported(self):
         write_side(self.root, "ar", "translations.json", self.removed)
@@ -417,7 +438,7 @@ class ApplyTests(unittest.TestCase):
 
 class ApplyGlossaryTests(unittest.TestCase):
     def setUp(self):
-        self.tmp, self.root, _ = make_root()
+        self.tmp, self.root, _, _ = make_root()
         self.addCleanup(self.tmp.cleanup)
         glossary = wavelib.load_json(self.root / "docs/i18n/glossary.json")
         self.ids = [t["id"] for t in glossary["terms"]]

@@ -429,9 +429,14 @@ class RealDataFileTests(unittest.TestCase):
         self.assertEqual(check_catalogs.validate_glossary(glossary), [])
         ids = [t["id"] for t in glossary["terms"]]
         self.assertEqual(len(ids), len(set(ids)))
+        languages = json.loads((REPO / "docs/i18n/languages.json").read_text())["languages"]
         for t in glossary["terms"]:
-            self.assertEqual(set(t["translations"]), {"ar"}, "Task 14 ships the pilot language only")
+            # Task 14 shipped the pilot language only; each wave adds its language (docs/i18n/languages.json).
+            self.assertIn("ar", t["translations"])
+            self.assertTrue(set(t["translations"]) <= set(languages), set(t["translations"]) - set(languages))
             self.assertEqual(t["translations"]["ar"]["status"], "draft")
+            for tr in t["translations"].values():
+                self.assertIn(tr["status"], check_catalogs.GLOSSARY_STATUSES)
 
     def test_validate_glossary_reports_problems(self):
         bad = {"terms": [{"id": "x", "en": "X", "kind": "nope", "usage": "", "translations": {"ar": {"alt": []}}}]}
