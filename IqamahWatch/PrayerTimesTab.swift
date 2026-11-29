@@ -3,8 +3,8 @@ import SwiftUI
 
 struct PrayerTimesTab: View {
     @EnvironmentObject private var settings: SettingsManager
-    @State private var prayers: [(name: String, time: Date)] = []
-    @State private var nextPrayerName: String = ""
+    @State private var prayers: [(id: PrayerID, time: Date)] = []
+    @State private var nextPrayerID: PrayerID?
     @State private var sunnahTimes: SunnahTimes?
 
     private let gold = Color(red: 1.0, green: 0.839, blue: 0.039)
@@ -20,10 +20,10 @@ struct PrayerTimesTab: View {
                         .padding(.bottom, 8)
 
                     VStack(spacing: 2) {
-                        ForEach(prayers, id: \.name) { prayer in
+                        ForEach(prayers, id: \.id) { prayer in
                             PrayerRow(
                                 prayer: prayer,
-                                isNext: prayer.name == nextPrayerName,
+                                isNext: prayer.id == nextPrayerID,
                                 gold: gold,
                                 timeString: formattedTime(prayer.time),
                                 displayName: displayName(for: prayer)
@@ -32,7 +32,9 @@ struct PrayerTimesTab: View {
                     }
 
                     if settings.showSunnahTimes, let sunnah = sunnahTimes {
-                        NavigationLink(destination: SunnahTimesWatchView(sunnahTimes: sunnah, use24Hour: settings.use24HourTime)) {
+                        NavigationLink(destination: SunnahTimesWatchView(
+                            sunnahTimes: sunnah, use24Hour: settings.use24HourTime, language: LaunchLanguage.current
+                        )) {
                             HStack {
                                 Text("Sunnah Times")
                                     .font(.system(size: 12, weight: .medium))
@@ -62,12 +64,14 @@ struct PrayerTimesTab: View {
 
     private func formattedTime(_ date: Date) -> String {
         let f = DateFormatter()
-        f.dateFormat = settings.use24HourTime ? "HH:mm" : "h:mm"
+        // i18n Task 15d: the current locale for an English effective language (as base), the launch language otherwise.
+        DisplayLocale.configureTime(f, format: settings.use24HourTime ? "HH:mm" : "h:mm",
+                                    language: LaunchLanguage.current)
         return f.string(from: date)
     }
 
     /// AC-0369 (watchOS): apply FastingLabelFormatter relabel within 2h window.
-    private func displayName(for prayer: (name: String, time: Date)) -> String {
+    private func displayName(for prayer: (id: PrayerID, time: Date)) -> String {
         let tz = TimeZone(identifier: settings.activeTimezoneIdentifier) ?? .current
         let state = FastingModeEngine.evaluate(
             for: Date(),
@@ -77,10 +81,11 @@ struct PrayerTimesTab: View {
             timezone: tz
         )
         return FastingLabelFormatter.relabel(
-            prayerName: prayer.name,
+            prayer: prayer.id,
             prayerTime: prayer.time,
             currentTime: Date(),
-            state: state
+            state: state,
+            language: LaunchLanguage.current
         )
     }
 
@@ -88,12 +93,13 @@ struct PrayerTimesTab: View {
         let cal = Calendar(identifier: .islamicUmmAlQura)
         var c = cal.dateComponents([.day, .month, .year], from: Date())
         c.day = (c.day ?? 1) + settings.hijriDayOffset
-        let months = ["Muharram", "Safar", "Rabi' I", "Rabi' II",
-                      "Jumada I", "Jumada II", "Rajab", "Sha'ban",
-                      "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"]
-        let monthIdx = (c.month ?? 1) - 1
-        let monthName = monthIdx >= 0 && monthIdx < 12 ? months[monthIdx] : ""
-        let dayName = Date().formatted(.dateTime.weekday(.abbreviated)).uppercased()
+        // i18n Task 15d (F3): the watch's short English spellings ("Rabi' I") for system/English,
+        // Foundation's Umm al-Qura month names for an explicit language.
+        let language = LaunchLanguage.current
+        let monthName = HijriMonthNames.name(month: c.month ?? 1, language: language, style: .short)
+        let weekday = Date.FormatStyle.dateTime.weekday(.abbreviated)
+        let dayName = (DisplayLocale.explicitLocale(language: language).map { Date().formatted(weekday.locale($0)) }
+            ?? Date().formatted(weekday)).uppercased()
         return "\(c.day ?? 1) \(monthName.uppercased()) \(c.year ?? 1447) · \(dayName)"
     }
 
@@ -108,8 +114,8 @@ struct PrayerTimesTab: View {
         )
         guard let times = try? calc.calculate(for: Date()) else { return }
         prayers = times.prayers
-        nextPrayerName = times.prayers
-            .first(where: { $0.time > Date() && $0.name != "Sunrise" })?.name ?? ""
+        nextPrayerID = times.prayers
+            .first(where: { $0.time > Date() && !$0.id.isSunrise })?.id
 
         let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: Date()) ?? Date()
         if let tomorrowTimes = try? calc.calculate(for: tomorrow) {
@@ -119,7 +125,7 @@ struct PrayerTimesTab: View {
 }
 
 private struct PrayerRow: View {
-    let prayer: (name: String, time: Date)
+    let prayer: (id: PrayerID, time: Date)
     let isNext: Bool
     let gold: Color
     let timeString: String
@@ -129,14 +135,18 @@ private struct PrayerRow: View {
         let font: Font = isNext ? .system(size: 13, weight: .bold) : .system(size: 13)
         HStack {
             Text(displayName).font(font)
+                .accessibilityIdentifier("prayerName-\(prayer.id.storageKey)")
             Spacer()
             Text(timeString).font(font)
+                .accessibilityIdentifier("prayerTime-\(prayer.id.storageKey)")
         }
         .foregroundStyle(isNext ? gold : .primary)
         .opacity(prayer.time < Date() ? 0.28 : 1.0)
         .padding(.vertical, 6)
         .padding(.horizontal, 6)
         .background(rowBackground)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("prayerRow-\(prayer.id.storageKey)")
     }
 
     @ViewBuilder
@@ -153,10 +163,12 @@ private struct PrayerRow: View {
 struct SunnahTimesWatchView: View {
     let sunnahTimes: SunnahTimes
     let use24Hour: Bool
+    let language: String
 
     private var formatter: DateFormatter {
         let f = DateFormatter()
-        f.dateFormat = use24Hour ? "HH:mm" : "h:mm"
+        // i18n Task 15d: the current locale for an English effective language (as base), `language` otherwise.
+        DisplayLocale.configureTime(f, format: use24Hour ? "HH:mm" : "h:mm", language: language)
         return f
     }
 
@@ -164,14 +176,14 @@ struct SunnahTimesWatchView: View {
         ScrollView {
             VStack(spacing: 8) {
                 SunnahWatchRow(
-                    name: "Tahajjud",
+                    name: PrayerID.tahajjud.displayName(language: language),
                     icon: "moon.zzz.fill",
                     start: sunnahTimes.tahajjudStart,
                     end: sunnahTimes.tahajjudEnd,
                     formatter: formatter
                 )
                 SunnahWatchRow(
-                    name: "Duha",
+                    name: PrayerID.duha.displayName(language: language),
                     icon: "sun.haze.fill",
                     start: sunnahTimes.duhaStart,
                     end: sunnahTimes.duhaEnd,

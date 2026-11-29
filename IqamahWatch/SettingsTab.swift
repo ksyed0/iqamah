@@ -14,6 +14,7 @@ struct SettingsTab: View {
                 Text(locationLabel)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("locationLabel")
 
                 // GPS update
                 Button(isUpdatingLocation ? "Updating…" : "Update via GPS") {
@@ -21,6 +22,7 @@ struct SettingsTab: View {
                     locationUpdater.start(settings: settings)
                 }
                 .disabled(isUpdatingLocation)
+                .accessibilityIdentifier("updateViaGPSButton")
                 .onChange(of: locationUpdater.isReady) { _, ready in
                     if ready {
                         isUpdatingLocation = false
@@ -35,6 +37,7 @@ struct SettingsTab: View {
                     NavigationLink("Set City Manually") {
                         WatchCountryPicker(database: db, settings: settings)
                     }
+                    .accessibilityIdentifier("setCityManuallyButton")
                 } else {
                     Text("Loading cities…")
                         .font(.caption2)
@@ -49,10 +52,10 @@ struct SettingsTab: View {
             Section("Prayer Times") {
                 Picker("Method", selection: $settings.calculationMethod) {
                     ForEach(CalculationMethod.allCases) { m in
-                        Text(m.shortName).tag(m)
+                        Text(m.shortName(language: LaunchLanguage.current)).tag(m)
                     }
                 }
-                Picker("Asr", selection: $settings.asrMethod) {
+                Picker(PrayerID.asr.displayName(language: LaunchLanguage.current), selection: $settings.asrMethod) {
                     Text("Standard").tag(AsrJuristicMethod.standard)
                     Text("Hanafi").tag(AsrJuristicMethod.hanafi)
                 }
@@ -65,10 +68,10 @@ struct SettingsTab: View {
             }
 
             Section("Adjustments") {
-                ForEach(["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"], id: \.self) { prayer in
+                ForEach(PrayerID.obligatory, id: \.self) { prayer in
                     Stepper(value: adjustmentBinding(for: prayer), in: -15 ... 15) {
                         let val = settings.getAdjustment(for: prayer)
-                        Text("\(prayer): \(val > 0 ? "+" : "")\(val)m")
+                        Text("\(prayer.displayName(language: LaunchLanguage.current)): \(val > 0 ? "+" : "")\(val)m")
                             .font(.caption)
                     }
                 }
@@ -104,10 +107,11 @@ struct SettingsTab: View {
         if let coord = settings.activeCoordinate {
             return String(format: "%.2f°, %.2f°", coord.latitude, coord.longitude)
         }
-        return "Not set"
+        return L10n.string("watch.location.notSet", language: LaunchLanguage.current, bundle: .main,
+                           comment: "Watch Settings > Location: shown when no city or coordinates are set.")
     }
 
-    private func adjustmentBinding(for prayer: String) -> Binding<Int> {
+    private func adjustmentBinding(for prayer: PrayerID) -> Binding<Int> {
         Binding(
             get: { settings.getAdjustment(for: prayer) },
             set: {
@@ -125,15 +129,19 @@ struct WatchCountryPicker: View {
     let settings: SettingsManager
     @State private var query = ""
 
+    // Sorted by the cities.json (English) name, as on iPhone/Mac; search matches the shown name.
     private var filtered: [Country] {
         let all = database.countries.sorted { $0.name < $1.name }
-        return query.isEmpty ? all : all.filter { $0.name.localizedCaseInsensitiveContains(query) }
+        let language = LaunchLanguage.current
+        return query.isEmpty ? all : all.filter {
+            $0.displayName(language: language).localizedCaseInsensitiveContains(query)
+        }
     }
 
     var body: some View {
         List {
             ForEach(filtered) { country in
-                NavigationLink(country.name) {
+                NavigationLink(country.displayName(language: LaunchLanguage.current)) {
                     WatchCityPicker(
                         cities: database.cities(forCountryCode: country.code),
                         settings: settings

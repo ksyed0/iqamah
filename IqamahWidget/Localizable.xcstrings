@@ -1,0 +1,106 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ at %@" : {
+      "comment" : "Lock Screen inline widget: %1$@ next prayer name, %2$@ its time, e.g. 'Asr at 3:42 PM'.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ الساعة %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@" : {
+      "comment" : "macOS large widget footer: %1$@ city name, %2$@ calculation method short name. Not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "IQAMAH" : {
+      "comment" : "Large widget header: app name (brand) in capitals; not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IQAMAH"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "IQAMAH · %@" : {
+      "comment" : "macOS large widget header: app name (brand) · %@ the Hijri date in capitals; not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IQAMAH · %@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Iqamah" : {
+      "comment" : "Widget gallery name: the app name (brand); not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iqamah"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "Next prayer countdown for your location." : {
+      "comment" : "Widget gallery description of the Iqamah widget (iPhone, iPad, Mac).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العد التنازلي للصلاة التالية في موقعك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next prayer countdown for your location."
+          }
+        }
+      }
+    },
+    "widget.prayer.dhuhrShort" : {
+      "comment" : "Medium widget column header for the midday prayer Dhuhr, short spelling 'Zuhr' (narrow column).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الظهر"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuhr"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

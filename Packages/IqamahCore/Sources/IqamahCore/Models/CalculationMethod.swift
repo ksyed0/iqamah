@@ -11,35 +11,61 @@ public enum CalculationMethod: String, CaseIterable, Identifiable {
 
     public var id: String { rawValue }
 
-    public var displayName: String {
+    /// Full method name; `displayName` is the system-language convenience.
+    public var displayName: String { displayName(language: "system") }
+
+    public func displayName(language: String) -> String {
         switch self {
         case .muslimWorldLeague:
-            "Muslim World League"
+            L10n.string("calc.method.mwl.name", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method full name: Muslim World League.")
         case .isna:
-            "Islamic Society of North America (ISNA)"
+            L10n.string("calc.method.isna.name", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method full name: Islamic Society of North America (ISNA).")
         case .egypt:
-            "Egyptian General Authority of Survey"
+            L10n.string("calc.method.egypt.name", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method full name: Egyptian General Authority of Survey.")
         case .ummAlQura:
-            "Umm Al-Qura University, Makkah"
+            L10n.string("calc.method.ummAlQura.name", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method full name: Umm Al-Qura University, Makkah.")
         case .karachi:
-            "University of Islamic Sciences, Karachi"
+            L10n.string("calc.method.karachi.name", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method full name: University of Islamic Sciences, Karachi.")
         case .tehran:
-            "Institute of Geophysics, University of Tehran"
+            L10n.string("calc.method.tehran.name", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method full name: Institute of Geophysics, University of Tehran.")
         case .jafari:
-            "Ja'fari (Shia outside Iran)"
+            L10n.string("calc.method.jafari.name", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method full name: Ja'fari (Shia outside Iran).")
         }
     }
 
     /// Abbreviated name suitable for constrained UI (header toolbar).
-    public var shortName: String {
+    public var shortName: String { shortName(language: "system") }
+
+    public func shortName(language: String) -> String {
         switch self {
-        case .muslimWorldLeague: "MWL"
-        case .isna: "ISNA"
-        case .egypt: "Egyptian"
-        case .ummAlQura: "Umm Al-Qura"
-        case .karachi: "Karachi"
-        case .tehran: "Tehran"
-        case .jafari: "Ja'fari"
+        case .muslimWorldLeague:
+            L10n.string("calc.method.mwl.short", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method abbreviated name (toolbar/status item) for Muslim World League.")
+        case .isna:
+            L10n.string("calc.method.isna.short", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method abbreviated name (toolbar/status item) for Islamic Society of North America (ISNA).")
+        case .egypt:
+            L10n.string("calc.method.egypt.short", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method abbreviated name (toolbar/status item) for Egyptian General Authority of Survey.")
+        case .ummAlQura:
+            L10n.string("calc.method.ummAlQura.short", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method abbreviated name (toolbar/status item) for Umm Al-Qura University, Makkah.")
+        case .karachi:
+            L10n.string("calc.method.karachi.short", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method abbreviated name (toolbar/status item) for University of Islamic Sciences, Karachi.")
+        case .tehran:
+            L10n.string("calc.method.tehran.short", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method abbreviated name (toolbar/status item) for Institute of Geophysics, University of Tehran.")
+        case .jafari:
+            L10n.string("calc.method.jafari.short", language: language, bundle: L10n.coreBundle,
+                        comment: "Calculation method abbreviated name (toolbar/status item) for Ja'fari (Shia outside Iran).")
         }
     }
 
@@ -124,9 +150,15 @@ extension CalculationMethod {
     }
 
     /// Human-readable region label used in the "Recommended for…" badge.
-    public static func recommendationLabel(forCountryCode code: String) -> String? {
+    public static func recommendationLabel(forCountryCode code: String, language: String = "system") -> String? {
         let name = Locale.current.localizedString(forRegionCode: code)
-        return name.map { "Recommended for \($0)" }
+        return name.map {
+            String(
+                format: L10n.string(
+                    "calc.recommendedFor", language: language, bundle: L10n.coreBundle,
+                    comment: "Badge text in method settings; %@ is the localised country name, e.g. 'Recommended for Canada'."),
+                $0)
+        }
     }
 
     /// True for methods rooted in Ja'fari (Shia) jurisprudence.
@@ -142,12 +174,16 @@ public enum AsrJuristicMethod: String, CaseIterable, Identifiable {
 
     public var id: String { rawValue }
 
-    public var displayName: String {
+    public var displayName: String { displayName(language: "system") }
+
+    public func displayName(language: String) -> String {
         switch self {
         case .standard:
-            "Standard (Shafi'i/Maliki/Hanbali)"
+            L10n.string("asr.method.standard", language: language, bundle: L10n.coreBundle,
+                        comment: "Asr juristic method: standard shadow factor (Shafi'i/Maliki/Hanbali schools).")
         case .hanafi:
-            "Hanafi"
+            L10n.string("asr.method.hanafi", language: language, bundle: L10n.coreBundle,
+                        comment: "Asr juristic method: Hanafi school (double shadow length).")
         }
     }
 

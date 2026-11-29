@@ -18,13 +18,19 @@ import XCTest
 final class IqamahWatchUITests: XCTestCase {
     var app: XCUIApplication!
 
+    /// Locale-independent lookup by accessibility identifier (keyed on `PrayerID.storageKey`,
+    /// never on displayed text).
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any)[identifier]
+    }
+
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--uitesting"]
+        app.launchArguments = UILaunch.arguments(language: nil, forceRTL: false, pseudo: false)
         app.launch()
         // Give the app time to reach the prayer times tab
-        _ = app.staticTexts["Fajr"].waitForExistence(timeout: 10)
+        _ = element("prayerRow-Fajr").waitForExistence(timeout: 10)
     }
 
     override func tearDownWithError() throws {
@@ -37,17 +43,16 @@ final class IqamahWatchUITests: XCTestCase {
     func testPrayerTimesTabLoads() {
         // The first tab is PrayerTimesTab — verify at least one prayer name and a time
         XCTAssertTrue(
-            app.staticTexts["Fajr"].waitForExistence(timeout: 5),
+            element("prayerRow-Fajr").waitForExistence(timeout: 5),
             "Times tab should show Fajr after launch with --uitesting"
         )
-        // At least one time string should be visible (non-empty, formatted as HH:mm or h:mm)
-        let timeTexts = app.staticTexts.matching(
-            NSPredicate(format: "label MATCHES '^[0-9]{1,2}:[0-9]{2}( [AP]M)?$'")
-        )
+        // The time label exists and is non-empty (digits/format are locale-dependent, so no regex).
+        let time = element("prayerTime-Fajr")
         XCTAssertTrue(
-            timeTexts.firstMatch.waitForExistence(timeout: 3),
+            time.waitForExistence(timeout: 3),
             "A time string should be visible on the Times tab"
         )
+        XCTAssertFalse(time.label.isEmpty, "Fajr time label should not be empty")
     }
 
     // MARK: - AC-0338: All visible prayers present (Sunrise may be off-screen)
@@ -56,7 +61,7 @@ final class IqamahWatchUITests: XCTestCase {
         let requiredPrayers = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
         for prayer in requiredPrayers {
             XCTAssertTrue(
-                app.staticTexts[prayer].waitForExistence(timeout: 4),
+                element("prayerRow-\(prayer)").waitForExistence(timeout: 4),
                 "\(prayer) should be accessible on the Times tab"
             )
         }
@@ -70,11 +75,11 @@ final class IqamahWatchUITests: XCTestCase {
         app.swipeLeft()
 
         XCTAssertTrue(
-            app.staticTexts["Location"].waitForExistence(timeout: 4),
-            "Settings tab should show a 'Location' section header"
+            element("locationLabel").waitForExistence(timeout: 4),
+            "Settings tab should show the Location section (current location label)"
         )
         XCTAssertTrue(
-            app.buttons["Update via GPS"].waitForExistence(timeout: 3),
+            element("updateViaGPSButton").waitForExistence(timeout: 3),
             "'Update via GPS' button should be present in the Settings tab"
         )
     }
@@ -86,7 +91,7 @@ final class IqamahWatchUITests: XCTestCase {
         app.swipeLeft()
 
         XCTAssertTrue(
-            app.buttons["Set City Manually"].waitForExistence(timeout: 5),
+            element("setCityManuallyButton").waitForExistence(timeout: 5),
             "'Set City Manually' navigation link should appear once city database is loaded"
         )
     }
@@ -104,5 +109,48 @@ final class IqamahWatchUITests: XCTestCase {
             compass.waitForExistence(timeout: 5),
             "Qiblah compass should be visible on the Qibla tab"
         )
+    }
+
+    // MARK: - Mirroring: prayer row is laid out right-to-left when RTL is forced
+
+    /// Name vs time leading edge inside the same `prayerRow-Fajr` row (not the row's own frame).
+    private func fajrNameAndTimeMinX() -> (name: CGFloat, time: CGFloat)? {
+        guard element("prayerRow-Fajr").waitForExistence(timeout: 10) else { return nil }
+        let name = element("prayerName-Fajr")
+        let time = element("prayerTime-Fajr")
+        guard name.waitForExistence(timeout: 4), time.exists else { return nil }
+        return (name.frame.minX, time.frame.minX)
+    }
+
+    func testPrayerRowMirrorsUnderForcedRTL() throws {
+        let ltr = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (LTR)")
+        XCTAssertLessThan(ltr.name, ltr.time, "LTR: name.minX < time.minX")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: nil, forceRTL: true, pseudo: false)
+        app.launch()
+        let rtl = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (RTL)")
+        XCTAssertGreaterThan(rtl.name, rtl.time, "RTL: mirrored row, name.minX > time.minX")
+    }
+
+    // MARK: - Arabic pilot: real `ar` launch (no forced RTL) shows Arabic and mirrors
+
+    func testArabicLaunchShowsArabicAndMirrors() throws {
+        guard let shipsArabic = UILaunch.catalogShips(language: "ar") else {
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether ar ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
+        }
+        try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: "ar", forceRTL: false, pseudo: false)
+        app.launch()
+        let rows = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (ar)")
+        XCTAssertEqual(element("prayerName-Fajr").label, "الفجر", "Fajr row should show the Arabic prayer name")
+        XCTAssertGreaterThan(rows.name, rows.time, "ar: layoutDirection is RTL, so name.minX > time.minX")
     }
 }

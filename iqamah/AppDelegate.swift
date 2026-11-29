@@ -3,12 +3,17 @@ import SwiftUI
 import CoreLocation
 import IqamahCore
 import UserNotifications
+import WidgetKit
 
+// swiftlint:disable:next type_body_length
 class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var statusItem: NSStatusItem?
     var mainWindow: NSWindow?
     var updateTimer: Timer?
     private var popover: NSPopover?
+    /// i18n Task 10: last `appLanguage` seen by `settingsDidChange`, so widget timelines reload
+    /// only when the language actually changed (not on every settings post).
+    private var observedAppLanguage = SettingsManager.shared.appLanguage
 
     // MARK: - Adhaan auto-play tracking
 
@@ -71,7 +76,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         updateStatusBarDisplay()
         resizeWindowForScale()
         MainActor.assumeIsolated {
+            // Fasting reminders read the live appLanguage, so a language change re-queues them
+            // in the new language immediately (the UI waits for restart).
             FastingNotificationScheduler.shared.requestReschedule()
+        }
+        let language = SettingsManager.shared.appLanguage
+        if language != observedAppLanguage {
+            observedAppLanguage = language
+            WidgetCenter.shared.reloadAllTimelines()
         }
     }
 
@@ -186,10 +198,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let now = Date()
 
         // Build adjusted prayer times once — used for both display and adhaan trigger
-        let adjustedPrayers: [(name: String, time: Date)] = prayerTimes.prayers.map { prayer in
-            let adj = settings.getAdjustment(for: prayer.name)
+        let adjustedPrayers: [(id: PrayerID, time: Date)] = prayerTimes.prayers.map { prayer in
+            let adj = settings.getAdjustment(for: prayer.id)
             let t = Calendar.current.date(byAdding: .minute, value: adj, to: prayer.time) ?? prayer.time
-            return (prayer.name, t)
+            return (prayer.id, t)
         }
 
         // Trigger adhaan for any prayer whose time just arrived
@@ -204,9 +216,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 button.image = NSImage(systemSymbolName: "moon.stars", accessibilityDescription: "Iqamah")
                 return
             }
-            let adj = settings.getAdjustment(for: "Fajr")
+            let adj = settings.getAdjustment(for: .fajr)
             let adjustedFajr = Calendar.current.date(byAdding: .minute, value: adj, to: tomorrowTimes.fajr) ?? tomorrowTimes.fajr
-            nextPrayer = ("Fajr", adjustedFajr)
+            nextPrayer = (.fajr, adjustedFajr)
         }
 
         guard let next = nextPrayer else {
@@ -214,7 +226,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return
         }
 
-        let formatter = PrayerTimes.timeFormatter(for: timezone, use24Hour: settings.use24HourTime)
+        let formatter = PrayerTimes.timeFormatter(for: timezone, use24Hour: settings.use24HourTime,
+                                                  language: LaunchLanguage.current)
         let fastingState = FastingModeEngine.evaluate(
             for: now,
             settings: settings.fastingModeSettings,
@@ -223,10 +236,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             timezone: timezone
         )
         let labeledName = FastingLabelFormatter.relabel(
-            prayerName: next.name,
+            prayer: next.id,
             prayerTime: next.time,
             currentTime: now,
-            state: fastingState
+            state: fastingState,
+            language: LaunchLanguage.current
         )
         let displayText = "\(labeledName) \(formatter.string(from: next.time))"
         let minutesUntil = Int(next.time.timeIntervalSince(now) / 60)
@@ -244,7 +258,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     // MARK: - Adhaan auto-play
 
     private func triggerAdhaanIfNeeded(
-        adjustedPrayers: [(name: String, time: Date)],
+        adjustedPrayers: [(id: PrayerID, time: Date)],
         now: Date,
         settings: SettingsManager,
         timezone: TimeZone
@@ -260,28 +274,26 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }
 
         let dateKey: (String) -> String = { name in
-            let fmt = DateFormatter()
-            fmt.dateFormat = "yyyy-MM-dd"
-            return "\(name)-\(fmt.string(from: now))"
+            "\(name)-\(MachineDateFormat.dayKey(now, timeZone: .current))"
         }
 
-        for prayer in adjustedPrayers where prayer.name != "Sunrise" {
+        for prayer in adjustedPrayers where !prayer.id.isSunrise {
             let elapsed = now.timeIntervalSince(prayer.time)
 
             // Trigger window: [0s, 90s) after prayer time.
             // 90s safely covers one full 60s polling cycle with a 30s buffer.
             guard elapsed >= 0, elapsed < 90 else { continue }
 
-            let key = dateKey(prayer.name)
+            let key = dateKey(prayer.id.storageKey)
             guard !announcedPrayers.contains(key) else { continue }
 
             // Mark as handled regardless of mute state — avoids re-announcing
             // once the window is cleared after a mute toggle
             announcedPrayers.insert(key)
 
-            guard !settings.isPrayerMuted(prayer.name) else { continue }
+            guard !settings.isPrayerMuted(prayer.id) else { continue }
 
-            let adhaan = settings.getAdhaan(for: prayer.name)
+            let adhaan = settings.getAdhaan(for: prayer.id)
             guard adhaan.id != "silent" else { continue }
 
             DispatchQueue.main.async {
@@ -291,7 +303,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 // Alert tones (tone_*) are short — no banner.
                 if adhaan.id.hasPrefix("adhaan_") {
                     AdhaanBannerController.shared.show(
-                        prayerName: prayer.name,
+                        prayerID: prayer.id,
                         prayerTime: prayer.time,
                         adhaan: adhaan,
                         allPrayers: adjustedPrayers,
@@ -306,10 +318,23 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             // The in-app banner handles the foreground case; this covers background.
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
-            content.body = "It is time for \(prayer.name)"
+            // Validated: a stale, unshipped code reads as "system".
+            let language = LanguageEnvironment.validate(
+                SettingsManager.shared.appLanguage,
+                supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle)
+            )
+            content.body = String(
+                format: L10n.string(
+                    "notification.prayerTime.body", language: language, bundle: L10n.coreBundle,
+                    comment: "Prayer-time notification body; %@ is the localised prayer name, e.g. 'It is time for Fajr'."
+                ),
+                prayer.id.displayName(language: language)
+            )
             content.interruptionLevel = .timeSensitive
             let req = UNNotificationRequest(
-                identifier: "macos.prayer.\(prayer.name).\(dateKey(prayer.name))",
+                identifier: notificationIdentifier(
+                    prayer.id, dayKey: MachineDateFormat.dayKey(now, timeZone: .current), platform: "macos."
+                ),
                 content: content, trigger: nil
             )
             UNUserNotificationCenter.current().add(req, withCompletionHandler: nil)
@@ -332,7 +357,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         pop.contentSize = NSSize(width: 320, height: 440)
         pop.behavior = .transient
         pop.animates = true
-        pop.contentViewController = NSHostingController(rootView: MenuBarPopoverView())
+        pop.contentViewController = NSHostingController(rootView: MenuBarPopoverView()
+            .appLaunchLanguageEnvironment(explicitUse24HourTime: SettingsManager.shared.explicitUse24HourTime))
         return pop
     }
 
@@ -357,7 +383,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let city = SettingsManager.shared.locationSource == "gps" && !SettingsManager.shared.gpsLocality.isEmpty
             ? SettingsManager.shared.gpsLocality
             : SettingsManager.shared.loadCity()?.name ?? "Iqamah"
-        let method = SettingsManager.shared.calculationMethod.shortName
+        let language = LaunchLanguage.current
+        let method = SettingsManager.shared.calculationMethod.shortName(language: language)
         let headerView = NSHostingView(rootView:
             VStack(alignment: .leading, spacing: 2) {
                 Text("Iqamah")
@@ -369,35 +396,61 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
-            .frame(width: 220, alignment: .leading))
+            .frame(width: 220, alignment: .leading)
+            .appLaunchLanguageEnvironment(explicitUse24HourTime: SettingsManager.shared.explicitUse24HourTime))
         headerView.frame = NSRect(x: 0, y: 0, width: 220, height: 46)
         headerItem.view = headerView
         menu.addItem(headerItem)
 
         menu.addItem(NSMenuItem.separator())
 
-        let windowItem = NSMenuItem(title: "Open Main Window", action: #selector(showWindow), keyEquivalent: "")
+        let windowItem = NSMenuItem(
+            title: L10n.string("menu.openMainWindow", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: opens the main prayer-times window."),
+            action: #selector(showWindow), keyEquivalent: ""
+        )
         windowItem.target = self
+        windowItem.identifier = NSUserInterfaceItemIdentifier("menuOpenMainWindow")
         menu.addItem(windowItem)
 
-        let moonItem = NSMenuItem(title: "Moon Sighting…", action: #selector(openHilalWatch), keyEquivalent: "")
+        let moonItem = NSMenuItem(
+            title: L10n.string("menu.moonSighting", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: opens the Hilal Watch (moon sighting) window. Ends with an ellipsis because it opens a window."),
+            action: #selector(openHilalWatch), keyEquivalent: ""
+        )
         moonItem.target = self
+        moonItem.identifier = NSUserInterfaceItemIdentifier("menuMoonSighting")
         menu.addItem(moonItem)
 
-        let settingsItem = NSMenuItem(title: "Settings", action: #selector(openSettingsFromMenu), keyEquivalent: ",")
+        let settingsItem = NSMenuItem(
+            title: L10n.string("menu.settings", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: opens the Settings sheet (Cmd-,)."),
+            action: #selector(openSettingsFromMenu), keyEquivalent: ","
+        )
         settingsItem.keyEquivalentModifierMask = .command
         settingsItem.target = self
+        settingsItem.identifier = NSUserInterfaceItemIdentifier("menuSettings")
         menu.addItem(settingsItem)
 
-        let aboutItem = NSMenuItem(title: "About Iqamah", action: #selector(openAboutFromMenu), keyEquivalent: "")
+        let aboutItem = NSMenuItem(
+            title: L10n.string("menu.about", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: opens the About sheet. 'Iqamah' is the app name; do not translate it."),
+            action: #selector(openAboutFromMenu), keyEquivalent: ""
+        )
         aboutItem.target = self
+        aboutItem.identifier = NSUserInterfaceItemIdentifier("menuAbout")
         menu.addItem(aboutItem)
 
         menu.addItem(NSMenuItem.separator())
 
-        let quitItem = NSMenuItem(title: "Quit Iqamah", action: #selector(quitApp), keyEquivalent: "q")
+        let quitItem = NSMenuItem(
+            title: L10n.string("menu.quit", language: language, bundle: .main,
+                               comment: "Menu bar status item menu: quits the app (Cmd-Q). 'Iqamah' is the app name; do not translate it."),
+            action: #selector(quitApp), keyEquivalent: "q"
+        )
         quitItem.keyEquivalentModifierMask = .command
         quitItem.target = self
+        quitItem.identifier = NSUserInterfaceItemIdentifier("menuQuit")
         menu.addItem(quitItem)
 
         statusItem?.menu = menu
@@ -406,7 +459,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     /// The Hilal Watch window title — used to exclude it when searching for the main window.
-    private static let hilalWatchWindowTitle = "Hilal Watch"
+    /// Resolved exactly as SwiftUI resolves `Window("Hilal Watch", …)` in iqamahApp
+    /// (same catalog key, process language), so the comparison holds in every language.
+    private static let hilalWatchWindowTitle = String(localized: "Hilal Watch")
 
     /// Returns the prayer-times main window, explicitly excluding the Hilal Watch window.
     /// Falls back to searching all windows so we never confuse the two.
@@ -532,12 +587,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
 // MARK: - BUG-0069 auto-detect (extracted to keep AppDelegate under type_body_length)
 
+@MainActor
 extension AppDelegate {
-    @MainActor
     func performAutoDetectMoveCheck() {
         let settings = SettingsManager.shared
-        guard settings.hasCompletedSetup, settings.autoDetectOnMove else { return }
-        guard settings.loadCity() != nil else { return }
+        guard settings.hasCompletedSetup, settings.autoDetectOnMove, settings.loadCity() != nil else { return }
 
         let service = LocationService()
         autoDetectLocationService = service

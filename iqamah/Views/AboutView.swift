@@ -16,8 +16,7 @@ struct AboutView: View {
                 ZStack(alignment: .bottom) {
                     if let image = loadSplashImage() {
                         image
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
+                            .resizable().scaledToFill()
                             .frame(width: geo.size.width, height: geo.size.height)
                             .clipped()
                     } else {
@@ -124,10 +123,10 @@ struct AboutView: View {
                         .font(.headline)
                         .multilineTextAlignment(.center)
 
+                    // One literal (not `+`-joined) so it is a LocalizedStringKey and reaches the catalog.
                     Text(
-                        "Iqamah is free and open source. If it brings you benefit, please consider " +
-                            "donating to a worthy cause in your community — your local mosque, " +
-                            "a food bank, or any charity you trust."
+                        // swiftlint:disable:next line_length
+                        "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust."
                     )
                     .font(.callout)
                     .foregroundColor(.secondary)

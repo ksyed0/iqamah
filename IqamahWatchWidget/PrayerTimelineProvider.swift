@@ -11,7 +11,7 @@ struct PrayerTimelineProvider: TimelineProvider {
     }
 
     func placeholder(in _: Context) -> PrayerEntry {
-        placeholder()
+        placeholder(language: LanguageEnvironment.validate(SettingsManager(userDefaults: defaults).appLanguage, supported: AppLocale.supportedLanguages(bundle: .main)))
     }
 
     func getSnapshot(in _: Context, completion: @escaping (PrayerEntry) -> Void) {
@@ -25,13 +25,14 @@ struct PrayerTimelineProvider: TimelineProvider {
 
     // MARK: - Internal (internal for testability)
 
-    func placeholder() -> PrayerEntry {
+    func placeholder(language: String = "system") -> PrayerEntry {
         PrayerEntry(
             date: Date(),
-            nextPrayerName: "Asr",
+            nextPrayerID: .asr,
             nextPrayerTime: Date().addingTimeInterval(3600),
             cityName: "—",
-            methodName: "—"
+            methodName: "—",
+            language: language
         )
     }
 
@@ -39,7 +40,7 @@ struct PrayerTimelineProvider: TimelineProvider {
         let settings = SettingsManager(userDefaults: defaults)
         guard let coord = settings.activeCoordinate,
               let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier)
-        else { return [placeholder()] }
+        else { return [placeholder(language: LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: .main)))] }
 
         let calc = PrayerCalculator(
             coordinate: coord,
@@ -48,7 +49,9 @@ struct PrayerTimelineProvider: TimelineProvider {
             asrMethod: settings.asrMethod
         )
         let cityName = settings.activeCityName.isEmpty ? "—" : settings.activeCityName
-        let methodName = settings.calculationMethod.shortName
+        // Validated against this extension's localizations: a stale code cannot give RTL.
+        let language = LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: .main))
+        let methodName = settings.calculationMethod.shortName(language: language)
 
         var entries: [PrayerEntry] = []
         var cursor = now
@@ -58,7 +61,7 @@ struct PrayerTimelineProvider: TimelineProvider {
                   let times = try? calc.calculate(for: day)
             else { continue }
 
-            for prayer in times.prayers where prayer.name != "Sunrise" && prayer.time > cursor {
+            for prayer in times.prayers where !prayer.id.isSunrise && prayer.time > cursor {
                 // AC-0370: capture Fasting Mode state for the moment this entry becomes active.
                 let fastingState = FastingModeEngine.evaluate(
                     for: cursor,
@@ -69,18 +72,19 @@ struct PrayerTimelineProvider: TimelineProvider {
                 )
                 entries.append(PrayerEntry(
                     date: cursor,
-                    nextPrayerName: prayer.name,
+                    nextPrayerID: prayer.id,
                     nextPrayerTime: prayer.time,
                     cityName: cityName,
                     methodName: methodName,
                     fastingActive: fastingState.isActive,
-                    fastingTriggerRaw: fastingState.trigger?.rawValue
+                    fastingTriggerRaw: fastingState.trigger?.rawValue,
+                    language: language
                 ))
                 cursor = prayer.time
             }
         }
 
-        return entries.isEmpty ? [placeholder()] : entries
+        return entries.isEmpty ? [placeholder(language: language)] : entries
     }
 
     func refreshPolicy(for entries: [PrayerEntry]) -> TimelineReloadPolicy {

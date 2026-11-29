@@ -4,10 +4,10 @@ import IqamahCore
 // MARK: - Banner root view
 
 struct AdhaanBannerView: View {
-    let prayerName: String
+    let prayerID: PrayerID
     let prayerTime: Date
     let adhaanDisplayName: String
-    let allPrayers: [(name: String, time: Date)] // adjusted times, no Sunrise
+    let allPrayers: [(id: PrayerID, time: Date)] // adjusted times, no Sunrise
     let timezone: TimeZone
     let onStop: () -> Void
     let onClose: () -> Void
@@ -32,7 +32,7 @@ struct AdhaanBannerView: View {
                         .foregroundColor(Color.appGold.opacity(0.75))
 
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
-                        Text(prayerName)
+                        Text(prayerID.displayName(language: LaunchLanguage.current))
                             .font(.system(size: 22, weight: .bold))
                             .foregroundColor(.white)
                         Text(formattedTime)
@@ -129,7 +129,7 @@ struct AdhaanBannerView: View {
 
             SunArcView(
                 allPrayers: allPrayers,
-                currentPrayerName: prayerName
+                currentPrayerID: prayerID
             )
             .frame(height: 70)
             .padding(.horizontal, 14)
@@ -150,7 +150,9 @@ struct AdhaanBannerView: View {
     private var formattedTime: String {
         let fmt = DateFormatter()
         fmt.timeZone = timezone
-        fmt.dateFormat = SettingsManager.shared.use24HourTime ? "HH:mm" : "h:mm a"
+        // i18n Task 15d: the current locale for an English effective language (as base), the launch language otherwise.
+        DisplayLocale.configureTime(fmt, format: SettingsManager.shared.use24HourTime ? "HH:mm" : "h:mm a",
+                                    language: LaunchLanguage.current)
         return fmt.string(from: prayerTime)
     }
 }
@@ -200,8 +202,8 @@ private struct WaveBar: View {
 // MARK: - Sun arc
 
 private struct SunArcView: View {
-    let allPrayers: [(name: String, time: Date)]
-    let currentPrayerName: String
+    let allPrayers: [(id: PrayerID, time: Date)]
+    let currentPrayerID: PrayerID
 
     // Time-of-day gradient matching mockup: dawn → golden midday → sunset → night
     private let arcGradient = LinearGradient(
@@ -236,9 +238,9 @@ private struct SunArcView: View {
                     .stroke(arcGradient, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
 
                 // Prayer dots + labels
-                ForEach(allPrayers, id: \.name) { prayer in
+                ForEach(allPrayers, id: \.id) { prayer in
                     let pt = pointOnArc(for: prayer.time, w: w, h: h)
-                    let isActive = prayer.name == currentPrayerName
+                    let isActive = prayer.id == currentPrayerID
 
                     // Dot
                     Circle()
@@ -248,7 +250,7 @@ private struct SunArcView: View {
                         .position(x: pt.x, y: pt.y)
 
                     // Label
-                    Text(shortName(prayer.name))
+                    Text(shortName(prayer.id))
                         .font(.system(size: 9, weight: isActive ? .semibold : .regular))
                         .foregroundColor(isActive ? Color.appGold.opacity(0.9) : Color.white.opacity(0.32))
                         .animation(.easeInOut(duration: 0.3), value: isActive)
@@ -256,7 +258,7 @@ private struct SunArcView: View {
                 }
 
                 // Sun glow + core
-                if let current = allPrayers.first(where: { $0.name == currentPrayerName }) {
+                if let current = allPrayers.first(where: { $0.id == currentPrayerID }) {
                     let pt = pointOnArc(for: current.time, w: w, h: h)
 
                     Circle()
@@ -300,8 +302,8 @@ private struct SunArcView: View {
 
     /// Maps a time to parameter t ∈ [0,1] across the Fajr→Isha span.
     private func tValue(for time: Date) -> Double {
-        guard let fajr = allPrayers.first(where: { $0.name == "Fajr" })?.time,
-              let isha = allPrayers.first(where: { $0.name == "Isha" })?.time else { return 0.5 }
+        guard let fajr = allPrayers.first(where: { $0.id == .fajr })?.time,
+              let isha = allPrayers.first(where: { $0.id == .isha })?.time else { return 0.5 }
         let span = isha.timeIntervalSince(fajr)
         guard span > 0 else { return 0.5 }
         return max(0.02, min(0.98, time.timeIntervalSince(fajr) / span))
@@ -315,8 +317,12 @@ private struct SunArcView: View {
         )
     }
 
-    private func shortName(_ name: String) -> String {
-        name == "Maghrib" ? "Mghrb" : name
+    private func shortName(_ id: PrayerID) -> String {
+        let language = LaunchLanguage.current
+        return id == .maghrib
+            ? L10n.string("banner.arc.maghribShort", language: language, bundle: .main,
+                          comment: "Adhaan banner day-arc label: abbreviated 'Maghrib' (sunset prayer) so it fits under a dot; keep to ~5 characters.")
+            : id.displayName(language: language)
     }
 
     private func clamp(_ v: CGFloat, lo: CGFloat, hi: CGFloat) -> CGFloat {

@@ -33,7 +33,8 @@ public enum FastingNotificationPlanner {
         tomorrowState: FastingDayState,
         settings: FastingModeSettings,
         hijriCalendar: Calendar,
-        timezone: TimeZone
+        timezone: TimeZone,
+        language: String = "system"
     ) -> FastingNotificationPlan? {
         guard settings.notificationsEnabled, settings.dayBeforeEnabled else { return nil }
         guard tomorrowState.prohibition == nil else { return nil }
@@ -59,11 +60,15 @@ public enum FastingNotificationPlanner {
         let title: String
         let body: String
         if isRamadanDayOne {
-            title = "🌙 Ramadan begins tomorrow"
-            body = "First Suhoor begins tonight"
+            title = L10n.string("notification.fasting.ramadanTomorrow.title", language: language, bundle: L10n.coreBundle,
+                                comment: "Evening-before notification title when tomorrow is the first day of Ramadan. Keep the leading moon emoji.")
+            body = L10n.string("notification.fasting.ramadanTomorrow.body", language: language, bundle: L10n.coreBundle,
+                               comment: "Evening-before notification body when tomorrow is the first day of Ramadan.")
         } else {
-            title = "🕗 Fasting tomorrow"
-            body = "Suhoor preparations begin tonight"
+            title = L10n.string("notification.fasting.tomorrow.title", language: language, bundle: L10n.coreBundle,
+                                comment: "Evening-before notification title when tomorrow is a voluntary/scheduled fasting day. Keep the leading emoji.")
+            body = L10n.string("notification.fasting.tomorrow.body", language: language, bundle: L10n.coreBundle,
+                               comment: "Evening-before notification body: reminder to prepare the pre-dawn meal.")
         }
 
         let identifier = identifier(for: tomorrow, kind: "daybefore", timezone: timezone)
@@ -72,11 +77,61 @@ public enum FastingNotificationPlanner {
         )
     }
 
+    // MARK: - Suhoor / Iftar reminder text
+
+    private static func glyph(for trigger: FastingTriggerKind?) -> String {
+        trigger == .autoRamadan ? "🌙" : "🕗"
+    }
+
+    /// Title and body of the Suhoor reminder. `fajrTime` (already formatted) selects the
+    /// longer variant used on macOS; iOS/watchOS pass nil.
+    public static func suhoorReminder(
+        trigger: FastingTriggerKind?, leadMinutes: Int, fajrTime: String? = nil, language: String = "system"
+    ) -> (title: String, body: String) {
+        let title = String(
+            format: L10n.string("notification.fasting.suhoor.title", language: language, bundle: L10n.coreBundle,
+                                comment: "Suhoor reminder notification title; %@ is a moon/clock emoji."),
+            glyph(for: trigger))
+        let body: String
+        if let fajrTime {
+            body = String(
+                format: L10n.string("notification.fasting.suhoor.bodyWithTime", language: language, bundle: L10n.coreBundle,
+                                    comment: "Suhoor reminder body; %1$lld is minutes of lead time, %2$@ is the localised Fajr time."),
+                leadMinutes, fajrTime)
+        } else {
+            body = String(
+                format: L10n.string("notification.fasting.suhoor.body", language: language, bundle: L10n.coreBundle,
+                                    comment: "Suhoor reminder body; %lld is minutes until Suhoor ends."),
+                leadMinutes)
+        }
+        return (title, body)
+    }
+
+    /// Title and body of the Iftar reminder; see `suhoorReminder`.
+    public static func iftarReminder(
+        trigger: FastingTriggerKind?, leadMinutes: Int, maghribTime: String? = nil, language: String = "system"
+    ) -> (title: String, body: String) {
+        let title = String(
+            format: L10n.string("notification.fasting.iftar.title", language: language, bundle: L10n.coreBundle,
+                                comment: "Iftar reminder notification title; %@ is a moon/clock emoji."),
+            glyph(for: trigger))
+        let body: String
+        if let maghribTime {
+            body = String(
+                format: L10n.string("notification.fasting.iftar.bodyWithTime", language: language, bundle: L10n.coreBundle,
+                                    comment: "Iftar reminder body; %1$lld is minutes of lead time, %2$@ is the localised Maghrib time."),
+                leadMinutes, maghribTime)
+        } else {
+            body = String(
+                format: L10n.string("notification.fasting.iftar.body", language: language, bundle: L10n.coreBundle,
+                                    comment: "Iftar reminder body; %lld is minutes until Iftar."),
+                leadMinutes)
+        }
+        return (title, body)
+    }
+
     /// Stable per-day identifier: `fastingmode.<kind>.yyyy-MM-dd`
     public static func identifier(for date: Date, kind: String, timezone: TimeZone) -> String {
-        let fmt = DateFormatter()
-        fmt.dateFormat = "yyyy-MM-dd"
-        fmt.timeZone = timezone
-        return "fastingmode.\(kind).\(fmt.string(from: date))"
+        "fastingmode.\(kind).\(MachineDateFormat.dayKey(date, timeZone: timezone))"
     }
 }

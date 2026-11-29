@@ -19,15 +19,28 @@ import XCTest
 final class IqamahUITests: XCTestCase {
     var app: XCUIApplication!
 
+    /// Locale-independent lookup: identifiers are keyed on `PrayerID.storageKey`, never on
+    /// the displayed (translatable) text.
+    private func element(_ identifier: String) -> XCUIElement {
+        app.descendants(matching: .any)[identifier]
+    }
+
+    /// SwiftUI gives `Window(id: "hilalWatch")` an NSWindow identifier such as
+    /// `hilalWatch-AppWindow-1`, so match by prefix rather than exact id.
+    /// NOTE: unverified at runtime (the macOS UI runner hangs in the dev environment).
+    private var hilalWindow: XCUIElement {
+        app.windows.matching(NSPredicate(format: "identifier BEGINSWITH 'hilalWatch'")).firstMatch
+    }
+
     // MARK: setUp / tearDown
 
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["--uitesting"]
+        app.launchArguments = UILaunch.arguments(language: nil, forceRTL: false, pseudo: false)
         app.launch()
         // Splash auto-advances in 1 s when setup is complete; give it 3 s for CI headroom.
-        _ = app.staticTexts["Fajr"].waitForExistence(timeout: 6)
+        _ = element("prayerRow-Fajr").waitForExistence(timeout: 6)
     }
 
     override func tearDownWithError() throws {
@@ -62,13 +75,13 @@ final class IqamahUITests: XCTestCase {
 
         statusItem.rightClick()
 
-        XCTAssertTrue(app.menuItems["Open Main Window"].waitForExistence(timeout: 2),
+        XCTAssertTrue(app.menuItems["menuOpenMainWindow"].waitForExistence(timeout: 2),
                       "'Open Main Window' should appear in the right-click menu")
-        XCTAssertTrue(app.menuItems["Moon Sighting\u{2026}"].exists,
+        XCTAssertTrue(app.menuItems["menuMoonSighting"].exists,
                       "'Moon Sighting…' should appear in the right-click menu")
-        XCTAssertTrue(app.menuItems["Settings"].exists,
+        XCTAssertTrue(app.menuItems["menuSettings"].exists,
                       "'Settings' should appear in the right-click menu")
-        XCTAssertTrue(app.menuItems["Quit Iqamah"].exists,
+        XCTAssertTrue(app.menuItems["menuQuit"].exists,
                       "'Quit Iqamah' should appear in the right-click menu")
 
         app.typeKey(.escape, modifierFlags: [])
@@ -81,14 +94,17 @@ final class IqamahUITests: XCTestCase {
         XCTAssertTrue(statusItem.waitForExistence(timeout: 3))
 
         statusItem.rightClick()
-        app.menuItems["Open Main Window"].click()
+        app.menuItems["menuOpenMainWindow"].click()
 
         // The main window should be visible and should NOT be the Hilal Watch window.
         let mainWindow = app.windows.firstMatch
         XCTAssertTrue(mainWindow.waitForExistence(timeout: 3),
                       "Main window should appear after 'Open Main Window'")
-        XCTAssertFalse(mainWindow.title.contains("Hilal"),
+        XCTAssertFalse(mainWindow.identifier.hasPrefix("hilalWatch"),
                        "The opened window should not be the Hilal Watch window")
+        XCTAssertTrue(element("prayerRow-Fajr").waitForExistence(timeout: 3),
+                      "The opened window should show the prayer times")
+        XCTAssertFalse(hilalWindow.exists, "Hilal Watch must stay hidden (AC-0320)")
     }
 
     // MARK: - AC-0321: "Moon Sighting…" opens Hilal Watch window
@@ -98,10 +114,9 @@ final class IqamahUITests: XCTestCase {
         XCTAssertTrue(statusItem.waitForExistence(timeout: 3))
 
         statusItem.rightClick()
-        app.menuItems["Moon Sighting\u{2026}"].click()
+        app.menuItems["menuMoonSighting"].click()
 
         // Hilal Watch window should appear.
-        let hilalWindow = app.windows["Hilal Watch"]
         XCTAssertTrue(hilalWindow.waitForExistence(timeout: 4),
                       "Hilal Watch window should open from the menu")
     }
@@ -113,7 +128,7 @@ final class IqamahUITests: XCTestCase {
         let statusItem = app.statusItems.firstMatch
         XCTAssertTrue(statusItem.waitForExistence(timeout: 3))
         statusItem.rightClick()
-        app.menuItems["Open Main Window"].click()
+        app.menuItems["menuOpenMainWindow"].click()
         _ = app.windows.firstMatch.waitForExistence(timeout: 3)
 
         // The "Hilal Watch ›" button has accessibility identifier "hilalWatchButton".
@@ -122,7 +137,6 @@ final class IqamahUITests: XCTestCase {
                       "'Hilal Watch ›' button should be present in the main window")
         hilalBtn.click()
 
-        let hilalWindow = app.windows["Hilal Watch"]
         XCTAssertTrue(hilalWindow.waitForExistence(timeout: 4),
                       "Hilal Watch window should open after clicking 'Hilal Watch ›'")
     }
@@ -133,7 +147,7 @@ final class IqamahUITests: XCTestCase {
         let statusItem = app.statusItems.firstMatch
         XCTAssertTrue(statusItem.waitForExistence(timeout: 3))
         statusItem.rightClick()
-        app.menuItems["Open Main Window"].click()
+        app.menuItems["menuOpenMainWindow"].click()
         _ = app.windows.firstMatch.waitForExistence(timeout: 3)
 
         // Click the Fajr adhaan pill — it should expand the picker.
@@ -153,9 +167,16 @@ final class IqamahUITests: XCTestCase {
         XCTAssertTrue(dhuhrPill.waitForExistence(timeout: 2))
         dhuhrPill.click()
 
-        // Dhuhr picker is now open; Fajr picker should be gone.
-        XCTAssertFalse(
-            app.buttons["adhaanPill-Fajr"].isSelected,
+        // Dhuhr picker is now open; Fajr picker should be gone. Options live inside their row's
+        // `prayerRow-<key>` container (accessibilityElement(children: .contain)).
+        let option = NSPredicate(format: "identifier BEGINSWITH 'adhaanOption-'")
+        XCTAssertTrue(
+            element("prayerRow-Dhuhr").buttons.matching(option).firstMatch.waitForExistence(timeout: 2),
+            "Dhuhr's picker should open"
+        )
+        // Wait out the collapse transition rather than reading the count immediately.
+        XCTAssertTrue(
+            element("prayerRow-Fajr").buttons.matching(option).firstMatch.waitForNonExistence(timeout: 3),
             "Fajr picker should collapse when a different row is tapped"
         )
     }
@@ -165,10 +186,16 @@ final class IqamahUITests: XCTestCase {
     func testSettingsSheetOpensAndCloses() {
         let statusItem = app.statusItems.firstMatch
         XCTAssertTrue(statusItem.waitForExistence(timeout: 3))
+        // The current city (the `locationLabel` header) must survive Open → Cancel (AC-0324).
+        statusItem.rightClick()
+        app.menuItems["menuOpenMainWindow"].click()
+        let location = element("locationLabel")
+        XCTAssertTrue(location.waitForExistence(timeout: 4), "City label should be shown before Settings")
+        let cityBefore = location.label
         statusItem.rightClick()
 
         // Open Settings via the menu.
-        app.menuItems["Settings"].click()
+        app.menuItems["menuSettings"].click()
 
         // The settings sheet should appear (it's presented as a SwiftUI .sheet).
         // The Cancel button has accessibilityIdentifier "settingsCancelButton".
@@ -179,7 +206,56 @@ final class IqamahUITests: XCTestCase {
         cancelBtn.click()
 
         // Sheet should dismiss — Cancel button gone, prayer times view visible again.
-        XCTAssertFalse(cancelBtn.waitForExistence(timeout: 2),
-                       "Settings sheet should close after tapping Cancel")
+        XCTAssertTrue(cancelBtn.waitForNonExistence(timeout: 3),
+                      "Settings sheet should close after tapping Cancel")
+        XCTAssertTrue(location.waitForExistence(timeout: 3))
+        XCTAssertEqual(location.label, cityBefore, "Cancel must leave the current city unchanged")
+    }
+
+    // MARK: - Mirroring: prayer row is laid out right-to-left when RTL is forced
+
+    /// Compares the name label's leading edge to the time label's leading edge inside the SAME
+    /// `prayerRow-Fajr` row (not the full-width row frame, which is identical in both directions).
+    /// LTR: name sits left of time. RTL: mirrored, name sits right of time.
+    private func fajrNameAndTimeMinX() -> (name: CGFloat, time: CGFloat)? {
+        let row = element("prayerRow-Fajr")
+        guard row.waitForExistence(timeout: 8) else { return nil }
+        let name = row.descendants(matching: .staticText)["prayerName-Fajr"]
+        let time = row.descendants(matching: .staticText)["prayerTime-Fajr"]
+        guard name.waitForExistence(timeout: 4), time.exists else { return nil }
+        return (name.frame.minX, time.frame.minX)
+    }
+
+    func testPrayerRowMirrorsUnderForcedRTL() throws {
+        // Default (LTR) launch: name leading edge is LEFT of the time's.
+        let ltr = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (LTR)")
+        XCTAssertLessThan(ltr.name, ltr.time, "LTR: name.minX < time.minX")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: nil, forceRTL: true, pseudo: false)
+        app.launch()
+        let rtl = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (RTL)")
+        XCTAssertGreaterThan(rtl.name, rtl.time, "RTL: mirrored row, name.minX > time.minX")
+    }
+
+    // MARK: - Arabic pilot: real `ar` launch (no forced RTL) shows Arabic and mirrors
+
+    func testArabicLaunchShowsArabicAndMirrors() throws {
+        guard let shipsArabic = UILaunch.catalogShips(language: "ar") else {
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether ar ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
+        }
+        try XCTSkipUnless(shipsArabic, "ar is not shipped in the catalogs yet")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: "ar", forceRTL: false, pseudo: false)
+        app.launch()
+        let rows = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (ar)")
+        XCTAssertEqual(element("prayerName-Fajr").label, "الفجر", "Fajr row should show the Arabic prayer name")
+        XCTAssertGreaterThan(rows.name, rows.time, "ar: layoutDirection is RTL, so name.minX > time.minX")
     }
 }

@@ -17,6 +17,7 @@
 
                 Text(timerState.prayerLabel)
                     .font(.system(size: 15, weight: .semibold))
+                    .accessibilityIdentifier("ornamentPrayerName")
 
                 Text(timerState.countdownString)
                     .font(.system(size: 15).monospacedDigit())
@@ -30,6 +31,7 @@
                     Text(timerState.hijriDate)
                         .font(.system(size: 14))
                         .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("hijriDateLabel")
                 }
             }
             .padding(.horizontal, 24)
@@ -76,20 +78,23 @@
 
             let hijriFmt = DateFormatter()
             hijriFmt.calendar = Calendar(identifier: .islamicUmmAlQura)
-            hijriFmt.dateFormat = "d MMMM"
+            // i18n Task 15d/15e: "d MMMM" in the current locale (as base) for an English effective
+            // language; otherwise the
+            // language's locale, with the Hijri calendar set BEFORE the template is localized.
+            if let locale = DisplayLocale.explicitLocale(language: LaunchLanguage.current) {
+                hijriFmt.locale = locale
+                hijriFmt.calendar = Calendar(identifier: .islamicUmmAlQura)
+                hijriFmt.setLocalizedDateFormatFromTemplate("dMMMM")
+            } else {
+                hijriFmt.dateFormat = "d MMMM"
+            }
             hijriDate = hijriFmt.string(from: Date())
 
             let now = Date()
-            let prayerNames = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
-            let rawTimes: [String: Date] = [
-                "Fajr": times.fajr, "Dhuhr": times.dhuhr,
-                "Asr": times.asr, "Maghrib": times.maghrib, "Isha": times.isha,
-            ]
-
-            let adjusted: [(String, Date)] = prayerNames.compactMap { name in
-                guard let t = rawTimes[name] else { return nil }
-                let adj = settings.getAdjustment(for: name)
-                return (name, Calendar.current.date(byAdding: .minute, value: adj, to: t) ?? t)
+            let adjusted: [(PrayerID, Date)] = PrayerID.obligatory.compactMap { id in
+                guard let t = times.time(for: id) else { return nil }
+                let adj = settings.getAdjustment(for: id)
+                return (id, Calendar.current.date(byAdding: .minute, value: adj, to: t) ?? t)
             }
 
             guard let next = adjusted.first(where: { $0.1 > now }) else {
@@ -105,10 +110,11 @@
                 timezone: tz
             )
             prayerLabel = FastingLabelFormatter.relabel(
-                prayerName: next.0,
+                prayer: next.0,
                 prayerTime: next.1,
                 currentTime: now,
-                state: fastingState
+                state: fastingState,
+                language: LaunchLanguage.current
             )
             prayerIcon = Self.icon(for: next.0)
 
@@ -119,14 +125,14 @@
                 : String(format: "%d:%02d", m, s)
         }
 
-        private static func icon(for prayer: String) -> String {
+        private static func icon(for prayer: PrayerID) -> String {
             switch prayer {
-            case "Fajr": "moon.stars.fill"
-            case "Dhuhr": "sun.max.fill"
-            case "Asr": "sun.min.fill"
-            case "Maghrib": "sunset.fill"
-            case "Isha": "moon.fill"
-            default: "star.and.crescent"
+            case .fajr: "moon.stars.fill"
+            case .dhuhr: "sun.max.fill"
+            case .asr: "sun.min.fill"
+            case .maghrib: "sunset.fill"
+            case .isha: "moon.fill"
+            case .sunrise, .tahajjud, .duha: "star.and.crescent"
             }
         }
     }

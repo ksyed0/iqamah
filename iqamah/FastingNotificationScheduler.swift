@@ -45,8 +45,7 @@ final class FastingNotificationScheduler {
 
         let settings = SettingsManager.shared
         let fasting = settings.fastingModeSettings
-        guard fasting.enabled, fasting.notificationsEnabled else { return }
-        guard let coord = settings.activeCoordinate else { return }
+        guard fasting.enabled, fasting.notificationsEnabled, let coord = settings.activeCoordinate else { return }
         let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier) ?? .current
 
         // Lazy authorization — only ask when we actually need it.
@@ -96,20 +95,28 @@ final class FastingNotificationScheduler {
         guard state.isActive, let times = try? ctx.calculator.calculate(for: day) else { return }
         let suhoor = FastingNotificationPlanner.suhoorFireDate(fajr: times.fajr, settings: ctx.fasting)
         let iftar = FastingNotificationPlanner.iftarFireDate(maghrib: times.maghrib, settings: ctx.fasting)
-        let glyph = state.trigger == .autoRamadan ? "🌙" : "🕗"
+        let language = SettingsManager.shared.appLanguage
+        let suhoorText = FastingNotificationPlanner.suhoorReminder(
+            trigger: state.trigger, leadMinutes: ctx.fasting.suhoorLeadMinutes,
+            fajrTime: format(times.fajr, tz: ctx.timezone), language: language
+        )
+        let iftarText = FastingNotificationPlanner.iftarReminder(
+            trigger: state.trigger, leadMinutes: ctx.fasting.iftarLeadMinutes,
+            maghribTime: format(times.maghrib, tz: ctx.timezone), language: language
+        )
         if suhoor > ctx.now {
             await schedule(
                 at: suhoor,
-                title: "\(glyph) Suhoor reminder",
-                body: "Suhoor ends in \(ctx.fasting.suhoorLeadMinutes) min — Fajr at \(format(times.fajr, tz: ctx.timezone))",
+                title: suhoorText.title,
+                body: suhoorText.body,
                 identifier: FastingNotificationPlanner.identifier(for: day, kind: "suhoor", timezone: ctx.timezone)
             )
         }
         if iftar > ctx.now {
             await schedule(
                 at: iftar,
-                title: "\(glyph) Iftar approaches",
-                body: "Iftar in \(ctx.fasting.iftarLeadMinutes) min — Maghrib at \(format(times.maghrib, tz: ctx.timezone))",
+                title: iftarText.title,
+                body: iftarText.body,
                 identifier: FastingNotificationPlanner.identifier(for: day, kind: "iftar", timezone: ctx.timezone)
             )
         }
@@ -123,7 +130,8 @@ final class FastingNotificationScheduler {
         )
         guard let plan = FastingNotificationPlanner.dayBefore(
             tomorrow: tomorrow, tomorrowState: tState, settings: ctx.fasting,
-            hijriCalendar: ctx.hijriCalendar, timezone: ctx.timezone
+            hijriCalendar: ctx.hijriCalendar, timezone: ctx.timezone,
+            language: SettingsManager.shared.appLanguage
         ), plan.fireDate > ctx.now else { return }
         await schedule(at: plan.fireDate, title: plan.title, body: plan.body, identifier: plan.identifier)
     }
@@ -162,6 +170,14 @@ final class FastingNotificationScheduler {
     private func format(_ date: Date, tz: TimeZone) -> String {
         let fmt = DateFormatter()
         fmt.timeStyle = .short
+        // i18n Task 15d: the live app language (validated) when explicit and non-English;
+        // otherwise the user's current locale, unchanged.
+        let language = LanguageEnvironment.validate(SettingsManager.shared.appLanguage,
+                                                    supported: AppLocale.supportedLanguages(bundle: .main))
+        if let locale = DisplayLocale.explicitLocale(language: language,
+                                                     use24HourTime: SettingsManager.shared.explicitUse24HourTime) {
+            fmt.locale = locale
+        }
         fmt.timeZone = tz
         return fmt.string(from: date)
     }

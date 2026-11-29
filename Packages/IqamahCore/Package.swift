@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "IqamahCore",
     defaultLocalization: "en",
-    platforms: [.macOS(.v14), .iOS(.v17)],
+    platforms: [.macOS(.v14), .iOS(.v17), .watchOS(.v10), .visionOS(.v1)],
     products: [
         .library(name: "IqamahCore", targets: ["IqamahCore"]),
     ],

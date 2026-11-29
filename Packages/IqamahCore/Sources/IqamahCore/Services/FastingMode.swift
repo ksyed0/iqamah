@@ -49,13 +49,25 @@ public enum ProhibitedDay: String, Codable, Hashable, CaseIterable, Sendable {
     case tashriq12 // 12 Dhul-Hijjah
     case tashriq13 // 13 Dhul-Hijjah
 
-    public var displayName: String {
+    public var displayName: String { displayName(language: "system") }
+
+    public func displayName(language: String) -> String {
         switch self {
-        case .eidAlFitr: "Eid al-Fitr"
-        case .eidAlAdha: "Eid al-Adha"
-        case .tashriq11: "11 Dhul-Hijjah (Tashriq)"
-        case .tashriq12: "12 Dhul-Hijjah (Tashriq)"
-        case .tashriq13: "13 Dhul-Hijjah (Tashriq)"
+        case .eidAlFitr:
+            L10n.string("fasting.prohibited.eidAlFitr", language: language, bundle: L10n.coreBundle,
+                        comment: "Day on which fasting is prohibited: Eid al-Fitr (1 Shawwal).")
+        case .eidAlAdha:
+            L10n.string("fasting.prohibited.eidAlAdha", language: language, bundle: L10n.coreBundle,
+                        comment: "Day on which fasting is prohibited: Eid al-Adha (10 Dhul-Hijjah).")
+        case .tashriq11:
+            L10n.string("fasting.prohibited.tashriq11", language: language, bundle: L10n.coreBundle,
+                        comment: "Day on which fasting is prohibited: 11 Dhul-Hijjah, first Tashriq day.")
+        case .tashriq12:
+            L10n.string("fasting.prohibited.tashriq12", language: language, bundle: L10n.coreBundle,
+                        comment: "Day on which fasting is prohibited: 12 Dhul-Hijjah, second Tashriq day.")
+        case .tashriq13:
+            L10n.string("fasting.prohibited.tashriq13", language: language, bundle: L10n.coreBundle,
+                        comment: "Day on which fasting is prohibited: 13 Dhul-Hijjah, third Tashriq day.")
         }
     }
 }

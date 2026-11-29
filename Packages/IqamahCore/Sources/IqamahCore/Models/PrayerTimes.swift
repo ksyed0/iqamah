@@ -19,15 +19,29 @@ public struct PrayerTimes {
         self.date = date
     }
 
-    public var prayers: [(name: String, time: Date)] {
+    /// The six daily rows (five prayers plus Sunrise), in order, keyed by `PrayerID`.
+    public var prayers: [(id: PrayerID, time: Date)] {
         [
-            ("Fajr", fajr),
-            ("Sunrise", sunrise),
-            ("Dhuhr", dhuhr),
-            ("Asr", asr),
-            ("Maghrib", maghrib),
-            ("Isha", isha),
+            (.fajr, fajr),
+            (.sunrise, sunrise),
+            (.dhuhr, dhuhr),
+            (.asr, asr),
+            (.maghrib, maghrib),
+            (.isha, isha),
         ]
+    }
+
+    /// Time of a daily row; `nil` for the sunnah IDs (see `sunnahTimes(nextFajr:)`).
+    public func time(for id: PrayerID) -> Date? {
+        switch id {
+        case .fajr: fajr
+        case .sunrise: sunrise
+        case .dhuhr: dhuhr
+        case .asr: asr
+        case .maghrib: maghrib
+        case .isha: isha
+        case .tahajjud, .duha: nil
+        }
     }
 
     public func formattedTime(for prayer: Date, using formatter: DateFormatter) -> String {
@@ -36,9 +50,20 @@ public struct PrayerTimes {
 }
 
 extension PrayerTimes {
-    public static func timeFormatter(for timezone: TimeZone = .current, use24Hour: Bool = false) -> DateFormatter {
+    /// `language` is a validated launch/app language (`LaunchLanguage.current` in UI code).
+    /// An English effective language leaves the locale unset (the current locale, as base did); a non-English one
+    /// (explicit, or `"system"` resolving to it, Task 15e) formats the same pattern in its locale.
+    public static func timeFormatter(
+        for timezone: TimeZone = .current,
+        use24Hour: Bool = false,
+        language: String = "system",
+        supported: [String] = L10n.hostSupportedLanguages,
+        preferred: [String] = Locale.preferredLanguages,
+        systemLocale: Locale? = nil
+    ) -> DateFormatter {
         let formatter = DateFormatter()
-        formatter.dateFormat = use24Hour ? "HH:mm" : "h:mm a"
+        DisplayLocale.configureTime(formatter, format: use24Hour ? "HH:mm" : "h:mm a", language: language,
+                                    supported: supported, preferred: preferred, systemLocale: systemLocale)
         formatter.timeZone = timezone
         return formatter
     }

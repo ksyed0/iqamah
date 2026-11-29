@@ -11,6 +11,8 @@ struct iqamahApp: App {
             ContentView()
                 .preferredColorScheme(settings.appearance.colorScheme)
                 .background(HilalWatchWindowOpener())
+                // i18n Task 10: the launch-time language for the whole process (restart to apply).
+                .appLaunchLanguageEnvironment(explicitUse24HourTime: settings.explicitUse24HourTime)
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 640, height: 700) // 620×680 content + 10pt border each side
@@ -19,6 +21,7 @@ struct iqamahApp: App {
             HilalWatchView()
                 .environmentObject(SettingsManager.shared)
                 .frame(minWidth: 600, idealWidth: 720, minHeight: 500, idealHeight: 640)
+                .appLaunchLanguageEnvironment(explicitUse24HourTime: settings.explicitUse24HourTime)
         }
         .windowResizability(.contentSize)
         .defaultSize(width: 720, height: 640)

@@ -167,7 +167,9 @@ struct ContentView: View {
             }
         } message: { payload in
             let whereText = payload.detectedLocality.isEmpty
-                ? "your current location"
+                ? L10n.string("moveAlert.currentLocationFallback", language: LaunchLanguage.current, bundle: .main,
+                              // swiftlint:disable:next line_length
+                              comment: "'Have you moved?' alert: stands in for the place name when the detected locality is unknown; inserted mid-sentence as 'It looks like you're in your current location, …'.")
                 : payload.detectedLocality
             Text(
                 "It looks like you're in \(whereText), about \(payload.distanceKmString) from \(payload.savedCityName). Switch your prayer-times city?"

@@ -189,7 +189,7 @@ struct MenuBarPopoverView: View {
                 } else {
                     PopoverPrayerRow(
                         row: row,
-                        isNext: row.name == timer.nextPrayerName,
+                        isNext: row.prayer == timer.nextPrayerID,
                         isGlobalMuted: player.isMuted,
                         settings: settings
                     )
@@ -227,15 +227,28 @@ struct MenuBarPopoverView: View {
 
     private var moonPhaseLabel: String {
         let phase = currentMoonPhase
+        let language = LaunchLanguage.current
+        let waxing = L10n.string("popover.moon.waxing", language: language, bundle: .main,
+                                 comment: "Menu bar popover: short moon-phase label under the moon icon (waxing moon). Shown uppercased; keep very short.")
+        let waning = L10n.string("popover.moon.waning", language: language, bundle: .main,
+                                 comment: "Menu bar popover: short moon-phase label under the moon icon (waning moon). Shown uppercased; keep very short.")
         switch phase {
-        case 0.0 ..< 0.03, 0.97...: return "New"
-        case 0.03 ..< 0.22: return "Waxing"
-        case 0.22 ..< 0.28: return "1st Qtr"
-        case 0.28 ..< 0.47: return "Waxing"
-        case 0.47 ..< 0.53: return "Full"
-        case 0.53 ..< 0.72: return "Waning"
-        case 0.72 ..< 0.78: return "3rd Qtr"
-        default: return "Waning"
+        case 0.0 ..< 0.03, 0.97...:
+            return L10n.string("popover.moon.new", language: language, bundle: .main,
+                               comment: "Menu bar popover: short moon-phase label (new moon). Shown uppercased; keep very short.")
+        case 0.03 ..< 0.22: return waxing
+        case 0.22 ..< 0.28:
+            return L10n.string("popover.moon.firstQuarter", language: language, bundle: .main,
+                               comment: "Menu bar popover: abbreviated moon-phase label (first quarter). Shown uppercased; keep very short.")
+        case 0.28 ..< 0.47: return waxing
+        case 0.47 ..< 0.53:
+            return L10n.string("popover.moon.full", language: language, bundle: .main,
+                               comment: "Menu bar popover: short moon-phase label (full moon). Shown uppercased; keep very short.")
+        case 0.53 ..< 0.72: return waning
+        case 0.72 ..< 0.78:
+            return L10n.string("popover.moon.lastQuarter", language: language, bundle: .main,
+                               comment: "Menu bar popover: abbreviated moon-phase label (third/last quarter). Shown uppercased; keep very short.")
+        default: return waning
         }
     }
 
@@ -243,17 +256,24 @@ struct MenuBarPopoverView: View {
         let city = settings.locationSource == "gps" && !settings.gpsLocality.isEmpty
             ? settings.gpsLocality
             : settings.loadCity()?.name ?? "—"
-        return "📍 \(city) · \(settings.calculationMethod.shortName)"
+        return "📍 \(city) · \(settings.calculationMethod.shortName(language: LaunchLanguage.current))"
     }
 
     private var dateBarString: String {
         let date = Date()
+        let language = LaunchLanguage.current
         let greg = DateFormatter()
-        greg.dateFormat = "EEEE, d MMM yyyy"
-        let hijri = DateFormatter()
-        hijri.calendar = Calendar(identifier: .islamicUmmAlQura)
-        hijri.dateFormat = "d MMMM yyyy"
-        return "\(greg.string(from: date)) · \(hijri.string(from: date)) AH"
+        DisplayLocale.configureDate(greg, englishFormat: "EEEE, d MMM yyyy", template: "EEEEdMMMyyyy",
+                                    language: language)
+        guard DisplayLocale.followsLanguage(language) else {
+            // English: exactly base (3839704): current locale, Foundation's month names ("Jumada II").
+            let hijri = DateFormatter()
+            hijri.calendar = Calendar(identifier: .islamicUmmAlQura)
+            hijri.dateFormat = "d MMMM yyyy"
+            return "\(greg.string(from: date)) · \(hijri.string(from: date)) AH"
+        }
+        // i18n Task 15d (F2, F3): the language's Gregorian and Hijri patterns.
+        return "\(greg.string(from: date)) · \(HijriDateText.string(for: date, offset: 0, language: language, withEra: true))"
     }
 }
 
@@ -265,7 +285,7 @@ struct PopoverPrayerRow: View {
     let isGlobalMuted: Bool
     @ObservedObject var settings: SettingsManager
 
-    private var isPrayerMuted: Bool { settings.isPrayerMuted(row.name) }
+    private var isPrayerMuted: Bool { settings.isPrayerMuted(row.prayer) }
 
     var body: some View {
         HStack(spacing: 0) {
@@ -302,7 +322,7 @@ struct PopoverPrayerRow: View {
 
             // Per-prayer mute
             Button(action: {
-                settings.setPrayerMuted(!isPrayerMuted, for: row.name)
+                settings.setPrayerMuted(!isPrayerMuted, for: row.prayer)
             }) {
                 Image(systemName: isPrayerMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
                     .font(.system(size: 12))
@@ -335,7 +355,7 @@ struct PopoverSunriseRow: View {
     var body: some View {
         HStack(spacing: 0) {
             Color.clear.frame(width: 28 + 8 + 16)
-            Text("Sunrise")
+            Text(PrayerID.sunrise.displayName(language: LaunchLanguage.current))
                 .font(.system(size: 11))
                 .foregroundStyle(.quaternary)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -355,18 +375,21 @@ struct PopoverSunriseRow: View {
 
 struct PopoverRowData: Identifiable {
     let id = UUID()
-    let name: String
+    let prayer: PrayerID
     let icon: String
     let timeString: String
     let isSunrise: Bool
 
-    static let icons: [String: String] = [
-        "Fajr": "sun.horizon.fill",
-        "Sunrise": "sunrise.fill",
-        "Dhuhr": "sun.max.fill",
-        "Asr": "sun.min.fill",
-        "Maghrib": "sunset.fill",
-        "Isha": "moon.stars.fill",
+    /// Localised display text in the app language.
+    var name: String { prayer.displayName(language: LaunchLanguage.current) }
+
+    static let icons: [PrayerID: String] = [
+        .fajr: "sun.horizon.fill",
+        .sunrise: "sunrise.fill",
+        .dhuhr: "sun.max.fill",
+        .asr: "sun.min.fill",
+        .maghrib: "sunset.fill",
+        .isha: "moon.stars.fill",
     ]
 }
 
@@ -375,7 +398,9 @@ struct PopoverRowData: Identifiable {
 @MainActor
 final class PopoverTimerState: ObservableObject {
     @Published var countdownString = "—"
-    @Published var nextPrayerName: String?
+    @Published var nextPrayerID: PrayerID?
+    /// Localised display text for the next prayer in the app language.
+    var nextPrayerName: String? { nextPrayerID?.displayName(language: LaunchLanguage.current) }
     @Published var nextPrayerTimeString: String?
     @Published var rows: [PopoverRowData] = []
 
@@ -404,29 +429,26 @@ final class PopoverTimerState: ObservableObject {
               ).calculate(for: Date())
         else { return }
 
-        let formatter = PrayerTimes.timeFormatter(for: tz, use24Hour: settings.use24HourTime)
+        let formatter = PrayerTimes.timeFormatter(for: tz, use24Hour: settings.use24HourTime,
+                                                  language: LaunchLanguage.current)
         let now = Date()
 
         // Build rows — prayers only (Sunrise inserted after Fajr)
-        let prayerNames = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
-        let prayerTimes: [String: Date] = [
-            "Fajr": times.fajr, "Dhuhr": times.dhuhr,
-            "Asr": times.asr, "Maghrib": times.maghrib, "Isha": times.isha,
-        ]
+        let prayerIDs = PrayerID.obligatory
 
         var builtRows: [PopoverRowData] = []
-        for name in prayerNames {
-            guard let t = prayerTimes[name] else { continue }
+        for id in prayerIDs {
+            guard let t = times.time(for: id) else { continue }
             builtRows.append(PopoverRowData(
-                name: name,
-                icon: PopoverRowData.icons[name] ?? "clock",
+                prayer: id,
+                icon: PopoverRowData.icons[id] ?? "clock",
                 timeString: formatter.string(from: t),
                 isSunrise: false
             ))
-            if name == "Fajr" {
+            if id == .fajr {
                 builtRows.append(PopoverRowData(
-                    name: "Sunrise",
-                    icon: PopoverRowData.icons["Sunrise"] ?? "sunrise.fill",
+                    prayer: .sunrise,
+                    icon: PopoverRowData.icons[.sunrise] ?? "sunrise.fill",
                     timeString: formatter.string(from: times.sunrise),
                     isSunrise: true
                 ))
@@ -435,14 +457,14 @@ final class PopoverTimerState: ObservableObject {
         rows = builtRows
 
         // Find next prayer using adjusted times
-        let adjustedPrayers: [(String, Date)] = prayerNames.compactMap { name in
-            guard let t = prayerTimes[name] else { return nil }
-            let adj = settings.getAdjustment(for: name)
-            return (name, Calendar.current.date(byAdding: .minute, value: adj, to: t) ?? t)
+        let adjustedPrayers: [(PrayerID, Date)] = prayerIDs.compactMap { id in
+            guard let t = times.time(for: id) else { return nil }
+            let adj = settings.getAdjustment(for: id)
+            return (id, Calendar.current.date(byAdding: .minute, value: adj, to: t) ?? t)
         }
 
         if let next = adjustedPrayers.first(where: { $0.1 > now }) {
-            nextPrayerName = next.0
+            nextPrayerID = next.0
             nextPrayerTimeString = formatter.string(from: next.1)
             let diff = Int(next.1.timeIntervalSince(now))
             let h = diff / 3600, m = (diff % 3600) / 60, s = diff % 60
@@ -450,7 +472,7 @@ final class PopoverTimerState: ObservableObject {
                 ? String(format: "%d:%02d:%02d", h, m, s)
                 : String(format: "%d:%02d", m, s)
         } else {
-            nextPrayerName = nil
+            nextPrayerID = nil
             nextPrayerTimeString = nil
             countdownString = "—"
         }

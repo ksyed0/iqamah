@@ -56,6 +56,10 @@ private func onMain(in test: XCTestCase,
     test.waitForExpectations(timeout: 10)
 }
 
+/// Snapshot locale is pinned explicitly: locale-aware templates emit U+202F before AM/PM,
+/// so output must not depend on the machine's region settings.
+private let snapshotLocale = Locale(identifier: "en_US")
+
 /// Render a SwiftUI view into an NSImage at exactly 1× scale using SwiftUI's
 /// native `ImageRenderer` (macOS 13+). Triggers a full layout pass so Text,
 /// Toggle, Form, and other content-bearing views render their actual content
@@ -71,6 +75,7 @@ private func render1xImageRenderer(_ view: some View, width: CGFloat, height: CG
         let sized = view
             .frame(width: width, height: height)
             .environment(\.colorScheme, dark ? .dark : .light)
+            .environment(\.locale, snapshotLocale)
             .background(dark ? Color(white: 0.12) : Color(white: 0.97))
         let renderer = ImageRenderer(content: sized)
         renderer.scale = 1.0
@@ -84,6 +89,7 @@ private func render1x(_ view: some View, width: CGFloat, height: CGFloat, dark: 
     let sized = view
         .frame(width: width, height: height)
         .environment(\.colorScheme, dark ? .dark : .light)
+        .environment(\.locale, snapshotLocale)
         .background(dark ? Color(white: 0.12) : Color(white: 0.97))
     let hosting = NSHostingView(rootView: sized)
     hosting.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
@@ -213,7 +219,9 @@ final class PrayerTimesTableSnapshotTests: XCTestCase {
 // MARK: - Fasting helpers
 
 /// A fixed reference date used for Fasting banner snapshots so the formatted
-/// times in the rendered image are deterministic across machines / locales.
+/// times are deterministic. Note: `.environment(\.locale, ...)` only reaches formatters that read
+/// the SwiftUI environment (e.g. FastingBanner); bare `DateFormatter`s elsewhere use their own
+/// locale (pinned en_US in source where applicable).
 private func fastingFixedDate() -> Date {
     var cal = Calendar(identifier: .gregorian)
     cal.timeZone = toronto

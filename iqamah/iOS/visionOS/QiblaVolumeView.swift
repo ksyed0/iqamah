@@ -1,5 +1,6 @@
 #if os(visionOS)
     import ARKit
+    import IqamahCore
     import RealityKit
     import SwiftUI
 
@@ -62,6 +63,7 @@
                         }
                         .buttonStyle(.bordered)
                         .disabled(!calibration.isSessionRunning)
+                        .accessibilityIdentifier("setQiblaDirectionButton")
                     }
                 } else {
                     HStack(spacing: 8) {

@@ -15,14 +15,45 @@ public enum FastingLabelFormatter {
         prayerName: String,
         prayerTime: Date,
         currentTime: Date,
-        state: FastingDayState
+        state: FastingDayState,
+        language: String = "system"
+    ) -> String {
+        relabel(
+            prayerName: prayerName, id: PrayerID(legacyName: prayerName),
+            prayerTime: prayerTime, currentTime: currentTime, state: state, language: language
+        )
+    }
+
+    /// `PrayerID`-keyed variant; the un-relabeled text is the prayer's localised name.
+    public static func relabel(
+        prayer id: PrayerID,
+        prayerTime: Date,
+        currentTime: Date,
+        state: FastingDayState,
+        language: String = "system"
+    ) -> String {
+        relabel(prayerName: id.displayName(language: language), id: id, prayerTime: prayerTime,
+                currentTime: currentTime, state: state, language: language)
+    }
+
+    private static func relabel(
+        prayerName: String,
+        id: PrayerID?,
+        prayerTime: Date,
+        currentTime: Date,
+        state: FastingDayState,
+        language: String
     ) -> String {
         guard state.isActive, state.trigger != nil else { return prayerName }
 
         let newLabel: String
-        switch prayerName {
-        case "Fajr": newLabel = "Suhoor"
-        case "Maghrib": newLabel = "Iftar"
+        switch id {
+        case .fajr:
+            newLabel = L10n.string("fasting.label.suhoor", language: language, bundle: L10n.coreBundle,
+                                   comment: "Short label replacing 'Fajr' within 2h of it while fasting: the pre-dawn meal.")
+        case .maghrib:
+            newLabel = L10n.string("fasting.label.iftar", language: language, bundle: L10n.coreBundle,
+                                   comment: "Short label replacing 'Maghrib' within 2h of it while fasting: the fast-breaking meal.")
         default: return prayerName
         }
 

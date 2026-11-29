@@ -42,7 +42,38 @@ Encodes bug fixes and hard-won lessons as permanent rules. Every AI mistake shou
 
 ### **Testing**
 
-*[No lessons recorded yet]*
+- **False-green CI.** **"Never trust a green CI step that pipes `xcodebuild` without `set -o pipefail` (placed before the first `|`), runs a scheme that marks the target `skipped`, or uses an `-only-testing` selector nobody checked exists; and always make a smoke or test script fail when it ran zero platforms or zero tests."** *Learned when:*
+  - the nightly macOS and watch UI jobs had never run a test: the schemes skip those targets, so `-only-testing` exited 70 and `| xcpretty` hid it;
+  - the iPad step named a nonexistent test;
+  - the summary rows were always empty;
+  - `smoke-test.sh` reported "all 0 platform(s)" with exit 0;
+  - `iqamahiOSUITests` had an empty Sources phase, so 0 tests ran.
+
+  This is now enforced by `scripts/check_workflow_properties.py` (BUG-0079, BUG-0081, BUG-0083).
+- **Unverified at runtime.** **"Always record an item that was built or written but never run as unverified (unchecked AC, `Not Run` TC, or a BUG verification-gap entry); never report it as done or 'sim-verified'."** *Learned when:*
+  - EPIC-0018 claimed the visionOS Path-2 surfaces were sim-verified, though no scheme compiles them and they have compile errors. The "11 pass" came from the iPad-compat binary.
+  - The macOS UI suite, the Duo inner screen and hosted CI were also never run (BUG-0074, BUG-0082).
+
+### **Build & Project Files**
+
+- **Sources-phase regression.** **"Always diff every target's Sources phase in `project.pbxproj` after a membership edit, and build the app scheme, not only the test target you meant to change."** *Learned when:*
+  - commit `3839704`, which only meant to add two watch files to `IqamahWatchTests`, removed five files from the **IqamahWatch app** Sources phase, including the only `@main`;
+  - the watch app stopped linking (`_main` undefined), which blocked the iOS scheme that embeds it;
+  - it was first blamed on Xcode 27.2 until the pbxproj history was diffed.
+
+  Fixed in `175e0d9` (BUG-0080).
+- **Xcode open.** **"Never edit `project.pbxproj` while Xcode has the project open; close Xcode first and validate with `plutil -lint`."** *Learned when:* the EPIC-0019 plan (Task 1 step 3, and the ledger rule "Xcode must stay CLOSED") required every pbxproj edit to be made with Xcode closed. An open Xcode writes the project back from its in-memory model and can overwrite hand edits. The plan also records a pre-commit hook for this; no such hook is installed in this checkout's `.git/hooks`, so the rule is manual. This is the same failure class as BUG-0080.
+
+### **Localisation**
+
+- **One language resolver.** **"Always resolve the `system` language through one effective-language resolver (the shipped localization that best matches the OS preferences) for strings, dates, times, Hijri months and plurals; never read `Locale.preferredLanguages.first` directly in one place and `Bundle.preferredLocalizations` in another."** *Learned when:* an Arabic-device user on System Language got Arabic bundle text next to English dates and English `L10n.string` values. For `["ur-PK", "ar-SA"]` the raw first preference was `ur`, which is not shipped. It was found in the Task 15 review, fixed in `a170c1f` and tested in EffectiveLanguageTests; there is no BUG because it never left the branch.
+- **Verify "old behaviour" against the base commit.** **"Always establish the behaviour a no-change refactor must preserve by reading the base commit (`git show <base>:<file>`), never from the previous task's output or report."** *Learned when:* Task 5 pinned English display formatters to `en_US` and described them as unchanged, and Tasks 15d/15e preserved that pin as "byte-identical". The base (`3839704`) never set a locale: it used the current locale. The pin had changed en_GB/en_AU "pm" to "PM", replaced an en_SA user's own calendar on the date line with Gregorian, and dropped `@numbers=` overrides. It was found in the whole-branch review and fixed in the 15f wave with BaseLocaleBehaviourTests, which compare against a plain base-style formatter.
+- **Independent translation review.** **"Never ship machine translations without a native reviewer unless an independent review by a different model (source + translation only) and mechanical catalog gates have both passed, and the language is labelled Beta."** *Learned when:*
+  - the Arabic pilot had no native speaker available;
+  - the different-model review found 5 must-fix errors that the translator's own pass missed;
+  - the gates caught plural-form and placeholder drift (`docs/i18n/ar-pilot/TRANSLATION_NOTES.md`, `scripts/check_catalogs.py`).
+
+  It is recorded under US-0086; there is no BUG.
 
 ---
 
@@ -66,4 +97,4 @@ When a bug is resolved after significant debugging:
 
 ---
 
-**Last Updated:** 2026-03-12 (Project Initialization — No lessons yet)
+**Last Updated:** 2026-11-28 (EPIC-0019 Task 18: Testing, Build & Project Files and Localisation lessons; BUG-0074, BUG-0079–0083)

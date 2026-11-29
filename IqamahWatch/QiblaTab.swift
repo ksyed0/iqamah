@@ -47,7 +47,11 @@ struct QiblaTab: View {
                         .foregroundStyle(.secondary)
                 }
 
-                Text(String(format: "Makkah · %.0f km", distance))
+                Text(String(
+                    format: L10n.string("watch.qibla.distance", language: LaunchLanguage.current, bundle: .main,
+                                        comment: "Watch Qibla tab: distance to Makkah, %.0f is whole kilometres, e.g. 'Makkah · 5821 km'."),
+                    distance
+                ))
                     .font(.system(size: 9))
                     .foregroundStyle(.secondary.opacity(0.6))
             } else {
@@ -65,9 +69,27 @@ struct QiblaTab: View {
     }
 
     private func faceText(bearing: Double) -> String {
-        let directions = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+        let language = LaunchLanguage.current
         let idx = Int((bearing + 22.5) / 45) % 8
-        return String(format: "Face %.0f° %@", bearing, directions[idx])
+        return String(
+            format: L10n.string("watch.qibla.face", language: language, bundle: .main,
+                                comment: "Watch Qibla tab: direction to face. %1$.0f is the bearing in whole degrees, %2$@ a compass point abbreviation (N, NE, …), e.g. 'Face 58° NE'."),
+            bearing, compassPoint(idx, language: language)
+        )
+    }
+
+    /// Abbreviated compass point for 45° sector `index` (0 = N, clockwise).
+    private func compassPoint(_ index: Int, language: String) -> String {
+        switch index {
+        case 0: L10n.string("compass.N", language: language, bundle: .main, comment: "Compass point abbreviation: North.")
+        case 1: L10n.string("compass.NE", language: language, bundle: .main, comment: "Compass point abbreviation: North-East.")
+        case 2: L10n.string("compass.E", language: language, bundle: .main, comment: "Compass point abbreviation: East.")
+        case 3: L10n.string("compass.SE", language: language, bundle: .main, comment: "Compass point abbreviation: South-East.")
+        case 4: L10n.string("compass.S", language: language, bundle: .main, comment: "Compass point abbreviation: South.")
+        case 5: L10n.string("compass.SW", language: language, bundle: .main, comment: "Compass point abbreviation: South-West.")
+        case 6: L10n.string("compass.W", language: language, bundle: .main, comment: "Compass point abbreviation: West.")
+        default: L10n.string("compass.NW", language: language, bundle: .main, comment: "Compass point abbreviation: North-West.")
+        }
     }
 
     private func turnText(current: Double, target: Double) -> String {
@@ -75,9 +97,17 @@ struct QiblaTab: View {
         if delta > 180 { delta -= 360 }
         if delta < -180 { delta += 360 }
         let absD = abs(delta)
-        if absD < 5 { return "You're facing Qibla ✓" }
-        let dir = delta > 0 ? "right" : "left"
-        return String(format: "Turn %.0f° %@", absD, dir)
+        let language = LaunchLanguage.current
+        if absD < 5 {
+            return L10n.string("watch.qibla.facing", language: language, bundle: .main,
+                               comment: "Watch Qibla tab: the watch is pointing at the Qibla (within 5°). Keep the check mark.")
+        }
+        let format = delta > 0
+            ? L10n.string("watch.qibla.turnRight", language: language, bundle: .main,
+                          comment: "Watch Qibla tab: turn clockwise by %.0f whole degrees to face the Qibla, e.g. 'Turn 12° right'.")
+            : L10n.string("watch.qibla.turnLeft", language: language, bundle: .main,
+                          comment: "Watch Qibla tab: turn anticlockwise by %.0f whole degrees to face the Qibla, e.g. 'Turn 12° left'.")
+        return String(format: format, absD)
     }
 }
 

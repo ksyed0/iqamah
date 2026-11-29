@@ -6,9 +6,10 @@ import SwiftUI
 import CoreLocation
 import IqamahCore
 
-/// Non-destructive settings sheet (US-0020).
-/// All changes are held in local draft state until the user taps Save.
-/// Cancel discards without touching UserDefaults or prayer adjustments.
+// Non-destructive settings sheet (US-0020).
+// All changes are held in local draft state until the user taps Save.
+// Cancel discards without touching UserDefaults or prayer adjustments.
+// swiftlint:disable:next type_body_length
 struct SettingsSheetView: View {
     // MARK: - Inputs
 
@@ -30,6 +31,12 @@ struct SettingsSheetView: View {
     @State private var selectedAsrMethod: AsrJuristicMethod
     @State private var use24Hour: Bool
     @State private var selectedAppearance: AppAppearance
+    /// Draft in-app language (i18n Task 10); committed on Save, applies after restart.
+    @State private var selectedLanguage: String
+    /// The draft's seed. Save writes `appLanguage` only when the user moved the picker away from
+    /// it, so a stale draft (long-lived iOS tab after a KVS change, or a "system" seed for an
+    /// unoffered stored code) never overwrites the synced preference.
+    @State private var languageAtOpen: String
     // Scale is applied live; originalUiScale lets Cancel restore it
     private let originalUiScale = SettingsManager.shared.uiScale
     @ObservedObject private var settings = SettingsManager.shared
@@ -76,6 +83,11 @@ struct SettingsSheetView: View {
         _selectedAsrMethod = State(initialValue: currentAsrMethod)
         _use24Hour = State(initialValue: SettingsManager.shared.use24HourTime)
         _selectedAppearance = State(initialValue: SettingsManager.shared.appearance)
+        let stored = SettingsManager.shared.appLanguage
+        let offered = LanguagePickerView.productionOptions.contains { $0.code == stored }
+        let seed = offered ? stored : LanguageOption.systemCode
+        _selectedLanguage = State(initialValue: seed)
+        _languageAtOpen = State(initialValue: seed)
     }
 
     // MARK: - Body
@@ -127,9 +139,10 @@ struct SettingsSheetView: View {
             Picker("Country", selection: $selectedCountry) {
                 Text("Select a country").tag(nil as Country?)
                 ForEach(db.countries.sorted { $0.name < $1.name }) { c in
-                    Text(c.name).tag(c as Country?)
+                    Text(c.displayName(language: LaunchLanguage.current)).tag(c as Country?)
                 }
             }
+            .accessibilityIdentifier("settingsCountryPicker")
             if selectedCountry != nil {
                 Picker("City", selection: $selectedCity) {
                     Text("Select a city").tag(nil as City?)
@@ -175,7 +188,10 @@ struct SettingsSheetView: View {
                         selectedCountry = db.country(forCode: nearestCity.countryCode)
                         if !userOverrodeMethod {
                             selectedMethod = CalculationMethod.suggested(forCountryCode: nearestCity.countryCode)
-                            recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: nearestCity.countryCode)
+                            recommendationLabel = CalculationMethod.recommendationLabel(
+                                forCountryCode: nearestCity.countryCode,
+                                language: LaunchLanguage.current
+                            )
                         }
                     }
                     // Create and cache GPS city so it appears in the dropdown
@@ -218,7 +234,10 @@ struct SettingsSheetView: View {
             } catch {
                 await MainActor.run {
                     isDetectingLocation = false
-                    detectedLocationInfo = "Location unavailable — select city manually"
+                    detectedLocationInfo = L10n.string(
+                        "settings.location.unavailable", language: LaunchLanguage.current, bundle: .main,
+                        comment: "Settings > Location: inline status after GPS detection failed; the user should pick a city from the list."
+                    )
                 }
             }
         }
@@ -228,7 +247,7 @@ struct SettingsSheetView: View {
         VStack(alignment: .leading, spacing: 4) {
             Picker("Method", selection: $selectedMethod) {
                 ForEach(CalculationMethod.allCases) { method in
-                    Text(method.displayName).tag(method)
+                    Text(method.displayName(language: LaunchLanguage.current)).tag(method)
                 }
             }
             .onChange(of: selectedMethod) { _, _ in userOverrodeMethod = true }
@@ -238,7 +257,7 @@ struct SettingsSheetView: View {
         }
         Picker("Asr Calculation", selection: $selectedAsrMethod) {
             ForEach(AsrJuristicMethod.allCases) { method in
-                Text(method.displayName).tag(method)
+                Text(method.displayName(language: LaunchLanguage.current)).tag(method)
             }
         }
         #if os(macOS)
@@ -280,7 +299,7 @@ struct SettingsSheetView: View {
         #endif
         Picker("Appearance", selection: $selectedAppearance) {
             ForEach(AppAppearance.allCases, id: \.self) { mode in
-                Text(mode.displayName).tag(mode)
+                Text(mode.displayName(language: LaunchLanguage.current)).tag(mode)
             }
         }
         .pickerStyle(.segmented)
@@ -326,8 +345,6 @@ struct SettingsSheetView: View {
         }
     }
 
-    private static let adjustmentPrayerNames = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
-
     // Calculated prayer times using current draft city/method/asr
     private var previewTimes: PrayerTimes? {
         guard let city = selectedCity,
@@ -351,29 +368,28 @@ struct SettingsSheetView: View {
         .font(.caption)
         .foregroundStyle(.secondary)
 
-        ForEach(Self.adjustmentPrayerNames, id: \.self) { prayerName in
+        ForEach(PrayerID.obligatory, id: \.self) { prayerID in
             let fmt = selectedCity.flatMap { TimeZone(identifier: $0.timezone) }
-                .map { PrayerTimes.timeFormatter(for: $0, use24Hour: use24Hour) }
-            let baseTime: Date? = {
-                guard let t = previewTimes else { return nil }
-                switch prayerName {
-                case "Fajr": return t.fajr
-                case "Dhuhr": return t.dhuhr
-                case "Asr": return t.asr
-                case "Maghrib": return t.maghrib
-                case "Isha": return t.isha
-                default: return nil
-                }
-            }()
-            SettingsAdjustmentRow(prayerName: prayerName, baseTime: baseTime, formatter: fmt)
+                .map { PrayerTimes.timeFormatter(for: $0, use24Hour: use24Hour, language: LaunchLanguage.current) }
+            let baseTime: Date? = previewTimes?.time(for: prayerID)
+            SettingsAdjustmentRow(prayerID: prayerID, baseTime: baseTime, formatter: fmt)
         }
     }
 
     private var settingsForm: some View {
         Form {
             Section { locationSection } header: { Label("Location", systemImage: "location.fill") }
-            Section { calculationSection } header: { Label("Calculation", systemImage: "function") }
+            Section { calculationSection } header: {
+                Label("Calculation", systemImage: "function").accessibilityIdentifier("settingsCalculationHeader")
+            }
             Section { displaySection } header: { Label("Display", systemImage: "display") }
+            Section {
+                LanguageSettingsSection(selection: $selectedLanguage, settings: settings)
+            } header: {
+                Label(L10n.string("settings.language.title", language: LaunchLanguage.current, bundle: L10n.coreBundle,
+                                  comment: "Settings: label of the in-app language picker."),
+                      systemImage: "globe")
+            }
             FastingModeSection(settings: SettingsManager.shared)
             Section { HilalWatchSettingsSection() } header: { Label("Hilal Watch", systemImage: "moon.haze.fill") }
             Section {
@@ -420,7 +436,10 @@ struct SettingsSheetView: View {
                     if !userOverrodeMethod {
                         selectedMethod = CalculationMethod.suggested(forCountryCode: country.code)
                     }
-                    recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: country.code)
+                    recommendationLabel = CalculationMethod.recommendationLabel(
+                        forCountryCode: country.code,
+                        language: LaunchLanguage.current
+                    )
                 }
         #else
             VStack(alignment: .leading, spacing: 0) {
@@ -476,7 +495,7 @@ struct SettingsSheetView: View {
                 if !userOverrodeMethod {
                     selectedMethod = CalculationMethod.suggested(forCountryCode: country.code)
                 }
-                recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: country.code)
+                recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: country.code, language: LaunchLanguage.current)
             }
             .modifier(LaunchAtLoginAlerts(
                 error: $loginItemError,
@@ -518,7 +537,8 @@ private extension SettingsSheetView {
         }
         // Set recommendation label for current country (without treating it as override)
         recommendationLabel = CalculationMethod.recommendationLabel(
-            forCountryCode: currentCity.countryCode
+            forCountryCode: currentCity.countryCode,
+            language: LaunchLanguage.current
         )
         // If the current method matches the suggestion, don't mark as overridden
         let suggested = CalculationMethod.suggested(forCountryCode: currentCity.countryCode)
@@ -533,7 +553,11 @@ private extension SettingsSheetView {
                     // Re-read status: .requiresApproval is a success state
                     // awaiting user confirmation in System Settings → Login Items.
                     if SMAppService.mainApp.status == .requiresApproval {
-                        loginItemInfo = "Iqamah is asking to launch at login. Please approve in System Settings → General → Login Items."
+                        loginItemInfo = L10n.string(
+                            "settings.launchAtLogin.approvalInfo", language: LaunchLanguage.current,
+                            bundle: .main,
+                            comment: "macOS Settings > Launch at Login: alert message when macOS needs the user to approve the login item. Keep the System Settings path as macOS names it."
+                        )
                     }
                     // Leave toggle ON regardless of approval state.
                 } else {
@@ -541,7 +565,11 @@ private extension SettingsSheetView {
                 }
             } catch {
                 print("SMAppService register failed: \(error)")
-                loginItemError = "Couldn't enable start at login: \(error.localizedDescription). Try opening System Settings → General → Login Items to enable Iqamah."
+                let format = L10n.string(
+                    "settings.launchAtLogin.error", language: LaunchLanguage.current, bundle: .main,
+                    comment: "macOS Settings > Launch at Login: alert message when registering the login item failed; %@ is the system error description."
+                )
+                loginItemError = String(format: format, error.localizedDescription)
                 launchAtLogin = !enabled
             }
         }
@@ -549,9 +577,26 @@ private extension SettingsSheetView {
 
     func save() {
         guard let city = selectedCity else { return }
-        SettingsManager.shared.use24HourTime = use24Hour
+        // Only when changed: writing the default would make the 24-hour setting "explicit"
+        // (`explicitUse24HourTime`) and override the system hour cycle in an explicit language.
+        if use24Hour != SettingsManager.shared.use24HourTime {
+            SettingsManager.shared.use24HourTime = use24Hour
+        }
         SettingsManager.shared.appearance = selectedAppearance
+        let languageChanged = selectedLanguage != languageAtOpen
+        if languageChanged {
+            // Posts .settingsDidChange: notifications reschedule now, widgets reload; the UI keeps
+            // its launch language until restart (LaunchLanguage).
+            SettingsManager.shared.appLanguage = selectedLanguage
+            languageAtOpen = selectedLanguage
+        }
         onSave(city, selectedMethod, selectedAsrMethod)
+        #if os(macOS)
+            if languageChanged, selectedLanguage != LaunchLanguage.current {
+                // After the sheet is dismissed, so the alert is not tied to a closing window.
+                DispatchQueue.main.async { LanguageRestartPrompt.present() }
+            }
+        #endif
     }
 }
 
@@ -611,13 +656,17 @@ private struct HilalWatchSettingsSection: View {
 // MARK: - Adjustment row (extracted to keep SettingsSheetView under line limit)
 
 private struct SettingsAdjustmentRow: View {
-    let prayerName: String
+    let prayerID: PrayerID
     let baseTime: Date?
     let formatter: DateFormatter?
 
     @ObservedObject private var settings = SettingsManager.shared
 
-    private var current: Int { settings.prayerAdjustments[prayerName] ?? 0 }
+    /// Localised display text in the app language.
+    private var prayerName: String { prayerID.displayName(language: LaunchLanguage.current) }
+
+    /// `prayerAdjustments` is keyed by `storageKey` (persisted format).
+    private var current: Int { settings.prayerAdjustments[prayerID.storageKey] ?? 0 }
 
     private var finalTime: Date? {
         baseTime.flatMap { Calendar.current.date(byAdding: .minute, value: current, to: $0) }
@@ -639,7 +688,7 @@ private struct SettingsAdjustmentRow: View {
             .frame(width: 66, alignment: .trailing)
 
             HStack(spacing: 4) {
-                Button { SettingsManager.shared.setAdjustment(current - 1, for: prayerName) } label: {
+                Button { SettingsManager.shared.setAdjustment(current - 1, for: prayerID) } label: {
                     Image(systemName: "minus.circle.fill").symbolRenderingMode(.hierarchical)
                         .foregroundStyle(current > -60 ? Color.accentColor : .secondary)
                 }
@@ -652,7 +701,7 @@ private struct SettingsAdjustmentRow: View {
                     .frame(width: 32, alignment: .center)
                     .accessibilityLabel("\(prayerName) adjustment: \(current) minutes")
 
-                Button { SettingsManager.shared.setAdjustment(current + 1, for: prayerName) } label: {
+                Button { SettingsManager.shared.setAdjustment(current + 1, for: prayerID) } label: {
                     Image(systemName: "plus.circle.fill").symbolRenderingMode(.hierarchical)
                         .foregroundStyle(current < 60 ? Color.accentColor : .secondary)
                 }

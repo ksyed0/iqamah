@@ -6,7 +6,7 @@
     /// Tapping the row signals the parent to toggle the chip tray.
     /// `isPast` dims the row; `isNext` applies gold highlight.
     struct PrayerRowMobileView: View {
-        let name: String
+        let id: PrayerID
         let time: Date
         let formatter: DateFormatter
         let isPast: Bool
@@ -17,11 +17,15 @@
         let onTap: () -> Void
         let onSelectAdhaan: (Adhaan) -> Void
         let onToggleMute: () -> Void
+        /// Appended to every XCUITest identifier in the row. Empty for today (identifiers stay
+        /// `prayerRow-<storageKey>` etc.); the two-panel layout's Tomorrow table passes "-tomorrow"
+        /// so today's identifiers stay unique.
+        var identifierSuffix: String = ""
 
         @Environment(\.colorScheme) private var colorScheme
         @ObservedObject private var settings = SettingsManager.shared
         private var gold: Color { colorScheme == .dark ? .appGold : .appGoldDark }
-        private var isSunrise: Bool { name == "Sunrise" }
+        private var isSunrise: Bool { id.isSunrise }
 
         /// Apply Fasting Mode relabel (Fajr→Suhoor, Maghrib→Iftar with glyph)
         /// when state.isActive and the prayer is within the 2h window.
@@ -36,10 +40,11 @@
                 timezone: timezone
             )
             return FastingLabelFormatter.relabel(
-                prayerName: name,
+                prayer: id,
                 prayerTime: time,
                 currentTime: Date(),
-                state: state
+                state: state,
+                language: LaunchLanguage.current
             )
         }
 
@@ -48,7 +53,7 @@
                 rowContent
                 if isExpanded {
                     AdhaanChipTray(
-                        prayerName: name,
+                        id: id,
                         selectedAdhaan: selectedAdhaan,
                         isMuted: isMuted,
                         onSelectAdhaan: onSelectAdhaan,
@@ -78,11 +83,13 @@
                         Text(displayedName)
                             .font(isNext ? .body.bold() : .body)
                             .foregroundStyle(isNext ? gold : .primary)
+                            .accessibilityIdentifier("prayerName-\(id.storageKey)\(identifierSuffix)")
                         if isNext {
                             Text("NEXT")
                                 .font(.system(size: 8, weight: .heavy))
                                 .foregroundStyle(gold.opacity(0.85))
                                 .tracking(1.0)
+                                .accessibilityIdentifier("nextBadge\(identifierSuffix)")
                         }
                     }
 
@@ -100,6 +107,7 @@
                         .font(isNext ? .body.bold() : .body)
                         .foregroundStyle(isNext ? gold : .primary)
                         .monospacedDigit()
+                        .accessibilityIdentifier("prayerTime-\(id.storageKey)\(identifierSuffix)")
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
@@ -107,7 +115,7 @@
             }
             .buttonStyle(.plain)
             // XCUITest identifier — buttons always create accessibility nodes (AC-0327/0329/0330, US-0067)
-            .accessibilityIdentifier("prayerRow-\(name)")
+            .accessibilityIdentifier("prayerRow-\(id.storageKey)\(identifierSuffix)")
             .opacity(isPast ? 0.28 : 1.0)
             .background {
                 if isNext {
@@ -123,44 +131,62 @@
 
         private var adhaanPill: some View {
             let isSet = selectedAdhaan.id != "silent"
-            return Text(isSet ? selectedAdhaan.shortName : "No adhaan")
-                .font(.caption.weight(.medium))
-                .foregroundStyle(isSet ? gold : Color.secondary.opacity(0.6))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(
-                    Capsule()
-                        .fill(isSet ? gold.opacity(0.12) : Color.secondary.opacity(0.08))
-                )
-                .overlay(
-                    Capsule()
-                        .strokeBorder(isSet ? gold.opacity(0.30) : Color.secondary.opacity(0.15),
-                                      lineWidth: 0.5)
-                )
-                .accessibilityLabel(isSet ? "Adhaan: \(selectedAdhaan.displayName). Tap to change." : "No adhaan set. Tap to set.")
+            return Text(isSet ? selectedAdhaan.shortName : L10n.string(
+                "adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
+                comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer."
+            ))
+            .font(.caption.weight(.medium))
+            .foregroundStyle(isSet ? gold : Color.secondary.opacity(0.6))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(
+                Capsule()
+                    .fill(isSet ? gold.opacity(0.12) : Color.secondary.opacity(0.08))
+            )
+            .overlay(
+                Capsule()
+                    .strokeBorder(isSet ? gold.opacity(0.30) : Color.secondary.opacity(0.15),
+                                  lineWidth: 0.5)
+            )
+            .accessibilityLabel(adhaanPillAccessibilityLabel(isSet: isSet))
+            // XCUITest identifier (AC-0330, US-0067): adhaan pill vs Sunrise alert pill
+            .accessibilityIdentifier("adhaanPill-\(id.storageKey)\(identifierSuffix)")
+        }
+
+        // LocalizedStringKey return types keep these literals visible to string extraction.
+        private func adhaanPillAccessibilityLabel(isSet: Bool) -> LocalizedStringKey {
+            isSet ? "Adhaan: \(selectedAdhaan.displayName). Tap to change." : "No adhaan set. Tap to set."
+        }
+
+        private func alertPillAccessibilityLabel(isSet: Bool) -> LocalizedStringKey {
+            isSet ? "Alert: \(selectedAdhaan.displayName). Tap to change." : "No alert set. Tap to set."
         }
 
         private var alertPill: some View {
             let isSet = selectedAdhaan.id != "silent"
-            return Text(isSet ? selectedAdhaan.shortName : "No alert")
-                .font(.caption.weight(.medium))
-                .foregroundStyle(isSet ? Color.orange : Color.orange.opacity(0.5))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(Capsule().fill(Color.orange.opacity(0.08)))
-                .overlay(Capsule().strokeBorder(Color.orange.opacity(0.20), lineWidth: 0.5))
-                .accessibilityLabel(isSet ? "Alert: \(selectedAdhaan.displayName). Tap to change." : "No alert set. Tap to set.")
+            return Text(isSet ? selectedAdhaan.shortName : L10n.string(
+                "adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
+                comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise."
+            ))
+            .font(.caption.weight(.medium))
+            .foregroundStyle(isSet ? Color.orange : Color.orange.opacity(0.5))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(Capsule().fill(Color.orange.opacity(0.08)))
+            .overlay(Capsule().strokeBorder(Color.orange.opacity(0.20), lineWidth: 0.5))
+            .accessibilityLabel(alertPillAccessibilityLabel(isSet: isSet))
+            .accessibilityIdentifier("alertPill-\(id.storageKey)\(identifierSuffix)")
         }
 
         private var iconName: String {
-            switch name {
-            case "Fajr": "moon.stars.fill"
-            case "Sunrise": "sunrise.fill"
-            case "Dhuhr": "sun.max.fill"
-            case "Asr": "sun.haze.fill"
-            case "Maghrib": "sunset.fill"
-            case "Isha": "moon.fill"
-            default: "clock"
+            switch id {
+            case .fajr: "moon.stars.fill"
+            case .sunrise: "sunrise.fill"
+            case .dhuhr: "sun.max.fill"
+            case .asr: "sun.haze.fill"
+            case .maghrib: "sunset.fill"
+            case .isha: "moon.fill"
+            case .tahajjud, .duha: "clock"
             }
         }
     }
@@ -172,7 +198,7 @@
     /// Sunrise: alert tones only, no adhaan recordings, no Mute.
     /// Fajr: alert tones + Fajr adhaan recordings + standard adhaan recordings.
     struct AdhaanChipTray: View {
-        let prayerName: String
+        let id: PrayerID
         let selectedAdhaan: Adhaan
         let isMuted: Bool
         let onSelectAdhaan: (Adhaan) -> Void
@@ -180,9 +206,10 @@
 
         @Environment(\.colorScheme) private var colorScheme
         @ObservedObject private var player = AdhaaanPlayer.shared
+        @ObservedObject private var settings = SettingsManager.shared
         private var gold: Color { colorScheme == .dark ? .appGold : .appGoldDark }
 
-        private var isSunrise: Bool { prayerName == "Sunrise" }
+        private var isSunrise: Bool { id.isSunrise }
 
         /// Delegates to IqamahCore canonical lists so AdhaanChipTray stays in sync with
         /// Adhaan.availableForSunrise / availableForFajr / available automatically.
@@ -190,7 +217,7 @@
             if isSunrise {
                 return Adhaan.availableForSunrise
             }
-            if prayerName == "Fajr" {
+            if id == .fajr {
                 return Adhaan.availableForFajr
             }
             return Adhaan.available
@@ -229,7 +256,11 @@
                     label: "🔔 Alert tones",
                     chips: alertTones,
                     accent: .orange,
-                    silentLabel: isSunrise ? "No alert" : "No adhaan"
+                    silentLabel: isSunrise
+                        ? L10n.string("adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
+                                      comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
+                        : L10n.string("adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
+                                      comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer.")
                 )
 
                 // Adhaan recordings section (prayers only)
@@ -264,8 +295,17 @@
             .padding(.bottom, 4)
         }
 
+        private func chipSelectedLabel(_ name: String) -> String {
+            String(format: L10n.string(
+                "adhaanChip.a11y.selected",
+                language: LaunchLanguage.current,
+                bundle: .main,
+                comment: "Adhaan chip VoiceOver label when the chip is the current selection: %@ is the adhaan or alert tone name, e.g. 'Makkah, selected'."
+            ), name)
+        }
+
         private func chipSection(
-            label: String,
+            label: LocalizedStringKey,
             chips: [Adhaan],
             accent: Color,
             silentLabel: String?
@@ -283,7 +323,10 @@
                         let isSelected = selectedAdhaan.id == adhaan.id
                         let displayName: String = {
                             if adhaan.id == "silent" {
-                                return silentLabel ?? "No adhaan"
+                                return silentLabel ?? L10n.string(
+                                    "adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
+                                    comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer."
+                                )
                             }
                             return adhaan.shortName
                         }()
@@ -305,7 +348,7 @@
                                 ))
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(isSelected ? "\(displayName), selected" : displayName)
+                        .accessibilityLabel(isSelected ? chipSelectedLabel(displayName) : displayName)
                         // XCUITest identifier (AC-0329/0330, US-0067)
                         .accessibilityIdentifier("adhaanOption-\(adhaan.id)")
                     }

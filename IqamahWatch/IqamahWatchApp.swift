@@ -1,12 +1,14 @@
 import CoreLocation
 import IqamahCore
 import SwiftUI
+import WidgetKit
 
 @main
 struct IqamahWatchApp: App {
     @StateObject private var settings = SettingsManager.shared
     @StateObject private var locationSetup = WatchLocationSetup()
     @StateObject private var moveDetector = WatchMoveDetector()
+    @State private var languageCoordinator: WatchLanguageChangeCoordinator?
 
     init() {
         // Pre-seed Toronto / ISNA settings so XCUITests skip location setup (AC-0336, US-0068).
@@ -31,10 +33,27 @@ struct IqamahWatchApp: App {
                     WatchLocationSetupView(setup: locationSetup)
                 }
             }
+            // i18n Task 10: the watch process's launch-time language.
+            .appLaunchLanguageEnvironment(explicitUse24HourTime: settings.explicitUse24HourTime)
             .onAppear {
                 locationSetup.start(settings: settings)
+                if languageCoordinator == nil {
+                    languageCoordinator = WatchLanguageChangeCoordinator(
+                        settings: settings,
+                        scheduler: .shared,
+                        reloadWidgets: { WidgetCenter.shared.reloadAllTimelines() },
+                        requestFastingReschedule: { WatchNotificationScheduler.shared.requestFastingReschedule() })
+                }
                 WatchSessionManager.shared.activate(settings: settings)
                 WatchNotificationScheduler.shared.requestFastingReschedule()
+                // One-time (flag-guarded) rebuild under PrayerID identifiers; it clears all
+                // pending requests, so fasting reminders are re-queued afterwards.
+                if !settings.didMigratePrayerIDs {
+                    Task {
+                        await WatchNotificationScheduler.shared.migrateLegacyIdentifiersIfNeeded(settings: settings)
+                        WatchNotificationScheduler.shared.requestFastingReschedule()
+                    }
+                }
                 moveDetector.startIfNeeded(settings: settings)
             }
             .alert(
@@ -53,13 +72,17 @@ struct IqamahWatchApp: App {
                 }
             } message: { payload in
                 let whereText = payload.detectedLocality.isEmpty
-                    ? "your current location"
+                    ? L10n.string("moveAlert.currentLocationFallback", language: LaunchLanguage.current, bundle: .main,
+                                  comment: "Inserted into the 'Have you moved?' alert when the detected place has no name: 'You appear to be in your current location, …'.")
                     : payload.detectedLocality
                 Text("You appear to be in \(whereText), ~\(payload.distanceKmString) from \(payload.savedCityName). Switch?")
             }
             .onChange(of: settings.fastingModeSettings) { _, _ in
                 WatchNotificationScheduler.shared.requestFastingReschedule()
             }
+            // i18n Tasks 10/11: a language change (WCSession or KVS) is handled by
+            // `languageCoordinator` (guarded reschedule + complication reload, see onAppear); the
+            // watch UI keeps its launch language until the app is relaunched.
             .onChange(of: settings.hilalNotificationEnabled) { _, enabled in
                 Task {
                     if enabled {
@@ -87,9 +110,23 @@ struct MainWatchView: View {
 @MainActor
 final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published var isReady = false
-    @Published var statusMessage: String = "Detecting your location…"
+    @Published var statusMessage: String
     private let manager = CLLocationManager()
     private var settingsRef: SettingsManager?
+
+    /// The watch's launch-time language snapshot (`LaunchLanguage`, from its own App Group).
+    private var language: String { LaunchLanguage.current }
+
+    override init() {
+        statusMessage = L10n.string("watch.locationSetup.detecting", language: LaunchLanguage.current,
+                                    bundle: .main, comment: "Watch first-launch screen while GPS finds the user's location.")
+        super.init()
+    }
+
+    private var enableLocationMessage: String {
+        L10n.string("watch.locationSetup.enableInSettings", language: language, bundle: .main,
+                    comment: "Watch first-launch screen when location permission is denied: where to turn it on.")
+    }
 
     func start(settings: SettingsManager) {
         settingsRef = settings
@@ -108,7 +145,7 @@ final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDel
         case .authorizedWhenInUse, .authorizedAlways:
             manager.requestLocation()
         case .denied, .restricted:
-            statusMessage = "Enable location in Watch Settings"
+            statusMessage = enableLocationMessage
             isReady = true
             return
         default: // .notDetermined — show the permission prompt
@@ -121,7 +158,8 @@ final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDel
             try? await Task.sleep(for: .seconds(20))
             await MainActor.run {
                 guard !isReady else { return }
-                statusMessage = "Couldn't detect location — open Settings to choose a city."
+                statusMessage = L10n.string("watch.locationSetup.timedOut", language: language, bundle: .main,
+                                            comment: "Watch first-launch screen after GPS gave no fix in 20 s; the app's Settings tab has a city picker.")
                 isReady = true
             }
         }
@@ -133,7 +171,7 @@ final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDel
             case .authorizedWhenInUse, .authorizedAlways:
                 manager.requestLocation()
             case .denied, .restricted:
-                statusMessage = "Enable location in Watch Settings"
+                statusMessage = enableLocationMessage
                 isReady = true
             default:
                 break
@@ -187,7 +225,8 @@ final class WatchLocationSetup: NSObject, ObservableObject, CLLocationManagerDel
 
     nonisolated func locationManager(_: CLLocationManager, didFailWithError _: Error) {
         Task { @MainActor in
-            statusMessage = "Location unavailable — tap to retry"
+            statusMessage = L10n.string("watch.locationSetup.unavailable", language: language, bundle: .main,
+                                        comment: "Watch first-launch screen when the location request failed.")
             isReady = true
         }
     }

@@ -37,10 +37,8 @@
         func play(filename: String, onFinish: @escaping @MainActor () -> Void) {
             guard let url = Bundle.main.url(forResource: filename, withExtension: nil)
                 ?? Bundle.main.url(forResource: (filename as NSString).deletingPathExtension,
-                                   withExtension: (filename as NSString).pathExtension)
-            else { return }
-
-            guard let file = try? AVAudioFile(forReading: url) else { return }
+                                   withExtension: (filename as NSString).pathExtension),
+                let file = try? AVAudioFile(forReading: url) else { return }
 
             engine.connect(playerNode, to: environment, format: file.processingFormat)
             playerNode.position = minaretPosition

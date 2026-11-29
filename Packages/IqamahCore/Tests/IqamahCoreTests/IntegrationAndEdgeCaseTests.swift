@@ -213,7 +213,7 @@ struct UIStateTests {
         let times = try calculator.calculate(for: currentTime)
 
         // Find next prayer
-        var nextPrayer: (name: String, time: Date)?
+        var nextPrayer: (id: PrayerID, time: Date)?
         for prayer in times.prayers {
             if prayer.time > currentTime {
                 nextPrayer = prayer
@@ -222,7 +222,7 @@ struct UIStateTests {
         }
 
         #expect(nextPrayer != nil, "Should find next prayer")
-        #expect(nextPrayer?.name == "Dhuhr", "At 10 AM NYC, next prayer should be Dhuhr")
+        #expect(nextPrayer?.id.storageKey == "Dhuhr", "At 10 AM NYC, next prayer should be Dhuhr")
     }
 
     @Test("All prayers passed defaults to Fajr")
@@ -254,7 +254,7 @@ struct UIStateTests {
         let times = try calculator.calculate(for: currentTime)
 
         // Find next prayer
-        var nextPrayer: (name: String, time: Date)?
+        var nextPrayer: (id: PrayerID, time: Date)?
         for prayer in times.prayers {
             if prayer.time > currentTime {
                 nextPrayer = prayer
@@ -269,10 +269,10 @@ struct UIStateTests {
             nycCalendar.timeZone = nyTimezone
             let tomorrow = try #require(nycCalendar.date(byAdding: .day, value: 1, to: currentTime))
             let tomorrowTimes = try calculator.calculate(for: tomorrow)
-            nextPrayer = ("Fajr", tomorrowTimes.fajr)
+            nextPrayer = (.fajr, tomorrowTimes.fajr)
         }
 
-        #expect(nextPrayer?.name == "Fajr", "After all NYC prayers pass, next should be tomorrow's Fajr")
+        #expect(nextPrayer?.id.storageKey == "Fajr", "After all NYC prayers pass, next should be tomorrow's Fajr")
     }
 }
 
@@ -312,7 +312,7 @@ struct EdgeCaseTests {
 
         for prayer in times.prayers {
             let prayerDay = nycCalendar.component(.day, from: prayer.time)
-            #expect(prayerDay == testDay, "\(prayer.name) should be on day \(testDay)")
+            #expect(prayerDay == testDay, "\(prayer.id) should be on day \(testDay)")
         }
     }
 

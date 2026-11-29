@@ -4,13 +4,344 @@ All bugs and defects tracked here with BUG-XXXX identifiers and status.
 
 ---
 
-**Total Active Bugs:** 1
+**Total Active Bugs:** 10 (as of 2026-11-28)
 **Critical:** 0
-**High:** 0
-**Medium:** 0
-**Low:** 1
+**High:** 0 (BUG-0073 fixed 2026-11-28)
+**Medium:** 3 (BUG-0074, BUG-0082, BUG-0084)
+**Low:** 7 (BUG-0072, BUG-0075, BUG-0076, BUG-0077, BUG-0078, BUG-0085, BUG-0086)
 
-> **BUG-0001 through BUG-0070 resolved as of 2026-05-24.** v1.6.0 (15) submitted to App Store 2026-05-25; awaiting review. One non-blocking flake (BUG-0071, LocationServiceTests) logged 2026-05-25 — does not block submission.
+> **Resolved:**
+> - **BUG-0001 through BUG-0070:** resolved as of 2026-05-24.
+> - **BUG-0071** (LocationServiceTests flake): fixed 2026-07-24.
+> - **BUG-0079, BUG-0080, BUG-0081, BUG-0083:** fixed on the unpushed branch `feat/enh-0028-0029-test-coverage` (2026-11-27/28). BUG-0079 is still unverified on a hosted runner.
+>
+> **Totals:** 86 bugs registered (BUG-0001–BUG-0086); 75 resolved, 11 active.
+
+---
+
+## Session — 2026-11-28 (EPIC-0019 / EPIC-0015: i18n, SDK, Duo, XCUITest — Tasks 1–18)
+
+### Open
+
+**BUG-0072 (iOS, watchOS): UI-test suites exceed their AC time budgets (TC-0109, TC-0116)**
+
+**Severity:** 🟢 P3 — Low (test-infrastructure performance; no product impact, every test passes)
+**Reported:** 2026-11-28 — measured during Task 17
+**Status:** 🔴 Open
+**Affected platforms:** iOS / iPadOS UI tests (`iqamahiOSUITests`), watchOS UI tests (`IqamahWatchUITests`)
+
+**Observed** (local Xcode 26 simulators; `test-without-building` after `build-for-testing`; 0 failures):
+- `iqamahiOSUITests`, 41 tests on iPhone 17: 346 s wall-clock, against a budget of 90 s (AC-0335).
+- `iqamahiOSUITests` on iPad mini: 383 s, against a budget of 120 s on iPad Pro 11.
+- `IqamahWatchUITests`, 7 tests on Watch 46mm: 92 s, against a budget of 60 s (AC-0342).
+
+**Cause:**
+- The iOS target is no longer only the 7-test US-0067 suite, which takes 84 s on its own. It also contains:
+  - the 26-test visionOS-compat suite, which relaunches per tab;
+  - the Task 13 adaptive-layout tests;
+  - the Arabic pilot tests.
+- Most tests relaunch the app (≈5–10 s each).
+
+**Options:**
+- Re-baseline the budgets to the suite as it now stands.
+- Split the visionOS-compat suite out of the iPhone nightly run.
+- Share one launch across read-only assertions.
+
+The budgets in the ACs were set before these suites existed; this needs an owner decision.
+
+**Nightly critical path:** the nightly `ui-tests-ios` job's `timeout-minutes` was raised from 15 to 40, because it runs:
+- a cold build;
+- the iPhone `en` target, about 6 minutes of tests;
+- the `ar` steps;
+- the iPad step, which boots a second simulator.
+
+The critical-path timeout sum is now 92 min: the longest smoke job plus the four chained stages. That is far above TC-0122's 20-minute target.
+
+Budgets TC-0099 (macOS < 60 s, unmeasured), TC-0109, TC-0116 and TC-0122 all await an **owner decision**: re-baseline them, or split the suites/jobs. The jobs were deliberately not split in Task 17.
+
+---
+
+**BUG-0073 (all platforms): Prayer adjustments read as 0 after an iCloud apply, and the next edit drops the other prayers' values**
+
+**Severity:** 🟠 P1 — High. Synced users with per-prayer adjustments see unadjusted prayer times and can lose their settings.
+**Reported:** 2026-11-28. Found in the Task 6 review (pre-existing; not an EPIC-0019 regression).
+**Status:** ✅ Fixed (2026-11-28): `applyRemoteValue` now stores the decoded dictionary, and `getAdjustment`/`setAdjustment`/`hasAnyAdjustments` read through `storedAdjustments()`, which also accepts legacy `Data`. Test: `SettingsLegacyBlobTests.dataFormAdjustmentsReadAndSurviveEdit`.
+**Affected platforms:** macOS, iOS, watchOS (shared `SettingsManager` in IqamahCore)
+
+**Evidence** (`Packages/IqamahCore/Sources/IqamahCore/Services/SettingsManager.swift`):
+- `applyRemoteValue(forKey:)`, case `Keys.prayerAdjustments` (~L631–636), decodes the KVS `Data` into `prayerAdjustments` and then stores the **`Data`** into UserDefaults (`defaults.set(data, forKey:)`).
+- `getAdjustment(for:)` (~L783) and `setAdjustment(_:for:)` (~L843) read `defaults.dictionary(forKey: Keys.prayerAdjustments)`. For a `Data` value that returns nil, so the result is `[:]`.
+- **Effect after a remote apply:**
+  - `getAdjustment` returns 0 for every prayer. Display and calculation callers show unadjusted times: `PrayerTimesView` ~L420/584, `AppDelegate` ~L201/218, `MenuBarPopoverView` ~L463, the watch `SettingsTab`.
+  - The next `setAdjustment` starts from `[:]` and writes back only the edited prayer, dropping the others locally and in KVS.
+- The startup loader (~L497–501) accepts both forms, so the in-memory `prayerAdjustments` is right while the getter is wrong.
+
+**Suggested fix:** in `applyRemoteValue`, store the decoded dictionary (`defaults.set(decoded, forKey:)`), the same shape `setAdjustment` writes. Also make `getAdjustment`/`setAdjustment`/`hasAnyAdjustments` read through one helper that accepts both `Data` and dictionary (migrating legacy `Data`). Add a test: remote apply, then `getAdjustment` is non-zero and a set keeps the other keys.
+
+---
+
+**BUG-0074 (visionOS): The Path-2 scaffold does not compile, and no scheme builds it**
+
+**Severity:** 🟡 P2 — Medium. No shipped impact today, because the files are in no product. EPIC-0018 status claims were wrong.
+**Reported:** 2026-11-28. Task 9c finding.
+**Status:** 🔴 Open
+**Affected:** `iqamah/iOS/visionOS/**` (EPIC-0018 US-0077–US-0080)
+
+**Evidence** (task-9c report, standalone `xcrun --sdk xrsimulator swiftc -typecheck -target arm64-apple-xros1.0-simulator …`):
+- **`AdhanImmersiveView.swift`:**
+  - the RealityKit `ParticleEmitterComponent` API (`birthRate`, `lifeSpan`, `spreadingAngle`, `opacityOverLife`);
+  - the async completion passed to `SpatialAdhanPlayer.play`.
+- **`SpatialAdhanPlayer.swift`:** `AVAudioPlayerNode.NotificationToken`.
+- **Imports:** missing imports in `QiblaCalibrationState` (`QuartzCore`, `IqamahCore`) and `QiblaVolumeView` (`IqamahCore`) were fixed in Task 9c (`0e1e888`). `NextPrayerOrnament`, `QiblaCalibrationState` and `QiblaVolumeView` now typecheck.
+- **Why no build caught it:** `iqamah-iOS` is `SDKROOT = iphoneos`, so visionOS runs it as the iPad-compat binary. `generic/platform=visionOS Simulator` is not a valid destination for it.
+- **Earlier evidence was compat-only:** EPIC-0018's "11 pass / 4 skip" came from that compat run, not from the Path-2 surfaces.
+
+**Suggested fix:**
+1. Add a native visionOS target (or a destination) that compiles `iqamah/iOS/visionOS/**`.
+2. Port `AdhanImmersiveView` to the current `ParticleEmitterComponent` API and make the completion synchronous or `@Sendable`.
+3. Replace `NotificationToken` with the current `AVAudioPlayerNode` completion-callback API.
+4. Add the target to the nightly build.
+
+RELEASE_PLAN.md EPIC-0018 and ENHANCEMENTS.md ENH-0021 were corrected on 2026-11-28.
+
+**Lesson:** LESSONS.md, Testing, "Unverified at runtime".
+
+---
+
+**BUG-0075 (tests): The `--uitesting` Toronto seed does not match `cities.json`, so the City picker shows no value in UI-test mode**
+
+**Severity:** 🟢 P3 — Low. Test-only; it weakened one assertion.
+**Reported:** 2026-11-28. Task 12 fix round.
+**Status:** 🔴 Open
+
+**Evidence:**
+- The seed is (43.6534, −79.3834) in `iqamah/AppDelegate.swift` ~L125, `iqamah/iOS/iqamahApp_iOS.swift` ~L49 and `IqamahWatch/IqamahWatchApp.swift` ~L17.
+- `cities.json` Toronto is (43.6532, −79.3832).
+- No picker tag matches, so the iOS Settings City row has the label "City" and no value (also noted in `docs/i18n/ar-pilot/FINDINGS.md` F4).
+- `testSettingsTabShowsCity` was changed to assert the Calculation header plus `settingsCountryPicker` instead of the city. That makes it weaker, and its label assertion is near-vacuous.
+
+**Suggested fix:** seed from `CitiesLoader` (or copy the `cities.json` coordinates exactly) in all three places. Then restore the city assertion in `testSettingsTabShowsCity`.
+
+---
+
+**BUG-0076 (all platforms): English plural errors "1 minutes" and "Full, 1 days old"**
+
+**Severity:** 🟢 P3 — Low. Wording (mainly VoiceOver).
+**Reported:** 2026-11-28. Task 14/15 reviews.
+**Status:** 🔴 Open. Preserved on purpose: Step 0 required English output to stay byte-identical.
+
+**Evidence:**
+- The English `one` forms in the catalogs repeat the plural noun:
+  - `prayerRow.a11y.adjusted` says "1 minutes";
+  - `moon.phase.a11y` says "Full, 1 days old".
+- The English branch of `L10n.format` keeps the exact old `String(format:)` output (FINDINGS.md F1/F8).
+
+**Suggested fix:**
+- Give the English catalog entries proper `one` variants.
+- Re-record the affected snapshot and check English VoiceOver.
+- Do it as a deliberate change, separate from any translation wave.
+
+---
+
+**BUG-0077 (iOS Live Activity, widget): The Live Activity `shortHijri` splits Arabic awkwardly, and LA / inline-widget times ignore the app language**
+
+**Severity:** 🟢 P3 — Low. Only affects non-English languages, currently Arabic Beta.
+**Reported:** 2026-11-28. Task 15d (FINDINGS.md "Remaining after Task 15d").
+**Status:** 🔴 Open. Not checked at runtime.
+
+**Evidence:**
+- **`shortHijri`:** `IqamahLiveActivity/PrayerLiveActivityView.swift` ~L332 splits the Hijri string on spaces, so Arabic breaks as «18 جمادى» / «الآخرة،» (a dangling Arabic comma).
+- **LA times:** `PrayerLiveActivityView.swift` ~L266/302 use `.formatted(.dateTime.hour().minute())` with `Locale.current`.
+- **Inline widget times:** `IqamahWidget/InlineWidgetView.swift` ~L18 does the same.
+
+**Suggested fix:**
+- Build the short Hijri form from components (day + month name) via `HijriMonthNames`/`DisplayLocale`, not by splitting a string.
+- Format LA and widget times with the entry's/live language through `DisplayLocale`.
+- Verify on the Dynamic Island and the Lock Screen under `ar`.
+
+---
+
+**BUG-0078 (iOS): iPhone Qibla `.rotationEffect` sits outside the compass's left-to-right pin**
+
+**Severity:** 🟢 P3 — Low (suspected; a rotation should not mirror)
+**Reported:** 2026-11-28. Task 15 review (FINDINGS.md F8).
+**Status:** 🔴 Open. Needs a device pass under `ar`.
+
+**Evidence:**
+- `iqamah/Views/QiblahView.swift` ~L113 (portrait) and ~L131 (iPad landscape) apply `.rotationEffect(.degrees(-heading))` outside `QiblahCompassView`.
+- `QiblahCompassView` pins `.environment(\.layoutDirection, .leftToRight)` itself (F0 fix, `2f0b379`).
+- The simulator has no real heading, so the rotated compass under RTL is unverified.
+
+**Suggested fix:**
+- Move the rotation inside the LTR-pinned view, or pin LTR on the rotated container.
+- Verify on a device with a live heading under `ar`.
+- `NowAndDirectionPanel` (~L58) has the same pattern.
+
+---
+
+**BUG-0082 (verification gap): Runtime checks not yet performed for EPIC-0019 / EPIC-0015**
+
+**Severity:** 🟡 P2 — Medium. Each is a place where a regression could ship unseen.
+**Reported:** 2026-11-28. Ledger, Tasks 3/4/12/13/15/17.
+**Status:** 🔴 Open. This is one tracking entry for every unverified-at-runtime item.
+
+**Items:**
+1. **Hosted CI / nightly:** never run, because nothing is pushed (ruling R2). This leaves open:
+   - the Xcode 26 + latest matrix;
+   - the Catalog gates job;
+   - en+ar nightly steps;
+   - TC-0120 forced-failure summary;
+   - TC-0121 snapshot duration;
+   - TC-0122 wall-clock;
+   - simulator availability on `macos-15` (iPad mini, iPad Pro 11);
+   - `TEST_RUNNER_CI` forwarding.
+2. **macOS UI runner:** `iqamahUITests` hangs before connecting on the development machine. TC-0092–TC-0099 and the macOS RTL/ar tests have never executed. The macOS restart prompt (AC-0427) is unverified.
+3. **iPhone Duo inner screen / half-open:** posture control was not granted, so `testDuoInnerScreenTwoPanels` has never run. Also unverified:
+   - "no black bars";
+   - inner-screen rotation;
+   - widget/LA on both screens (AC-0435, AC-0436).
+4. **Older OS runtimes:** no iOS 26.x/18/17 runtimes are installed; a download needs approval (AC-0413).
+5. **visionOS:** the two-panel layout in the compat window has not been viewed. Path 2 is unbuilt (BUG-0074).
+6. **Arabic surfaces not seen at runtime:**
+   - macOS popover, status item and banner;
+   - watch header;
+   - widgets;
+   - Live Activity;
+   - the menu bar in RTL.
+
+**Suggested fix:** work through `docs/i18n/OWNER_DECISIONS.md` items 7, 8 and 10. Then run each item and tick the matching AC/TC.
+
+**Lesson:** LESSONS.md, Testing, "Unverified at runtime".
+
+---
+
+**BUG-0084 (iOS): The Qibla heading observer never sets `headingOrientation`, so the landscape compass may be off by 90°**
+
+**Severity:** 🟡 P2 — Medium (suspected Qibla-direction error in landscape; unverified on device)
+**Reported:** 2026-11-28. Task 13 review minor.
+**Status:** 🟠 Fix implemented (whole-branch review fix wave); needs device verification.
+- `QiblahHeadingObserver` (shared by the Qiblah tab and `NowAndDirectionPanel`) now sets `headingOrientation` from the active window scene's interface orientation at `start()` and on every `UIDevice.orientationDidChangeNotification`. Portrait keeps the default `.portrait`.
+- The mapping `UIInterfaceOrientation → CLDeviceOrientation` (landscape names swapped; unknown → portrait) is unit-tested for every case in `iqamahIOSTests/HeadingOrientationTests.swift`.
+- **Still unverified on a device:** the actual landscape heading on an iPad or Duo against a known bearing, and iPad multitasking/Stage Manager window changes that do not rotate the device.
+
+**Evidence:**
+- `QiblahHeadingObserver` (`iqamah/Views/QiblahView.swift` ~L508) never assigns `CLLocationManager.headingOrientation`, which defaults to portrait.
+- In landscape the heading would then be 90° off. This affects the iPad landscape Qiblah tab (pre-existing) and the new `NowAndDirectionPanel` in landscape.
+
+**Suggested fix:**
+- Set `headingOrientation` from the interface orientation, and update it on rotation.
+- Verify on an iPad or Duo in landscape against a known bearing.
+
+---
+
+**BUG-0085 (all platforms): The English Hijri date applies `day + offset` without wrapping, so it can show day 0 or 30/31**
+
+**Severity:** 🟢 P3 — Low. Only with a non-zero Hijri offset on month-boundary days; pre-existing.
+**Reported:** 2026-11-28. Task 15d (FINDINGS.md "Remaining after Task 15d").
+**Status:** 🔴 Open
+
+**Evidence:**
+- `Packages/IqamahCore/Sources/IqamahCore/Services/DisplayLocale.swift` ~L164–182: the English path keeps the old composition, `"\(day + offset) \(name) \(year)"`.
+- The Arabic path shifts the date, so it crosses month boundaries correctly. The two languages can therefore disagree on boundary days.
+
+**Suggested fix:** shift the date by `offset` days before taking the components, as the localised path does. Re-record any affected snapshot.
+
+---
+
+**BUG-0086 (iOS/macOS, Arabic and future languages): Adhaan names, error messages and some VoiceOver labels stay English, so the UI mixes languages**
+
+**Severity:** 🟢 P3 — Low (cosmetic or accessibility inconsistency; meaning is kept)
+**Reported:** 2026-11-28. Whole-branch review (M4); recorded in `docs/i18n/ar-pilot/FINDINGS.md`.
+**Status:** 🔴 Open
+
+**Evidence:**
+- `Packages/IqamahCore/Sources/IqamahCore/Models/Adhaan.swift` ~L54–85: adhaan and alert-tone display names are English literals ("Glass Bell", "Gentle Breeze", "Adhaan 2", "Fajr Adhaan 1", …) and never go through `L10n`.
+- `Packages/IqamahCore/Sources/IqamahCore/Models/ModelsIqamahError.swift` ~L49–95: every `errorDescription`, failure reason and recovery suggestion is an English literal.
+- `iqamah/iOS/PrayerRowMobileView.swift` ~L157 and ~L161: the adhaan/alert pill VoiceOver labels interpolate the English `selectedAdhaan.displayName` into a translated sentence.
+
+**Suggested fix:** move the names and messages into the IqamahCore catalog with comments, translate them in each language wave. Re-run `check_catalogs.py`.
+
+---
+
+### Fixed (on branch `feat/enh-0028-0029-test-coverage`; local, not pushed)
+
+**BUG-0079 (CI): The nightly workflow was a false green, so UI jobs passed without running tests**
+
+**Severity:** 🟠 P1 — High (at the time). The safety net reported success with no coverage.
+**Reported:** 2026-11-28. Tasks 12 and 17.
+**Status:** ✅ Fixed locally in `2bfb132`, `d38c0b7` and `80abbe8`, but **unverified on GitHub** (not pushed; see BUG-0082).
+
+**What was wrong:**
+1. The shared schemes mark `iqamahUITests` and `IqamahWatchUITests` `skipped = "YES"`, so the nightly's `-only-testing` exited 70. The macOS and watch UI jobs never ran a test.
+2. Piped `xcodebuild … | xcpretty`/`tail` steps had no `set -o pipefail`, so the failure was hidden. ci.yml's `swift test | tail` had the same problem.
+3. The iPad step's `-only-testing:iqamahiOSUITests/IqamahiOSUITests/testIPadLandscapeTwoColumns` named a class and test that did not exist, and the simulator name was hard-coded.
+4. The summary used `${{ needs[job].result }}` with a shell variable, so the smoke rows were always empty or ❌.
+
+**Fix:**
+- Enable the skipped testables in the CI checkout only (`scripts/enable_scheme_testable.py`).
+- Put `set -o pipefail` before the first pipe.
+- Use real selectors, and pick simulators with `scripts/pick_simulator.py`.
+- Name each job's result explicitly in the summary.
+- `scripts/check_workflow_properties.py` (CI Catalog gates job) now enforces all of this. Mutation tests went RED then GREEN.
+
+**Lesson:** LESSONS.md, Testing, "False-green CI".
+
+---
+
+**BUG-0080 (watchOS): `IqamahWatch` failed to link (`Undefined symbols: _main`) after a project-file edit removed its app sources**
+
+**Severity:** 🟠 P1 — High (at the time). It blocked the watch build, `IqamahWatchTests`, and the iOS scheme, which embeds the watch app.
+**Reported:** 2026-11-27, first suspected to be an Xcode 27.2 issue.
+**Status:** ✅ Fixed in `175e0d9` (local branch, not pushed)
+
+**Root cause:** commit `3839704` ("wire WatchNotificationScheduler+WatchSessionManager into IqamahWatchTests compile sources") removed five files from the **IqamahWatch app target's** Sources phase (`WA000000000000000000002`):
+- `IqamahWatchApp.swift`, the only `@main`;
+- `WatchLocationSetupView.swift`;
+- `PrayerTimesTab.swift`;
+- `QiblaTab.swift`;
+- `SettingsTab.swift`.
+
+**How it was found:** diffing the pbxproj Sources phase at HEAD against the commit history.
+
+**Fix:** re-add the five `PBXBuildFile` entries to the IqamahWatch Sources phase, with Xcode closed. It was verified in a scratch copy, then in the repo: IqamahWatch builds and IqamahWatchTests pass.
+
+**Lesson:** LESSONS.md, Build & Project Files, "Sources-phase regression".
+
+---
+
+**BUG-0081 (CI / scripts): `scripts/smoke-test.sh` passed with zero platforms run**
+
+**Severity:** 🟡 P2 — Medium (at the time). The nightly smoke was a false green.
+**Reported:** 2026-11-27. Task 4, `docs/SDK_COMPAT_RESULTS.md` Finding 1.
+**Status:** ✅ Fixed in `aa3bb50`; env overrides in `3fe3a55`; iPad mini platform in `47217e6` (local, not pushed).
+
+**What was wrong:**
+- `MODEL_IPHONE="iPhone 17[^P]"` never matched plain "iPhone 17".
+- `MODEL_WATCH="Apple Watch Series 11"` missed Series 12.
+- The script printed "all 0 platform(s)" and exited 0.
+
+**Fix:**
+- Anchored patterns: `^iPhone 17$`, `^Apple Watch Series (11|12) \(46mm\)$`, `^iPad Pro 11`, `^iPad mini`.
+- Exit 1 on a missing simulator, an unknown platform or zero platforms run.
+- `SMOKE_DRY_RUN=1` and `SMOKE_MODEL_*` overrides.
+
+**Lesson:** LESSONS.md, Testing, "False-green CI".
+
+---
+
+**BUG-0083 (iOS tests): The `iqamahiOSUITests` Sources phase was empty, so 0 UI tests ran**
+
+**Severity:** 🟡 P2 — Medium (at the time). The iOS UI test bundle had no executable ("Failed to load the test bundle").
+**Reported:** 2026-11-28. Task 12.
+**Status:** ✅ Fixed in `504306b` (local, not pushed)
+
+**Evidence:**
+- The target's Sources phase listed no files. The existing test file refs were members of the visionOS UI target's phase only.
+- After the fix, 17 tests ran. Two pre-existing visionOS-oriented failures were then fixed or skipped in `3fe3a55`.
+
+**Fix:** new build files `UI…012/013` for the two test files in the `iqamahiOSUITests` Sources phase. AC-0459 records the fix.
+
+**Lesson:** LESSONS.md, Testing, "False-green CI".
 
 ---
 

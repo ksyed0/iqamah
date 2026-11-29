@@ -1,0 +1,480 @@
+{
+  "_about": "Machine-readable glossary for ENH-0019 translations; rules in docs/i18n/glossary.md. v1 written by Claude (Task 14); no native speaker has reviewed it; every translation is status 'draft' until the independent review pass (Task 15 step 2). Languages other than 'ar' are added per wave (Task 16); a term without a translation for a language is not yet enforced for that language.",
+  "version": 1,
+  "terms": [
+    {
+      "id": "fajr",
+      "en": "Fajr",
+      "kind": "prayer",
+      "usage": "Dawn prayer. Use the locale's established prayer name; otherwise standard transliteration.",
+      "translations": {
+        "ar": { "term": "الفجر", "alt": ["فجر"], "note": "Bare stem in alt so clitic forms (للفجر) match.", "status": "draft" }
+      }
+    },
+    {
+      "id": "sunrise",
+      "en": "Sunrise",
+      "kind": "prayer",
+      "usage": "End of the Fajr window (not a prayer, listed with them). Translate as the locale's word for sunrise or the prayer-time name for it.",
+      "translations": {
+        "ar": { "term": "الشروق", "alt": ["شروق"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "dhuhr",
+      "en": "Dhuhr",
+      "en_alt": ["Zuhr"],
+      "kind": "prayer",
+      "usage": "Midday prayer. 'Zuhr' is the short widget label for the same prayer.",
+      "translations": {
+        "ar": { "term": "الظهر", "alt": ["ظهر"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "asr",
+      "en": "Asr",
+      "kind": "prayer",
+      "usage": "Afternoon prayer. Also appears in 'Asr Method' / 'Asr Calculation' (juristic method for Asr).",
+      "translations": {
+        "ar": { "term": "العصر", "alt": ["عصر"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "maghrib",
+      "en": "Maghrib",
+      "en_alt": ["Mghrb"],
+      "kind": "prayer",
+      "usage": "Sunset prayer. 'Mghrb' is a space-constrained abbreviation; use the shortest natural form in the locale.",
+      "translations": {
+        "ar": { "term": "المغرب", "alt": ["مغرب"], "note": "Arabic needs no abbreviation for the arc label.", "status": "draft" }
+      }
+    },
+    {
+      "id": "isha",
+      "en": "Isha",
+      "kind": "prayer",
+      "usage": "Night prayer.",
+      "translations": {
+        "ar": { "term": "العشاء", "alt": ["عشاء"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "tahajjud",
+      "en": "Tahajjud",
+      "kind": "prayer",
+      "usage": "Optional night prayer (Sunnah Times).",
+      "translations": {
+        "ar": { "term": "التهجد", "alt": ["تهجد"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "duha",
+      "en": "Duha",
+      "kind": "prayer",
+      "usage": "Optional forenoon prayer (Sunnah Times).",
+      "translations": {
+        "ar": { "term": "الضحى", "alt": ["ضحى"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "qibla",
+      "en": "Qibla",
+      "en_alt": ["Qiblah"],
+      "kind": "islamic-term",
+      "usage": "Direction of the Kaaba. The app uses both English spellings; translations use one form per locale consistently.",
+      "translations": {
+        "ar": { "term": "القبلة", "alt": ["قبلة"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "adhan",
+      "en": "Adhan",
+      "en_alt": ["Adhaan", "Azan"],
+      "kind": "islamic-term",
+      "usage": "The call to prayer (here also the audio played at prayer time). Not 'alarm' or 'notification'.",
+      "translations": {
+        "ar": { "term": "الأذان", "alt": ["أذان"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "iqamah",
+      "en": "Iqamah",
+      "kind": "app-term",
+      "usage": "Every current occurrence is the app's brand name. Keep the brand 'Iqamah' (Latin) or the locale's established logotype; the religious sense (second call, immediately before the congregational prayer) is not used in the UI today.",
+      "translations": {
+        "ar": { "term": "Iqamah", "alt": [], "note": "Decision (Task 15c, after the 15b review): the Arabic UI keeps the Latin brand 'Iqamah'. إقامة also means 'residence', so it is not used; the owner may revisit the logotype later.", "status": "draft" }
+      }
+    },
+    {
+      "id": "suhoor",
+      "en": "Suhoor",
+      "kind": "islamic-term",
+      "usage": "Pre-dawn meal before a fast.",
+      "translations": {
+        "ar": { "term": "السحور", "alt": ["سحور"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "iftar",
+      "en": "Iftar",
+      "kind": "islamic-term",
+      "usage": "Meal that breaks the fast at Maghrib.",
+      "translations": {
+        "ar": { "term": "الإفطار", "alt": ["إفطار"], "note": "Not فطور (breakfast): see glossary.md rule 7.", "status": "draft" }
+      }
+    },
+    {
+      "id": "ramadan",
+      "en": "Ramadan",
+      "kind": "islamic-term",
+      "usage": "The month of fasting (also a Hijri month name).",
+      "translations": {
+        "ar": { "term": "رمضان", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "hilal",
+      "en": "Hilal",
+      "kind": "islamic-term",
+      "usage": "The new crescent moon that starts a Hijri month. 'Hilal Watch' is the feature name: translate the meaning (crescent sighting/watch), keep 'Hilal' only where the locale uses it.",
+      "translations": {
+        "ar": { "term": "الهلال", "alt": ["هلال"], "note": "'Hilal Watch' → رصد الهلال.", "status": "draft" }
+      }
+    },
+    {
+      "id": "crescent",
+      "en": "crescent",
+      "kind": "islamic-term",
+      "usage": "Crescent moon (Hilal visibility, moon-phase names such as 'Waxing Crescent').",
+      "translations": {
+        "ar": { "term": "الهلال", "alt": ["هلال"], "note": "Waxing/Waning Crescent → هلال متزايد / هلال متناقص.", "status": "draft" }
+      }
+    },
+    {
+      "id": "moon-sighting",
+      "en": "Moon Sighting",
+      "kind": "islamic-term",
+      "usage": "Sighting the new crescent (menu item for Hilal Watch).",
+      "translations": {
+        "ar": { "term": "رؤية الهلال", "alt": ["تحري الهلال", "ترائي الهلال", "رصد الهلال"], "note": "Bare رؤية ('seeing') is not accepted: the phrase must name the crescent.", "status": "draft" }
+      }
+    },
+    {
+      "id": "hijri",
+      "en": "Hijri",
+      "kind": "islamic-term",
+      "usage": "The Islamic lunar calendar.",
+      "translations": {
+        "ar": { "term": "الهجري", "alt": ["هجري"], "note": "Feminine forms (الهجرية) match via the stem.", "status": "draft" }
+      }
+    },
+    {
+      "id": "sunnah",
+      "en": "Sunnah",
+      "kind": "islamic-term",
+      "usage": "Prophetic practice; here 'Sunnah Times' (optional prayers) and 'Sunnah fast'.",
+      "translations": {
+        "ar": { "term": "السنن", "alt": ["سنن", "السنة النبوية", "مسنون", "النوافل"], "note": "'Sunnah Times' → أوقات السنن / النوافل; 'Sunnah fast' → صيام مسنون. Bare سنة / السنة is not accepted: it also means 'year' (السنة الهجرية).", "status": "draft" }
+      }
+    },
+    {
+      "id": "makkah",
+      "en": "Makkah",
+      "en_alt": ["Mecca"],
+      "kind": "islamic-term",
+      "usage": "Use the locale's established name for the city.",
+      "translations": {
+        "ar": { "term": "مكة", "alt": [], "note": "Makkah al-Mukarramah → مكة المكرمة.", "status": "draft" }
+      }
+    },
+    {
+      "id": "ayyam-al-beed",
+      "en": "Ayyam al-Beed",
+      "kind": "islamic-term",
+      "usage": "The 'white days' (13th–15th of each Hijri month), recommended fasting days.",
+      "translations": {
+        "ar": { "term": "الأيام البيض", "alt": ["أيام البيض"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "arafah",
+      "en": "Arafah",
+      "kind": "islamic-term",
+      "usage": "Day of Arafah (9 Dhul-Hijjah).",
+      "translations": {
+        "ar": { "term": "عرفة", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "eid",
+      "en": "Eid",
+      "kind": "islamic-term",
+      "usage": "Festival day (Eid al-Fitr, Eid al-Adha).",
+      "translations": {
+        "ar": { "term": "عيد", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "eid-al-fitr",
+      "en": "Eid al-Fitr",
+      "kind": "islamic-term",
+      "usage": "Festival ending Ramadan (1 Shawwal).",
+      "translations": {
+        "ar": { "term": "عيد الفطر", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "eid-al-adha",
+      "en": "Eid al-Adha",
+      "kind": "islamic-term",
+      "usage": "Festival of sacrifice (10 Dhul-Hijjah).",
+      "translations": {
+        "ar": { "term": "عيد الأضحى", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "tashriq",
+      "en": "Tashriq",
+      "kind": "islamic-term",
+      "usage": "Days of Tashriq (11–13 Dhul-Hijjah), on which fasting is prohibited.",
+      "translations": {
+        "ar": { "term": "التشريق", "alt": ["تشريق"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "ashura",
+      "en": "Ashura",
+      "kind": "islamic-term",
+      "usage": "10 Muharram.",
+      "translations": {
+        "ar": { "term": "عاشوراء", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "tasua",
+      "en": "Tasu'a",
+      "kind": "islamic-term",
+      "usage": "9 Muharram.",
+      "translations": {
+        "ar": { "term": "تاسوعاء", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "laylat-al-baraah",
+      "en": "Laylat al-Bara'ah",
+      "kind": "islamic-term",
+      "usage": "Night of 15 Sha'ban.",
+      "translations": {
+        "ar": { "term": "ليلة النصف من شعبان", "alt": ["ليلة البراءة"], "note": "15b review: ليلة النصف من شعبان is the more widely used Arabic name.", "status": "draft" }
+      }
+    },
+    {
+      "id": "mabath",
+      "en": "Mab'ath an-Nabi",
+      "kind": "islamic-term",
+      "usage": "27 Rajab, commemorating the beginning of the Prophet's mission.",
+      "translations": {
+        "ar": { "term": "المبعث النبوي", "alt": ["المبعث", "البعثة النبوية"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "shawwal",
+      "en": "Shawwal",
+      "kind": "islamic-term",
+      "usage": "Hijri month 10.",
+      "translations": {
+        "ar": { "term": "شوال", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "muharram",
+      "en": "Muharram",
+      "kind": "islamic-term",
+      "usage": "Hijri month 1.",
+      "translations": {
+        "ar": { "term": "محرم", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "shaban",
+      "en": "Sha'ban",
+      "en_alt": ["Shaban"],
+      "kind": "islamic-term",
+      "usage": "Hijri month 8.",
+      "translations": {
+        "ar": { "term": "شعبان", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "rajab",
+      "en": "Rajab",
+      "kind": "islamic-term",
+      "usage": "Hijri month 7.",
+      "translations": {
+        "ar": { "term": "رجب", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "dhul-hijjah",
+      "en": "Dhul-Hijjah",
+      "en_alt": ["Dhu al-Hijjah"],
+      "kind": "islamic-term",
+      "usage": "Hijri month 12.",
+      "translations": {
+        "ar": { "term": "ذو الحجة", "alt": ["ذي الحجة", "ذا الحجة"], "note": "Case follows the sentence: after a day number use the genitive ذي الحجة.", "status": "draft" }
+      }
+    },
+    {
+      "id": "calc-mwl",
+      "en": "Muslim World League",
+      "en_alt": ["MWL"],
+      "kind": "app-term",
+      "usage": "Calculation-method name: keep as a proper name. Use the organisation's established name in the locale if it has one, otherwise transliterate; the acronym MWL may be kept as-is.",
+      "translations": {
+        "ar": { "term": "رابطة العالم الإسلامي", "alt": ["MWL"], "note": "The organisation's own Arabic name.", "status": "draft" }
+      }
+    },
+    {
+      "id": "calc-isna",
+      "en": "Islamic Society of North America",
+      "en_alt": ["ISNA"],
+      "kind": "app-term",
+      "usage": "Calculation-method name: keep as a proper name; the acronym ISNA may be kept as-is.",
+      "translations": {
+        "ar": { "term": "الجمعية الإسلامية لأمريكا الشمالية", "alt": ["ISNA"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "calc-egypt",
+      "en": "Egyptian General Authority of Survey",
+      "en_alt": ["Egyptian", "Egypt"],
+      "kind": "app-term",
+      "usage": "Calculation-method name (short form 'Egyptian'): keep as a proper name; translate the country adjective per locale.",
+      "translations": {
+        "ar": { "term": "الهيئة المصرية العامة للمساحة", "alt": ["مصر"], "note": "Short form → المصرية; the stem مصر matches both.", "status": "draft" }
+      }
+    },
+    {
+      "id": "calc-umm-al-qura",
+      "en": "Umm Al-Qura",
+      "kind": "app-term",
+      "usage": "Calculation-method name (Umm Al-Qura University, Makkah): proper name; transliterate per locale.",
+      "translations": {
+        "ar": { "term": "أم القرى", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "calc-karachi",
+      "en": "Karachi",
+      "kind": "app-term",
+      "usage": "Calculation-method name (University of Islamic Sciences, Karachi): city name per locale.",
+      "translations": {
+        "ar": { "term": "كراتشي", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "calc-tehran",
+      "en": "Tehran",
+      "kind": "app-term",
+      "usage": "Calculation-method name (Institute of Geophysics, University of Tehran): city name per locale.",
+      "translations": {
+        "ar": { "term": "طهران", "alt": [], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "calc-jafari",
+      "en": "Ja'fari",
+      "en_alt": ["Jafari"],
+      "kind": "app-term",
+      "usage": "Calculation-method name (Shia, outside Iran): proper name of the school; transliterate per locale.",
+      "translations": {
+        "ar": { "term": "الجعفري", "alt": ["جعفري"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "asr-standard",
+      "en": "Standard",
+      "kind": "app-term",
+      "usage": "Asr juristic method used by the Shafi'i, Maliki and Hanbali schools (shadow length = object length). Generic English word, so the gate applies only to the Asr-method keys listed in scope_keys.",
+      "scope_keys": ["Standard", "asr.method.standard"],
+      "translations": {
+        "ar": { "term": "الجمهور", "alt": [], "note": "الجمهور = the majority (Shafi'i/Maliki/Hanbali) position. Not قياسي (a calque; قياس is analogical reasoning in fiqh). Some Arabic apps label this method الشافعي; that legacy convention is optional context only and is not accepted by the gate.", "status": "draft" }
+      }
+    },
+    {
+      "id": "asr-hanafi",
+      "en": "Hanafi",
+      "kind": "app-term",
+      "usage": "Asr juristic method of the Hanafi school (shadow length = twice the object length). Proper name of the school; transliterate per locale.",
+      "translations": {
+        "ar": { "term": "الحنفي", "alt": ["حنفي", "الحنفية"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "shafii",
+      "en": "Shafi'i",
+      "kind": "islamic-term",
+      "usage": "School of jurisprudence (in the Standard Asr label).",
+      "translations": {
+        "ar": { "term": "الشافعي", "alt": ["شافعي", "الشافعية"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "maliki",
+      "en": "Maliki",
+      "kind": "islamic-term",
+      "usage": "School of jurisprudence (in the Standard Asr label).",
+      "translations": {
+        "ar": { "term": "المالكي", "alt": ["مالكي", "المالكية"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "hanbali",
+      "en": "Hanbali",
+      "kind": "islamic-term",
+      "usage": "School of jurisprudence (in the Standard Asr label).",
+      "translations": {
+        "ar": { "term": "الحنبلي", "alt": ["حنبلي", "الحنابلة"], "note": "", "status": "draft" }
+      }
+    },
+    {
+      "id": "kaaba",
+      "en": "Ka'bah",
+      "en_alt": ["Kaaba"],
+      "kind": "islamic-term",
+      "usage": "The Kaaba in Makkah, the point the Qibla faces (Qiblah compass marker).",
+      "translations": {
+        "ar": { "term": "الكعبة", "alt": ["كعبة"], "note": "Added in Task 15a (not in v1).", "status": "draft" }
+      }
+    },
+    {
+      "id": "shia",
+      "en": "Shia",
+      "en_alt": ["Shi'a", "Shiite"],
+      "kind": "islamic-term",
+      "usage": "Shia Muslims / tradition (Ja'fari method name, Tasu'a caption).",
+      "translations": {
+        "ar": { "term": "الشيعة", "alt": ["شيعي", "شيعة"], "note": "Added in Task 15a. Adjective forms (الشيعي) match via the alt stem.", "status": "draft" }
+      }
+    },
+    {
+      "id": "sunni",
+      "en": "Sunni",
+      "kind": "islamic-term",
+      "usage": "Sunni Muslims / tradition (Ashura caption). Not 'Sunnah' (prophetic practice).",
+      "translations": {
+        "ar": { "term": "أهل السنة", "alt": ["سني", "أهل السنة والجماعة"], "note": "Added in Task 15a. Bare السنة is not an alt (ambiguous: Sunnah / year).", "status": "draft" }
+      }
+    },
+    {
+      "id": "live-activity",
+      "en": "Live Activity",
+      "en_alt": ["Live Activities"],
+      "kind": "app-term",
+      "usage": "Apple platform feature name (iOS Live Activities). Use Apple's own name for it in the locale.",
+      "translations": {
+        "ar": { "term": "النشاط المباشر", "alt": ["الأنشطة المباشرة"], "note": "Added in Task 15a. The singular النشاط المباشر is deliberate (one toggle for one activity); Apple's plural الأنشطة المباشرة appears in Settings lists and is accepted as an alt.", "status": "draft" }
+      }
+    }
+  ]
+}

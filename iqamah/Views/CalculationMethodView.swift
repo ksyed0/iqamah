@@ -35,7 +35,7 @@ struct CalculationMethodView: View {
                             .foregroundColor(.secondary)
                         Picker("Calculation Method", selection: $selectedMethod) {
                             ForEach(CalculationMethod.allCases) { method in
-                                Text(method.displayName).tag(method)
+                                Text(method.displayName(language: LaunchLanguage.current)).tag(method)
                             }
                         }
                         .labelsHidden()
@@ -51,7 +51,7 @@ struct CalculationMethodView: View {
                             .foregroundColor(.secondary)
                         Picker("Asr Method", selection: $selectedAsrMethod) {
                             ForEach(AsrJuristicMethod.allCases) { method in
-                                Text(method.displayName).tag(method)
+                                Text(method.displayName(language: LaunchLanguage.current)).tag(method)
                             }
                         }
                         .labelsHidden()

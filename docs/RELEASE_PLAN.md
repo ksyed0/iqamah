@@ -33,7 +33,7 @@ Detailed release plan defining MVP and subsequent milestones. Contains Epics, Us
 ### **v1.6.0 — Fasting Mode + Location Detect + Polish Release** *(Submitted 2026-05-25)*
 
 **Build:** 15
-**Status:** 🟡 Under App Store Review (both iOS/watchOS and macOS platform listings)
+**Status:** ✅ Released (submitted 2026-05-25; live on App Store)
 **Platforms:** macOS 14+, iOS 17+, iPadOS 17+, watchOS 26+
 
 **What shipped:**
@@ -85,20 +85,101 @@ Detailed release plan defining MVP and subsequent milestones. Contains Epics, Us
 
 ### **Release 1.7 (Next)**
 
-**Status:** 🟡 In Development (develop branch)
+**Status:** ⏸️ Deferred (2026-11-27). New features will be added before release, and work continues on develop.
+
 **Shipped to develop (not yet PRed to main):**
-- **ENH-0008 — Sunnah prayer times (Tahajjud & Duha)** — PR #156, merged 2026-07-20
-- **EPIC-0018 — visionOS native UI (ENH-0021)** — commit 38e1389 on develop, 2026-07-23
-  - Path 1: iOS compat mode on Apple Vision Pro (`UIRequiresFullScreen = NO`) — verified on visionOS 26.5 sim
-  - Path 2 scaffold: NextPrayerOrnament, QiblaVolumeView, AdhanImmersiveView, SpatialAdhanPlayer, QiblaCalibrationState
-  - TC-0123–TC-0137 visionOS UI test suite: 11 pass, 4 skip (hardware-gated), 0 fail
+- **ENH-0008 — Sunnah prayer times (Tahajjud & Duha):** PR #156, merged 2026-07-20.
+- **EPIC-0018 — visionOS native UI (ENH-0021):** commit 38e1389 on develop, 2026-07-23.
+  - **Path 1:** iOS compat mode on Apple Vision Pro (`UIRequiresFullScreen = NO`), verified on the visionOS 26.5 simulator.
+  - **Path 2 scaffold:** NextPrayerOrnament, QiblaVolumeView, AdhanImmersiveView, SpatialAdhanPlayer, QiblaCalibrationState.
+    - **Correction (2026-11-28):** no scheme compiles these files, and AdhanImmersiveView and SpatialAdhanPlayer have compile errors (BUG-0074).
+  - **TC-0123–TC-0137 visionOS UI suite:** 11 pass, 4 skip. All of these ran against the **iPad-compat** binary, not Path 2.
+
+**On branch `feat/enh-0028-0029-test-coverage` (not pushed; not yet on develop):**
+- **EPIC-0019** (ENH-0019 + EPIC-0015 re-plan + SDK/26.x + iPhone Duo):
+  - latest-SDK builds and the IqamahWatch project fix;
+  - PrayerID and notification migration;
+  - localisation plumbing for six catalogs;
+  - the two-panel iPad/Duo layout;
+  - the translation pipeline;
+  - the Arabic pilot (Beta);
+  - EPIC-0015 XCUITest suites and the nightly fixes.
+
+  Translation waves are not started.
 
 **Remaining candidates for v1.7:**
-- **ENH-0019 — i18n / l10n Phase 1**: convert all user-visible strings to `String(localized:)`, ship English baseline + Arabic. Estimated 3–4 weeks.
-- **EPIC-0015 XCUITest implementation**: write the 49 test cases documented in TC-0074–0122 (PR #154 added documentation; tests themselves not yet written).
-- **BUG-0071 fix**: deterministic stub for `LocationServiceTests.testInitialization()` so CI flake stops requiring manual reruns.
-- **ENH-0028 / ENH-0029**: add watchOS + iOS unit test targets.
-- **US-0045 Live Activity**: 1-hour-before auto-start — design spec complete at `docs/superpowers/specs/2026-07-23-us-0045-live-activity-auto-start.md`; implementation in progress 2026-07-24.
+- **ENH-0019 / EPIC-0019:** merge the branch once it is pushed and CI is green. Translation waves W1–W4 (US-0087) wait on owner decisions.
+- ✅ **BUG-0071 fix:** shipped to develop in #160.
+- ✅ **ENH-0028 / ENH-0029:** watchOS and iOS unit test targets added to develop. Their local run was unblocked by the IqamahWatch fix (BUG-0080).
+- **US-0045 Live Activity:** 1-hour-before auto-start.
+  - Design spec: `docs/superpowers/specs/2026-07-23-us-0045-live-activity-auto-start.md`.
+  - Implementation complete 2026-07-24 (TC-0030–0035, TC-0138).
+  - On-device manual verification is still outstanding.
+
+---
+
+### **What's Next** *(updated 2026-11-28)*
+
+**Decisions (still in force):**
+- **v1.7 is deferred.** New features will be added before it is cut. `develop` keeps accumulating, and nothing is PRed to `main` yet.
+- **Minimum OS stays iOS 17 / macOS 14 / watchOS 10** (spec §2, decided 2026-11-27). Only 6 dead availability checks existed, and raising the floor would exclude older devices. Revisit when install-base data exists.
+- **visionOS is simulator-only.** No Vision Pro hardware is available, so the 4 hardware-gated TCs (of TC-0123–0137) stay as documented skips.
+  - Path 2 is **not** sim-verified: it does not compile (BUG-0074).
+- **Translation waves deferred (ruling R5, 2026-11-28).** The pipeline is proven by the Arabic pilot. Waves W1–W4 wait on the owner decisions below.
+
+**Done since 2026-11-27 (branch `feat/enh-0028-0029-test-coverage`, local, not pushed):**
+- **SDK / 26.x support (US-0081):**
+  - every scheme builds on Xcode 27.2;
+  - the IqamahWatch link failure is fixed (`175e0d9`, BUG-0080);
+  - the test targets are lowered to iOS 17;
+  - CI matrix committed.
+- **iPhone Duo / two-panel layout (US-0084):** iPad, iPad mini and the Duo outer screen are verified.
+- **i18n plumbing and Arabic pilot (US-0082, US-0083, US-0085, US-0086):** Arabic ships as Beta; every string is `needs_review`.
+- **EPIC-0015 XCUITest suites and nightly (US-0066–0069, US-0088):**
+  - TC-0091–TC-0122;
+  - the nightly was a false green before this work (BUG-0079);
+  - smoke false green fixed (BUG-0081).
+
+**Open work:**
+
+| # | Item | Effort | Notes |
+|---|---|---|---|
+| 1 | **Push the branch and get a hosted CI + nightly run** | S | Nothing has been pushed (81 commits ahead of origin before Task 18). It verifies the CI matrix, Catalog gates, en+ar nightly, the TC-0120 summary, and the TC-0121/0122 durations (AC-0412, AC-0441, AC-0458) |
+| 2 | **Owner decisions** in `docs/i18n/OWNER_DECISIONS.md` | — | Covers:<br>• F7 Beta visibility for system-language users<br>• brand Iqamah vs إقامة<br>• whether to run waves, and their order and cost<br>• UI-test time budgets (BUG-0072)<br>• commit trailers<br>• the runtime download<br>• the Duo posture/skill export<br>• a native reviewer and the report-inbox recipient |
+| 3 | **Manual verification of US-0045** on a physical iPhone (TC-0030–0035, TC-0138) | S | Live Activity is System UI and cannot be automated. This is the last step before US-0045 is marked ✅, and it needs a device with Dynamic Island |
+| 4 | **Residual verification** (BUG-0082) | S–M | Needs:<br>• 26.x/18/17 simulator runtimes (download needs approval; disk is about 90% full)<br>• the Duo inner screen and half-open posture (`scripts/duo-smoke.sh`, interactive)<br>• the macOS UI runner (hangs locally)<br>• the visionOS compat two-panel view<br>• Arabic on macOS, watch, widgets and Live Activity |
+| 5 | **Fix the pre-existing defects found during EPIC-0019** | S–M | BUG-0073 (adjustments lost after an iCloud apply: **High**), BUG-0074 (visionOS Path 2 does not compile), BUG-0075–0078, BUG-0084, BUG-0085 |
+| 6 | **Translation waves W1 → W2** (US-0087), then the held low-resource languages | XL | After item 2. About 2 large agent runs per language |
+| 6b | **New v1.7 features** | TBD | To be defined. Log each as an ENH → EPIC/US before starting |
+| 7 | **v1.7 release prep** (when features land) | M | Version bump to 1.7.0; `develop` → `main`; `RELEASE_NOTES_v1.7.0.md`; `docs/app-store/v1.7.0-build*/` copy; enable the visionOS toggle in App Store Connect (Path 1 compat only, sim-verified); "Preview translation" listing wording if Arabic ships |
+
+**Deferred / needs a product decision (not scheduled):**
+- **ENH-0026** push-driven Live Activity: blocked on a backend-ops commitment; the spec is ready.
+- **ENH-0020** tvOS and **ENH-0027** cross-platform: Release 2.0 / 3.0+ as above.
+- **Backlog ENHs not yet in any release.** Triage these against `competitive-analysis.md` when choosing the new v1.7 features:
+  - ENH-0003 Hijri events;
+  - ENH-0005 DND mode;
+  - ENH-0007 habit tracker;
+  - ENH-0009/0023/0024 (AR Qibla, spatial adhaan, silent-switch bypass);
+  - ENH-0010/0011 (voices, preview);
+  - ENH-0012–0014 (Hadith, Tasbih, Zakat);
+  - ENH-0022 holiday reminders;
+  - ENH-0025 per-day alerts.
+
+**Current totals (as of 2026-11-28):**
+
+| Artefact | Count | IDs |
+|---|---|---|
+| Epics | 19 | EPIC-0001–0019 |
+| User stories | 88 | US-0001–US-0088 |
+| Acceptance criteria | 459 | AC-0001–AC-0459 |
+| Test-case IDs | 153 | TC-0001–TC-0153 |
+| Bugs | 85 | BUG-0001–BUG-0085 |
+| Enhancements | 29 | ENH-0001–ENH-0029 |
+
+- TC-0123–0137 are listed only in `iqamahiOSUITests/IqamahvisionOSUITests.swift`.
+- Of the 85 bugs, 10 are active; see `docs/BUGS.md`.
+- The older "Summary Statistics" blocks below are historical snapshots.
 
 ---
 
@@ -107,7 +188,7 @@ Detailed release plan defining MVP and subsequent milestones. Contains Epics, Us
 **Status:** 🔴 Backlog
 **Description:** Apple-platform matrix completion + push-driven notifications.
 - **ENH-0020 — Apple TV (tvOS) app**: prayer times for shared family screen.
-- **ENH-0021 — visionOS app**: prayer times in Vision Pro environment.
+- ~~**ENH-0021 — visionOS app**~~: moved to v1.7 as EPIC-0018 (see above).
 - **ENH-0026 — Background-reliable Live Activity + push notifications**: only if backend ops commitment is made; otherwise stays deferred. Full design spec already exists; ready to implement when product decision allows.
 
 ---
@@ -466,7 +547,7 @@ Detailed release plan defining MVP and subsequent milestones. Contains Epics, Us
 #### US-0016 (Future — Release 1.2): As a user, I want to switch the app language (i18n), so that I can use the app in my preferred language.
 
 **Priority:** Low  
-**Status:** 🔴 Deferred to v1.2
+**Status:** ⛔ Superseded (2026-11-28) by **EPIC-0019**: US-0083 covers the language setting and picker, and US-0086/US-0087 cover the translations. The ID is kept and never reused.
 
 ---
 
@@ -1109,7 +1190,7 @@ rm adhaan_4_original_backup.mp3
 **Description:** Expand Iqamah from a macOS-only app into a universal app that also runs on iOS 17.0+. Share all calculation, model, and service code between platforms via a local Swift Package (`IqamahCore`); replace the macOS menu-bar paradigm on iOS with native equivalents (local notifications, Home/Lock Screen widget, Live Activity / Dynamic Island); sync user settings across devices via iCloud key-value storage. Ship as a universal purchase under the existing bundle ID `com.fablesoft.iqamah`.
 
 **Release Target:** v2.0 ✅ Shipped
-**Status:** ✅ Implemented — PRs #56–60 (US-0040–US-0044 shipped; US-0045 deferred)
+**Status:** ✅ Implemented — PRs #56–60 (US-0040–US-0044 shipped v1.5.0); US-0045 implemented on develop 2026-07-24, manual device verification pending
 **Dependencies:** EPIC-0001, EPIC-0002, EPIC-0003 (existing macOS feature surface stable)
 
 **Architectural Decisions:**
@@ -1278,7 +1359,7 @@ rm adhaan_4_original_backup.mp3
 
 **Priority:** Medium
 **Estimate:** 5 Story Points
-**Status:** 🟡 In Progress — design spec at `docs/superpowers/specs/2026-07-23-us-0045-live-activity-auto-start.md`; implementation 2026-07-24
+**Status:** 🟡 Implemented on develop (commit `a8c4164`, 2026-07-24) — awaiting manual device verification (TC-0030–0035, TC-0138). Spec: `docs/superpowers/specs/2026-07-23-us-0045-live-activity-auto-start.md`
 **Dependencies:** US-0044
 
 **Scope:**
@@ -1595,7 +1676,13 @@ rm adhaan_4_original_backup.mp3
 
 ## EPIC-0015 — Test Automation (Incremental)
 
-**Status:** 🟡 Planned  
+**Status:** 🟡 Mostly implemented (2026-11-28). US-0064/0065 (smoke + snapshot tests) shipped. US-0066–0069 were re-planned under EPIC-0019 (US-0088, locale-aware harness) and implemented in Task 17 on branch `feat/enh-0028-0029-test-coverage` (not pushed); TC-0091–TC-0122, traceability in `docs/i18n/xcuitest-traceability.md`. **Caveats:**
+- **US-0066 (macOS):** build-verified only. The macOS UI runner hangs locally, so no test has executed (TC-0092–TC-0099 Not Run).
+- **US-0067 / US-0068 (iOS/iPad, watch):** pass on simulators, but exceed the time budgets (TC-0109, TC-0116 Fail → BUG-0072).
+- **US-0069 (nightly):** static properties are proven by `scripts/check_workflow_properties.py`, but no hosted run has happened (TC-0120/0121 runtime halves and TC-0122 Not Run).
+- The nightly was a false green before Task 17 (BUG-0079).
+
+The budgets (TC-0099/0109/0116/0122) await an owner decision.  
 **Version Target:** v1.5.x onwards (parallel to feature work)  
 **Goal:** Build a cross-platform automation safety net incrementally, starting with the highest-ROI layers (smoke tests, snapshots) before investing in full UI test suites. Each user story is independently shippable and adds compounding value.
 
@@ -1739,7 +1826,7 @@ rm adhaan_4_original_backup.mp3
 **Estimated effort:** 7–10 developer-days  
 ## EPIC-0016 — ENH-0001 GPS Accuracy Finish-Up
 
-**Status:** 🟡 Planned
+**Status:** ✅ Done (shipped v1.6.0)
 **Version Target:** v1.6
 **Cross-references:** ENH-0001 in `docs/ENHANCEMENTS.md`; spec at `docs/superpowers/specs/2026-05-21-enh-001-finish-up-design.md`; plan at `docs/superpowers/plans/2026-05-21-enh-001-finish-up.md`
 
@@ -1851,3 +1938,265 @@ rm adhaan_4_original_backup.mp3
 **Estimated effort:** 2–3 developer-weeks.
 
 **Last Updated:** 2026-05-23 (EPIC-0017 closed — Fasting Mode shipped: 5 user stories, 26 ACs, Ja'fari method, 7-day debounced notification window on macOS/iOS/watchOS)
+
+---
+
+## EPIC-0018 — visionOS Native UI (ENH-0021)
+
+**Status:** 🟡 Path 1 (iPad compat) implemented and simulator-verified. Path 2 (native spatial surfaces) is **scaffold only: it does not compile** (corrected 2026-11-28, BUG-0074).
+- **Commit:** `36f3175`, #157, on develop, 2026-07-23.
+- **Hardware:** no Vision Pro is available (decision 2026-11-27).
+- **Version target:** v1.7 (deferred).
+
+**Cross-references:**
+- ENH-0021 in `docs/ENHANCEMENTS.md`.
+- Design spec `docs/superpowers/specs/2026-07-20-enh-0021-visionos-design.md`; the full AC wording lives there.
+- TC-0123–TC-0137 are **not** in `docs/TEST_CASES.md`. They exist only as the test-list header of `iqamahiOSUITests/IqamahvisionOSUITests.swift`.
+
+**Correction (2026-11-28, Task 9c finding):**
+- No scheme compiles `iqamah/iOS/visionOS/**`. `iqamah-iOS` is `SDKROOT = iphoneos`, so visionOS runs it as the iPad-compat binary.
+- A standalone `swiftc -typecheck` against the xrsimulator SDK shows pre-existing errors:
+  - `AdhanImmersiveView`: the RealityKit `ParticleEmitterComponent` API (`birthRate`, `lifeSpan`, `spreadingAngle`, `opacityOverLife`), and the async completion passed to `SpatialAdhanPlayer.play`;
+  - `SpatialAdhanPlayer`: `AVAudioPlayerNode.NotificationToken`.
+- Task 9c fixed the missing imports in `QiblaCalibrationState` and `QiblaVolumeView`. `NextPrayerOrnament`, `QiblaCalibrationState` and `QiblaVolumeView` now typecheck, but ship in no product.
+- The earlier "11 pass / 4 skip" evidence came from the **iPad-compat** run of `IqamahvisionOSUITests`. It shows nothing about the Path-2 surfaces: the ornament, volume and immersive tests are among the skips or check the compat binary.
+
+**Goal:** Run Iqamah on Apple Vision Pro, first via iPad compatibility mode (Path 1), then with native spatial surfaces (Path 2): a persistent ornament, a 3D Qibla volume with ARKit calibration, and an immersive Adhan space with spatial audio.
+
+| Story | Scope | Priority | Effort | ACs | State |
+|---|---|---|---|---|---|
+| US-0076 — Path 1 visionOS compat | `UIRequiresFullScreen = NO`; iOS binary runs in a floating window | High | XS | AC-0383–0387 | AC-0383 ✅; AC-0384–0386 verified on visionOS 26.5 sim (2026-07-23); AC-0387 (enable visionOS in App Store Connect) pending next submission |
+| US-0077 — Ornament + Fasting parity | Bottom ornament: next prayer, countdown, Hijri date; Suhoor/Iftar relabel | High | S | AC-0388–0391 | Source only (`NextPrayerOrnament`): typechecks, but no scheme compiles it, so it is **not** in any product and not sim-verified (BUG-0074) |
+| US-0078 — Spatial Qibla volume | Volumetric window, 3D arrow, ARKit North calibration, bearing label, GPS-unavailable fallback | High | L | AC-0392–0397 | Source only (`QiblaVolumeView`, `QiblaCalibrationState`): typechecks after the 9c import fixes; not compiled into any product (BUG-0074). Calibration accuracy is not verifiable in the simulator anyway (synthetic anchors) |
+| US-0079 — Immersive Adhan space | "Open in Space" from the Adhan banner; mixed-mode ImmersiveSpace; spatial audio source; auto-dismiss after 30 s; Digital Crown exit | Medium | M | AC-0398–0403 | Source only (`AdhanImmersiveView`, `SpatialAdhanPlayer`). It **does not compile**: RealityKit particle API, async completion and `AVAudioPlayerNode.NotificationToken` (BUG-0074). Spatial audio and ≥90 fps are hardware-gated |
+| US-0080 — Hilal Watch sizing + Liquid Glass | 900×700 Hilal Watch window; `.glassBackgroundEffect()` / `.glassEffect()` chrome | Low | XS | AC-0404–0407 | Compat-binary parts sim-verified; any visionOS-only branch is unbuilt (BUG-0074) |
+
+**Total:** 5 stories, 25 acceptance criteria (AC-0383–AC-0407).
+
+**Known limitations:**
+- ARKit calibration accuracy, spatial-audio localisation and frame rate (AC-0394, AC-0400, AC-0401) can only be confirmed on Vision Pro hardware. They do not block release.
+- Before any of that matters, Path 2 needs:
+  - a visionOS target or scheme that compiles `iqamah/iOS/visionOS/**`;
+  - fixes for the compile errors in BUG-0074.
+- Since EPIC-0019, the iPad-compat window (1280×720) resolves to the two-panel `sideBySide` layout. This has not been viewed on the Vision Pro simulator (AC-0436).
+
+**Last Updated:** 2026-11-28 (Path-2 claims corrected; BUG-0074)
+
+---
+
+## EPIC-0019 — Localisation, latest-SDK support and adaptive layout (ENH-0019)
+
+**Status:** 🟡 In progress / partially done (2026-11-28). The SDK, identity, localisation-plumbing, two-panel layout, pipeline and Arabic pilot stories are implemented on branch `feat/enh-0028-0029-test-coverage`. That branch is **not pushed** (81 commits ahead of origin before Task 18). Translation waves W1–W4 are **not started**: they were deferred by ruling R5 pending owner decisions (`docs/i18n/OWNER_DECISIONS.md`).
+**Version Target:** v1.7 (deferred)
+**Cross-references:**
+- ENH-0019 in `docs/ENHANCEMENTS.md`.
+- Supersedes US-0016 (and ENH-0019's Phase 1/Phase 2 split).
+- Re-plans EPIC-0015 US-0066–US-0069, which keep their IDs and ACs under EPIC-0015.
+- Corrects EPIC-0018's visionOS Path-2 claims (BUG-0074).
+- Spec: `docs/superpowers/specs/2026-11-27-enh-0019-i18n-and-xcuitest-design.md` (v2 + addenda).
+- Plan: `docs/superpowers/plans/2026-11-27-i18n-sdk-duo-xcuitest.md`.
+- Evidence:
+  - SDK and date work: `docs/SDK_COMPAT_RESULTS.md`, `docs/i18n/date-format-audit.md`.
+  - Duo and the Arabic pilot: `docs/i18n/duo-audit.md`, `docs/i18n/ar-pilot/FINDINGS.md`, `docs/i18n/ar-pilot/TRANSLATION_NOTES.md`.
+  - UI tests: `docs/i18n/xcuitest-traceability.md`.
+- Tests: TC-0139–TC-0153.
+- Bugs: BUG-0072–BUG-0085.
+
+**Goal:**
+- Build on the latest SDKs and test xOS 26.x without raising the minimum OS (iOS 17 / macOS 14 / watchOS 10).
+- Make prayer identity independent of display text.
+- Make every user-visible string localisable across six targets, with an iCloud-synced language setting.
+- Give iPad, iPad mini and the iPhone Duo inner screen a two-panel layout.
+- Prove a Claude-only translation pipeline (glossary, translation, an independent review by a different model, mechanical gates) on Arabic.
+- Make the UI tests locale-independent.
+
+**Checkbox rule:** `[x]` = done **and** verified by a recorded run (task report or ledger). Items that were built but never run are left `[ ]` with a note.
+
+| Story | Scope | Priority | Effort | ACs | State |
+|---|---|---|---|---|---|
+| US-0081 — SDK / 26.x support + watch project regression fix | Phase A (spec §6.6) | High | M | AC-0408–AC-0414 | 🟡 Built and green on Xcode 27.2 (27.2 runtimes only). No 26.x/18/17 runtime is installed; CI changes have not run |
+| US-0082 — Prayer identity and notification migration | Step 0 (§6.2, §6.3) | High | M | AC-0415–AC-0420 | ✅ Done (unit-verified) |
+| US-0083 — Localisation plumbing | Step 0 (§6.1) | High | L | AC-0421–AC-0429 | 🟡 Done except the macOS restart prompt, which has no runtime check |
+| US-0084 — Adaptive two-panel layout + iPhone Duo | §6.7 | High | M | AC-0430–AC-0437 | 🟡 iPad / iPad mini / Duo outer verified; Duo inner, half-open, widgets on Duo and visionOS compat **unverified** |
+| US-0085 — Translation pipeline, glossary and gates | §6.4 | High | M | AC-0438–AC-0441 | 🟡 Gates pass locally; the CI job has not run (no push) |
+| US-0086 — Arabic pilot (Beta) | §6.4, §7 step 4 | High | L | AC-0442–AC-0448 | 🟡 On the branch as **Beta**, every string `needs_review`. iPhone/iPad verified; macOS, watch UI, widgets, Live Activity and Duo inner unchecked. No native review |
+| US-0087 — Translation waves W1–W4 | §4, §7 step 5 | Medium | XL | AC-0449–AC-0452 | 🔴 **Not started** — deferred (ruling R5) |
+| US-0088 — Locale-aware UI test harness | §6.5 | High | M | AC-0453–AC-0459 | 🟡 iOS / watch verified; macOS UI runner and hosted nightly unverified |
+| *(EPIC-0015)* US-0066–US-0069 — XCUITest suites + nightly gate | §6.5, re-planned here | Medium | L | AC-0317–AC-0348 | 🟡 Implemented in Task 17 (TC-0091–TC-0122); see the EPIC-0015 status |
+
+---
+
+### US-0081 (EPIC-0019): As a maintainer, I want every target to build and test on the latest SDKs and on 26.x with the minimum OS unchanged, so that the app keeps shipping on current Xcode without dropping older devices.
+
+**Priority:** High · **Estimate:** M · **Status:** 🟡 Partially verified
+**Evidence:** Task 1 (`175e0d9`, `754dcae`), Task 2 (`6abc46e..43c0724`), Task 3 (`43c0724..f59007b`), Task 4 (`docs/SDK_COMPAT_RESULTS.md`), BUG-0080, BUG-0081.
+
+**Acceptance Criteria:**
+- [x] AC-0408: Every scheme builds on Xcode 27.2 SDKs with `CODE_SIGNING_ALLOWED=NO`: iqamah (macOS), iqamah-iOS, IqamahWatch (with IqamahWatchWidget), IqamahWidget, IqamahWidgetMac, IqamahLiveActivity, and iqamah-iOS on the Vision Pro simulator (iPad-compat variant). *(Task 2; the visionOS Path-2 sources are not in any scheme, see BUG-0074.)*
+- [x] AC-0409: The `IqamahWatch` target's Sources phase again contains the five files that commit `3839704` removed. IqamahWatch links (`_main`), and `IqamahWatchTests` run. *(`175e0d9`; BUG-0080)*
+- [x] AC-0410: The deployment targets of `iqamahIOSTests` and `IqamahvisionOSUITests` are lowered to iOS 17.0. `IqamahvisionOSUITests` has `XROS_DEPLOYMENT_TARGET = 1.0` and no `MACOSX_DEPLOYMENT_TARGET`. No 26.5 target remains.
+- [x] AC-0411: Minimum OS is unchanged (iOS 17 / macOS 14 / watchOS 10). The five dead `@available(iOS 16.2)` checks and the dead `#available(macOS 13)` check are removed. `Packages/IqamahCore/Package.swift` declares `.watchOS(.v10)` and `.visionOS(.v1)`.
+- [ ] AC-0412: CI runs on a named runner (`macos-15`) with a matrix of Xcode 26 (gating) and latest-stable (`continue-on-error`). *(Committed locally; **never run on GitHub**: nothing was pushed (ruling R2).)*
+- [ ] AC-0413: Unit, UI and snapshot suites are run on **26.x** and latest simulators, with results recorded. *(Only the installed 27.2 runtimes were run, and they passed: `docs/SDK_COMPAT_RESULTS.md`. No 26.x/18/17 runtime is installed. A download needs owner approval and disk space (ruling R3).)*
+- [x] AC-0414: `scripts/smoke-test.sh` matches the installed simulator names (`^iPhone 17$`, `^Apple Watch Series (11|12) \(46mm\)$`, `^iPad Pro 11`, `^iPad mini`). It exits non-zero when a simulator is missing or zero platforms ran. *(`aa3bb50`, `3fe3a55`, `47217e6`; BUG-0081)*
+
+### US-0082 (EPIC-0019): As a user, I want my notifications and settings to keep working when the display language changes, so that a translation can never break prayer logic or create duplicate alerts.
+
+**Priority:** High · **Estimate:** M · **Status:** ✅ Done (unit-verified)
+**Evidence:** Task 5 (`a0b25c3..a8985cf`), Task 6 (`a8985cf..64bd038`), Task 7 (`64bd038..e04119b`). Tests: TC-0147, TC-0148.
+
+**Acceptance Criteria:**
+- [x] AC-0415: `PrayerID` (IqamahCore; the six daily prayers plus the Tahajjud/Duha IDs) is the only identity that logic, notification identifiers and Live Activity state use. Display names are never compared. *(PrayerIDTests)*
+- [x] AC-0416: Notification identifiers are built from `PrayerID.rawValue` and keep the platform prefixes: iOS `prayer.<id>.<date>`, watch `watch.prayer.…`, macOS `macos.prayer.…`. *(NotificationIdentifierTests)*
+- [x] AC-0417: On the first launch of the new version, iOS and watch remove pending legacy `prayer.<EnglishName>.<date>` requests and reschedule once, under `didMigratePrayerIDs`. There are no duplicates or orphans, and the flag stays unset when authorization is denied. On the watch, users with hilal off get no new permission prompt. *(NotificationMigrationTests, WatchNotificationMigrationTests)*
+- [x] AC-0418: Persisted dictionaries and KVS keys (`prayerAdjustments`, `prayerAdhaanIds`, `mutedPrayers`, `enabledPrayers`) stay keyed by the legacy English name via `PrayerID.storageKey`, for cross-version iCloud compatibility. *(SettingsLegacyBlobTests. Separate pre-existing defect: BUG-0073.)*
+- [x] AC-0419: Every `DateFormatter` / `dateFormat` site is classified as display or machine. Machine keys pin `en_US_POSIX` and the Gregorian calendar. The table is checked in at `docs/i18n/date-format-audit.md`. *(MachineDateFormatTests)*
+- [x] AC-0420: Live Activity `ContentState` gains an optional `nextPrayerID`, and pre-change state still decodes. *(LiveActivityStateTests)*
+
+### US-0083 (EPIC-0019): As a user, I want to choose the app language (or follow the system) and have it apply on every device and extension, so that the whole app speaks my language.
+
+**Priority:** High · **Estimate:** L · **Status:** 🟡 Done except AC-0427
+**Evidence:** Task 8 (`e04119b..69d5ba4`), Task 9a–9d (`69d5ba4..bde5f41`), Task 10 (`bde5f41..6ffbccd`), Task 11 (`6ffbccd..1370ae5`), Task 15e (`a170c1f`). Tests: TC-0143–TC-0146.
+
+**Acceptance Criteria:**
+- [x] AC-0421: One `L10n` helper in IqamahCore resolves strings for every target through the `<language>.lproj` sub-bundle. Unsupported languages and missing keys fall back to English. RTL is detected for `ar`, `ur`, `fa` and `ps`, including region/script suffixes. *(L10nTests)*
+- [x] AC-0422: `AppLocale` builds the selected language plus the system region, the system numbering-system override (otherwise the CLDR default) and the app's 24-hour setting. Calendar, first weekday and measurement overrides are carried over. A bare `Locale(identifier: "ar")` is never used. *(AppLocaleTests)*
+- [x] AC-0423: `appLanguage` (`"system"` or a shipped code) persists locally and syncs via iCloud KVS. A received code is validated against `L10n.coreBundle`. An unsupported code falls back to system and shows a one-line notice. No KVS write happens when the value is unchanged. *(AppLanguageSyncTests)*
+- [x] AC-0424: String catalogs exist for six targets: IqamahCore, the app, IqamahWidget, IqamahLiveActivity, IqamahWatch and IqamahWatchWidget. User-visible strings route through them, and every entry has a comment and an English value. *(AppCatalogTests, CatalogExtractionTests. Residual literals left by decision in Task 9b/9d include the coordinate format, `AutoDetectMoveCheck.distanceKmString` and city names.)*
+- [x] AC-0425: Settings → Language lists endonyms. A **Beta** badge is driven by the checked-in `nativeReviewed` set, which is empty; English is the source and is never Beta. A "Report a translation issue" `mailto:` carries the language, the app version and the string key. *(LanguagePickerModelTests, LanguagePickerProductionTests; screenshot `docs/i18n/ar-pilot/iphone17-settings.png`)*
+- [x] AC-0426: A language change reschedules notifications immediately and applies to the UI at the next launch. *(LanguageChangeRescheduleTests)*
+- [ ] AC-0427: macOS shows a "restart to apply" prompt and the status item/menu follow the new language after relaunch. *(Built; **not verified at runtime**: the macOS UI runner hangs on the development machine.)*
+- [x] AC-0428: The watch receives `appLanguage` over WCSession, writes it to its own App Group for the watch widget, and reschedules its notifications on change (guarded: no prompt for users with no prayer notifications). *(WatchSessionManagerTests, WatchNotificationMigrationTests; Task 11 review clean.)*
+  - On a language change, the phone and watch also call `WidgetCenter.reloadAllTimelines()`, and running Live Activities update via `startOrUpdateActivity` (Task 10/11).
+  - That widget/Live Activity refresh is wired, but **not runtime-checked**: see AC-0447.
+- [x] AC-0429: `"system"` resolves through **one** effective-language resolver (`L10n.effectiveLanguage`, the shipped localization that best matches the OS preferences) for strings, dates, times, Hijri month names and plurals. Users whose effective language is English get byte-identical output. *(EffectiveLanguageTests; `a170c1f`)*
+
+### US-0084 (EPIC-0019): As an iPad, iPad mini or iPhone Duo user, I want prayer times and the Now/Qibla panel side by side or stacked when my screen is large, so that the space is used well in every posture.
+
+**Priority:** High · **Estimate:** M · **Status:** 🟡 Partially verified
+**Evidence:** Task 13 (`3fe3a55..9958650`), `docs/i18n/duo-audit.md`, spec §6.7 addendum (2026-11-28). Tests: TC-0139–TC-0142.
+
+**Acceptance Criteria:**
+- [x] AC-0430: `PanelArrangement.resolve(size:previous:)` follows three rules, with a 5% multiplicative hysteresis that favours the previous arrangement:
+  - width < 600 gives `single`;
+  - width ≥ 640, height ≥ 560 and width ≥ 1.1 × height gives `sideBySide`;
+  - otherwise height ≥ 560 gives `stacked`, and anything else gives `single`.
+
+  *(PanelArrangementTests, 11 table rows plus the boundaries)*
+- [x] AC-0431: iPad and iPad mini show two panels: stacked in portrait and side by side in landscape. Panel 1 holds Today, Tomorrow and Sunnah; Panel 2 is `NowAndDirectionPanel` (hero card, bearing and compass). *(testIPadMiniPortraitStacksPanels, testIPadLandscapeSideBySide on iPad mini and iPad Pro 11 (M5))*
+- [x] AC-0432: Only Today's table marks NEXT; the Tomorrow table never does. *(NextHighlightGatingTests, assertExactlyOneNextBadge; `9958650`)*
+- [x] AC-0433: Ordinary iPhones stay portrait-only. A phone window whose shorter side is ≥ 600 pt may rotate, and iPad keeps every orientation. *(OrientationPolicyTests, testOrdinaryIPhoneStaysPortrait)*
+- [x] AC-0434: The Duo outer screen (closed) keeps today's single-column phone layout. *(testDuoOuterScreenSingle, testDuoHalfOpenArrangementMatchesLitScreen with the outer screen lit)*
+- [ ] AC-0435: The Duo inner screen (open flat) shows two panels with no black bars and rotates; half-open uses the stacked arrangement when the lit screen is large enough. *(**Unverified**: simulator posture control was not granted, so `testDuoInnerScreenTwoPanels` has never run. The owner can run `scripts/duo-smoke.sh` interactively.)*
+- [ ] AC-0436: Widget and Live Activity are checked on both Duo screens, and the visionOS iPad-compat window is viewed in the two-panel layout. *(Not done: build only.)*
+- [x] AC-0437: In RTL the panel order mirrors, but the compass stays left-to-right, so N/E/S/W and the Ka'bah bearing do not flip. *(F0 fixed in `2f0b379`; `docs/i18n/ar-pilot/ipadmini-*.png`. The iPhone `.rotationEffect` placement is still open: BUG-0078.)*
+
+### US-0085 (EPIC-0019): As a maintainer, I want a repeatable translation pipeline with mechanical gates, so that adding a language is mechanical and errors are caught without native speakers.
+
+**Priority:** High · **Estimate:** M · **Status:** 🟡 Gates pass locally; the CI job has not run
+**Evidence:** Task 14 (`9958650..312f375`). Tests: TC-0149.
+
+**Acceptance Criteria:**
+- [x] AC-0438: The following are checked in: the glossary (`docs/i18n/glossary.md` + `glossary.json`), the CLDR plural table (`cldr-plurals.json`), the untranslatable allowlist (`untranslatable.json`) and the plural exemptions (`plural-exempt.json`). *(Concern: `cldr-plurals.json` was written from memory; verify fr/es/it/pt `many` and bs `few` before those waves.)*
+- [x] AC-0439: `scripts/check_catalogs.py` gates all six catalogs on:
+  - every key present for every shipped language;
+  - placeholders identical, including positional ones;
+  - the CLDR plural categories, and plural-needed rules;
+  - no empty or untranslated values;
+  - glossary terms;
+  - the script/charset.
+
+  *(scripts/tests/test_check_catalogs.py, CatalogGateTests; exit 0 on 2026-11-28)*
+- [x] AC-0440: `NEEDS_REVIEW.<lang>.md` is generated from the `.xcstrings` `state` and never hand-edited. *(scripts/gen_needs_review.py, test_gen_needs_review.py; `docs/i18n/NEEDS_REVIEW.ar.md`)*
+- [ ] AC-0441: The CI `Catalog gates` job runs the script tests and the gates on every PR. *(Committed in `d17805c` / `2bfb132`; **not run on GitHub**: no push.)*
+
+### US-0086 (EPIC-0019): As an Arabic-speaking user, I want the app in Arabic with correct RTL, digits, dates and Hijri months, labelled Beta until a native review, so that I can use it in my language and know its status.
+
+**Priority:** High · **Estimate:** L · **Status:** 🟡 On the branch as Beta; partially verified
+**Evidence:** Task 15a–15e (commits `c239742..d125523`), `docs/i18n/ar-pilot/FINDINGS.md` (F0–F8), `docs/i18n/ar-pilot/TRANSLATION_NOTES.md`. Tests: TC-0150–TC-0152.
+
+**Acceptance Criteria:**
+- [x] AC-0442: `ar` translations exist for all six catalogs (IqamahCore 55, app 302, watch 50, widget and Live Activity entries), every entry in state `needs_review`. `ar` is in `knownRegions`, so every product ships `ar.lproj`. *(`6db4d03`, `694e68f`, `da3f403`, `5021c9d`, `7179c7b`)*
+- [x] AC-0443: An independent review by a **different model**, given only source and translation, found 5 must-fix and ~34 other items. All 5 must-fix and all 24 should-improve items were applied, with the outcomes recorded in `TRANSLATION_NOTES.md`. *(Task 15b/15c; `bc66633`, `b8884f7`, `2740c27`)*
+- [x] AC-0444: The Arabic catalogs pass every gate, including six CLDR plural forms where needed. *(`check_catalogs.py` exit 0)*
+- [x] AC-0445: Under `ar` on iPhone 17 and iPad mini:
+  - strings render in Arabic;
+  - prayer rows, panels and the tab bar mirror;
+  - dates, times and Hijri months are Arabic (F2/F3 fixed);
+  - VoiceOver plurals and list separators are correct (F1/F5);
+  - the compass does not mirror (F0).
+
+  This holds for an explicit in-app choice. For a system-Arabic device (System Language), only the Arabic date headers are UI-tested (`testSystemLanguageArabicDeviceDateHeadersAreArabic`). Strings, plurals and dates on that path are unit-tested in EffectiveLanguageTests. *(TC-0150, TC-0146; screenshots in `docs/i18n/ar-pilot/`)*
+- [x] AC-0446: Arabic is labelled **Beta** in the picker (`nativeReviewed` is empty, ruling R4).
+- [ ] AC-0447: RTL and truncation are checked in the macOS window, popover and status item, the watch UI, widgets, the Live Activity, the Duo inner screen and the visionOS ornament. *(Not checked at runtime. The watch passes `testArabicLaunchShowsArabicAndMirrors`, TC-0151, but its header/layout was not reviewed visually. macOS has never run (TC-0152). Live Activity issues are known: BUG-0077.)*
+- [ ] AC-0448: A native-speaker review is recorded, and Arabic drops the Beta label. *(No native reviewer is available: owner decision.)*
+
+### US-0087 (EPIC-0019): As a user of another major Muslim-community language, I want the app in my language, so that I am not limited to English or Arabic.
+
+**Priority:** Medium · **Estimate:** XL (about 2 large agent runs per language) · **Status:** 🔴 **Not started — deferred** (ruling R5, 2026-11-28)
+**Why deferred:** The Arabic pilot proved the pipeline: translate, review independently with a different model, run the gates, then UI smoke. But each extra language adds more unreviewed text that system-language users get automatically, because iOS selects a bundled `.lproj` regardless of the Beta badge. Waves wait for the owner decisions in `docs/i18n/OWNER_DECISIONS.md`:
+- Beta visibility for system-language users (F7);
+- the brand (Iqamah vs إقامة);
+- per-language cost.
+
+**Acceptance Criteria:**
+- [ ] AC-0449: Wave 1 (`ur`, `id`, `tr`, `fr`, `bn`, `fa`, `ms`) is translated, independently reviewed by a different model, gated, and smoke-tested per locale in the UI, then ships Beta-labelled. Open `needs_review` items are listed in the release notes.
+- [ ] AC-0450: Wave 2 (`hi`, `ru`, `de`, `es`, `pt-BR`, `zh-Hans`, `sw`, `ha`) follows the same pipeline.
+- [ ] AC-0451: The low-resource languages of Waves 3–4 (`ps`, `so`, `ha`, `uz`, `kk`, `az`, `sq`, `bs`, `ml`, plus the rest of W3/W4) stay held. They start only once the language spike and the first real "Report a translation issue" feedback justify them.
+- [ ] AC-0452: Each wave adds a per-wave untranslated-English allowlist for Latin-script cognates (fr/de), so the script gate stays strict without false failures.
+
+### US-0088 (EPIC-0019): As a maintainer, I want UI tests that query identifiers and run in any locale, so that the EPIC-0015 suites pass in English and in RTL/pilot languages.
+
+**Priority:** High · **Estimate:** M · **Status:** 🟡 iOS / watch verified; macOS and hosted runs unverified
+**Evidence:** Task 12 (`1370ae5..3fe3a55`), Task 17 (`d125523..2eaec86`), `docs/i18n/xcuitest-traceability.md`. Re-plans EPIC-0015 US-0066–US-0069 (TC-0091–TC-0122). Tests: TC-0153.
+
+**Acceptance Criteria:**
+- [x] AC-0453: Every UI query uses an accessibility identifier keyed on `PrayerID.storageKey` (e.g. `prayerRow-Fajr`, `adhaanPill-Fajr`, `nextBadge`, menu identifiers) or an element type, never visible text. The one exception is the Toronto city-data check.
+- [x] AC-0454: `Tests/Shared/UILaunch.swift` builds the locale launch arguments: `--uitesting`, `--uilanguage=<code>`, `-AppleLanguages (<code>)`, forced RTL and pseudo-localisation. The app honours `--uilanguage` in memory only, and only under `--uitesting`. *(UILaunchTests; Core LaunchLanguage tests)*
+- [x] AC-0455: `testPrayerRowMirrorsUnderForcedRTL` passes on iOS and watchOS.
+- [ ] AC-0456: The macOS UI suite (US-0066, including its RTL and `ar` tests) runs at runtime. *(**Never run**: the runner hangs locally. It passed build-for-testing only.)*
+- [x] AC-0457: `scripts/check_workflow_properties.py` proves the nightly's static properties: en + ar steps in every UI job, `set -o pipefail` before the first pipe, real `-only-testing` selectors, skipped testables enabled before they run, the summary naming each job's result, and the `needs` chain with `fail-fast: false`. *(102 script tests OK)*
+- [ ] AC-0458: A hosted nightly run is green, and the forced-failure summary is checked (TC-0120). *(Not run: no push.)*
+- [x] AC-0459: The `iqamahiOSUITests` Sources phase contains its test files, so the target actually executes tests. Before this fix 0 tests ran (BUG-0083).
+
+---
+
+**EPIC-0019 Summary Statistics (2026-11-28):**
+
+| Story | ACs | Checked | Unchecked |
+|---|---|---|---|
+| US-0081 | 7 | 5 | 2 (AC-0412, AC-0413) |
+| US-0082 | 6 | 6 | 0 |
+| US-0083 | 9 | 8 | 1 (AC-0427) |
+| US-0084 | 8 | 6 | 2 (AC-0435, AC-0436) |
+| US-0085 | 4 | 3 | 1 (AC-0441) |
+| US-0086 | 7 | 5 | 2 (AC-0447, AC-0448) |
+| US-0087 | 4 | 0 | 4 (not started) |
+| US-0088 | 7 | 5 | 2 (AC-0456, AC-0458) |
+| **Total** | **52 (AC-0408–AC-0459)** | **38** | **14** |
+
+**Known open items:**
+1. **Unpushed branch.** No hosted CI or nightly run has verified the workflow changes (AC-0412, AC-0441, AC-0458).
+2. **Runtime gaps** (BUG-0082):
+   - no 26.x/18/17 runtimes;
+   - the macOS UI runner hangs locally;
+   - the Duo inner screen and half-open posture have not run;
+   - visionOS compat in the two-panel layout has not been viewed.
+3. **visionOS Path-2 sources do not compile** (BUG-0074). EPIC-0018's Path-2 claims were corrected.
+4. **UI-test time budgets** (BUG-0072) await an owner decision.
+5. **Translation waves** (US-0087) await owner decisions: F7 Beta visibility, the brand, cost.
+6. **Pre-existing defects found during the work:**
+   - BUG-0073: prayer adjustments are lost after an iCloud apply;
+   - BUG-0075: the Toronto test seed does not match `cities.json`;
+   - BUG-0076: English plurals;
+   - BUG-0077: Live Activity Hijri text and times;
+   - BUG-0078: Qibla rotation under RTL;
+   - BUG-0084: the landscape heading orientation;
+   - BUG-0085: the English Hijri day offset.
+7. **Commit trailers.** 41 commits in `692590b..d125523` carry `Claude Opus 5.5` instead of `Claude Sonnet 5.5` (owner decision).
+
+**Estimated effort remaining:**
+- About 1–2 days: device/simulator verification and the BUG-0073/0074 fixes.
+- US-0087 waves: about 2 large agent runs per language.
+
+**Last Updated:** 2026-11-28 (EPIC-0019 created in Task 18)

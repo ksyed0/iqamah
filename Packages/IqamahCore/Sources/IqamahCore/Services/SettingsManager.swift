@@ -28,11 +28,20 @@ public enum AppAppearance: String, CaseIterable {
         }
     }
 
-    public var displayName: String {
+    public var displayName: String { displayName(language: "system") }
+
+    /// Localised name for the Settings appearance picker (literal keys for catalog extraction).
+    public func displayName(language: String) -> String {
         switch self {
-        case .system: "System"
-        case .light: "Light"
-        case .dark: "Dark"
+        case .system:
+            L10n.string("appearance.system", language: language, bundle: L10n.coreBundle,
+                        comment: "Settings > Appearance segmented picker: follow the system light/dark setting.")
+        case .light:
+            L10n.string("appearance.light", language: language, bundle: L10n.coreBundle,
+                        comment: "Settings > Appearance segmented picker: always light mode.")
+        case .dark:
+            L10n.string("appearance.dark", language: language, bundle: L10n.coreBundle,
+                        comment: "Settings > Appearance segmented picker: always dark mode.")
         }
     }
 }
@@ -44,6 +53,10 @@ public class SettingsManager: ObservableObject {
         let suite = UserDefaults(suiteName: appGroupID) ?? .standard
         return SettingsManager(userDefaults: suite)
     }()
+
+    /// The UserDefaults / WCSession payload key for `appLanguage`. The phone's watch payload and
+    /// the watch receiver both use this, so the two sides cannot drift apart.
+    public static let appLanguageDefaultsKey = Keys.appLanguage
 
     private let defaults: UserDefaults
     private let kvs = NSUbiquitousKeyValueStore.default
@@ -83,8 +96,10 @@ public class SettingsManager: ObservableObject {
         static let didShowGPSReDetectPromptV16 = "didShowGPSReDetectPromptV16"
         static let fastingModeSettings = "fastingModeSettings"
         static let didShowFastingModePromo = "didShowFastingModePromo"
+        static let didMigratePrayerIDs = "didMigratePrayerIDs"
         static let autoDetectOnMove = "autoDetectOnMove"
         static let showSunnahTimes = "showSunnahTimes"
+        static let appLanguage = "appLanguage"
     }
 
     // MARK: - BUG-0069 constants
@@ -123,6 +138,7 @@ public class SettingsManager: ObservableObject {
         Keys.fastingModeSettings,
         Keys.autoDetectOnMove,
         Keys.showSunnahTimes,
+        Keys.appLanguage,
     ]
 
     @Published public var hasCompletedSetup: Bool {
@@ -158,6 +174,15 @@ public class SettingsManager: ObservableObject {
         }
     }
 
+    /// The app's 24-hour setting only if the user has set it (the key exists), else nil — so
+    /// locale construction keeps the system's hour cycle for users who never touched the toggle.
+    public var explicitUse24HourTime: Bool? { Self.explicitUse24HourTime(in: defaults) }
+
+    /// Same, for callers (extensions) that read the App Group defaults directly.
+    public static func explicitUse24HourTime(in defaults: UserDefaults) -> Bool? {
+        defaults.object(forKey: Keys.use24HourTime) == nil ? nil : defaults.bool(forKey: Keys.use24HourTime)
+    }
+
     /// UI display scale — 0.7 (70%) to 1.5 (150%) in 0.1 increments. Default 1.0.
     @Published public var uiScale: Double {
         didSet {
@@ -181,7 +206,8 @@ public class SettingsManager: ObservableObject {
 
     /// Prayers for which local notifications are enabled. Defaults to the five
     /// canonical prayer times (Sunrise excluded).
-    public static let defaultEnabledPrayers: Set<String> = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
+    /// Values are `PrayerID.storageKey` (legacy English names) — the persisted format.
+    public static let defaultEnabledPrayers: Set<String> = Set(PrayerID.obligatory.map(\.storageKey))
 
     @Published public var enabledPrayers: Set<String> {
         didSet {
@@ -195,6 +221,16 @@ public class SettingsManager: ObservableObject {
     /// Returns true if local notifications are enabled for the given prayer name.
     public func isPrayerEnabled(_ name: String) -> Bool {
         enabledPrayers.contains(name)
+    }
+
+    /// Returns true if local notifications are enabled for the given prayer.
+    public func isPrayerEnabled(_ id: PrayerID) -> Bool {
+        isPrayerEnabled(id.storageKey)
+    }
+
+    /// Enables or disables local notifications for a prayer (persisted by `storageKey`).
+    public func setPrayerEnabled(_ enabled: Bool, for id: PrayerID) {
+        if enabled { enabledPrayers.insert(id.storageKey) } else { enabledPrayers.remove(id.storageKey) }
     }
 
     @Published public var hijriCalendarIdentifier: String {
@@ -312,6 +348,52 @@ public class SettingsManager: ObservableObject {
         }
     }
 
+    /// In-app display language: `"system"` or a code from `AppLocale.supportedLanguages(bundle:)`
+    /// (i18n spec §6.1). Persisted in the App Group and KVS-synced — the *preference* is synced,
+    /// never an applied state. Remote values go through `applyRemoteLanguage(_:bundle:)`.
+    @Published public var appLanguage: String {
+        didSet {
+            // An assignment equal to the current value writes nothing (no defaults/KVS churn).
+            guard appLanguage != oldValue else { return }
+            appLanguageWriteCount += 1
+            defaults.set(appLanguage, forKey: Keys.appLanguage)
+            // Local and remote changes alike: observers (macOS AppDelegate → fasting reminders,
+            // iOS → Live Activity) re-run with the new language (i18n Task 10). `object: self`
+            // still reaches every `object: nil` observer.
+            NotificationCenter.default.post(name: .settingsDidChange, object: self)
+            guard !isApplyingRemote else { return }
+            // A local choice supersedes any earlier fallback notice.
+            if languageFallbackNotice { languageFallbackNotice = false }
+            kvs.set(appLanguage, forKey: Keys.appLanguage)
+        }
+    }
+
+    /// Number of `appLanguage` writes (persist + possible KVS write) since init.
+    /// Test hook for the no-echo-loop guarantee.
+    internal private(set) var appLanguageWriteCount = 0
+
+    /// True when a synced language was not available in this build and the app fell back to
+    /// `"system"`; Settings shows a one-line notice. In-memory only (not persisted, not synced).
+    @Published public var languageFallbackNotice: Bool = false
+
+    /// Applies a language received from another device (KVS, or WCSession on the watch).
+    /// Validates against `bundle`'s localizations — by default `L10n.coreBundle`, the IqamahCore
+    /// resource bundle that holds the catalog's `.lproj` folders (not `Bundle.main`). An unsupported code (version skew)
+    /// falls back to `"system"` and raises `languageFallbackNotice`. A value equal to the
+    /// current one writes nothing. Never writes back to KVS (no echo loop).
+    public func applyRemoteLanguage(_ code: String, bundle: Bundle = L10n.coreBundle) {
+        let wasApplyingRemote = isApplyingRemote
+        isApplyingRemote = true
+        defer { isApplyingRemote = wasApplyingRemote }
+
+        let supported = code == "system" || AppLocale.supportedLanguages(bundle: bundle).contains(code)
+        let target = supported ? code : "system"
+        if languageFallbackNotice != !supported { languageFallbackNotice = !supported }
+        if target != appLanguage {
+            appLanguage = target
+        }
+    }
+
     /// Fasting Mode user-configurable settings. Persisted as JSON blob; KVS-synced.
     @Published public var fastingModeSettings: FastingModeSettings {
         didSet {
@@ -340,6 +422,14 @@ public class SettingsManager: ObservableObject {
     @Published public var didShowFastingModePromo: Bool {
         didSet {
             defaults.set(didShowFastingModePromo, forKey: Keys.didShowFastingModePromo)
+        }
+    }
+
+    /// True once pending prayer notifications were rescheduled under the PrayerID-based
+    /// identifiers (i18n Task 7). Device-local — NOT KVS-synced; each device migrates its own queue.
+    @Published public var didMigratePrayerIDs: Bool {
+        didSet {
+            defaults.set(didMigratePrayerIDs, forKey: Keys.didMigratePrayerIDs)
         }
     }
 
@@ -431,6 +521,8 @@ public class SettingsManager: ObservableObject {
             fastingModeSettings = FastingModeSettings()
         }
         didShowFastingModePromo = userDefaults.bool(forKey: Keys.didShowFastingModePromo)
+        didMigratePrayerIDs = userDefaults.bool(forKey: Keys.didMigratePrayerIDs)
+        appLanguage = userDefaults.string(forKey: Keys.appLanguage) ?? "system"
 
         // BUG-0069: default true when key has never been written.
         if userDefaults.object(forKey: Keys.autoDetectOnMove) == nil {
@@ -540,7 +632,8 @@ public class SettingsManager: ObservableObject {
             if let data = kvs.data(forKey: key),
                let decoded = try? JSONDecoder().decode([String: Int].self, from: data) {
                 prayerAdjustments = decoded
-                defaults.set(data, forKey: key)
+                // BUG-0073: store the dictionary shape the getters read (not the KVS Data).
+                defaults.set(decoded, forKey: key)
             }
         case Keys.prayerAdhaanIds:
             if let dict = kvs.dictionary(forKey: key) as? [String: String] {
@@ -573,6 +666,8 @@ public class SettingsManager: ObservableObject {
             }
         case Keys.showSunnahTimes:
             showSunnahTimes = kvs.bool(forKey: key)
+        case Keys.appLanguage:
+            if let v = kvs.string(forKey: key) { applyRemoteLanguage(v, bundle: L10n.coreBundle) }
         default:
             break
         }
@@ -686,12 +781,38 @@ public class SettingsManager: ObservableObject {
 
     // MARK: - Prayer Time Adjustments
 
+    /// One reader for the persisted adjustments. Accepts the dictionary form and the
+    /// legacy JSON `Data` form (written by earlier remote applies, BUG-0073).
+    private func storedAdjustments() -> [String: Int] {
+        if let dict = defaults.dictionary(forKey: Keys.prayerAdjustments) as? [String: Int] {
+            return dict
+        }
+        if let data = defaults.data(forKey: Keys.prayerAdjustments),
+           let decoded = try? JSONDecoder().decode([String: Int].self, from: data) {
+            return decoded
+        }
+        return [:]
+    }
+
     public func getAdjustment(for prayerName: String) -> Int {
-        let adjustments = defaults.dictionary(forKey: Keys.prayerAdjustments) as? [String: Int] ?? [:]
+        let adjustments = storedAdjustments()
         return adjustments[prayerName] ?? 0
     }
 
+    /// Persisted by `PrayerID.storageKey` (legacy English name) for cross-version KVS compatibility.
+    public func getAdjustment(for id: PrayerID) -> Int {
+        getAdjustment(for: id.storageKey)
+    }
+
     // MARK: - Adhaan Selection
+
+    public func getAdhaan(for id: PrayerID) -> Adhaan {
+        getAdhaan(for: id.storageKey)
+    }
+
+    public func setAdhaan(_ adhaan: Adhaan, for id: PrayerID) {
+        setAdhaan(adhaan, for: id.storageKey)
+    }
 
     public func getAdhaan(for prayerName: String) -> Adhaan {
         let map = defaults.dictionary(forKey: Keys.prayerAdhaanIds) as? [String: String] ?? [:]
@@ -708,6 +829,18 @@ public class SettingsManager: ObservableObject {
 
     // MARK: - Per-Prayer Mute
 
+    public func isPrayerMuted(_ id: PrayerID) -> Bool {
+        isPrayerMuted(id.storageKey)
+    }
+
+    public func setPrayerMuted(_ muted: Bool, for id: PrayerID) {
+        setPrayerMuted(muted, for: id.storageKey)
+    }
+
+    public func setAdjustment(_ minutes: Int, for id: PrayerID) {
+        setAdjustment(minutes, for: id.storageKey)
+    }
+
     public func isPrayerMuted(_ prayerName: String) -> Bool {
         let arr = defaults.stringArray(forKey: Keys.mutedPrayers) ?? []
         return arr.contains(prayerName)
@@ -722,7 +855,7 @@ public class SettingsManager: ObservableObject {
     }
 
     public func setAdjustment(_ minutes: Int, for prayerName: String) {
-        var adjustments = defaults.dictionary(forKey: Keys.prayerAdjustments) as? [String: Int] ?? [:]
+        var adjustments = storedAdjustments()
         adjustments[prayerName] = minutes
         defaults.set(adjustments, forKey: Keys.prayerAdjustments)
         prayerAdjustments[prayerName] = minutes
@@ -733,7 +866,7 @@ public class SettingsManager: ObservableObject {
     }
 
     public func hasAnyAdjustments() -> Bool {
-        let adjustments = defaults.dictionary(forKey: Keys.prayerAdjustments) as? [String: Int] ?? [:]
+        let adjustments = storedAdjustments()
         return adjustments.values.contains { $0 != 0 }
     }
 

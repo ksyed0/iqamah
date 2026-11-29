@@ -1,0 +1,887 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ – %@" : {
+      "comment" : "Watch Sunnah Times row: time window, %1$@ start time, %2$@ end time (en dash). Not translated.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ – %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@: %@%lldm" : {
+      "comment" : "Watch Settings tab: per-prayer adjustment stepper: %1$@ prayer name, %2$@ '+' or empty, %3$lld minutes; 'm' = minutes, e.g. 'Fajr: +2m'.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: ‎%2$@%3$lld د"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@%3$lldm"
+          }
+        }
+      }
+    },
+    "24-hour time" : {
+      "comment" : "Watch Settings tab: toggle to show times in 24-hour format.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نظام 24 ساعة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "24-hour time"
+          }
+        }
+      }
+    },
+    "Adjustments" : {
+      "comment" : "Watch Settings tab: section header for per-prayer minute adjustments.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التعديلات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustments"
+          }
+        }
+      }
+    },
+    "All Cities" : {
+      "comment" : "Watch city picker: section header above the full city list.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كل المدن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Cities"
+          }
+        }
+      }
+    },
+    "Auto-detect if I move > 25 km" : {
+      "comment" : "Watch Settings tab: toggle to suggest switching city when the user is more than 25 km from it.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحديد الموقع تلقائيًا إذا ابتعدت أكثر من 25 كم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto-detect if I move > 25 km"
+          }
+        }
+      }
+    },
+    "City" : {
+      "comment" : "Watch city picker: navigation title and search field prompt.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المدينة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "City"
+          }
+        }
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac" : {
+      "comment" : "Watch Settings tab: Fasting Mode footnote; detailed options live in the iPhone/Mac app.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اضبط أيام الصيام والتذكيرات من iPhone أو Mac"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configure triggers + reminders on iPhone or Mac"
+          }
+        }
+      }
+    },
+    "Country" : {
+      "comment" : "Watch country picker: navigation title and search field prompt.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الدولة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Country"
+          }
+        }
+      }
+    },
+    "Current Location" : {
+      "comment" : "Watch city picker: section header above the GPS-detected city.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الموقع الحالي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Location"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "comment" : "Watch Settings tab: section header for display options.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العرض"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display"
+          }
+        }
+      }
+    },
+    "Enable" : {
+      "comment" : "Watch Settings tab: Fasting Mode on/off toggle.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تفعيل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable"
+          }
+        }
+      }
+    },
+    "Fasting Mode" : {
+      "comment" : "Watch Settings tab: section header for Fasting Mode.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وضع الصيام"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fasting Mode"
+          }
+        }
+      }
+    },
+    "Hanafi" : {
+      "comment" : "Watch Settings tab: Asr method option: Hanafi (later Asr).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الحنفي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hanafi"
+          }
+        }
+      }
+    },
+    "Have you moved?" : {
+      "comment" : "Watch alert title when the watch detects the user is far from the saved city.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هل انتقلت؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have you moved?"
+          }
+        }
+      }
+    },
+    "Heading unavailable" : {
+      "comment" : "Watch Qibla tab: the compass heading cannot be read.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاتجاه غير متاح"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heading unavailable"
+          }
+        }
+      }
+    },
+    "Loading cities…" : {
+      "comment" : "Watch Settings tab: placeholder while the city list loads.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ تحميل المدن…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loading cities…"
+          }
+        }
+      }
+    },
+    "Location" : {
+      "comment" : "Watch Settings tab: section header for location settings.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الموقع"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location"
+          }
+        }
+      }
+    },
+    "Location needed\nfor Qibla" : {
+      "comment" : "Watch Qibla tab when no location is set (two short lines).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يلزم تحديد الموقع\nلمعرفة القبلة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location needed\nfor Qibla"
+          }
+        }
+      }
+    },
+    "Method" : {
+      "comment" : "Watch Settings tab: picker title for the prayer calculation method.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الطريقة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Method"
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "comment" : "'Have you moved?' watch alert: cancel button.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ليس الآن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "comment" : "Watch Settings tab: section header for notification settings.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإشعارات"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        }
+      }
+    },
+    "Prayer Times" : {
+      "comment" : "Watch Settings tab: section header for calculation settings.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مواقيت الصلاة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer Times"
+          }
+        }
+      }
+    },
+    "Prayer haptics" : {
+      "comment" : "Watch Settings tab: toggle for prayer-time haptic notifications.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاهتزاز عند وقت الصلاة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer haptics"
+          }
+        }
+      }
+    },
+    "Set City Manually" : {
+      "comment" : "Watch Settings tab: opens the country → city picker.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تحديد المدينة يدويًا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set City Manually"
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "comment" : "Watch Settings tab: Asr method option: standard (Shafi'i/Maliki/Hanbali) — keep short.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الجمهور"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        }
+      }
+    },
+    "Sunnah" : {
+      "comment" : "Watch Sunnah Times screen: navigation title (optional prayers).",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "السنن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunnah"
+          }
+        }
+      }
+    },
+    "Sunnah Times" : {
+      "comment" : "Watch prayer list: link to the Sunnah Times (Tahajjud/Duha) screen.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أوقات السنن"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sunnah Times"
+          }
+        }
+      }
+    },
+    "Switch" : {
+      "comment" : "'Have you moved?' watch alert: button that switches to the detected city.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تغيير"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch"
+          }
+        }
+      }
+    },
+    "Update via GPS" : {
+      "comment" : "Watch Settings tab: button that sets the location from GPS.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "التحديث عبر GPS"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update via GPS"
+          }
+        }
+      }
+    },
+    "Updating…" : {
+      "comment" : "Watch Settings tab: GPS button title while the location is being updated.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ التحديث…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updating…"
+          }
+        }
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?" : {
+      "comment" : "'Have you moved?' watch alert message: %1$@ detected place, %2$@ distance (e.g. '42 km'), %3$@ saved city name.",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يبدو أنك في %1$@، على بُعد نحو %2$@ من %3$@. هل تريد تغيير المدينة؟"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "You appear to be in %1$@, ~%2$@ from %3$@. Switch?"
+          }
+        }
+      }
+    },
+    "compass.E" : {
+      "comment" : "Compass point abbreviation: East.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E"
+          }
+        }
+      }
+    },
+    "compass.N" : {
+      "comment" : "Compass point abbreviation: North.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ش"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N"
+          }
+        }
+      }
+    },
+    "compass.NE" : {
+      "comment" : "Compass point abbreviation: North-East.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ش ق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NE"
+          }
+        }
+      }
+    },
+    "compass.NW" : {
+      "comment" : "Compass point abbreviation: North-West.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ش غ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NW"
+          }
+        }
+      }
+    },
+    "compass.S" : {
+      "comment" : "Compass point abbreviation: South.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ج"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S"
+          }
+        }
+      }
+    },
+    "compass.SE" : {
+      "comment" : "Compass point abbreviation: South-East.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ج ق"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SE"
+          }
+        }
+      }
+    },
+    "compass.SW" : {
+      "comment" : "Compass point abbreviation: South-West.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ج غ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SW"
+          }
+        }
+      }
+    },
+    "compass.W" : {
+      "comment" : "Compass point abbreviation: West.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غ"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W"
+          }
+        }
+      }
+    },
+    "moveAlert.currentLocationFallback" : {
+      "comment" : "Inserted into the 'Have you moved?' alert when the detected place has no name: 'You appear to be in your current location, …'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "موقعك الحالي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "your current location"
+          }
+        }
+      }
+    },
+    "watch.location.notSet" : {
+      "comment" : "Watch Settings > Location: shown when no city or coordinates are set.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير محدد"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not set"
+          }
+        }
+      }
+    },
+    "watch.locationSetup.detecting" : {
+      "comment" : "Watch first-launch screen while GPS finds the user's location.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ تحديد موقعك…"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detecting your location…"
+          }
+        }
+      }
+    },
+    "watch.locationSetup.enableInSettings" : {
+      "comment" : "Watch first-launch screen when location permission is denied: where to turn it on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فعِّل خدمات الموقع من إعدادات الساعة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable location in Watch Settings"
+          }
+        }
+      }
+    },
+    "watch.locationSetup.timedOut" : {
+      "comment" : "Watch first-launch screen after GPS gave no fix in 20 s; the app's Settings tab has a city picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر تحديد الموقع — افتح الإعدادات لاختيار مدينة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't detect location — open Settings to choose a city."
+          }
+        }
+      }
+    },
+    "watch.locationSetup.unavailable" : {
+      "comment" : "Watch first-launch screen when the location request failed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الموقع غير متاح — اضغط لإعادة المحاولة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location unavailable — tap to retry"
+          }
+        }
+      }
+    },
+    "watch.qibla.distance" : {
+      "comment" : "Watch Qibla tab: distance to Makkah, %.0f is whole kilometres, e.g. 'Makkah · 5821 km'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مكة · %.0f كم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Makkah · %.0f km"
+          }
+        }
+      }
+    },
+    "watch.qibla.face" : {
+      "comment" : "Watch Qibla tab: direction to face. %1$.0f is the bearing in whole degrees, %2$@ a compass point abbreviation (N, NE, …), e.g. 'Face 58° NE'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اتجه إلى %1$.0f° %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face %1$.0f° %2$@"
+          }
+        }
+      }
+    },
+    "watch.qibla.facing" : {
+      "comment" : "Watch Qibla tab: the watch is pointing at the Qibla (within 5°). Keep the check mark.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أنت متجه نحو القبلة ✓"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're facing Qibla ✓"
+          }
+        }
+      }
+    },
+    "watch.qibla.turnLeft" : {
+      "comment" : "Watch Qibla tab: turn anticlockwise by %.0f whole degrees to face the Qibla, e.g. 'Turn 12° left'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استدر %.0f° لليسار"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn %.0f° left"
+          }
+        }
+      }
+    },
+    "watch.qibla.turnRight" : {
+      "comment" : "Watch Qibla tab: turn clockwise by %.0f whole degrees to face the Qibla, e.g. 'Turn 12° right'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استدر %.0f° لليمين"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn %.0f° right"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

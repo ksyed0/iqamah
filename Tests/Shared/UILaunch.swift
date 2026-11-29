@@ -1,0 +1,51 @@
+import Foundation
+
+/// Launch-argument builder shared by every UI-test target (macOS, iOS, watchOS, visionOS).
+///
+/// - `--uitesting` seeds the Toronto/ISNA fixture and is the only switch that makes the app
+///   honour `--uilanguage=` (applied in memory, never persisted).
+/// - `-AppleLanguages` takes ONE argument-vector element for the key and ONE for the
+///   parenthesised value, so it is emitted as two elements.
+/// - Until a language ships in the bundle, `-AppleLanguages (ar)` stays LTR English, so RTL and
+///   pseudo-localisation checks also force the layout direction and double/accentuate strings.
+enum UILaunch {
+    static func arguments(language: String?, forceRTL: Bool, pseudo: Bool) -> [String] {
+        var args = ["--uitesting"]
+        if let language {
+            args.append("--uilanguage=\(language)")
+            args.append(contentsOf: ["-AppleLanguages", "(\(language))"])
+        }
+        if forceRTL {
+            args.append(contentsOf: ["-NSForceRightToLeftWritingDirection", "YES"])
+        }
+        if pseudo {
+            args.append(contentsOf: [
+                "-NSDoubleLocalizedStrings", "YES",
+                "-NSAccentuateLocalizedStrings", "YES",
+            ])
+        }
+        return args
+    }
+
+    /// True when the checked-in IqamahCore catalog ships a `language` value for `prayer.fajr`,
+    /// i.e. the build is expected to contain `<language>.lproj`. Read from the repository (the
+    /// simulator and the macOS runner can read host paths), so a skip tracks the source, not what
+    /// the app happens to display: a build that ships `ar` but still shows English fails instead
+    /// of skipping. `nil` when the catalog cannot be read. `testFile` must be a file one folder
+    /// below the repository root (every UI-test target's sources are).
+    /// True under CI. GitHub sets `CI` on the host; the nightly also sets `TEST_RUNNER_CI`, which
+    /// xcodebuild forwards to simulator test runners as `CI`. Arabic pilot tests FAIL (not skip)
+    /// there when the catalog cannot be read, so a broken path cannot turn the ar gate green.
+    static var isCI: Bool { ProcessInfo.processInfo.environment["CI"] != nil }
+
+    static func catalogShips(language: String, testFile: StaticString = #filePath) -> Bool? {
+        let repo = URL(fileURLWithPath: "\(testFile)").deletingLastPathComponent().deletingLastPathComponent()
+        let url = repo.appendingPathComponent("Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings")
+        guard let data = try? Data(contentsOf: url),
+              let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let strings = json["strings"] as? [String: Any],
+              let fajr = strings["prayer.fajr"] as? [String: Any],
+              let locs = fajr["localizations"] as? [String: Any] else { return nil }
+        return locs[language] != nil
+    }
+}

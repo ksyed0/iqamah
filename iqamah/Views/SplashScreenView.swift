@@ -7,8 +7,7 @@ struct SplashScreenView: View {
                 // Background photo (mosque at golden hour, title baked in)
                 if let splashImage = loadSplashImage() {
                     splashImage
-                        .resizable()
-                        .aspectRatio(contentMode: .fill)
+                        .resizable().scaledToFill()
                         .frame(width: geometry.size.width, height: geometry.size.height)
                         .clipped()
                 } else {

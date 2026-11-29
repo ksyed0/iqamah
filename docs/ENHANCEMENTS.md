@@ -2,14 +2,21 @@
 
 Logged from competitive analysis (May 2026) and product research. Items are grouped by theme, not priority. See competitive-analysis.md for the feature gap matrix these derive from.
 
-**Implementation status as of 2026-07-23:**
+**Implementation status as of 2026-11-28:**
+- ENH-0028 / ENH-0029 (watchOS + iOS unit test targets) → ✅ Implemented on develop (commits 26e9ca8, 35f6b17, b673369, 3839704). The IqamahWatch link failure that blocked local runs was a project-file regression from 3839704. It is fixed in `175e0d9` (BUG-0080, on the unpushed branch `feat/enh-0028-0029-test-coverage`), and both targets now run locally (IqamahWatchTests 33, iqamahIOSTests 67, 2026-11-28)
+- ENH-0017 (Vision Pro placeholder) → ⛔ Superseded by ENH-0021
 - ENH-0008 (Sunnah prayer times) → ✅ Implemented — PR #156, merged 2026-07-20; develop branch
 - ENH-0015 (iPhone/iPad) → ✅ Implemented as EPIC-0010 (PRs #56–60). Released v1.5.0.
 - ENH-0016 (Apple Watch) → ✅ Implemented as EPIC-0012 (PR #67). Released v1.5.0.
 - ENH-0018 (Hilal Watch) → ✅ Implemented as EPIC-0011 (PRs #61–66). Released v1.5.0.
-- ENH-0019 (i18n) → 🔵 Planned — not yet started
+- ENH-0019 (i18n) → 🟡 In progress, promoted to **EPIC-0019** (RELEASE_PLAN.md).
+  - Done on branch `feat/enh-0028-0029-test-coverage`, not pushed or merged to develop yet: the plumbing, six string catalogs, the language picker, the pipeline and gates.
+  - The Arabic pilot is on the same branch as **Beta**, with every string `needs_review`.
+  - Waves W1–W4 are deferred pending owner decisions (`docs/i18n/OWNER_DECISIONS.md`).
 - ENH-0020 (Apple TV) → 🔵 Backlog — see Platform Expansion section
-- ENH-0021 (visionOS) → ✅ Implemented as EPIC-0018 — commit 38e1389 on develop, 2026-07-23; Path 1 compat verified on visionOS 26.5 sim; Path 2 scaffold complete (hardware verification pending)
+- ENH-0021 (visionOS) → 🟡 EPIC-0018 (commit 38e1389 on develop, 2026-07-23).
+  - Path 1 compat is verified on the visionOS 26.5 simulator.
+  - The Path 2 scaffold **does not compile**, and no scheme builds it (corrected 2026-11-28, BUG-0074). Hardware verification is pending too.
 
 ---
 
@@ -68,7 +75,20 @@ Display upcoming Islamic dates (Eid al-Fitr, Eid al-Adha, Mawlid, etc.) in the p
 
 ## Localisation & Internationalisation
 
-### ENH-0019 — App-wide Multilingual Support (i18n + l10n)
+### ENH-0019 — App-wide Multilingual Support (i18n + l10n) 🟡 In progress → EPIC-0019
+**Status (2026-11-28):** 🟡 In progress. Promoted to **EPIC-0019** in `RELEASE_PLAN.md` (US-0081–US-0088).
+- **Design:** `docs/superpowers/specs/2026-11-27-enh-0019-i18n-and-xcuitest-design.md`. It supersedes the Phase 1/Phase 2 split below and US-0016.
+- **Done on branch `feat/enh-0028-0029-test-coverage`** (not pushed, not on develop yet):
+  - `L10n`/`AppLocale`;
+  - the iCloud-synced `appLanguage`;
+  - catalogs for six targets;
+  - the picker with Beta badges, and the "Report a translation issue" link;
+  - watch and Live Activity propagation;
+  - the glossary and catalog gates.
+- **Arabic pilot:** on the same branch as **Beta**, every string `needs_review`. It was reviewed by a different model; there is no native review.
+- **Not started:** translation waves W1–W4 (US-0087), deferred until the owner decides the items in `docs/i18n/OWNER_DECISIONS.md`.
+- The original acceptance list below is kept as history; the live ACs are AC-0408–AC-0459.
+
 **Source:** Internal — project has been English-only since inception; see also deferred US-0016 in `RELEASE_PLAN.md`.
 **Priority:** Medium — large global Muslim audience speaks Arabic, Urdu, Indonesian, Turkish, French, Bengali, Bahasa Melayu, Persian, etc. as a first language. English-only excludes most users from a fluent UX.
 
@@ -478,13 +498,13 @@ A one-time calculator for annual Zakat based on nisab. Could be a modal or separ
 
 ### ENH-0015 — iPhone & iPad App ✅ Implemented via EPIC-0010 (2026-05-10)
 See the multi-platform migration assessment in this file (below).
-**Status:** Implemented → EPIC-0010 (US-0040–US-0044 shipped in PRs #56–60). IqamahCore extracted, iOS target live, iCloud KVS sync, notifications, widget. US-0045 (Live Activity) deferred to v2.1.
+**Status:** Implemented → EPIC-0010 (US-0040–US-0044 shipped in PRs #56–60). IqamahCore extracted, iOS target live, iCloud KVS sync, notifications, widget. US-0045 (Live Activity) implemented on develop 2026-07-24 (manual device verification pending).
 
 ### ENH-0016 — Apple Watch App ✅ Implemented via EPIC-0012 (2026-05-11)
 See the multi-platform migration assessment in this file (below).
 **Status:** Implemented → EPIC-0012 (US-0053–US-0057, AC-0252–AC-0275, PR #67). Prayer times list, Qibla, settings on-watch, 4 WidgetKit complications, haptic notifications, WCSession sync.
 
-### ENH-0017 — Apple Vision Pro App
+### ENH-0017 — Apple Vision Pro App ⛔ Superseded by ENH-0021
 See ENH-0021 below (expanded from this placeholder).
 
 
@@ -856,7 +876,7 @@ All four app targets (macOS, iOS, watchOS, visionOS) import `IqamahCore`. Platfo
 
 ## Testing & Quality Infrastructure
 
-### ENH-0028 — Add watchOS test target to IqamahWatch scheme
+### ENH-0028 — Add watchOS test target to IqamahWatch scheme ✅ Implemented (2026-07-24)
 **Source:** Multi-platform test suite run, 2026-05-24 (v1.6.0 pre-submission audit)
 **Priority:** Medium — coverage gap rather than user-visible defect
 
@@ -883,7 +903,7 @@ All four app targets (macOS, iOS, watchOS, visionOS) import `IqamahCore`. Platfo
 
 ---
 
-### ENH-0029 — Add iOS-specific unit test target to iqamah-iOS scheme
+### ENH-0029 — Add iOS-specific unit test target to iqamah-iOS scheme ✅ Implemented (2026-07-24)
 **Source:** Multi-platform test suite run, 2026-05-24 (v1.6.0 pre-submission audit)
 **Priority:** Medium — coverage gap rather than user-visible defect
 

@@ -37,12 +37,22 @@ public enum VisibilityCategory: Int, Comparable, CaseIterable {
         lhs.rawValue < rhs.rawValue
     }
 
-    public var label: String {
+    public var label: String { label(language: "system") }
+
+    public func label(language: String) -> String {
         switch self {
-        case .A: "Easily visible"
-        case .B: "Visible under good conditions"
-        case .C: "May need optical aid"
-        case .D: "Not visible"
+        case .A:
+            L10n.string("hilal.visibility.A", language: language, bundle: L10n.coreBundle,
+                        comment: "Crescent visibility category A: visible to the naked eye with ease.")
+        case .B:
+            L10n.string("hilal.visibility.B", language: language, bundle: L10n.coreBundle,
+                        comment: "Crescent visibility category B: visible under good atmospheric conditions.")
+        case .C:
+            L10n.string("hilal.visibility.C", language: language, bundle: L10n.coreBundle,
+                        comment: "Crescent visibility category C: may need optical aid (binoculars/telescope).")
+        case .D:
+            L10n.string("hilal.visibility.D", language: language, bundle: L10n.coreBundle,
+                        comment: "Crescent visibility category D: not visible.")
         }
     }
 }

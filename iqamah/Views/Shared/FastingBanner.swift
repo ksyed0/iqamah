@@ -12,6 +12,7 @@ public struct FastingBanner: View {
     let fajrTime: Date?
     let maghribTime: Date?
     let isShiaMethod: Bool
+    @Environment(\.locale) private var locale
 
     public init(state: FastingDayState, fajrTime: Date?, maghribTime: Date?, isShiaMethod: Bool) {
         self.state = state
@@ -92,7 +93,7 @@ public struct FastingBanner: View {
         HStack(alignment: .center, spacing: 12) {
             Text("⚠️").font(.system(size: 24))
             VStack(alignment: .leading, spacing: 2) {
-                Text(prohibition.displayName)
+                Text(prohibition.displayName(language: LaunchLanguage.current))
                     .font(.subheadline).fontWeight(.semibold)
                     .foregroundStyle(.white)
                 Text("Fasting is forbidden today")
@@ -114,6 +115,9 @@ public struct FastingBanner: View {
     private func formatted(_ date: Date) -> String {
         let fmt = DateFormatter()
         fmt.timeStyle = .short
+        // The environment locale is the launch language's locale when it is explicit (Task 10
+        // root injection) and the inherited current locale for "system"; snapshots inject en_US.
+        fmt.locale = locale
         return fmt.string(from: date)
     }
 }

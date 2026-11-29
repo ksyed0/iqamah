@@ -891,56 +891,56 @@ Type: Functional · Preconditions: Repo checkout
 Steps:
   1. `grep -n "iqamahUITests" iqamah.xcodeproj/project.pbxproj`
 Expected: Target reference present and linked to the `iqamah` macOS scheme
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Static check: target `iqamahUITests` (UITESTS000000000000000A) is in project.pbxproj and built by the `iqamah` scheme; its TestableReference is `skipped = "YES"` (keeps UI tests off PR `test` runs and Cmd-U), and the nightly enables it in the CI checkout via `scripts/enable_scheme_testable.py`. (Task 17)
 
 **TC-0092 (AC-0318) — Status bar left-click opens popover**
 Type: Functional · Preconditions: macOS UI test target runs
 Steps:
   1. Run `testStatusBarLeftClickOpensPopover`
 Expected: Popover appears within 2 seconds; test passes
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahUITests/IqamahUITests.swift::testStatusBarLeftClickOpensPopover`. Compiled and built (build-for-testing) only, not run locally: the macOS UI runner hangs before connecting on the dev machine. First runtime check is the nightly `ui-tests-macos` job. (Task 17, 2026-11-28)
 
 **TC-0093 (AC-0319) — Status bar right-click menu items present**
 Type: Functional · Preconditions: macOS UI test target runs
 Steps:
   1. Run `testStatusBarRightClickShowsMenu`
 Expected: Menu contains "Open Main Window", "Moon Sighting…", "Settings", "Quit Iqamah"
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahUITests/IqamahUITests.swift::testStatusBarRightClickShowsMenu`. Compiled and built (build-for-testing) only, not run locally: the macOS UI runner hangs before connecting on the dev machine. First runtime check is the nightly `ui-tests-macos` job. (Task 17, 2026-11-28) Menu titles asserted via NSMenuItem identifiers `menuOpenMainWindow`/`menuMoonSighting`/`menuSettings`/`menuQuit`.
 
 **TC-0094 (AC-0320) — Open Main Window opens prayer times only**
 Type: Functional · Preconditions: macOS UI test target runs
 Steps:
   1. Run `testOpenMainWindowFromMenu`
 Expected: Prayer times window becomes key and visible; Hilal Watch window remains hidden
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahUITests/IqamahUITests.swift::testOpenMainWindowFromMenu`. Compiled and built (build-for-testing) only, not run locally: the macOS UI runner hangs before connecting on the dev machine. First runtime check is the nightly `ui-tests-macos` job. (Task 17, 2026-11-28) Now also asserts `prayerRow-Fajr` and that no `hilalWatch*` window exists.
 
 **TC-0095 (AC-0321) — Hilal Watch opens from menu**
 Type: Functional · Preconditions: macOS UI test target runs
 Steps:
   1. Run `testHilalWatchOpensFromMenu`
 Expected: Hilal Watch window is foregrounded
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahUITests/IqamahUITests.swift::testHilalWatchOpensFromMenu`. Compiled and built (build-for-testing) only, not run locally: the macOS UI runner hangs before connecting on the dev machine. First runtime check is the nightly `ui-tests-macos` job. (Task 17, 2026-11-28)
 
 **TC-0096 (AC-0322) — Hilal Watch opens from details button**
 Type: Functional · Preconditions: macOS UI test target runs
 Steps:
   1. Run `testHilalWatchOpensFromDetailsButton`
 Expected: Clicking "Hilal Watch ›" in the moon phase row opens the Hilal Watch window
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahUITests/IqamahUITests.swift::testHilalWatchOpensFromDetailsButton`. Compiled and built (build-for-testing) only, not run locally: the macOS UI runner hangs before connecting on the dev machine. First runtime check is the nightly `ui-tests-macos` job. (Task 17, 2026-11-28) "Hilal Watch ›" = `hilalWatchButton`.
 
 **TC-0097 (AC-0323) — Adhaan picker open and collapse**
 Type: Functional · Preconditions: macOS UI test target runs
 Steps:
   1. Run `testAdhaanPickerOpenAndClose`
 Expected: Clicking adhaan pill expands picker; clicking another row collapses it
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahUITests/IqamahUITests.swift::testAdhaanPickerOpenAndClose`. Compiled and built (build-for-testing) only, not run locally: the macOS UI runner hangs before connecting on the dev machine. First runtime check is the nightly `ui-tests-macos` job. (Task 17, 2026-11-28) Collapse now asserted as zero `adhaanOption-*` inside `prayerRow-Fajr` once Dhuhr's picker is open.
 
 **TC-0098 (AC-0324) — Settings sheet open/cancel preserves city**
 Type: Functional · Preconditions: macOS UI test target runs
 Steps:
   1. Run `testSettingsSheetOpensAndCloses`
 Expected: Sheet opens; Cancel closes it; current city unchanged
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahUITests/IqamahUITests.swift::testSettingsSheetOpensAndCloses`. Compiled and built (build-for-testing) only, not run locally: the macOS UI runner hangs before connecting on the dev machine. First runtime check is the nightly `ui-tests-macos` job. (Task 17, 2026-11-28) City preserved = `locationLabel` label equal before/after Cancel.
 
 **TC-0099 (AC-0325) — macOS UI tests complete under 60s, nightly only**
 Type: Performance · Preconditions: Nightly workflow run
@@ -948,7 +948,7 @@ Steps:
   1. `time xcodebuild test -scheme iqamah -only-testing:iqamahUITests`
   2. Inspect `.github/workflows/ci.yml` for absence of UI test job
 Expected: Wall-clock < 60 seconds; UI tests run only in nightly workflow
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Nightly-only part verified statically by `scripts/check_workflow_properties.py` (no UI-test target in ci.yml; `iqamahUITests` skipped in iqamah.xcscheme). The < 60 s wall-clock budget is not measured: the macOS UI runner hangs locally. (Task 17)
 
 #### US-0067 — XCUITest Suite: iPhone and iPad
 
@@ -957,63 +957,63 @@ Type: Functional · Preconditions: Repo checkout
 Steps:
   1. `grep -n "iqamahiOSUITests" iqamah.xcodeproj/project.pbxproj`
 Expected: Target reference present and linked to the `iqamah-iOS` scheme
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Static check: target `iqamahiOSUITests` in project.pbxproj, `skipped = "NO"` in the `iqamah-iOS` scheme. (Task 17)
 
 **TC-0101 (AC-0327) — All six prayer rows visible without scrolling on iPhone 17**
 Type: Functional · Preconditions: iPhone 17 simulator
 Steps:
   1. Run `testAllSixPrayersVisible`
 Expected: Rows Fajr, Sunrise, Dhuhr, Asr, Maghrib, Isha all hittable without scrolling
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahiOSUITests/IqamahiOSUITests.swift::testAllSixPrayersVisible` (`prayerRow-<key>` exists and isHittable). Passed on iPhone 17 (57093A00) and iPad mini (ACFD06D4), 2026-11-28. (Task 17)
 
 **TC-0102 (AC-0328) — Exactly one row highlighted as NEXT**
 Type: Functional · Preconditions: iOS UI test target runs
 Steps:
   1. Run `testNextPrayerHighlightedInGold`
 Expected: Exactly one row carries the gold "NEXT" badge
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahiOSUITests::testNextPrayerHighlightedInGold` (exactly one `nextBadge`; gold colour covered by snapshots TC-0085/0087). Passed on iPhone 17 (57093A00) and iPad mini (ACFD06D4), 2026-11-28. (Task 17)
 
 **TC-0103 (AC-0329) — Asr row expands to chip tray with adhaan + alert chips**
 Type: Functional · Preconditions: iOS UI test target runs
 Steps:
   1. Run `testTappingPrayerRowExpandsChipTray`
 Expected: Chip tray contains at least one adhaan chip and one alert tone chip
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahiOSUITests::testTappingPrayerRowExpandsChipTray` (tap `prayerRow-Asr`; `adhaanOption-tone_*` and `adhaanOption-adhaan_*` present). Passed on iPhone 17 (57093A00) and iPad mini (ACFD06D4), 2026-11-28. (Task 17)
 
 **TC-0104 (AC-0330) — Sunrise row shows amber pill with alert-only tray**
 Type: Functional · Preconditions: iOS UI test target runs
 Steps:
   1. Run `testSunriseRowShowsAmberPill`
 Expected: Pill is amber and labelled "No alert"; tray contains alert tones only, no adhaan chips
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahiOSUITests::testSunriseRowShowsAmberPill`. Identifier mapping: amber "No alert" pill = new `alertPill-Sunrise` (no `adhaanPill-Sunrise`); tray has `adhaanOption-tone_*`, zero `adhaanOption-adhaan_*`. Colour/literal text covered by the TC-0087 snapshot. RED verified (fails with the identifier removed). Passed on iPhone 17 (57093A00) and iPad mini (ACFD06D4), 2026-11-28. (Task 17)
 
 **TC-0105 (AC-0331) — Hilal Watch sheet opens with map**
 Type: Functional · Preconditions: iOS UI test target runs
 Steps:
   1. Run `testHilalWatchSheetOpens`
 Expected: Full-screen Hilal Watch sheet appears; "Global Visibility" map section visible after compute
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahiOSUITests::testHilalWatchSheetOpens` (`hilalWatchButton` → full-screen cover with `exportHilalButton`; map by element type `app.maps`). Passed on iPhone 17 (57093A00) and iPad mini (ACFD06D4), 2026-11-28. (Task 17)
 
 **TC-0106 (AC-0332) — Hilal Watch export opens share sheet**
 Type: Functional · Preconditions: iOS UI test target runs
 Steps:
   1. Run `testHilalWatchExportOpensShareSheet`
 Expected: Share sheet appears within 3 seconds; no crash recorded
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahiOSUITests::testHilalWatchExportOpensShareSheet` (`exportHilalButton` → system `ActivityListView`, app still foreground; wait 5 s for simulator headroom vs the 3 s in the AC). Passed on iPhone 17 (57093A00) and iPad mini (ACFD06D4), 2026-11-28. (Task 17)
 
 **TC-0107 (AC-0333) — Qibla compass visible with mat and Ka'bah icon**
 Type: Functional · Preconditions: iOS UI test target runs
 Steps:
   1. Run `testQiblaCompassVisible`
 Expected: Compass renders with prayer mat at centre and Ka'bah marker on ring
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahiOSUITests::testQiblaCompassVisible` (Qiblah tab `qiblahCompass` + `qiblahBearing`). The mat and Ka'bah are not separate accessibility elements (the compass is one VoiceOver element), so they are covered by the QiblahCompassView snapshot (TC-0084). Passed on iPhone 17 (57093A00) and iPad mini (ACFD06D4), 2026-11-28. (Task 17)
 
 **TC-0108 (AC-0334) — iPad landscape shows Today/Tomorrow two-column layout**
 Type: Functional · Preconditions: iPad Pro 11" simulator
 Steps:
   1. Run `testIPadLandscapeTwoColumns`
 Expected: Two columns visible labelled "Today" and "Tomorrow"
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `iqamahiOSUITests/IqamahAdaptiveLayoutUITests.swift::testIPadLandscapeSideBySide` (spec §6.7 replaced the Today/Tomorrow columns with the side-by-side two-panel layout: `panelArrangement-sideBySide`, `panel-prayers`/`panel-now`, `prayerRow-Fajr-tomorrow`, one `nextBadge`). Passed on iPad mini (ACFD06D4) and iPad Pro 11-inch (M5) (5D39B913) 2026-11-28. Nightly iPad step now points at it. (Task 17)
 
 **TC-0109 (AC-0335) — iOS UI tests within budget**
 Type: Performance · Preconditions: iOS UI test suite passes
@@ -1021,7 +1021,7 @@ Steps:
   1. `time xcodebuild test -scheme iqamah-iOS -only-testing:iqamahiOSUITests -destination 'platform=iOS Simulator,name=iPhone 17'`
   2. Repeat with iPad Pro 11" destination
 Expected: iPhone wall-clock < 90s; iPad wall-clock < 120s
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [ ] Pass / [x] Fail · Defect: BUG-0072 · Notes: Measured 2026-11-28 with `test-without-building` after `build-for-testing` (whole `iqamahiOSUITests` target, 41 tests incl. the visionOS-compat and Arabic suites): iPhone 17 346 s wall (330 s test time, 0 failures), iPad mini 383 s wall. Budget 90 s / 120 s exceeded. iPad Pro 11-inch (M5) (5D39B913) was run only with the nightly iPad step's selectors (US-0067 class + testIPadLandscapeSideBySide + RTL + ar, 10 tests): 135 s wall, 0 failures, also over 120 s. The US-0067 class alone (`IqamahiOSUITests`, 7 tests) takes 84 s wall on iPhone 17. (Task 17)
 
 #### US-0068 — XCUITest Suite: watchOS
 
@@ -1030,49 +1030,49 @@ Type: Functional · Preconditions: Repo checkout
 Steps:
   1. `grep -n "IqamahWatchUITests" iqamah.xcodeproj/project.pbxproj`
 Expected: Target reference present and linked to the `IqamahWatch` scheme
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Static check: target `IqamahWatchUITests` in project.pbxproj and built by the `IqamahWatch` scheme; TestableReference `skipped = "YES"` (ci.yml runs `-scheme IqamahWatch test` on PRs); the nightly enables it in the CI checkout. (Task 17)
 
 **TC-0111 (AC-0337) — Times tab shows at least one prayer row**
 Type: Functional · Preconditions: watchOS UI test target runs
 Steps:
   1. Run `testPrayerTimesTabLoads`
 Expected: At least one prayer row visible with a non-empty time string
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahWatchUITests::testPrayerTimesTabLoads` (`prayerRow-Fajr`, non-empty `prayerTime-Fajr`). Passed on Apple Watch Series 11 46mm (C63C5698) 2026-11-28. (Task 17)
 
 **TC-0112 (AC-0338) — Five core prayer rows accessible**
 Type: Functional · Preconditions: watchOS UI test target runs
 Steps:
   1. Run `testAllVisiblePrayersPresent`
 Expected: Rows for Fajr, Dhuhr, Asr, Maghrib, Isha all reachable via accessibility query (Sunrise tolerated either way)
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahWatchUITests::testAllVisiblePrayersPresent` (`prayerRow-<key>` x5). Passed on Watch 46mm 2026-11-28. (Task 17)
 
 **TC-0113 (AC-0339) — Settings tab shows Location section and Update via GPS**
 Type: Functional · Preconditions: watchOS UI test target runs
 Steps:
   1. Run `testSettingsTabLoads`
 Expected: Settings tab displays a "Location" section header and an "Update via GPS" button
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahWatchUITests::testSettingsTabLoads` ("Location" = `locationLabel`, "Update via GPS" = `updateViaGPSButton`). Passed on Watch 46mm 2026-11-28. (Task 17)
 
 **TC-0114 (AC-0340) — Set City Manually navigation link visible**
 Type: Functional · Preconditions: watchOS UI test target with city DB loaded
 Steps:
   1. Run `testSetCityManuallyNavigationVisible`
 Expected: "Set City Manually" navigation link is present in the Settings Location section
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahWatchUITests::testSetCityManuallyNavigationVisible` (`setCityManuallyButton`). Passed on Watch 46mm 2026-11-28. (Task 17)
 
 **TC-0115 (AC-0341) — Qibla tab shows compass element**
 Type: Functional · Preconditions: watchOS UI test target runs
 Steps:
   1. Run `testQiblaTabLoads`
 Expected: Qiblah tab displays a compass element
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `IqamahWatchUITests::testQiblaTabLoads` (`qiblahCompass`). Passed on Watch 46mm 2026-11-28. (Task 17)
 
 **TC-0116 (AC-0342) — watchOS UI tests complete under 60s**
 Type: Performance · Preconditions: watchOS UI test suite passes
 Steps:
   1. `time xcodebuild test -scheme IqamahWatch -only-testing:IqamahWatchUITests -destination 'platform=watchOS Simulator,name=Apple Watch Series 11 (46mm)'`
 Expected: Wall-clock < 60 seconds
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [ ] Pass / [x] Fail · Defect: BUG-0072 · Notes: Measured 2026-11-28 (`test-without-building`, Watch 46mm): 7 tests incl. the new Arabic pilot test, 92 s wall / 70 s test time, 0 failures; the 6 en tests alone 51 s test time. Budget < 60 s wall exceeded. (Task 17)
 
 #### US-0069 — CI Integration: Nightly Multi-Platform Gate
 
@@ -1081,21 +1081,21 @@ Type: Functional · Preconditions: Repo checkout
 Steps:
   1. `grep -n "cron: '0 2 \* \* \*'" .github/workflows/nightly.yml`
 Expected: Match exists
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `scripts/check_workflow_properties.py` (cron `'0 2 * * *'`, no push/pull_request trigger), run in the CI `Catalog gates` job; tests in scripts/tests/test_check_workflow_properties.py. (Task 17)
 
 **TC-0118 (AC-0344) — Nightly job order honoured**
 Type: Functional · Preconditions: nightly.yml present
 Steps:
   1. Inspect job `needs:` dependencies in nightly.yml
 Expected: Order is smoke-test → snapshot-test → ui-test-macos → ui-test-ios → ui-test-watchos
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `check_workflow_properties.py` checks the `needs` chain smoke-* → snapshot-tests → ui-tests-macos → ui-tests-ios → ui-tests-watchos (TC names map to these job ids). (Task 17)
 
 **TC-0119 (AC-0345) — fail-fast disabled across nightly matrix**
 Type: Functional · Preconditions: nightly.yml present
 Steps:
   1. `grep -n "fail-fast: false" .github/workflows/nightly.yml`
 Expected: Match exists at the matrix or job-strategy level
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated: `check_workflow_properties.py` checks `fail-fast: false` on every matrix (nightly and ci) and `if: always()` on each downstream stage. (Task 17)
 
 **TC-0120 (AC-0346) — Failure posts platform summary**
 Type: Negative · Preconditions: Force one nightly job to fail
@@ -1103,21 +1103,242 @@ Steps:
   1. Re-run the workflow with a deliberately broken UI test
   2. Inspect the GitHub Actions job summary
 Expected: Summary lists which platforms failed using job-summary markdown
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Static half automated in `check_workflow_properties.py` (summary `if: always()`, needs every job, writes $GITHUB_STEP_SUMMARY, names each `needs.<job>.result`). It caught and Task 17 fixed the old summary's `needs[job]` lookup, which always rendered the smoke rows empty/❌. Forced-failure run on GitHub not performed (no push). (Task 17)
 
 **TC-0121 (AC-0347) — PR workflow gains snapshot-test job only**
 Type: Functional · Preconditions: ci.yml present
 Steps:
   1. Inspect `.github/workflows/ci.yml` job list
 Expected: A `snapshot-test` job exists and runs on PR; no UI test job on PR; snapshot job completes ≈3 minutes
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes: Static half automated and passing in `scripts/check_workflow_properties.py`: ci.yml jobs = baseline {code-quality, build, test, catalog-gates, pr-title} + `snapshot-tests`; a pull_request trigger is declared; no UI-test target; UI testables stay skipped in the iqamah / IqamahWatch schemes. Runtime half not run (no push): the snapshot job actually running on a PR and its ≈3 min duration. (Task 17)
 
 **TC-0122 (AC-0348) — Nightly wall-clock under 20 minutes**
 Type: Performance · Preconditions: A clean nightly run
 Steps:
   1. Inspect nightly workflow duration in the GitHub Actions UI
 Expected: Total wall-clock time < 1200 seconds
-Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: BUG-0072 · Notes: OPEN. A manual/runtime property, not enforced. The checker prints the critical-path sum of `timeout-minutes`: 92 min (longest smoke job + snapshot 10 + macOS 15 + iOS 40 + watch 15). That is far above 20 min. The actual wall-clock needs a real nightly run, and the budget needs an owner decision: re-baseline, or split (BUG-0072). (Task 17)
+
+---
+
+### EPIC-0019 — Localisation, latest-SDK support and adaptive layout
+
+Statuses follow the Task 17 convention:
+- `[x] Pass`: ran and passed, with the date and the run.
+- `[x] Not Run` plus a note: automated but not executed.
+- `[x] Fail` plus a BUG: ran and failed.
+
+The "2026-11-28 runs" are the Task 17 fix-round verification:
+- `swift test` IqamahCore: 374 passed;
+- `iqamahIOSTests` on iPhone 17 (57093A00): 67 passed;
+- `IqamahWatchTests` on Watch 46mm (C63C5698): 33 passed;
+- `python3 -m unittest discover scripts/tests`: 102 OK;
+- `iqamahiOSUITests` on iPhone 17 and iPad mini: 41 tests, 0 failures each;
+- `IqamahWatchUITests`: 7 tests, 0 failures.
+
+`check_catalogs.py` and the script tests were re-run in Task 18 (exit 0 / 102 OK).
+
+For the UI-test Pass statuses below, the per-test result was confirmed as **passed, not skipped**, in the Task 17 logs:
+- iPhone 17 and iPad mini: `testArabicLaunch*`, `testSystemLanguageArabicDeviceDateHeadersAreArabic`, `testEnglishDateHeadersHaveNoArabicScript`, `testPrayerRowMirrorsUnderForcedRTL`.
+- iPad mini only: `testIPadMiniPortraitStacksPanels`.
+- iPad mini and iPad Pro 11: `testIPadLandscapeSideBySide`.
+- iPhone 17: `testOrdinaryIPhoneStaysPortrait`.
+- Watch: `testArabicLaunchShowsArabicAndMirrors`, `testPrayerRowMirrorsUnderForcedRTL`.
+
+The Duo outer/half-open passes come from the Task 13 run. These statuses are inherited from those runs; Task 18 did not re-run the UI suites.
+
+#### US-0084 — Adaptive two-panel layout + iPhone Duo
+
+**TC-0139 (AC-0430) — PanelArrangement rules and hysteresis**
+Type: Functional / Edge Case · Preconditions: iqamahIOSTests builds
+Steps:
+  1. Run `iqamahIOSTests/PanelArrangementTests`: the 11-row table, plus the width-600, aspect-1.1 and height-560 boundaries.
+Expected:
+- Every table row resolves as spec §6.7 and its 2026-11-28 addendum state (e.g. 900×450 → `single`).
+- Within 3% of a boundary the previous arrangement is kept; 10% across switches.
+- Far from any boundary, the previous arrangement is ignored.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Automated (Swift Testing). Passed 2026-11-28 in iqamahIOSTests on iPhone 17 (67 passed). Written RED-first in Task 13.
+
+**TC-0140 (AC-0433) — Orientation policy: ordinary iPhones portrait-only, large phone windows and iPad rotate**
+Type: Regression · Preconditions: iqamahIOSTests and iqamahiOSUITests build
+Steps:
+  1. Run `iqamahIOSTests/OrientationPolicyTests`.
+  2. Run `IqamahAdaptiveLayoutUITests/testOrdinaryIPhoneStaysPortrait` on iPhone 17.
+Expected:
+- A phone with a shorter window side < 600 pt gets portrait only.
+- A Duo inner-size window gets portrait + landscape.
+- iPad gets all orientations.
+- An iPhone 17 rotated to landscape stays portrait.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Both passed 2026-11-28 on iPhone 17. The UI test skips on Vision Pro and the Duo (`isOrdinaryIPhone`).
+
+**TC-0141 (AC-0431, AC-0432) — iPad two panels with a single NEXT badge**
+Type: Functional · Preconditions: iPad mini and iPad Pro 11-inch (M5) simulators
+Steps:
+  1. Run `iqamahIOSTests/NextHighlightGatingTests`.
+  2. Run `IqamahAdaptiveLayoutUITests/testIPadMiniPortraitStacksPanels` on iPad mini.
+  3. Run `testIPadLandscapeSideBySide` on iPad mini and iPad Pro 11.
+Expected:
+- Portrait gives `panelArrangement-stacked` and landscape gives `panelArrangement-sideBySide`.
+- `panel-prayers` and `panel-now` are present.
+- `prayerRow-Fajr-tomorrow` is present.
+- There is exactly one `nextBadge` and no `nextBadge-tomorrow`.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-11-28: iPad mini (whole target, 0 failures) and iPad Pro 11 (M5) 5D39B913 (nightly iPad selectors, 10 tests, 0 failures).
+
+**TC-0142 (AC-0434, AC-0435) — iPhone Duo outer, inner and half-open postures**
+Type: Functional · Preconditions: iPhone Duo simulator (`iPhone19,4`, iOS 27.1+ runtime), with interactive posture control
+Steps:
+  1. Run `bash scripts/duo-smoke.sh` interactively, or with `DUO_POSTURE_CMD` set.
+  2. Phase closed: `testDuoOuterScreenSingle`.
+  3. Phase open: `testDuoInnerScreenTwoPanels`.
+  4. Phase half-open: `testDuoHalfOpenArrangementMatchesLitScreen`.
+Expected:
+- Closed shows `panelArrangement-single`.
+- Open flat shows two panels with no black bars, and the inner screen rotates.
+- Half-open shows the arrangement for the lit screen.
+- A skipped required test counts as a failure.
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: BUG-0082 · Notes: Closed phase only. `testDuoOuterScreenSingle` and the half-open test passed with the outer screen lit (2026-11-28). The inner screen was never lit, because simulator posture access was not granted, so `testDuoInnerScreenTwoPanels` has never run. The owner must run duo-smoke.sh interactively.
+
+#### US-0083 — Localisation plumbing
+
+**TC-0143 (AC-0421) — L10n string resolution and RTL detection**
+Type: Functional · Preconditions: IqamahCore package
+Steps:
+  1. `cd Packages/IqamahCore && swift test --filter L10nTests`
+Expected:
+- `ar` resolves the Arabic fixture value while the process language is English.
+- `ar-SA`/script codes fall back to `ar.lproj`.
+- Unsupported codes and missing keys fall back to English.
+- `coreBundle` holds the production catalog.
+- RTL is true only for `ar`, `ur`, `fa` and `ps`, including suffixes.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-11-28 (swift test, 374 passed).
+
+**TC-0144 (AC-0422) — AppLocale keeps the system region, digits, hour cycle and calendar**
+Type: Edge Case · Preconditions: IqamahCore package
+Steps:
+  1. `swift test --filter AppLocaleTests`
+Expected:
+- `ar` + `ar_MA` and `ur` + `ur_PK` give Latin digits.
+- `fa` + `fa_IR` gives extended Arabic-Indic digits.
+- `ar` + `en_US` gives Latin digits, and `ar` + `ar_EG` gives Arabic-Indic.
+- An explicit `@numbers=` override wins.
+- The app's 24-hour setting overrides the system's, and nil keeps the system's.
+- Buddhist calendar, en_GB week start and measurement are kept.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-11-28. Known weakness (Task 10 minor): the buddhist/en_GB cases do not fully discriminate.
+
+**TC-0145 (AC-0423) — appLanguage iCloud sync and validation**
+Type: Negative · Preconditions: IqamahCore package
+Steps:
+  1. `swift test --filter AppLanguageSyncTests`
+Expected:
+- The default is `system`.
+- An unsupported remote code gives `system` plus the fallback notice.
+- A supported remote code is applied with no notice.
+- Applying the current value writes nothing (no echo loop).
+- Validation uses `L10n.coreBundle`, not `Bundle.main`.
+- A local change clears a stale notice.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-11-28. The tests write the real `NSUbiquitousKeyValueStore` (Task 11 minor).
+
+**TC-0146 (AC-0429) — "system" uses one effective-language resolver**
+Type: Regression · Preconditions: IqamahCore package; iOS UI on iPhone 17
+Steps:
+  1. `swift test --filter "EffectiveLanguageTests|SystemStringTests|SystemDisplayTests"` (three suites in `EffectiveLanguageTests.swift`).
+  2. Run `IqamahvisionOSUITests/testSystemLanguageArabicDeviceDateHeadersAreArabic` (in `iqamahiOSUITests`) on iPhone 17.
+Expected:
+- English preferences resolve to `en`, with byte-identical dates, times, Hijri and plurals.
+- Arabic preferences (including `["ur-PK","ar-SA"]`) resolve to `ar`, giving Arabic strings, dates, months and six-form plurals.
+- `LanguageEnvironment.resolve` agrees with `L10n.effectiveLanguage`.
+- An English-only bundle keeps system users on `en`.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-11-28 (swift test; iqamahiOSUITests on iPhone 17, 0 failures). Task 15e fix `a170c1f`.
+
+#### US-0082 — Prayer identity and notification migration
+
+**TC-0147 (AC-0415, AC-0416, AC-0417) — Notification identifiers and the iOS migration**
+Type: Regression · Preconditions: IqamahCore package; iqamahIOSTests
+Steps:
+  1. `swift test --filter "PrayerIDTests|NotificationIdentifierTests"`
+  2. Run `iqamahIOSTests/NotificationMigrationTests`.
+Expected:
+- Identifiers are lowercase `PrayerID.rawValue` with the platform prefixes, distinct from the legacy English forms.
+- The first launch removes legacy pending IDs and reschedules exactly once.
+- The English body is unchanged ("It is time for <Prayer>").
+- A second launch changes nothing.
+- The flag stays unset when authorization is denied, and `didMigratePrayerIDs` is device-local.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-11-28 (swift test; iqamahIOSTests 67 passed).
+
+**TC-0148 (AC-0417) — Watch notification migration does not prompt hilal-off users**
+Type: Edge Case · Preconditions: IqamahWatchTests on Watch 46mm
+Steps:
+  1. Run `IqamahWatchTests/WatchNotificationMigrationTests`.
+Expected:
+- The first launch removes legacy IDs and reschedules once, and a second launch changes nothing.
+- When authorization is denied, the flag stays unset.
+- Hilal off with no legacy pending gives no auth request and sets the flag.
+- Legacy pending with hilal off removes the legacy requests, adds nothing and makes no auth request.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-11-28 (IqamahWatchTests 33 passed). These cases come from the Task 7 fix round.
+
+#### US-0085 — Translation pipeline and gates
+
+**TC-0149 (AC-0439, AC-0440, AC-0444) — Catalog gates and the NEEDS_REVIEW generator**
+Type: Negative · Preconditions: Repo checkout; Python 3
+Steps:
+  1. `python3 -m unittest discover scripts/tests`
+  2. `python3 scripts/check_catalogs.py`
+  3. `swift test --filter CatalogGateTests`
+Expected:
+- The unit tests prove that each gate fails on a bad fixture:
+  - a missing key;
+  - placeholder drift, including positional;
+  - missing CLDR plural categories, and plural-needed;
+  - empty or untranslated values;
+  - a glossary miss;
+  - the wrong script.
+- The gate exits 0 on the real six catalogs, Arabic included.
+- `gen_needs_review.py` output is derived from `.xcstrings` state.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Re-run 2026-11-28 in Task 18: 102 OK, and check_catalogs exit 0. The CI `Catalog gates` job has not run on GitHub (BUG-0082).
+
+#### US-0086 — Arabic pilot (Beta)
+
+**TC-0150 (AC-0445) — Arabic launch on iPhone and iPad: Arabic text, mirroring, Arabic dates**
+Type: Functional · Preconditions: iPhone 17 and iPad mini simulators; the app catalog ships `ar`
+Steps:
+  1. Run, in `iqamahiOSUITests` (class `IqamahvisionOSUITests`):
+     - `testArabicLaunchShowsArabicAndMirrors`;
+     - `testArabicLaunchDateHeadersAreArabic`;
+     - `testEnglishDateHeadersHaveNoArabicScript`;
+     - `testSystemLanguageArabicDeviceDateHeadersAreArabic`.
+  2. Run `iqamahIOSTests/ArabicPilotFormattingTests`.
+Expected:
+- `prayerName-Fajr` reads "الفجر", and the row is mirrored.
+- The date headers contain Arabic script and no Latin; English headers contain no Arabic.
+- For n = 1, 2, 3 and 11, VoiceOver plurals select one/two/few/many.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-11-28 on iPhone 17 and iPad mini (whole target, 0 failures). Screenshots are in `docs/i18n/ar-pilot/`. Under CI the ar tests fail rather than skip if the catalog is unreadable (`UILaunch.isCI`).
+
+**TC-0151 (AC-0445, AC-0447) — Arabic launch on watchOS**
+Type: Functional · Preconditions: Watch 46mm simulator; the watch catalog ships `ar`
+Steps:
+  1. Run `IqamahWatchUITests/testArabicLaunchShowsArabicAndMirrors`.
+Expected: The Fajr name is Arabic and the row is mirrored.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Passed 2026-11-28 on Watch 46mm (ar selector, 1 test). The watch header and layout were not reviewed visually (AC-0447 stays open).
+
+**TC-0152 (AC-0447, AC-0456) — Arabic launch on macOS**
+Type: Functional · Preconditions: A macOS UI runner that can connect
+Steps:
+  1. Run `iqamahUITests/IqamahUITests/testArabicLaunchShowsArabicAndMirrors` via the nightly `ui-tests-macos` "(ar pilot)" step.
+Expected: `prayerName-Fajr` reads "الفجر" and the row is mirrored.
+Status: [x] Not Run / [ ] Pass / [ ] Fail · Defect: BUG-0082 · Notes: Build-for-testing only (MacUI scheme: TEST BUILD SUCCEEDED). The macOS UI runner hangs before connecting on the development machine. Its first execution will be the hosted nightly.
+
+#### US-0088 — Locale-aware UI test harness
+
+**TC-0153 (AC-0454, AC-0455) — UILaunch arguments and forced-RTL row mirroring**
+Type: Regression · Preconditions: iqamahTests (macOS), iOS and watch UI targets
+Steps:
+  1. Run `iqamahTests/UILaunchTests`.
+  2. Run `testPrayerRowMirrorsUnderForcedRTL` on iPhone 17, iPad mini and Watch 46mm.
+  3. Run it on macOS.
+Expected:
+- `UILaunch.arguments` emits `--uitesting`, `--uilanguage=<c>`, `-AppleLanguages` `(<c>)` as two elements, the RTL flag and the pseudo flags.
+- `prayerName-Fajr.minX < prayerTime-Fajr.minX` in LTR, and the reverse under `-NSForceRightToLeftWritingDirection YES`.
+Status: [ ] Not Run / [x] Pass / [ ] Fail · Defect: None · Notes: Steps 1–2 passed on 2026-11-28 (UILaunchTests TEST SUCCEEDED; iPhone, iPad mini and watch UI runs had 0 failures). Step 3 (macOS) has **not run** because the runner hangs (BUG-0082, AC-0456).
 
 ---
 
@@ -1126,16 +1347,16 @@ Status: [ ] Not Run / [ ] Pass / [ ] Fail · Defect: None · Notes:
 ## Test Cases by Type
 
 ### Functional Tests
-TC-0001, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0017, 0019, 0020, 0021, 0022, 0023, 0025, 0026, 0027, 0028, 0029, 0030, 0031, 0032, 0033, 0036, 0039, 0040, 0042, 0043, 0044, 0046, 0047, 0048, 0050, 0051, 0052, 0053, 0056, 0057, 0058, 0059, 0060, 0062, 0063, 0064, 0066, 0067, 0068, 0069, 0071, 0072
+TC-0001, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0017, 0019, 0020, 0021, 0022, 0023, 0025, 0026, 0027, 0028, 0029, 0030, 0031, 0032, 0033, 0036, 0039, 0040, 0042, 0043, 0044, 0046, 0047, 0048, 0050, 0051, 0052, 0053, 0056, 0057, 0058, 0059, 0060, 0062, 0063, 0064, 0066, 0067, 0068, 0069, 0071, 0072, 0139, 0141, 0142, 0150, 0151, 0152 *(EPIC-0019; TC-0074–0138 are not yet classified here)*
 
 ### Regression Tests
-TC-0002, 0003, 0005, 0018, 0024, 0041, 0061, 0065, 0073
+TC-0002, 0003, 0005, 0018, 0024, 0041, 0061, 0065, 0073, 0140, 0146, 0147, 0153
 
 ### Edge Case Tests
-TC-0035, 0037, 0045, 0049, 0054, 0055
+TC-0035, 0037, 0045, 0049, 0054, 0055, 0139, 0144, 0148
 
 ### Negative Tests
-TC-0016, 0034, 0038, 0070
+TC-0016, 0034, 0038, 0070, 0145, 0149
 
 ### Accessibility Tests
 *[To be created — recommend covering VoiceOver labels for new iOS surfaces in a follow-up]*
@@ -1157,4 +1378,4 @@ TC-0016, 0034, 0038, 0070
 
 ---
 
-**Last Updated:** 2026-05-23 (TC-0044 through TC-0073 added covering EPIC-0017 / US-0071–US-0075 acceptance criteria)
+**Last Updated:** 2026-11-28 (Task 18: TC-0139–TC-0153 added for EPIC-0019 US-0082–US-0088, with the same status convention). Earlier the same day: (TC-0091–TC-0122 executed/automated for EPIC-0015 US-0066–US-0069, Task 17; see docs/i18n/xcuitest-traceability.md. Status convention: `[x] Pass` = ran and passed; `[x] Not Run` + note = automated but not executed locally; `[x] Fail` + BUG = ran and failed)

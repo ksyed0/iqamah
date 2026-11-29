@@ -11,6 +11,27 @@ public struct Country: Codable, Identifiable, Hashable {
     }
 
     public var id: String { code }
+
+    /// Country name for display in `language` (`"system"` or a language code), i18n spec §6.2.
+    ///
+    /// Follows the catalog: the language is matched against the localizations the app
+    /// actually ships (`L10n.coreBundle`), so with English-only catalogs a French system
+    /// still sees English names. When the match is English, the `cities.json` name is kept
+    /// (Foundation's English names differ for some codes, e.g. `TR` → "Türkiye"); otherwise
+    /// `Locale.localizedString(forRegionCode:)`, falling back to the data name.
+    public func displayName(language: String) -> String {
+        displayName(language: language, shipped: L10n.coreBundle.localizations)
+    }
+
+    /// Testable core of `displayName(language:)` with an injectable shipped-localization set.
+    func displayName(language: String, shipped: [String]) -> String {
+        let available = shipped.filter { $0 != "Base" }
+        // "system" resolves against the same shipped list (i18n Task 15e), not the raw first preference.
+        let resolved = L10n.resolvedLanguage(language, supported: available)
+        guard let match = Bundle.preferredLocalizations(from: available, forPreferences: [resolved]).first,
+              L10n.baseLanguageCode(match) != "en" else { return name }
+        return Locale(identifier: resolved).localizedString(forRegionCode: code) ?? name
+    }
 }
 
 public struct City: Codable, Identifiable, Hashable {

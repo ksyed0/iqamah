@@ -102,7 +102,9 @@ struct IOSRootView: View {
                     }
                 } message: { payload in
                     let whereText = payload.detectedLocality.isEmpty
-                        ? "your current location"
+                        ? L10n.string("moveAlert.currentLocationFallback", language: LaunchLanguage.current, bundle: .main,
+                                      // swiftlint:disable:next line_length
+                                      comment: "'Have you moved?' alert: stands in for the place name when the detected locality is unknown; inserted mid-sentence as 'It looks like you're in your current location, …'.")
                         : payload.detectedLocality
                     Text(
                         "It looks like you're in \(whereText), about \(payload.distanceKmString) from \(payload.savedCityName). Switch your prayer-times city?"
@@ -138,7 +140,7 @@ struct MainTabView: View {
                     ProgressView("Loading…")
                 }
             }
-            .tabItem { Label("Times", systemImage: "clock") }
+            .tabItem { Label("Times", systemImage: "clock").accessibilityIdentifier("tab-times") }
             .tag(0)
 
             NavigationStack {
@@ -150,7 +152,7 @@ struct MainTabView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .tabItem { Label("Qiblah", systemImage: "location.north.line") }
+            .tabItem { Label("Qiblah", systemImage: "location.north.line").accessibilityIdentifier("tab-qiblah") }
             .tag(1)
 
             NavigationStack {
@@ -170,7 +172,7 @@ struct MainTabView: View {
                     ProgressView("Loading…")
                 }
             }
-            .tabItem { Label("Settings", systemImage: "gear") }
+            .tabItem { Label("Settings", systemImage: "gear").accessibilityIdentifier("tab-settings") }
             .tag(2)
         }
     }

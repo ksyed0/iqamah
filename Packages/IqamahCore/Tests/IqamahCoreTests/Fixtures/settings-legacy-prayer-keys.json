@@ -1,0 +1,7 @@
+{
+  "_comment": "UserDefaults blob as written by the pre-PrayerID build (v1.6). Keys are legacy English prayer names. Do not change these strings: older builds on the same iCloud account read them.",
+  "prayerAdjustments": { "Fajr": 2, "Sunrise": 0, "Dhuhr": -1, "Asr": 3, "Maghrib": 1, "Isha": -4 },
+  "prayerAdhaanIds": { "Fajr": "adhaan_fajr_1", "Sunrise": "tone_chime", "Dhuhr": "adhaan_2", "Asr": "silent", "Maghrib": "adhaan_5", "Isha": "adhaan_7" },
+  "mutedPrayers": ["Isha", "Asr"],
+  "enabledPrayers": ["Asr", "Fajr", "Isha", "Maghrib"]
+}

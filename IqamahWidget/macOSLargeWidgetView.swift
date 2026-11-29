@@ -36,19 +36,20 @@
 
                 Divider().padding(.bottom, 8)
 
-                ForEach(entry.todaysPrayers, id: \.name) { prayer in
-                    let isNext = prayer.name == entry.nextPrayerName
+                ForEach(entry.todaysPrayers, id: \.id) { prayer in
+                    let isNext = prayer.id == entry.nextPrayerID
                     let isPast = prayer.time < Date()
                     HStack {
                         if isNext {
                             Circle().fill(gold).frame(width: 5, height: 5)
                         }
                         Text(displayedPrayerName(
-                            prayer.name,
+                            prayer.id,
                             prayerTime: prayer.time,
                             referenceDate: entry.date,
                             fastingActive: entry.fastingActive,
-                            fastingTriggerRaw: entry.fastingTriggerRaw
+                            fastingTriggerRaw: entry.fastingTriggerRaw,
+                            language: entry.language
                         ))
                         .font(.system(size: 13, weight: isNext ? .bold : .regular))
                         .foregroundStyle(isNext ? gold : .primary)

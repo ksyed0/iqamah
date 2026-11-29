@@ -374,3 +374,60 @@ Running log of what happened, errors encountered, test results, and blockers.
 
 
 
+
+---
+
+## 2026-11-27 — Clean builds on Xcode 27.2 SDK (ENH-0028/0029 Task 2)
+
+Debug builds with `CODE_SIGNING_ALLOWED=NO`, Xcode 27.2 (27B52). All succeeded:
+`iqamah` (macOS), `iqamah-iOS`, `IqamahWatch` (embeds IqamahWatchWidget), `IqamahWidget`,
+`IqamahLiveActivity`, `IqamahWidgetMac`, and `iqamah-iOS` for the Apple Vision Pro simulator
+destination. `IqamahWatchWidget` has no shared scheme; it is built via `IqamahWatch`. Building the
+target alone with `-target` fails to resolve IqamahCore (target has no direct package linkage
+outside the host scheme; pre-existing). `swift test` in `Packages/IqamahCore`: 258 tests pass.
+
+Warnings recorded (no new deprecations; none fixed):
+- `IqamahCore/Astronomy/HilalGridRequest.swift:44` — `LocalSightingValues` (Sendable) has non-Sendable
+  stored property `VisibilityCategory`; error in Swift 6 mode. Swift 6 concurrency, noted only.
+- `iqamah/AppDelegate.swift:569` — capture of `self` (non-Sendable `AppDelegate`) in `@Sendable`
+  closure. Swift 6 concurrency, noted only (macOS targets).
+- `appintentsmetadataprocessor`: metadata extraction skipped, no AppIntents.framework (macOS targets; benign).
+- visionOS: `Assets.xcassets` could not get trait set for RealityDevice14,1 (toolchain/simulator asset warning).
+
+Changes: `iqamahIOSTests` iOS target 26.5 -> 17.0; `IqamahvisionOSUITests` iOS 17.0, XROS 1.0,
+MACOSX_DEPLOYMENT_TARGET removed; removed six dead `@available`/`#available` checks
+(5x iOS 16.2 in PrayerLiveActivityView, macOS 13 in HilalMapView); `IqamahCore` Package.swift
+platforms now include `.watchOS(.v10)`, `.visionOS(.v1)`.
+
+IqamahCore resource bundle (`IqamahCore_IqamahCore.bundle`) is embedded in: IqamahWidget.appex,
+IqamahWatch.app, IqamahWatchWidget.appex, IqamahWidgetMac.appex (Contents/Resources), and
+iqamah-iOS.app. `IqamahLiveActivity.appex` does not link IqamahCore, so it has no bundle
+(relevant for localization of Live Activity strings later).
+
+## CI toolchain (i18n/SDK/Duo/XCUITest plan, Task 3)
+
+`ci.yml` and `nightly.yml` now pin `runs-on: macos-15` (no more `macos-latest`). CI build/test/snapshot jobs
+and the nightly smoke jobs run an Xcode matrix: `stable` (Xcode 26, gating) and `latest` (`latest-stable`,
+`continue-on-error: true`, check names suffixed ` [Xcode latest]`). The latest leg stays on `macos-15` because a
+`macos-26` hosted image is not confirmed; switch its `runner` once available. The iPhone Duo simulator is
+local-only until the hosted image provides it.
+
+**CI verification pending owner push**: YAML validated locally only (ruby `YAML.load_file`); no branch pushed and
+no run triggered. Record the run URL here after the owner pushes and both legs are confirmed.
+
+## EPIC-0015 XCUITest suites + nightly (i18n/SDK/Duo/XCUITest plan, Task 17)
+
+- **Traceability:** TC-0091…TC-0122 are mapped in `docs/i18n/xcuitest-traceability.md`.
+- **New iOS suite:** `iqamahiOSUITests/IqamahiOSUITests.swift` covers TC-0101–0107 using identifiers only. The new identifiers are `alertPill-<key>` and `adhaanPill-<key>` on the iOS row pills.
+- **macOS tests:** TC-0094, 0097 and 0098 were strengthened, and an `ar` launch test was added. These are build-verified only, because the macOS UI runner hangs locally.
+- **watch test:** an `ar` launch test was added.
+- **Nightly fixes:**
+  - `set -o pipefail` on every piped xcodebuild step. These steps were false-green before.
+  - The macOS and watch UI targets are enabled in the CI checkout. The schemes skip them, so `-only-testing` exited 70.
+  - The iPad step selector now points at `IqamahAdaptiveLayoutUITests/testIPadLandscapeSideBySide`, and its simulator is resolved by the `^iPad Pro 11` rule.
+  - Each UI job now has an `ar` pilot step.
+  - The summary now reports the smoke results; it previously indexed `needs[job]`.
+  - The iPad smoke job now also runs `ipadmini`.
+- **New gate:** `scripts/check_workflow_properties.py` runs in the CI `Catalog gates` job and checks TC-0117…0121 statically.
+- **Failed:** TC-0109 and TC-0116 exceeded their time budgets. Logged as BUG-0072.
+- **Pending owner push:** nightly/CI runtime is unverified (no push), as is TC-0120's forced-failure summary and TC-0122's wall-clock.
