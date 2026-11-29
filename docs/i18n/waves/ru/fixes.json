@@ -1,0 +1,166 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отключить азан для этого намаза"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включить азан для этого намаза"
+      }
+    },
+    "Asr Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Расчёт времени Аср"
+      }
+    },
+    "Asr Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Метод расчёта времени Аср"
+      }
+    },
+    "Notify me on Hilal Watch evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уведомлять в вечер наблюдения за хилалом"
+      }
+    },
+    "Notify night before fasting day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уведомлять вечером накануне дня поста"
+      }
+    },
+    "Tahajjud and Duha prayer windows": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время намазов Тахаджуд и Духа"
+      }
+    },
+    "Decrease %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уменьшить время %@ на 1 минуту"
+      }
+    },
+    "Increase %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Увеличить время %@ на 1 минуту"
+      }
+    },
+    "Reset display size to default": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вернуть стандартный размер интерфейса"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уточнение критерия Яллопа от Управления морского альманаха Её Величества (HMNAO). Та же формула q-значения, но с упрощённой схемой из 4 категорий, отражающей современные фотометрические оценки."
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Наблюдение за хилалом · %1$@ · хорошо виден на %2$@ поверхности Земли · через Iqamah"
+      }
+    },
+    "qiblah.panel.makkah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Мекка аль-Мукаррама"
+      }
+    },
+    "popover.moon.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "1-я четв."
+      }
+    },
+    "popover.moon.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "3-я четв."
+      }
+    },
+    "settings.language.restartAlert.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Требуется перезапуск"
+      }
+    },
+    "settings.launchAtLogin.approvalInfo": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah запрашивает запуск при входе. Подтвердите в разделе «Системные настройки» → «Основные» → «Объекты входа»."
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Предполуденный намаз"
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Суннитская традиция: пост-сунна"
+      }
+    },
+    "Annual: 6 days of Shawwal": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ежегодно: 6 дней шавваля"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "fasting.prohibited.tashriq11": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "11 зуль-хиджа (день ташрика)"
+      }
+    },
+    "fasting.prohibited.tashriq12": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "12 зуль-хиджа (день ташрика)"
+      }
+    },
+    "fasting.prohibited.tashriq13": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "13 зуль-хиджа (день ташрика)"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "Prayer Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время намазов"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вибросигнал о намазе"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "complication.countdown.hoursMinutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$lld ч %2$lld мин"
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import IqamahCore
 import SwiftUI
 
 struct AboutView: View {
@@ -36,7 +37,7 @@ struct AboutView: View {
 
                     // App name overlay
                     VStack(spacing: 4) {
-                        Text("Iqamah")
+                        Text(Brand.displayName)
                             .font(.system(size: 36, weight: .bold, design: .serif))
                             .foregroundStyle(
                                 LinearGradient(
@@ -47,7 +48,7 @@ struct AboutView: View {
                             )
                             .shadow(color: .black.opacity(0.6), radius: 4, x: 0, y: 2)
 
-                        Text("إقامة")
+                        Text(Brand.arabicName)
                             .font(.system(size: 18, weight: .medium, design: .serif))
                             .foregroundColor(Color.appGold.opacity(0.85))
                             .shadow(color: .black.opacity(0.5), radius: 3)

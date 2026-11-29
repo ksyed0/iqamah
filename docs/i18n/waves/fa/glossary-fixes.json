@@ -1,0 +1,7 @@
+{
+ "fajr": {
+  "term": "صبح",
+  "alt": ["اذان صبح", "نماز صبح", "فجر"],
+  "note": "Prayer name is bare «صبح», parallel to the bare ظهر/عصر/مغرب/عشاء. «اذان صبح» names the call, not the prayer, and doubles up in templates such as «اذان %@» / «بی‌صدا کردن اذان %@». «اذان صبح» stays correct where the adhan itself is meant (recording names, 'Fajr at <time>' in notifications)."
+ }
+}

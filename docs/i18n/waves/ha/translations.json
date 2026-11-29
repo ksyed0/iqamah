@@ -1,0 +1,2688 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "%@ adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "new",
+        "value": "Gyaran %1$@: %2$#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ · finished": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · an gama"
+      }
+    },
+    "%@ · playing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · ana kunnawa"
+      }
+    },
+    "%@, %@. Window: %@ to %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$@. Lokaci: %3$@ zuwa %4$@"
+      }
+    },
+    "%@: %@, %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@, %3$@"
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gyaran %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "24-Hour Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokaci na sa'o'i 24"
+      }
+    },
+    "29th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "na 29"
+      }
+    },
+    "29th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maraice na 29"
+      }
+    },
+    "30th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "na 30"
+      }
+    },
+    "30th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maraice na 30"
+      }
+    },
+    "A Free App for the Community": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Manhaja ta Kyauta ga Al'umma"
+      }
+    },
+    "A valid location is required to calculate the Qiblah direction.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana buƙatar wuri mai inganci don lissafin inda Alƙibla take."
+      }
+    },
+    "About": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Game da"
+      }
+    },
+    "About Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Game da Kallon Jinjirin Wata"
+      }
+    },
+    "About Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Game da Iqamah"
+      }
+    },
+    "Adhaan for %@: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kiran sallah na %1$@: %2$@. Taɓa don canzawa."
+      }
+    },
+    "Adhaan muted — tap to unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An kashe sautin kiran sallah — taɓa don kunnawa"
+      }
+    },
+    "Adhaan on — tap to mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kiran sallah yana kunne — taɓa don kashe sauti"
+      }
+    },
+    "Adhaan: %@ — tap to change": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kiran sallah: %@ — taɓa don canzawa"
+      }
+    },
+    "Adhaan: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kiran sallah: %@. Taɓa don canzawa."
+      }
+    },
+    "Adj": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gyara"
+      }
+    },
+    "Adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gyare-gyare"
+      }
+    },
+    "Alert for Sunrise: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Faɗakarwa don fitowar rana: %@. Taɓa don canzawa."
+      }
+    },
+    "Alert tone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sautin faɗakarwa"
+      }
+    },
+    "Alert: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Faɗakarwa: %@. Taɓa don canzawa."
+      }
+    },
+    "All sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Duk sautuna"
+      }
+    },
+    "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kowace shekara: 15 Sha'aban — Lailatul Bara'a"
+      }
+    },
+    "Annual: 27 Rajab — Mab'ath an-Nabi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kowace shekara: 27 Rajab — Mab'ath na Annabi"
+      }
+    },
+    "Annual: 6 days of Shawwal": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kowace shekara: kwana 6 na Shawwal"
+      }
+    },
+    "Annual: Ashura (9+10 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kowace shekara: Ashura (9+10 Muharram)"
+      }
+    },
+    "Annual: Day of Arafah (9 Dhul-Hijjah)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kowace shekara: Ranar Arafa (9 Zulhijja)"
+      }
+    },
+    "Annual: First 9 of Dhul-Hijjah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kowace shekara: Kwanaki 9 na farko na Zulhijja"
+      }
+    },
+    "Annual: Tasu'a (9 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kowace shekara: Tasu'a (9 Muharram)"
+      }
+    },
+    "Appearance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bayyanar"
+      }
+    },
+    "Approve in Login Items": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Amince a Login Items"
+      }
+    },
+    "Asr Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lissafin La'asar"
+      }
+    },
+    "Asr Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanyar La'asar"
+      }
+    },
+    "Audio unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Babu sauti"
+      }
+    },
+    "Auto-detect if I move > 25 km": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gano wuri ta atomatik idan na yi nisa fiye da 25 km"
+      }
+    },
+    "Auto-enable during Ramadan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna ta atomatik a Ramadan"
+      }
+    },
+    "Back": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Baya"
+      }
+    },
+    "CLOSE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "RUFE"
+      }
+    },
+    "Calc'd": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lissafi"
+      }
+    },
+    "Calc'd → adj → Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lissafi → gyara → Ƙarshe"
+      }
+    },
+    "Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lissafi"
+      }
+    },
+    "Calculation Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanyar Lissafi"
+      }
+    },
+    "Calculation Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saitunan Lissafi"
+      }
+    },
+    "Calibrated": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An daidaita"
+      }
+    },
+    "Cancel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Soke"
+      }
+    },
+    "City": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Birni"
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Na lissafi"
+      }
+    },
+    "Clear all ± minute adjustments and return to calculated times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Share duk gyaren mintuna na ± a koma kan lokutan da aka lissafa"
+      }
+    },
+    "Close": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rufe"
+      }
+    },
+    "Computing…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana lissafi…"
+      }
+    },
+    "Continue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ci gaba"
+      }
+    },
+    "Country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙasa"
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ganuwar jinjirin wata tana bin wani yanki mai siffar S a faɗin duniya. Kusa da equator, ana ganin jinjirin wata cikin sauƙi saboda ecliptic ya fi tsayi a tsaye. A yankuna masu nisa daga equator, jinjirin wata yakan kasance ƙasa da sararin sama ko a ƙaramin kusurwa, wanda ke sa gani ya yi wahala ko da nisan kusurwarsa daga rana ya isa."
+      }
+    },
+    "Criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ma'auni"
+      }
+    },
+    "Current Location: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wurin yanzu: %@"
+      }
+    },
+    "Current adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gyaran yanzu: %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Current moon phase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yanayin wata a yanzu"
+      }
+    },
+    "Day-before time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokacin daren da ya gabata"
+      }
+    },
+    "Decrease %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rage gyaran %@"
+      }
+    },
+    "Decrease %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rage %@ da minti 1"
+      }
+    },
+    "Decrease %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rage lokacin %@ da minti 1"
+      }
+    },
+    "Decrease display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rage girman nuni"
+      }
+    },
+    "Detect my location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gano wurina"
+      }
+    },
+    "Detecting location…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana gano wuri…"
+      }
+    },
+    "Different organisations use different angles for Fajr and Isha.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙungiyoyi daban-daban suna amfani da kusurwoyi daban-daban don Asuba da Isha'i."
+      }
+    },
+    "Dismiss": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rufe"
+      }
+    },
+    "Display": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nuni"
+      }
+    },
+    "Display Size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Girman Nuni"
+      }
+    },
+    "Display size %lld percent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Girman nuni kashi %lld cikin ɗari"
+      }
+    },
+    "Done": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An gama"
+      }
+    },
+    "Easily visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "A bayyane sosai"
+      }
+    },
+    "Enable Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna Yanayin Azumi"
+      }
+    },
+    "End Adhan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kawo ƙarshen Kiran Sallah"
+      }
+    },
+    "Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maraice"
+      }
+    },
+    "Export Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fitar da Taswirar Jinjirin Wata"
+      }
+    },
+    "Face North, then tap to set Qibla direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fuskanci Arewa, sannan a taɓa don saita Alƙibla"
+      }
+    },
+    "Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yanayin Azumi"
+      }
+    },
+    "Fasting is forbidden today": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An haramta azumi yau"
+      }
+    },
+    "Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙarshe"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a so a keɓe Juma'a ita kaɗai da azumi. Zai fi kyau a ƙara Alhamis ko Asabar."
+      }
+    },
+    "Generating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana ƙirƙira…"
+      }
+    },
+    "Global Summary": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Taƙaitaccen Bayani na Duniya"
+      }
+    },
+    "Global Visibility": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ganuwa a Duniya"
+      }
+    },
+    "Global crescent visibility · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ganuwar jinjirin wata a duniya · %@"
+      }
+    },
+    "Good conditions": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yanayi mai kyau"
+      }
+    },
+    "Have you moved?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kun canza wuri?"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gyara ne na ma'aunin Yallop daga Ofishin Nautical Almanac na Mai Martaba Sarauniya. Dabarar q-value iri ɗaya ce, da tsarin rukuni 4 mafi sauƙi mai nuna ƙiyasin photometric na zamani."
+      }
+    },
+    "Hi-res (3072 × 2304)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Babban ƙuduri (3072 × 2304)"
+      }
+    },
+    "Hijri Calendar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kalandar Hijira"
+      }
+    },
+    "Hijri day offset: %@%lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bambancin ranar Hijira: %1$@%2$lld"
+      }
+    },
+    "Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kallon Jinjirin Wata"
+      }
+    },
+    "Hilal Watch ›": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kallon Jinjirin Wata ›"
+      }
+    },
+    "Iftar at": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗa baki ƙarfe"
+      }
+    },
+    "Iftar lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokacin tunatarwa kafin buɗa baki: %lld min"
+      }
+    },
+    "Implemented by": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An aiwatar da shi ta hannun"
+      }
+    },
+    "Increase %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙara gyaran %@"
+      }
+    },
+    "Increase %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙara %@ da minti 1"
+      }
+    },
+    "Increase %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙara lokacin %@ da minti 1"
+      }
+    },
+    "Increase display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙara girman nuni"
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah kyauta ce kuma buɗaɗɗiyar manhaja (open source). Idan tana amfanar da ku, da fatan ku yi la'akari da ba da gudummawa ga wani aiki na alheri a cikin al'ummarku — masallacin unguwarku, bankin abinci, ko duk wata ƙungiyar agaji da kuka amince da ita."
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah v1.6 tana amfani da ainihin matsayin GPS ɗinku da ingantaccen yankin lokaci wajen lissafin lokutan sallah. A sake gano wurinku yanzu don amfani da wannan ingantawa?"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Da alama kuna a %1$@, kusan %2$@ daga %3$@. A canza birnin lokutan sallah?"
+      }
+    },
+    "Ka'bah direction marker": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alamar inda Ka'aba take"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ci gaba da na yanzu"
+      }
+    },
+    "Launch at Login": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗe lokacin shiga"
+      }
+    },
+    "Live Activity (Dynamic Island)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Live Activity (Dynamic Island)"
+      }
+    },
+    "Loading cities…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana loda birane…"
+      }
+    },
+    "Loading…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana loda…"
+      }
+    },
+    "Local Sighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ganuwa a Wurinku"
+      }
+    },
+    "Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wuri"
+      }
+    },
+    "Location Unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wuri ba ya samuwa"
+      }
+    },
+    "Location accuracy improved": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An inganta daidaiton wuri"
+      }
+    },
+    "Location detected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An gano wuri"
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sel-sel na taswirar suna nuna ɓangarorin grid na 2°×2°. A latitude sama da 60°, ɓangarorin suna bayyana a miƙe saboda tsarin Mercator — ainihin ƙimomin suna nan daidai."
+      }
+    },
+    "Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanya"
+      }
+    },
+    "Monthly: Ayyam al-Beed (13–15)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kowane wata: Ayyamul Bid (13–15)"
+      }
+    },
+    "Mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kashe sauti"
+      }
+    },
+    "Mute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kashe sautin kiran sallah na %@"
+      }
+    },
+    "Mute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kashe Sautin Kiran Sallah"
+      }
+    },
+    "Mute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kashe duk kiran sallah"
+      }
+    },
+    "Mute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kashe sautin duk kiran sallah"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kashe sautin wannan sallah"
+      }
+    },
+    "NEXT": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "NA GABA"
+      }
+    },
+    "No adhaan set for %@. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a saita kiran sallah na %@ ba. Taɓa don saitawa."
+      }
+    },
+    "No adhaan set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a saita kiran sallah ba. Taɓa don saitawa."
+      }
+    },
+    "No alert for Sunrise. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Babu faɗakarwa don fitowar rana. Taɓa don saitawa."
+      }
+    },
+    "No alert set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a saita faɗakarwa ba. Taɓa don saitawa."
+      }
+    },
+    "No upcoming prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Babu sallah mai zuwa"
+      }
+    },
+    "Not now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba yanzu ba"
+      }
+    },
+    "Not visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a gani"
+      }
+    },
+    "Notify me on Hilal Watch evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tuna min a maraicen Kallon Jinjirin Wata"
+      }
+    },
+    "Notify night before fasting day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tuna min a daren da ya gabaci ranar azumi"
+      }
+    },
+    "OK": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "To"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Idan an buɗe manhajar, a duba wurinku na yanzu a ba ku zaɓin canza birni idan kun canza wuri."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Idan an buɗe manhajar, a duba wurinku na yanzu a tambaye ku ko a canza birni idan kun yi nisa fiye da kilomita 25 daga birnin da kuka ajiye."
+      }
+    },
+    "Open Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗe Kallon Jinjirin Wata"
+      }
+    },
+    "Open main window →": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗe babban taga →"
+      }
+    },
+    "Open settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗe saituna"
+      }
+    },
+    "Optical aid": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Na'urar taimakon gani"
+      }
+    },
+    "Optical aid needed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana buƙatar na'urar taimakon gani"
+      }
+    },
+    "Prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sallah"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Darduma mai fuskantar Alƙibla"
+      }
+    },
+    "Privacy": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sirri"
+      }
+    },
+    "Qibla compass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kompas ɗin Alƙibla"
+      }
+    },
+    "Qiblah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alƙibla"
+      }
+    },
+    "Qiblah Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanyar Alƙibla"
+      }
+    },
+    "Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanyar Alƙibla"
+      }
+    },
+    "Re-detect": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sake gano"
+      }
+    },
+    "Recalibrate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sake daidaitawa"
+      }
+    },
+    "Receive a notification ~30 min before sunset on the 29th of the Hijri month": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Karɓi sanarwa kusan minti 30 kafin faɗuwar rana a ranar 29 ga watan Hijira"
+      }
+    },
+    "Reset": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sake saita"
+      }
+    },
+    "Reset adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sake saita gyare-gyare"
+      }
+    },
+    "Reset all adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sake saita duk gyare-gyare"
+      }
+    },
+    "Reset display size to default": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mayar da girman nuni zuwa na asali"
+      }
+    },
+    "STOP": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "DAKATAR"
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a so a keɓe Asabar ita kaɗai da azumi. Zai fi kyau a ƙara Juma'a."
+      }
+    },
+    "Save": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ajiye"
+      }
+    },
+    "Select Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zaɓi Wurinku"
+      }
+    },
+    "Select a city": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zaɓi birni"
+      }
+    },
+    "Select a country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zaɓi ƙasa"
+      }
+    },
+    "Select a location first": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fara zaɓar wuri"
+      }
+    },
+    "Select adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zaɓi kiran sallah na %@"
+      }
+    },
+    "Select the calculation method used in your region.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zaɓi hanyar lissafin da ake amfani da ita a yankinku."
+      }
+    },
+    "Send system notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aika sanarwar tsarin"
+      }
+    },
+    "Set Qibla Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saita Alƙibla"
+      }
+    },
+    "Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saituna"
+      }
+    },
+    "Share": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Raba"
+      }
+    },
+    "Share Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Raba Taswirar Jinjirin Wata"
+      }
+    },
+    "Shia tradition: commemoration day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Al'adar Shi'a: ranar tunawa"
+      }
+    },
+    "Show Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nuna Alƙibla"
+      }
+    },
+    "Show Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nuna Lokutan Sunna"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yana nuna ƙirgen lokacin sallah a Dynamic Island da kan allon kulle a duk rana"
+      }
+    },
+    "Sound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sauti"
+      }
+    },
+    "Start Iqamah automatically when you log in": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fara Iqamah ta atomatik idan kun shiga"
+      }
+    },
+    "Step %lld of %lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mataki na %1$lld cikin %2$lld"
+      }
+    },
+    "Stop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dakatar"
+      }
+    },
+    "Stop adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dakatar da kiran sallah"
+      }
+    },
+    "Stop preview": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dakatar da samfoti"
+      }
+    },
+    "Suhoor ends": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙarshen sahur"
+      }
+    },
+    "Suhoor lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokacin tunatarwa kafin sahur ya ƙare: %lld min"
+      }
+    },
+    "Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokutan Sunna"
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokutan Sunna, a naɗe. Taɓa don buɗewa."
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokutan Sunna, a buɗe. Taɓa don naɗewa."
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Azumin Sunna na Sunni"
+      }
+    },
+    "Sunrise at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fitowar rana ƙarfe %@"
+      }
+    },
+    "Support": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tallafi"
+      }
+    },
+    "Switch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Canza"
+      }
+    },
+    "TIME FOR PRAYER": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "LOKACIN SALLAH"
+      }
+    },
+    "Tabular": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Na jadawali"
+      }
+    },
+    "Tahajjud and Duha prayer windows": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokutan sallar Tahajjud da Walaha"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Taɓa don saita kiran sallah na %@"
+      }
+    },
+    "The Hanafi school uses a different shadow length calculation.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mazhabar Hanafi tana amfani da wani lissafin tsawon inuwa daban."
+      }
+    },
+    "The S-Curve": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lanƙwasar S"
+      }
+    },
+    "Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokaci"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokacin da ya rage kafin %1$@: %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokacin da ya rage kafin sallah ta gaba"
+      }
+    },
+    "Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokuta"
+      }
+    },
+    "Today · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yau · %@"
+      }
+    },
+    "Tomorrow · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gobe · %@"
+      }
+    },
+    "Try Again": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sake gwadawa"
+      }
+    },
+    "Umm Al-Qura": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Umm Al-Qura"
+      }
+    },
+    "Unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna sauti"
+      }
+    },
+    "Unmute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna sautin kiran sallah na %@"
+      }
+    },
+    "Unmute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna Sautin Kiran Sallah"
+      }
+    },
+    "Unmute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna duk kiran sallah"
+      }
+    },
+    "Unmute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna sautin duk kiran sallah"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna sautin wannan sallah"
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yana amfani da arc of light ARCL da ARCV don ƙididdige q-value. An taƙaita rukuni shida (A–F) zuwa A–D. Bisa jadawalin Indian Astronomical Ephemeris."
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yana amfani da faɗin jinjirin wata W (arcminutes) da arc of vision ARCV. An tabbatar da shi da abubuwan lura 737 na ICOP. Rukunai A–D bisa V = ARCV − f(W)."
+      }
+    },
+    "Version %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sigar %@"
+      }
+    },
+    "Visibility Scale": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ma'aunin Ganuwa"
+      }
+    },
+    "We'll use your location to calculate accurate prayer times.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Za mu yi amfani da wurinku don lissafin ingantattun lokutan sallah."
+      }
+    },
+    "Weekly schedule": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jadawalin mako"
+      }
+    },
+    "Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wurinku"
+      }
+    },
+    "a11y.listSeparator": {
+      "stringUnit": {
+        "state": "translated",
+        "value": ", "
+      }
+    },
+    "adhaan.option.noAdhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Babu kiran sallah"
+      }
+    },
+    "adhaan.option.noAlert": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Babu faɗakarwa"
+      }
+    },
+    "adhaanChip.a11y.selected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@, an zaɓa"
+      }
+    },
+    "banner.arc.maghribShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mgrb"
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wannan fassarar gwaji ce kuma tana iya ƙunsar kurakurai. Ku taimaka mana mu inganta ta ta hanyar sanar da mu duk abin da ya yi kama da kuskure."
+      }
+    },
+    "betaNotice.ok": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "To"
+      }
+    },
+    "betaNotice.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Samfotin fassara"
+      }
+    },
+    "compass.E": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "G"
+      }
+    },
+    "compass.N": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "A"
+      }
+    },
+    "compass.NE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "AG"
+      }
+    },
+    "compass.NW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "AY"
+      }
+    },
+    "compass.S": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "K"
+      }
+    },
+    "compass.SE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "KG"
+      }
+    },
+    "compass.SW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "KY"
+      }
+    },
+    "compass.W": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Y"
+      }
+    },
+    "e.g. 13:30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "misali 13:30"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "misali 1:30 PM"
+      }
+    },
+    "from %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "daga %@"
+      }
+    },
+    "hilal.criterion.hmnao": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "HMNAO"
+      }
+    },
+    "hilal.criterion.odeh": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Odeh"
+      }
+    },
+    "hilal.criterion.yallop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yallop"
+      }
+    },
+    "hilal.evening.d29": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maraice na 29"
+      }
+    },
+    "hilal.evening.d30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maraice na 30"
+      }
+    },
+    "hilal.monthLabel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ — Yana tabbatar da farkon watan Hijira na gaba"
+      }
+    },
+    "hilal.picker.criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ma'auni"
+      }
+    },
+    "hilal.picker.evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maraice"
+      }
+    },
+    "hilal.share.encodeFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a iya sarrafa hoton ba."
+      }
+    },
+    "hilal.share.snapshotFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a iya ƙirƙirar hoton taswira ba."
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kallon Jinjirin Wata · %1$@ · %2$@ na duniya inda ake gani cikin sauƙi · ta Iqamah"
+      }
+    },
+    "hilal.sighting.arcl": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kusurwar Haske"
+      }
+    },
+    "hilal.sighting.arcv": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kusurwar Gani"
+      }
+    },
+    "hilal.sighting.width": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Faɗin Jinjirin Wata"
+      }
+    },
+    "main.hilalWatchTonight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kallon Jinjirin Wata a daren yau"
+      }
+    },
+    "menu.about": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Game da Iqamah"
+      }
+    },
+    "menu.moonSighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ganin Wata…"
+      }
+    },
+    "menu.openMainWindow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗe Babban Taga"
+      }
+    },
+    "menu.quit": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fita daga Iqamah"
+      }
+    },
+    "menu.settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saituna"
+      }
+    },
+    "moon.phase.a11y": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$#@days@"
+      },
+      "substitutions": {
+        "days": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "yana da kwana %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "yana da kwana %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "moon.phase.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kwata ta Farko"
+      }
+    },
+    "moon.phase.fullMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Cikakken Wata"
+      }
+    },
+    "moon.phase.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kwata ta Ƙarshe"
+      }
+    },
+    "moon.phase.newMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sabon Wata"
+      }
+    },
+    "moon.phase.waningCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jinjirin Wata Mai Raguwa"
+      }
+    },
+    "moon.phase.waningGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wata Mai Raguwa (Gibbous)"
+      }
+    },
+    "moon.phase.waxingCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jinjirin Wata Mai Ƙaruwa"
+      }
+    },
+    "moon.phase.waxingGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wata Mai Ƙaruwa (Gibbous)"
+      }
+    },
+    "moveAlert.currentLocationFallback": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "wurinku na yanzu"
+      }
+    },
+    "popover.moon.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kwata 1"
+      }
+    },
+    "popover.moon.full": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Cikakke"
+      }
+    },
+    "popover.moon.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kwata 3"
+      }
+    },
+    "popover.moon.new": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sabo"
+      }
+    },
+    "popover.moon.waning": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Raguwa"
+      }
+    },
+    "popover.moon.waxing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙaruwa"
+      }
+    },
+    "prayerRow.a11y.adjusted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "an gyara da %lld min"
+      }
+    },
+    "prayerRow.a11y.atTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ ƙarfe %2$@"
+      }
+    },
+    "prayerRow.a11y.muted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "an kashe sauti"
+      }
+    },
+    "prayerRow.a11y.nextPrayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "sallah ta gaba"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wannan na'ura ba ta tallafa wa world tracking ba."
+      }
+    },
+    "qiblah.panel.bearing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kusurwa"
+      }
+    },
+    "qiblah.panel.from": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Daga"
+      }
+    },
+    "qiblah.panel.makkah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Makka Mai Daraja"
+      }
+    },
+    "qiblah.panel.to": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zuwa"
+      }
+    },
+    "settings.language.beta": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Beta"
+      }
+    },
+    "settings.language.betaRow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · Beta"
+      }
+    },
+    "settings.language.dismissNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rufe"
+      }
+    },
+    "settings.language.fallbackNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Harshen da aka zaɓa a wata na'ura ba ya samuwa a wannan sigar, don haka Iqamah tana amfani da harshen tsarin."
+      }
+    },
+    "settings.language.nextLaunchNote.iOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Za a yi amfani da sabon harshen a lokaci na gaba da kuka buɗe Iqamah."
+      }
+    },
+    "settings.language.reportIssue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bayar da rahoton matsalar fassara"
+      }
+    },
+    "settings.language.restartAlert.later": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Daga baya"
+      }
+    },
+    "settings.language.restartAlert.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah za ta yi amfani da sabon harshen bayan ta sake farawa."
+      }
+    },
+    "settings.language.restartAlert.restartNow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sake farawa yanzu"
+      }
+    },
+    "settings.language.restartAlert.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sake farawa don aiwatarwa"
+      }
+    },
+    "settings.language.restartNote.macOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sake kunna Iqamah don amfani da sabon harshen."
+      }
+    },
+    "settings.launchAtLogin.approvalInfo": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah tana neman farawa lokacin shiga. Da fatan a amince a System Settings → General → Login Items."
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a iya kunna farawa lokacin shiga ba: %@. Gwada buɗe System Settings → General → Login Items don kunna Iqamah."
+      }
+    },
+    "settings.location.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wuri ba ya samuwa — zaɓi birni da hannu"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sallar hantsi"
+      }
+    },
+    "sunnah.tahajjud.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sallar dare"
+      }
+    },
+    "until %@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "har zuwa %1$@ ƙarfe %2$@"
+      }
+    },
+    "until next": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "zuwa na gaba"
+      }
+    },
+    "until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "zuwa sallah ta gaba"
+      }
+    },
+    "📍 %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %@"
+      }
+    },
+    "📍 %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %1$@ · %2$@"
+      }
+    },
+    "🔔 Alert tones": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🔔 Sautunan faɗakarwa"
+      }
+    },
+    "🕌 Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕌 Kiran sallah"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "adhaan.name.fajrRecording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kiran Sallah na Asuba %@"
+      }
+    },
+    "adhaan.name.recording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kiran Sallah %@"
+      }
+    },
+    "adhaan.name.silent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Shiru"
+      }
+    },
+    "adhaan.name.tone_breeze": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iska Mai Sanyi"
+      }
+    },
+    "adhaan.name.tone_glass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙararrawar Gilashi"
+      }
+    },
+    "adhaan.name.tone_hero": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jarumi"
+      }
+    },
+    "adhaan.name.tone_ping": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙaramar Ƙara"
+      }
+    },
+    "adhaan.name.tone_tink": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙaramar Ƙararrawa"
+      }
+    },
+    "appearance.dark": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Duhu"
+      }
+    },
+    "appearance.light": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Haske"
+      }
+    },
+    "appearance.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tsarin"
+      }
+    },
+    "asr.method.hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanafi"
+      }
+    },
+    "asr.method.standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Daidaitacce (Shafi'i/Maliki/Hanbali)"
+      }
+    },
+    "calc.method.egypt.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hukumar Binciken Ƙasa ta Masar"
+      }
+    },
+    "calc.method.egypt.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Masar"
+      }
+    },
+    "calc.method.isna.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙungiyar Musulunci ta Arewacin Amurka (ISNA)"
+      }
+    },
+    "calc.method.isna.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ISNA"
+      }
+    },
+    "calc.method.jafari.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ja'fari (Shi'a a wajen Iran)"
+      }
+    },
+    "calc.method.jafari.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ja'fari"
+      }
+    },
+    "calc.method.karachi.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jami'ar Kimiyyar Musulunci, Karachi"
+      }
+    },
+    "calc.method.karachi.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Karachi"
+      }
+    },
+    "calc.method.mwl.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙungiyar Musulmin Duniya"
+      }
+    },
+    "calc.method.mwl.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "MWL"
+      }
+    },
+    "calc.method.tehran.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Cibiyar Nazarin Yanayin Ƙasa, Jami'ar Tehran"
+      }
+    },
+    "calc.method.tehran.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tehran"
+      }
+    },
+    "calc.method.ummAlQura.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jami'ar Umm Al-Qura, Makka"
+      }
+    },
+    "calc.method.ummAlQura.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Umm Al-Qura"
+      }
+    },
+    "calc.recommendedFor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An ba da shawara don %@"
+      }
+    },
+    "error.citiesDatabaseCorrupted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rumbun bayanan birane ya lalace: %@. Da fatan a sake shigar da manhajar."
+      }
+    },
+    "error.citiesDatabaseLoadFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a iya loda rumbun bayanan birane ba: %@"
+      }
+    },
+    "error.citiesDatabaseNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a samo rumbun bayanan birane ba. Da fatan a sake shigar da manhajar ko a tuntuɓi tallafi."
+      }
+    },
+    "error.hijriConversionFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An kasa mayar da %@ zuwa kalandar Hijira"
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gyaran lokacin sallah na minti %1$@ yana wajen iyakar da aka yarda (%2$@ zuwa %3$@)"
+      }
+    },
+    "error.invalidCalculationMethod": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a gane hanyar lissafi '%@' ba"
+      }
+    },
+    "error.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Coordinates ba su da inganci: latitude %1$@° (dole ne tsakanin -90 da 90), longitude %2$@° (dole ne tsakanin -180 da 180)"
+      }
+    },
+    "error.invalidDate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kwanan wata ba shi da inganci: %@"
+      }
+    },
+    "error.invalidPrayerTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An lissafa lokaci mara inganci don %1$@: %2$@"
+      }
+    },
+    "error.invalidQiblahAngle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kusurwar Alƙibla ba ta da inganci: %@° (dole ne tsakanin 0 da 360)"
+      }
+    },
+    "error.invalidTimezone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yankin lokaci '%@' ba shi da inganci"
+      }
+    },
+    "error.locationServicesDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An hana samun wuri. Da fatan a kunna ayyukan wuri a System Settings > Privacy & Security > Location Services."
+      }
+    },
+    "error.locationServicesFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An kasa samun wuri: %@"
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An taƙaita ayyukan wuri a wannan na'ura. Da fatan a duba ikon iyaye ko saitunan gudanar da na'ura."
+      }
+    },
+    "error.prayerTimeCalculationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lissafin lokacin sallah ya kasa: %@"
+      }
+    },
+    "error.reason.citiesDatabase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rumbun bayanan birane na manhajar ya ɓace ko ya lalace."
+      }
+    },
+    "error.reason.locationPermission": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana buƙatar izinin wuri don lissafin ingantattun lokutan sallah a wurinku na yanzu."
+      }
+    },
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Da fatan a zaɓi birni mai inganci daga jerin ko a duba wurin GPS ɗinku."
+      }
+    },
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗe System Settings, je zuwa Privacy & Security > Location Services, sannan a ba Iqamah izinin wuri."
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tuntuɓi mai kula da na'urarku don kunna ayyukan wuri."
+      }
+    },
+    "error.recovery.reinstall": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gwada sake shigar da manhajar. Idan matsalar ta ci gaba, tuntuɓi tallafi."
+      }
+    },
+    "error.resourceNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a samo kayan da ake buƙata '%@' ba"
+      }
+    },
+    "error.serviceInitializationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An kasa fara %@. Da fatan a sake kunna manhajar."
+      }
+    },
+    "error.settingsPersistenceFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An kasa ajiye saituna: %@"
+      }
+    },
+    "error.unexpectedError": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An sami kuskuren da ba a zata ba: %@"
+      }
+    },
+    "fasting.label.iftar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗa baki"
+      }
+    },
+    "fasting.label.suhoor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sahur"
+      }
+    },
+    "fasting.prohibited.eidAlAdha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Babbar Sallah"
+      }
+    },
+    "fasting.prohibited.eidAlFitr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙaramar Sallah"
+      }
+    },
+    "fasting.prohibited.tashriq11": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "11 Zulhijja (Tashriƙ)"
+      }
+    },
+    "fasting.prohibited.tashriq12": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "12 Zulhijja (Tashriƙ)"
+      }
+    },
+    "fasting.prohibited.tashriq13": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "13 Zulhijja (Tashriƙ)"
+      }
+    },
+    "hilal.visibility.A": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "A bayyane sosai"
+      }
+    },
+    "hilal.visibility.B": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana gani a yanayi mai kyau"
+      }
+    },
+    "hilal.visibility.C": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yana iya buƙatar na'urar taimakon gani"
+      }
+    },
+    "hilal.visibility.D": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a gani"
+      }
+    },
+    "notification.fasting.iftar.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗa baki cikin %lld min"
+      }
+    },
+    "notification.fasting.iftar.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗa baki cikin %1$lld min — Magariba ƙarfe %2$@"
+      }
+    },
+    "notification.fasting.iftar.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ Buɗa baki ya kusa"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sahur na farko zai fara a daren yau"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🌙 Ramadan zai fara gobe"
+      }
+    },
+    "notification.fasting.suhoor.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sahur zai ƙare cikin %lld min"
+      }
+    },
+    "notification.fasting.suhoor.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sahur zai ƙare cikin %1$lld min — Asuba ƙarfe %2$@"
+      }
+    },
+    "notification.fasting.suhoor.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ Tunatarwar sahur"
+      }
+    },
+    "notification.fasting.tomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Shirin sahur zai fara a daren yau"
+      }
+    },
+    "notification.fasting.tomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕗 Azumi gobe"
+      }
+    },
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nemi jinjirin wata kusan minti 30 bayan faɗuwar rana."
+      }
+    },
+    "notification.hilal.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kallon Jinjirin Wata a Daren Yau"
+      }
+    },
+    "notification.prayerTime.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokacin %@ ya yi"
+      }
+    },
+    "notification.prayerTime.watchTitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokacin %@"
+      }
+    },
+    "prayer.asr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "La'asar"
+      }
+    },
+    "prayer.dhuhr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Azahar"
+      }
+    },
+    "prayer.duha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Walaha"
+      }
+    },
+    "prayer.fajr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Asuba"
+      }
+    },
+    "prayer.isha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Isha'i"
+      }
+    },
+    "prayer.maghrib": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Magariba"
+      }
+    },
+    "prayer.sunrise": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fitowar rana"
+      }
+    },
+    "prayer.tahajjud": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tahajjud"
+      }
+    },
+    "settings.language.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Harshen Tsarin"
+      }
+    },
+    "settings.language.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Harshe"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "%@: %@%lldm": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@%3$lldm"
+      }
+    },
+    "24-hour time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokaci na sa'o'i 24"
+      }
+    },
+    "All Cities": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dukkan Birane"
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saita masu faɗakarwa da tunatarwa a iPhone ko Mac"
+      }
+    },
+    "Current Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wurin Yanzu"
+      }
+    },
+    "Enable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna"
+      }
+    },
+    "Hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanafi"
+      }
+    },
+    "Heading unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kusurwar kompas ba ta samuwa"
+      }
+    },
+    "Location needed\nfor Qibla": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana buƙatar wuri\ndon Alƙibla"
+      }
+    },
+    "Notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sanarwa"
+      }
+    },
+    "Prayer Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokutan Sallah"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Girgiza lokacin sallah"
+      }
+    },
+    "Set City Manually": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saita Birni da Hannu"
+      }
+    },
+    "Standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Daidaitacce"
+      }
+    },
+    "Sunnah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sunna"
+      }
+    },
+    "Update via GPS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sabunta ta GPS"
+      }
+    },
+    "Updating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana sabuntawa…"
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Da alama kuna a %1$@, kusan %2$@ daga %3$@. A canza?"
+      }
+    },
+    "watch.location.notSet": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a saita ba"
+      }
+    },
+    "watch.locationSetup.detecting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana gano wurinku…"
+      }
+    },
+    "watch.locationSetup.enableInSettings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna wuri a Saitunan Watch"
+      }
+    },
+    "watch.locationSetup.timedOut": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ba a iya gano wuri ba — buɗe Saituna don zaɓar birni."
+      }
+    },
+    "watch.locationSetup.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wuri ba ya samuwa — taɓa don sake gwadawa"
+      }
+    },
+    "watch.qibla.distance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Makka · %.0f km"
+      }
+    },
+    "watch.qibla.face": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fuskanci %1$.0f° %2$@"
+      }
+    },
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kuna fuskantar Alƙibla ✓"
+      }
+    },
+    "watch.qibla.turnLeft": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Juya %.0f° hagu"
+      }
+    },
+    "watch.qibla.turnRight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Juya %.0f° dama"
+      }
+    }
+  },
+  "IqamahLiveActivity/Localizable.xcstrings": {
+    "Open Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗe Iqamah"
+      }
+    },
+    "at %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ƙarfe %1$@ · %2$@"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "%@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ ƙarfe %2$@"
+      }
+    },
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙirgen lokacin sallah ta gaba a fuskar agogonku."
+      }
+    },
+    "complication.countdown.hoursMinutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$lldaw %2$lldm"
+      }
+    },
+    "complication.countdown.minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%lldm"
+      }
+    },
+    "complication.countdown.now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yanzu"
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙirgen lokacin sallah ta gaba a wurinku."
+      }
+    },
+    "widget.prayer.dhuhrShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Azahar"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
+  "values": [
+    { "value": "OK", "reason": "Apple's Japanese UI keeps the button label OK in Latin letters." }
+  ],
+  "keys": []
+}

@@ -1,0 +1,134 @@
+{
+ "iqamah/Localizable.xcstrings": {
+  "Local Sighting": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "স্থানীয়ভাবে চাঁদ দেখা"
+   }
+  },
+  "Mute this prayer": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "এই নামাজের আজান মিউট করুন"
+   }
+  },
+  "Unmute this prayer": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "এই নামাজের আজান আনমিউট করুন"
+   }
+  },
+  "Optical aid": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "দূরবিন প্রয়োজন"
+   }
+  },
+  "Optical aid needed": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "দেখতে দূরবিন প্রয়োজন"
+   }
+  },
+  "Good conditions": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "অনুকূল অবস্থা"
+   }
+  },
+  "Suhoor lead time: %lld min": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "সাহরি শেষের আগে: %lld মিনিট"
+   }
+  },
+  "Keep current": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "বর্তমান শহর রাখুন"
+   }
+  },
+  "Sunni Sunnah fast": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "সুন্নি মতে সুন্নত রোজা"
+   }
+  },
+  "sunnah.duha.subtitle": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "পূর্বাহ্ণের নামাজ"
+   }
+  },
+  "qiblah.panel.makkah": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "মক্কা মুকাররমা"
+   }
+  },
+  "e.g. 1:30 PM": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "যেমন 1:30 PM"
+   }
+  },
+  "moon.phase.fullMoon": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "পূর্ণিমা"
+   }
+  },
+  "popover.moon.full": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "পূর্ণিমা"
+   }
+  }
+ },
+ "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+  "hilal.visibility.B": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "অনুকূল অবস্থায় দৃশ্যমান"
+   }
+  },
+  "hilal.visibility.C": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "দূরবিন লাগতে পারে"
+   }
+  },
+  "notification.fasting.iftar.body": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "ইফতারের আর %lld মিনিট বাকি"
+   }
+  },
+  "notification.fasting.iftar.bodyWithTime": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "ইফতারের আর %1$lld মিনিট বাকি — মাগরিব %2$@ সময়ে"
+   }
+  },
+  "notification.fasting.suhoor.title": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ সাহরির রিমাইন্ডার"
+   }
+  }
+ },
+ "IqamahWatch/Localizable.xcstrings": {
+  "Configure triggers + reminders on iPhone or Mac": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "রোজার দিন ও রিমাইন্ডার iPhone বা Mac থেকে ঠিক করুন"
+   }
+  },
+  "Prayer haptics": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "নামাজের সময় ভাইব্রেশন"
+   }
+  }
+ }
+}

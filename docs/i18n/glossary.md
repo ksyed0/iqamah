@@ -70,8 +70,18 @@ Machine-readable source: [`glossary.json`](glossary.json). Related data:
 - `en_alt` (optional): other English surface forms that occur in the catalogs.
 - `scope_keys` (optional): limit the gate to these catalog keys (for generic
   English words such as "Standard").
-- A language missing from `translations` is **not yet required**: the gate skips
-  that term for that language.
+- `required` (optional, default `true`): set `false` to exempt a term from the
+  per-language coverage rule below (for a term some languages genuinely lack).
+- A language with **no** entries in `translations` is not yet covered: the
+  `glossary-term` gate skips it (`check_catalogs.py --require-glossary` turns
+  that into a `glossary-missing` failure, the wave-merge setting). A language
+  with **some** entries must cover **every required term** (one `glossary-missing`
+  failure per absent term). `export_for_translation.py <code>` lists the required
+  term ids; a translator supplies them in `docs/i18n/waves/<code>/glossary.json`
+  and `apply_translations.py <code>` merges them as `draft` (see
+  [`WAVE_PROCEDURE.md`](WAVE_PROCEDURE.md)).
+- Languages may add their own `alt` forms (stems, clitic or case forms, spelling
+  variants); the matching normalisation per language is in §3 step 3.
 - `status`: `draft` until the independent review; `reviewed` after it;
   `native-reviewed` only with a recorded native review.
 
@@ -91,6 +101,12 @@ each glossary term T that has `translations[L]`:
 3. **Normalise the translation and the candidates** (`term` + `alt`): NFC;
    remove Arabic tashkeel (U+064B–U+0652, U+0670) and tatweel (U+0640); fold
    أ إ آ ٱ to ا, ى to ي, ة to ه, ئ and ؤ to ء (for matching only); casefold.
+   **Other languages** (`ar` keeps the rule above exactly): every other language also gets invisible format characters
+   (ZWSP, ZWNJ, ZWJ, LRM, RLM, bidi embeddings and isolates) removed, NBSP read as
+   a space, and apostrophe variants (’ ʼ ʻ ‘ ` ´) folded to '. Persian, Urdu and
+   Pashto (`fa ur ps`) additionally fold ی ې ۍ ے ۓ to ي, ک to ك and ہ ھ ۀ ە ۃ to ه.
+   Latin-script languages are diacritic-insensitive (İkindi = ikindi = Ikindi); other
+   scripts keep their combining marks (Devanagari matras, Tamil, Malayalam, Hangul).
 4. **Pass** if any normalised candidate is a **substring** of the normalised
    translation (substring, not word match, because of Arabic clitics such as
    للفجر and scripts without spaces). Otherwise the gate fails with
@@ -118,6 +134,8 @@ that is the review pass's job.
 | `untranslated-english` | value equals English and is not allowlisted |
 | `wrong-script` | non-Latin-script language and no letter of the expected script |
 | `glossary-term` | rule in §3 |
+| `glossary-missing` | L has glossary entries for some but not all required terms (or none, with `--require-glossary`) |
+| `cognates-schema` | `docs/i18n/cognates/<L>.json` is malformed (see [`WAVE_PROCEDURE.md`](WAVE_PROCEDURE.md) §5); its words also pass `untranslated-english` / `wrong-script` for L |
 | `mirror-drift` | a key in several catalogs has different English or L values |
 | `state` | a localized leaf has state other than `translated` / `needs_review` |
 

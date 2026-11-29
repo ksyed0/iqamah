@@ -1,0 +1,337 @@
+{
+  "fajr": {
+    "term": "سهار",
+    "alt": [
+      "فجر"
+    ],
+    "note": "Afghan Pashto names the dawn prayer by the time word سهار (morning); formal alt فجر."
+  },
+  "sunrise": {
+    "term": "لمر راختل",
+    "alt": [
+      "لمر ختل"
+    ],
+    "note": "لمر راختل (sun rising); alt لمر ختل is also used but also means 'east'."
+  },
+  "dhuhr": {
+    "term": "غرمه",
+    "alt": [
+      "ظهر"
+    ],
+    "note": "Afghan convention: غرمه (noon). Pakistani Pashto often uses ماسپښین; unsure which is preferred."
+  },
+  "asr": {
+    "term": "مازیګر",
+    "alt": [
+      "مازدیګر",
+      "عصر"
+    ],
+    "note": "Established Pashto name (afternoon)."
+  },
+  "maghrib": {
+    "term": "ماښام",
+    "alt": [
+      "مغرب"
+    ],
+    "note": "Established Pashto name (evening)."
+  },
+  "isha": {
+    "term": "ماسخوتن",
+    "alt": [
+      "ماخستن",
+      "عشا"
+    ],
+    "note": "Afghan: ماسخوتن; ماخستن is the variant used elsewhere."
+  },
+  "tahajjud": {
+    "term": "تهجد",
+    "alt": [
+      "د شپې لمونځ"
+    ],
+    "note": "Arabic loan used as is."
+  },
+  "duha": {
+    "term": "چاښت",
+    "alt": [
+      "ضحی"
+    ],
+    "note": "چاښت = mid-morning; 'د چاښت لمونځ' is the Duha prayer."
+  },
+  "qibla": {
+    "term": "قبله",
+    "alt": [
+      "قبلې"
+    ],
+    "note": "Single spelling قبله; genitive/oblique قبلې listed as alt."
+  },
+  "adhan": {
+    "term": "اذان",
+    "alt": [
+      "ازان"
+    ],
+    "note": "Standard Pashto spelling."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand kept Latin; combined logotype Iqamah · إقامة is composed by Brand type."
+  },
+  "suhoor": {
+    "term": "سحرۍ",
+    "alt": [
+      "سحري"
+    ],
+    "note": "Afghan Pashto سحرۍ (feminine ۍ ending)."
+  },
+  "iftar": {
+    "term": "افطار",
+    "alt": [],
+    "note": "Standard."
+  },
+  "ramadan": {
+    "term": "رمضان",
+    "alt": [
+      "رمزان"
+    ],
+    "note": "رمضان; Pashto folk variant رمزان exists."
+  },
+  "hilal": {
+    "term": "هلال",
+    "alt": [],
+    "note": "Arabic loan; Pashto also says میاشت (month/moon), avoided as ambiguous."
+  },
+  "crescent": {
+    "term": "هلال",
+    "alt": [],
+    "note": "Same word as Hilal; crescent phases: زیاتېدونکی/کمېدونکی هلال."
+  },
+  "moon-sighting": {
+    "term": "د هلال لیدل",
+    "alt": [
+      "هلال لیدل"
+    ],
+    "note": "Menu label for moon sighting."
+  },
+  "hijri": {
+    "term": "هجري",
+    "alt": [
+      "هجرۍ"
+    ],
+    "note": "Pashto uses هجري; hijri-shamsi distinction not needed here."
+  },
+  "sunnah": {
+    "term": "سنت",
+    "alt": [
+      "سنتو"
+    ],
+    "note": "Plural/oblique سنتو in 'Sunnah Times'. Short stem سنت may match unrelated words."
+  },
+  "makkah": {
+    "term": "مکه",
+    "alt": [
+      "مکې",
+      "مكه"
+    ],
+    "note": "Pashto spelling with Pashto کاف."
+  },
+  "ayyam-al-beed": {
+    "term": "ایام البیض",
+    "alt": [
+      "ایام بیض",
+      "سپینې ورځې"
+    ],
+    "note": "Arabic name used in Afghan fatwa texts; 'white days' = سپینې ورځې."
+  },
+  "arafah": {
+    "term": "عرفه",
+    "alt": [
+      "عرفې"
+    ],
+    "note": "Genitive عرفې (د عرفې ورځ)."
+  },
+  "eid": {
+    "term": "اختر",
+    "alt": [
+      "عید"
+    ],
+    "note": "Afghan Pashto uses اختر; عید is understood."
+  },
+  "eid-al-fitr": {
+    "term": "کوچنی اختر",
+    "alt": [
+      "د روژې اختر",
+      "عید الفطر"
+    ],
+    "note": "Afghan: کوچنی اختر (small eid)."
+  },
+  "eid-al-adha": {
+    "term": "لوی اختر",
+    "alt": [
+      "د قربانۍ اختر",
+      "عید الاضحی"
+    ],
+    "note": "Afghan: لوی اختر (big eid)."
+  },
+  "tashriq": {
+    "term": "تشریق",
+    "alt": [],
+    "note": "Standard."
+  },
+  "ashura": {
+    "term": "عاشورا",
+    "alt": [
+      "عاشوراء"
+    ],
+    "note": "Standard."
+  },
+  "tasua": {
+    "term": "تاسوعا",
+    "alt": [
+      "تاسوعاء"
+    ],
+    "note": "Standard."
+  },
+  "laylat-al-baraah": {
+    "term": "شب برات",
+    "alt": [
+      "د برات شپه",
+      "لیلة البراءة"
+    ],
+    "note": "Afghan usage شب برات (Persian shab-e-barat)."
+  },
+  "mabath": {
+    "term": "مبعث النبي",
+    "alt": [
+      "مبعث"
+    ],
+    "note": "Arabic form kept; Pashto paraphrase would be د نبي بعثت."
+  },
+  "shawwal": {
+    "term": "شوال",
+    "alt": [],
+    "note": ""
+  },
+  "muharram": {
+    "term": "محرم",
+    "alt": [],
+    "note": ""
+  },
+  "shaban": {
+    "term": "شعبان",
+    "alt": [],
+    "note": ""
+  },
+  "rajab": {
+    "term": "رجب",
+    "alt": [],
+    "note": ""
+  },
+  "dhul-hijjah": {
+    "term": "ذوالحجه",
+    "alt": [
+      "ذي الحجه",
+      "ذی الحجه",
+      "ذوالحجې"
+    ],
+    "note": "Genitive ذوالحجې listed as alt."
+  },
+  "calc-mwl": {
+    "term": "د اسلامي نړۍ رابطه",
+    "alt": [
+      "MWL"
+    ],
+    "note": "No established Pashto name found; calque of رابطة العالم الإسلامي. Short label keeps MWL."
+  },
+  "calc-isna": {
+    "term": "د شمالي امریکا اسلامي ټولنه",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Descriptive translation; acronym kept."
+  },
+  "calc-egypt": {
+    "term": "مصر",
+    "alt": [
+      "مصري"
+    ],
+    "note": "Short form مصري; full name د مصر د سروې عمومي اداره."
+  },
+  "calc-umm-al-qura": {
+    "term": "ام القری",
+    "alt": [
+      "ام القرى",
+      "ام القرا"
+    ],
+    "note": "Transliteration."
+  },
+  "calc-karachi": {
+    "term": "کراچي",
+    "alt": [
+      "کراچۍ"
+    ],
+    "note": "Pashto spelling."
+  },
+  "calc-tehran": {
+    "term": "تهران",
+    "alt": [],
+    "note": ""
+  },
+  "calc-jafari": {
+    "term": "جعفري",
+    "alt": [
+      "جعفرۍ"
+    ],
+    "note": ""
+  },
+  "asr-standard": {
+    "term": "معیاري",
+    "alt": [],
+    "note": "Meaning of Standard; ar uses الجمهور. Unsure lay users understand this refers to the majority method."
+  },
+  "asr-hanafi": {
+    "term": "حنفي",
+    "alt": [],
+    "note": ""
+  },
+  "shafii": {
+    "term": "شافعي",
+    "alt": [],
+    "note": ""
+  },
+  "maliki": {
+    "term": "مالکي",
+    "alt": [
+      "مالكي"
+    ],
+    "note": ""
+  },
+  "hanbali": {
+    "term": "حنبلي",
+    "alt": [],
+    "note": ""
+  },
+  "kaaba": {
+    "term": "کعبه",
+    "alt": [
+      "کعبې"
+    ],
+    "note": ""
+  },
+  "shia": {
+    "term": "شیعه",
+    "alt": [],
+    "note": "Plural 'شیعه ګان'."
+  },
+  "sunni": {
+    "term": "سني",
+    "alt": [],
+    "note": "Plural oblique سنیانو contains this stem."
+  },
+  "live-activity": {
+    "term": "ژوندی فعالیت",
+    "alt": [
+      "ژوندي فعالیت"
+    ],
+    "note": "فعالیت is masculine in Pashto (Arabic loan in -at, like حکومت), so the adjective takes the masculine direct form ژوندی; ژوندۍ is feminine and does not agree. ژوندي is the oblique/plural form (e.g. after د/په)."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%3$@から約%2$@離れた%1$@にいるようです。礼拝時刻の都市を切り替えますか？"
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "定周期（公民紀元）"
+      }
+    },
+    "Tabular": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "定周期（天文紀元）"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "クリックして%@のアザーンを設定"
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "起動時に現在地を確認し、保存した都市から25キロメートルを超えて移動していた場合は、都市の切り替えを案内します。"
+      }
+    },
+    "moon.phase.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "上弦の月"
+      }
+    },
+    "moon.phase.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "下弦の月"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%3$@から約%2$@離れた%1$@にいるようです。切り替えますか？"
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "断食日の設定とリマインダーは、iPhoneまたはMacで変更できます"
+      }
+    }
+  }
+}

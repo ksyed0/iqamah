@@ -1,0 +1,25 @@
+{
+  "fajr": {
+    "term": "İmsak",
+    "alt": [
+      "Fecir",
+      "Sabah ezanı",
+      "Sabah namazı"
+    ],
+    "note": "Diyanet name for the dawn time is İmsak; prayer rows keep İmsak. The dawn call to prayer (with 'prayer is better than sleep') is called 'Sabah ezanı' in Turkey, so the Fajr adhaan recording name uses it. Bare 'Sabah' (morning) is deliberately not an alt."
+  },
+  "crescent": {
+    "term": "Hilal",
+    "alt": [
+      "hilal"
+    ],
+    "note": "Moon-phase names use 'hilal' (Büyüyen/Küçülen hilal). 'yeni ay' removed as an alt: it means 'new moon' (and 'new month'), which is a different phase and ambiguous next to Hijri dates."
+  },
+  "live-activity": {
+    "term": "Canlı Etkinlik",
+    "alt": [
+      "Canlı Etkinlikler"
+    ],
+    "note": "Apple's Turkish name, verified on this Mac: LockScreen.appex tr.lproj contains 'Kilitliyken Canlı Etkinlikleri Göster'. Singular used for the single countdown activity."
+  }
+}

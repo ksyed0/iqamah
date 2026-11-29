@@ -1,0 +1,352 @@
+{
+ "fajr": {
+  "term": "ফজর",
+  "alt": [
+   "ফজরের"
+  ],
+  "note": "BD convention."
+ },
+ "sunrise": {
+  "term": "সূর্যোদয়",
+  "alt": [],
+  "note": ""
+ },
+ "dhuhr": {
+  "term": "যোহর",
+  "alt": [
+   "জোহর"
+  ],
+  "note": "Bangladesh spelling যোহর; West Bengal also জোহর/যোহর."
+ },
+ "asr": {
+  "term": "আসর",
+  "alt": [],
+  "note": ""
+ },
+ "maghrib": {
+  "term": "মাগরিব",
+  "alt": [],
+  "note": ""
+ },
+ "isha": {
+  "term": "এশা",
+  "alt": [
+   "ইশা"
+  ],
+  "note": ""
+ },
+ "tahajjud": {
+  "term": "তাহাজ্জুদ",
+  "alt": [
+   "তাহাজ্জুদের"
+  ],
+  "note": ""
+ },
+ "duha": {
+  "term": "চাশত",
+  "alt": [
+   "দুহা",
+   "চাশতের"
+  ],
+  "note": "BD usage: চাশতের নামাজ (salat al-duha); দুহা also understood."
+ },
+ "qibla": {
+  "term": "কিবলা",
+  "alt": [
+   "কেবলা"
+  ],
+  "note": "Alternative spelling কেবলা (Bangla Academy); কিবলা chosen as the more common app spelling."
+ },
+ "adhan": {
+  "term": "আজান",
+  "alt": [
+   "আযান",
+   "আজানের"
+  ],
+  "note": "BD convention আজান."
+ },
+ "iqamah": {
+  "term": "Iqamah",
+  "alt": [],
+  "note": "Brand kept Latin."
+ },
+ "suhoor": {
+  "term": "সাহরি",
+  "alt": [
+   "সেহরি",
+   "সাহরির"
+  ],
+  "note": "BD: সাহরি; সেহরি common in West Bengal."
+ },
+ "iftar": {
+  "term": "ইফতার",
+  "alt": [
+   "ইফতারের"
+  ],
+  "note": ""
+ },
+ "ramadan": {
+  "term": "রমজান",
+  "alt": [
+   "রমযান",
+   "রামাদান"
+  ],
+  "note": "BD: রমজান."
+ },
+ "hilal": {
+  "term": "হিলাল",
+  "alt": [],
+  "note": "Used in the feature name হিলাল পর্যবেক্ষণ; everyday phrase is নতুন চাঁদ."
+ },
+ "crescent": {
+  "term": "চাঁদ",
+  "alt": [
+   "অর্ধচন্দ্র",
+   "নতুন চাঁদ",
+   "চন্দ্রকলা"
+  ],
+  "note": "Moon-phase names use অর্ধচন্দ্র."
+ },
+ "moon-sighting": {
+  "term": "চাঁদ দেখা",
+  "alt": [
+   "চাঁদ দেখার"
+  ],
+  "note": "Bangladeshi expression (e.g. চাঁদ দেখা কমিটি)."
+ },
+ "hijri": {
+  "term": "হিজরি",
+  "alt": [
+   "হিজরী"
+  ],
+  "note": ""
+ },
+ "sunnah": {
+  "term": "সুন্নত",
+  "alt": [
+   "সুন্নাহ",
+   "সুন্নতের"
+  ],
+  "note": "BD usage সুন্নত; সুন্নাহ also common."
+ },
+ "makkah": {
+  "term": "মক্কা",
+  "alt": [
+   "মক্কার"
+  ],
+  "note": ""
+ },
+ "ayyam-al-beed": {
+  "term": "আইয়ামে বীজ",
+  "alt": [
+   "আইয়ামুল বীজ",
+   "আইয়াম আল-বীদ"
+  ],
+  "note": "BD usage: আইয়ামে বীজের রোজা."
+ },
+ "arafah": {
+  "term": "আরাফার",
+  "alt": [
+   "আরাফা",
+   "আরাফাহ"
+  ],
+  "note": "Day of Arafah = আরাফার দিন."
+ },
+ "eid": {
+  "term": "ঈদ",
+  "alt": [
+   "ঈদুল"
+  ],
+  "note": ""
+ },
+ "eid-al-fitr": {
+  "term": "ঈদুল ফিতর",
+  "alt": [],
+  "note": ""
+ },
+ "eid-al-adha": {
+  "term": "ঈদুল আজহা",
+  "alt": [
+   "ঈদুল আযহা"
+  ],
+  "note": ""
+ },
+ "tashriq": {
+  "term": "তাশরীক",
+  "alt": [
+   "তাশরিক"
+  ],
+  "note": "Transliteration; no distinct Bengali convention found."
+ },
+ "ashura": {
+  "term": "আশুরা",
+  "alt": [],
+  "note": ""
+ },
+ "tasua": {
+  "term": "তাসুআ",
+  "alt": [
+   "তাসুয়া"
+  ],
+  "note": "Transliteration; Shia-specific term, unsure of Bengali spelling."
+ },
+ "laylat-al-baraah": {
+  "term": "শবে বরাত",
+  "alt": [
+   "লাইলাতুল বারাআত"
+  ],
+  "note": "BD popular name for 15 Sha'ban."
+ },
+ "mabath": {
+  "term": "মাবআস",
+  "alt": [
+   "মাবয়াস"
+  ],
+  "note": "Transliteration; unsure of any Bengali convention."
+ },
+ "shawwal": {
+  "term": "শাওয়াল",
+  "alt": [],
+  "note": ""
+ },
+ "muharram": {
+  "term": "মহররম",
+  "alt": [
+   "মুহাররম"
+  ],
+  "note": "BD standard মহররম."
+ },
+ "shaban": {
+  "term": "শাবান",
+  "alt": [
+   "শা'বান"
+  ],
+  "note": ""
+ },
+ "rajab": {
+  "term": "রজব",
+  "alt": [
+   "রাজাব"
+  ],
+  "note": ""
+ },
+ "dhul-hijjah": {
+  "term": "জিলহজ",
+  "alt": [
+   "জিলহজ্জ",
+   "যিলহজ"
+  ],
+  "note": "BD standard জিলহজ."
+ },
+ "calc-mwl": {
+  "term": "মুসলিম ওয়ার্ল্ড লিগ",
+  "alt": [
+   "MWL",
+   "মুসলিম ওয়ার্ল্ড লীগ"
+  ],
+  "note": ""
+ },
+ "calc-isna": {
+  "term": "উত্তর আমেরিকার ইসলামিক সোসাইটি",
+  "alt": [
+   "ISNA"
+  ],
+  "note": ""
+ },
+ "calc-egypt": {
+  "term": "মিশরীয়",
+  "alt": [
+   "মিশর"
+  ],
+  "note": "Short form মিশরীয়; full: মিশরীয় জেনারেল অথরিটি অব সার্ভে."
+ },
+ "calc-umm-al-qura": {
+  "term": "উম্মুল কুরা",
+  "alt": [
+   "উম্মুল-কুরা"
+  ],
+  "note": ""
+ },
+ "calc-karachi": {
+  "term": "করাচি",
+  "alt": [
+   "করাচী"
+  ],
+  "note": ""
+ },
+ "calc-tehran": {
+  "term": "তেহরান",
+  "alt": [],
+  "note": ""
+ },
+ "calc-jafari": {
+  "term": "জাফরি",
+  "alt": [
+   "জাফরী",
+   "জা'ফরি"
+  ],
+  "note": ""
+ },
+ "asr-standard": {
+  "term": "সাধারণ",
+  "alt": [],
+  "note": "Translated meaning of Standard; scope-limited by the gate."
+ },
+ "asr-hanafi": {
+  "term": "হানাফি",
+  "alt": [
+   "হানাফী"
+  ],
+  "note": ""
+ },
+ "shafii": {
+  "term": "শাফিঈ",
+  "alt": [
+   "শাফেয়ী",
+   "শাফি'ঈ",
+   "শাফিয়ি"
+  ],
+  "note": "BD also শাফেয়ী."
+ },
+ "maliki": {
+  "term": "মালিকি",
+  "alt": [
+   "মালেকী",
+   "মালিকী"
+  ],
+  "note": ""
+ },
+ "hanbali": {
+  "term": "হাম্বলি",
+  "alt": [
+   "হাম্বলী"
+  ],
+  "note": ""
+ },
+ "kaaba": {
+  "term": "কাবা",
+  "alt": [
+   "কা'বা"
+  ],
+  "note": ""
+ },
+ "shia": {
+  "term": "শিয়া",
+  "alt": [
+   "শিআ"
+  ],
+  "note": ""
+ },
+ "sunni": {
+  "term": "সুন্নি",
+  "alt": [
+   "সুন্নী"
+  ],
+  "note": "Not সুন্নত."
+ },
+ "live-activity": {
+  "term": "লাইভ অ্যাক্টিভিটি",
+  "alt": [],
+  "note": "Apple has no Bengali iOS localization, so no official Apple Bengali name exists; transliterated."
+ }
+}

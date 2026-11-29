@@ -1,0 +1,2688 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "%@ adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ का समायोजन: %2$#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg मिनट"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg मिनट"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ · finished": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · पूरी हुई"
+      }
+    },
+    "%@ · playing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · चल रही है"
+      }
+    },
+    "%@, %@. Window: %@ to %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$@। वक़्त: %3$@ से %4$@ तक"
+      }
+    },
+    "%@: %@, %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@, %3$@"
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%#@minutes@ का समायोजन"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg मिनट"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg मिनट"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "24-Hour Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "24-घंटे का समय"
+      }
+    },
+    "29th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29वीं"
+      }
+    },
+    "29th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29वीं शाम"
+      }
+    },
+    "30th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30वीं"
+      }
+    },
+    "30th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30वीं शाम"
+      }
+    },
+    "A Free App for the Community": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "समुदाय के लिए एक मुफ़्त ऐप"
+      }
+    },
+    "A valid location is required to calculate the Qiblah direction.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क़िब्ले की दिशा निकालने के लिए एक मान्य स्थान ज़रूरी है।"
+      }
+    },
+    "About": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "जानकारी"
+      }
+    },
+    "About Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रुयत-ए-हिलाल के बारे में"
+      }
+    },
+    "About Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah के बारे में"
+      }
+    },
+    "Adhaan for %@: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ के लिए अज़ान: %2$@। बदलने के लिए टैप करें।"
+      }
+    },
+    "Adhaan muted — tap to unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अज़ान की आवाज़ बंद है — चालू करने के लिए टैप करें"
+      }
+    },
+    "Adhaan on — tap to mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अज़ान की आवाज़ चालू है — बंद करने के लिए टैप करें"
+      }
+    },
+    "Adhaan: %@ — tap to change": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अज़ान: %@ — बदलने के लिए टैप करें"
+      }
+    },
+    "Adhaan: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अज़ान: %@। बदलने के लिए टैप करें।"
+      }
+    },
+    "Adj": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "समा."
+      }
+    },
+    "Adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "समायोजन"
+      }
+    },
+    "Alert for Sunrise: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सूर्योदय के लिए अलर्ट: %@। बदलने के लिए टैप करें।"
+      }
+    },
+    "Alert tone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अलर्ट टोन"
+      }
+    },
+    "Alert: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अलर्ट: %@। बदलने के लिए टैप करें।"
+      }
+    },
+    "All sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सभी आवाज़ें"
+      }
+    },
+    "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सालाना: 15 शाबान — शब-ए-बरात"
+      }
+    },
+    "Annual: 27 Rajab — Mab'ath an-Nabi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सालाना: 27 रजब — मबअस (बेअसत-ए-नबवी)"
+      }
+    },
+    "Annual: 6 days of Shawwal": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सालाना: शव्वाल के 6 रोज़े"
+      }
+    },
+    "Annual: Ashura (9+10 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सालाना: आशूरा (9+10 मुहर्रम)"
+      }
+    },
+    "Annual: Day of Arafah (9 Dhul-Hijjah)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सालाना: यौम-ए-अरफ़ा (9 ज़ुल-हिज्जा)"
+      }
+    },
+    "Annual: First 9 of Dhul-Hijjah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सालाना: ज़ुल-हिज्जा के पहले 9 दिन"
+      }
+    },
+    "Annual: Tasu'a (9 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सालाना: तासूआ (9 मुहर्रम)"
+      }
+    },
+    "Appearance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "प्रकटन"
+      }
+    },
+    "Approve in Login Items": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "लॉगइन आइटम में मंज़ूरी दें"
+      }
+    },
+    "Asr Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अस्र की गणना"
+      }
+    },
+    "Asr Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अस्र की विधि"
+      }
+    },
+    "Audio unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ऑडियो उपलब्ध नहीं है"
+      }
+    },
+    "Auto-detect if I move > 25 km": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "25 किमी से ज़्यादा दूर जाने पर अपने-आप पता लगाएँ"
+      }
+    },
+    "Auto-enable during Ramadan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रमज़ान में अपने-आप चालू करें"
+      }
+    },
+    "Back": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "वापस"
+      }
+    },
+    "CLOSE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "बंद करें"
+      }
+    },
+    "Calc'd": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गणना"
+      }
+    },
+    "Calc'd → adj → Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गणना → समा. → अंतिम"
+      }
+    },
+    "Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गणना"
+      }
+    },
+    "Calculation Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गणना की विधि"
+      }
+    },
+    "Calculation Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गणना सेटिंग"
+      }
+    },
+    "Calibrated": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "कैलिब्रेट हो गया"
+      }
+    },
+    "Cancel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रद्द करें"
+      }
+    },
+    "City": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शहर"
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सिविल"
+      }
+    },
+    "Clear all ± minute adjustments and return to calculated times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "± मिनट के सभी समायोजन हटाएँ और गणना किए गए वक़्त पर लौटें"
+      }
+    },
+    "Close": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "बंद करें"
+      }
+    },
+    "Computing…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गणना हो रही है…"
+      }
+    },
+    "Continue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "जारी रखें"
+      }
+    },
+    "Country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "देश"
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हिलाल की दृश्यता पूरी दुनिया में एक ख़ास S-आकार की पट्टी की तरह फैली होती है। भूमध्य रेखा के पास क्रांतिवृत्त ज़्यादा सीधा होने की वजह से हिलाल आसानी से दिखता है। ऊँचे अक्षांशों पर हिलाल अक्सर क्षितिज के नीचे या बहुत कम कोण पर होता है, जिससे ज्यामितीय रूप से सूर्य से काफ़ी दूर होने पर भी उसे देखना मुश्किल हो जाता है।"
+      }
+    },
+    "Criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मानदंड"
+      }
+    },
+    "Current Location: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मौजूदा स्थान: %@"
+      }
+    },
+    "Current adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मौजूदा समायोजन: %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg मिनट"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg मिनट"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Current moon phase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "चाँद की मौजूदा कला"
+      }
+    },
+    "Day-before time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "एक दिन पहले का वक़्त"
+      }
+    },
+    "Decrease %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ का समायोजन घटाएँ"
+      }
+    },
+    "Decrease %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ को 1 मिनट घटाएँ"
+      }
+    },
+    "Decrease %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ का वक़्त 1 मिनट घटाएँ"
+      }
+    },
+    "Decrease display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "डिस्प्ले का आकार घटाएँ"
+      }
+    },
+    "Detect my location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मेरा स्थान पता करें"
+      }
+    },
+    "Detecting location…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान का पता लगाया जा रहा है…"
+      }
+    },
+    "Different organisations use different angles for Fajr and Isha.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अलग-अलग संस्थाएँ फ़ज्र और इशा के लिए अलग-अलग कोण इस्तेमाल करती हैं।"
+      }
+    },
+    "Dismiss": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हटाएँ"
+      }
+    },
+    "Display": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "डिस्प्ले"
+      }
+    },
+    "Display Size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "डिस्प्ले का आकार"
+      }
+    },
+    "Display size %lld percent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "डिस्प्ले का आकार %lld प्रतिशत"
+      }
+    },
+    "Done": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "पूर्ण"
+      }
+    },
+    "Easily visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आसानी से दिखता है"
+      }
+    },
+    "Enable Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रोज़ा मोड चालू करें"
+      }
+    },
+    "End Adhan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अज़ान ख़त्म करें"
+      }
+    },
+    "Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शाम"
+      }
+    },
+    "Export Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हिलाल का नक़्शा एक्सपोर्ट करें"
+      }
+    },
+    "Face North, then tap to set Qibla direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "उत्तर की ओर मुँह करें, फिर क़िब्ले की दिशा तय करने के लिए टैप करें"
+      }
+    },
+    "Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रोज़ा मोड"
+      }
+    },
+    "Fasting is forbidden today": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आज रोज़ा रखना हराम है"
+      }
+    },
+    "Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अंतिम"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अकेले जुमा (शुक्रवार) का रोज़ा रखना मकरूह है। गुरुवार या शनिवार को भी जोड़ने पर विचार करें।"
+      }
+    },
+    "Generating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "बनाया जा रहा है…"
+      }
+    },
+    "Global Summary": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "वैश्विक सारांश"
+      }
+    },
+    "Global Visibility": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "वैश्विक दृश्यता"
+      }
+    },
+    "Global crescent visibility · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हिलाल की वैश्विक दृश्यता · %@"
+      }
+    },
+    "Good conditions": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अच्छे हालात"
+      }
+    },
+    "Have you moved?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क्या आपका स्थान बदल गया है?"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "यैलप का हर मैजेस्टी के नॉटिकल अल्मनैक ऑफ़िस (HMNAO) द्वारा सुधारा गया रूप। q-मान का वही सूत्र, लेकिन आधुनिक फ़ोटोमेट्रिक अनुमानों को दर्शाने वाली सरल 4-श्रेणी वाली योजना के साथ।"
+      }
+    },
+    "Hi-res (3072 × 2304)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हाई-रेज़ (3072 × 2304)"
+      }
+    },
+    "Hijri Calendar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हिजरी कैलेंडर"
+      }
+    },
+    "Hijri day offset: %@%lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हिजरी दिन का अंतर: %1$@%2$lld"
+      }
+    },
+    "Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रुयत-ए-हिलाल"
+      }
+    },
+    "Hilal Watch ›": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रुयत-ए-हिलाल ›"
+      }
+    },
+    "Iftar at": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इफ़्तार का वक़्त"
+      }
+    },
+    "Iftar lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इफ़्तार से पहले सूचना: %lld मिनट"
+      }
+    },
+    "Implemented by": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "विकासकर्ता"
+      }
+    },
+    "Increase %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ का समायोजन बढ़ाएँ"
+      }
+    },
+    "Increase %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ को 1 मिनट बढ़ाएँ"
+      }
+    },
+    "Increase %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ का वक़्त 1 मिनट बढ़ाएँ"
+      }
+    },
+    "Increase display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "डिस्प्ले का आकार बढ़ाएँ"
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah मुफ़्त और ओपन सोर्स है। अगर इससे आपको फ़ायदा पहुँचे, तो कृपया अपने समुदाय में किसी नेक काम के लिए दान करने पर विचार करें — अपनी स्थानीय मस्जिद, फ़ूड बैंक या किसी भी भरोसेमंद ख़ैराती संस्था को।"
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah v1.6 नमाज़ के वक़्त की गणना के लिए आपकी सटीक GPS स्थिति और प्रामाणिक टाइमज़ोन का इस्तेमाल करता है। इस सुधार को लागू करने के लिए क्या अभी अपना स्थान दोबारा पता करें?"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ऐसा लगता है कि आप %1$@ में हैं, जो %3$@ से लगभग %2$@ दूर है। क्या नमाज़ के वक़्त का शहर बदलें?"
+      }
+    },
+    "Ka'bah direction marker": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "काबा की दिशा का निशान"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मौजूदा रखें"
+      }
+    },
+    "Launch at Login": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "लॉगइन पर खोलें"
+      }
+    },
+    "Live Activity (Dynamic Island)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "लाइव ऐक्टिविटी (डायनैमिक आइलैंड)"
+      }
+    },
+    "Loading cities…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शहर लोड हो रहे हैं…"
+      }
+    },
+    "Loading…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "लोड हो रहा है…"
+      }
+    },
+    "Local Sighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थानीय रुयत"
+      }
+    },
+    "Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान"
+      }
+    },
+    "Location Unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान उपलब्ध नहीं"
+      }
+    },
+    "Location accuracy improved": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान की सटीकता बेहतर हुई"
+      }
+    },
+    "Location detected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान मिल गया"
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नक़्शे के सेल 2°×2° के ग्रिड सेल दिखाते हैं। 60° से ऊपर के अक्षांशों पर मर्केटर प्रोजेक्शन की वजह से सेल खिंचे हुए दिखते हैं — असल मान सही रहते हैं।"
+      }
+    },
+    "Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "विधि"
+      }
+    },
+    "Monthly: Ayyam al-Beed (13–15)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हर महीने: अय्याम-ए-बीज़ (13–15)"
+      }
+    },
+    "Mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आवाज़ बंद"
+      }
+    },
+    "Mute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ की अज़ान बंद करें"
+      }
+    },
+    "Mute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अज़ान बंद करें"
+      }
+    },
+    "Mute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सभी अज़ानें बंद करें"
+      }
+    },
+    "Mute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सभी अज़ान की आवाज़ें बंद करें"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इस नमाज़ की आवाज़ बंद करें"
+      }
+    },
+    "NEXT": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अगली"
+      }
+    },
+    "No adhaan set for %@. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ के लिए कोई अज़ान तय नहीं है। तय करने के लिए टैप करें।"
+      }
+    },
+    "No adhaan set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "कोई अज़ान तय नहीं है। तय करने के लिए टैप करें।"
+      }
+    },
+    "No alert for Sunrise. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सूर्योदय के लिए कोई अलर्ट नहीं है। तय करने के लिए टैप करें।"
+      }
+    },
+    "No alert set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "कोई अलर्ट तय नहीं है। तय करने के लिए टैप करें।"
+      }
+    },
+    "No upcoming prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "कोई आने वाली नमाज़ नहीं"
+      }
+    },
+    "Not now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अभी नहीं"
+      }
+    },
+    "Not visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नहीं दिखता"
+      }
+    },
+    "Notify me on Hilal Watch evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रुयत-ए-हिलाल की शाम को सूचना दें"
+      }
+    },
+    "Notify night before fasting day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रोज़े से एक रात पहले सूचना दें"
+      }
+    },
+    "OK": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ठीक है"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ऐप खुलने पर आपका मौजूदा स्थान जाँचा जाएगा, और अगर यह बदल गया है तो शहर बदलने का सुझाव दिया जाएगा।"
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ऐप खुलने पर आपका मौजूदा स्थान जाँचा जाएगा, और अगर यह सहेजे गए शहर से 25 किलोमीटर से ज़्यादा दूर है तो शहर बदलने के लिए पूछा जाएगा।"
+      }
+    },
+    "Open Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रुयत-ए-हिलाल खोलें"
+      }
+    },
+    "Open main window →": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मुख्य विंडो खोलें →"
+      }
+    },
+    "Open settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सेटिंग खोलें"
+      }
+    },
+    "Optical aid": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दूरबीन से"
+      }
+    },
+    "Optical aid needed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दूरबीन की ज़रूरत"
+      }
+    },
+    "Prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नमाज़"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क़िब्ले की ओर रुख़ किया हुआ जा-नमाज़"
+      }
+    },
+    "Privacy": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गोपनीयता"
+      }
+    },
+    "Qibla compass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क़िब्ला कंपास"
+      }
+    },
+    "Qiblah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क़िब्ला"
+      }
+    },
+    "Qiblah Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क़िब्ले की दिशा"
+      }
+    },
+    "Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क़िब्ले की दिशा"
+      }
+    },
+    "Re-detect": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दोबारा पता करें"
+      }
+    },
+    "Recalibrate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दोबारा कैलिब्रेट करें"
+      }
+    },
+    "Receive a notification ~30 min before sunset on the 29th of the Hijri month": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हिजरी महीने की 29 तारीख़ को सूर्यास्त से लगभग 30 मिनट पहले सूचना पाएँ"
+      }
+    },
+    "Reset": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रीसेट करें"
+      }
+    },
+    "Reset adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "समायोजन रीसेट करें"
+      }
+    },
+    "Reset all adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सभी समायोजन रीसेट करें"
+      }
+    },
+    "Reset display size to default": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "डिस्प्ले का आकार डिफ़ॉल्ट पर रीसेट करें"
+      }
+    },
+    "STOP": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रोकें"
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अकेले शनिवार का रोज़ा रखना मकरूह है। जुमा (शुक्रवार) को भी जोड़ने पर विचार करें।"
+      }
+    },
+    "Save": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सहेजें"
+      }
+    },
+    "Select Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अपना स्थान चुनें"
+      }
+    },
+    "Select a city": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शहर चुनें"
+      }
+    },
+    "Select a country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "देश चुनें"
+      }
+    },
+    "Select a location first": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "पहले स्थान चुनें"
+      }
+    },
+    "Select adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ के लिए अज़ान चुनें"
+      }
+    },
+    "Select the calculation method used in your region.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अपने इलाक़े में इस्तेमाल होने वाली गणना की विधि चुनें।"
+      }
+    },
+    "Send system notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सिस्टम सूचनाएँ भेजें"
+      }
+    },
+    "Set Qibla Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क़िब्ले की दिशा तय करें"
+      }
+    },
+    "Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सेटिंग"
+      }
+    },
+    "Share": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शेयर करें"
+      }
+    },
+    "Share Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हिलाल का नक़्शा शेयर करें"
+      }
+    },
+    "Shia tradition: commemoration day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शिया परंपरा: स्मरण का दिन"
+      }
+    },
+    "Show Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क़िब्ले की दिशा दिखाएँ"
+      }
+    },
+    "Show Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सुन्नत के वक़्त दिखाएँ"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "डायनैमिक आइलैंड और लॉक स्क्रीन पर पूरे दिन अगली नमाज़ की उलटी गिनती दिखाता है"
+      }
+    },
+    "Sound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आवाज़"
+      }
+    },
+    "Start Iqamah automatically when you log in": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "लॉगइन करते ही Iqamah अपने-आप शुरू करें"
+      }
+    },
+    "Step %lld of %lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%2$lld में से चरण %1$lld"
+      }
+    },
+    "Stop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रोकें"
+      }
+    },
+    "Stop adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अज़ान रोकें"
+      }
+    },
+    "Stop preview": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "प्रीव्यू रोकें"
+      }
+    },
+    "Suhoor ends": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सहरी ख़त्म"
+      }
+    },
+    "Suhoor lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सहरी से पहले सूचना: %lld मिनट"
+      }
+    },
+    "Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सुन्नत के वक़्त"
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सुन्नत के वक़्त, सिमटा हुआ। फैलाने के लिए टैप करें।"
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सुन्नत के वक़्त, फैला हुआ। समेटने के लिए टैप करें।"
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सुन्नी परंपरा: सुन्नत रोज़ा"
+      }
+    },
+    "Sunrise at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सूर्योदय %@ पर"
+      }
+    },
+    "Support": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सहायता"
+      }
+    },
+    "Switch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "बदलें"
+      }
+    },
+    "TIME FOR PRAYER": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नमाज़ का वक़्त"
+      }
+    },
+    "Tabular": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सारणीबद्ध"
+      }
+    },
+    "Tahajjud and Duha prayer windows": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "तहज्जुद और चाश्त की नमाज़ के वक़्त"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ के लिए अज़ान तय करने के लिए टैप करें"
+      }
+    },
+    "The Hanafi school uses a different shadow length calculation.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हनफ़ी मसलक साये की लंबाई की अलग गणना इस्तेमाल करता है।"
+      }
+    },
+    "The S-Curve": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "S-वक्र"
+      }
+    },
+    "Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "वक़्त"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ तक का वक़्त: %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अगली नमाज़ तक का वक़्त"
+      }
+    },
+    "Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "वक़्त"
+      }
+    },
+    "Today · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आज · %@"
+      }
+    },
+    "Tomorrow · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "कल · %@"
+      }
+    },
+    "Try Again": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दोबारा कोशिश करें"
+      }
+    },
+    "Umm Al-Qura": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "उम्मुल क़ुरा"
+      }
+    },
+    "Unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आवाज़ चालू"
+      }
+    },
+    "Unmute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ की अज़ान चालू करें"
+      }
+    },
+    "Unmute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अज़ान चालू करें"
+      }
+    },
+    "Unmute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सभी अज़ानें चालू करें"
+      }
+    },
+    "Unmute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सभी अज़ान की आवाज़ें चालू करें"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इस नमाज़ की आवाज़ चालू करें"
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ARCL (प्रकाश चाप) और ARCV से q-मान निकालता है। छह श्रेणियों (A–F) को घटाकर A–D किया गया है। इंडियन एस्ट्रोनॉमिकल एफ़ेमेरिस की सारणियों पर आधारित।"
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हिलाल की चौड़ाई W (आर्कमिनट) और दृश्य चाप ARCV का इस्तेमाल करता है। 737 ICOP अवलोकनों से जाँचा गया। श्रेणियाँ A–D, V = ARCV − f(W) पर आधारित हैं।"
+      }
+    },
+    "Version %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "संस्करण %@"
+      }
+    },
+    "Visibility Scale": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दृश्यता पैमाना"
+      }
+    },
+    "We'll use your location to calculate accurate prayer times.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सही नमाज़ के वक़्त निकालने के लिए हम आपके स्थान का इस्तेमाल करेंगे।"
+      }
+    },
+    "Weekly schedule": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हफ़्ते का कार्यक्रम"
+      }
+    },
+    "Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आपका स्थान"
+      }
+    },
+    "a11y.listSeparator": {
+      "stringUnit": {
+        "state": "translated",
+        "value": ", "
+      }
+    },
+    "adhaan.option.noAdhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "कोई अज़ान नहीं"
+      }
+    },
+    "adhaan.option.noAlert": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "कोई अलर्ट नहीं"
+      }
+    },
+    "adhaanChip.a11y.selected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@, चुना गया"
+      }
+    },
+    "banner.arc.maghribShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मग़रिब"
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "यह अनुवाद एक प्रीव्यू है और इसमें ग़लतियाँ हो सकती हैं। जो भी ग़लत लगे, उसकी रिपोर्ट करके इसे बेहतर बनाने में हमारी मदद करें।"
+      }
+    },
+    "betaNotice.ok": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ठीक है"
+      }
+    },
+    "betaNotice.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अनुवाद का प्रीव्यू"
+      }
+    },
+    "compass.E": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "पू"
+      }
+    },
+    "compass.N": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "उ"
+      }
+    },
+    "compass.NE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "उ-पू"
+      }
+    },
+    "compass.NW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "उ-प"
+      }
+    },
+    "compass.S": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "द"
+      }
+    },
+    "compass.SE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "द-पू"
+      }
+    },
+    "compass.SW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "द-प"
+      }
+    },
+    "compass.W": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "प"
+      }
+    },
+    "e.g. 13:30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "जैसे 13:30"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "जैसे दोपहर 1:30"
+      }
+    },
+    "from %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ से"
+      }
+    },
+    "hilal.criterion.hmnao": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "HMNAO"
+      }
+    },
+    "hilal.criterion.odeh": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ओदेह"
+      }
+    },
+    "hilal.criterion.yallop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "यैलप"
+      }
+    },
+    "hilal.evening.d29": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29वीं शाम"
+      }
+    },
+    "hilal.evening.d30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30वीं शाम"
+      }
+    },
+    "hilal.monthLabel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ — अगले हिजरी महीने की शुरुआत की पुष्टि"
+      }
+    },
+    "hilal.picker.criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मानदंड"
+      }
+    },
+    "hilal.picker.evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शाम"
+      }
+    },
+    "hilal.share.encodeFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इमेज एनकोड नहीं हो सकी।"
+      }
+    },
+    "hilal.share.snapshotFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नक़्शे का स्नैपशॉट नहीं बन सका।"
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रुयत-ए-हिलाल · %1$@ · दुनिया के %2$@ हिस्से में आसानी से दिखता है · Iqamah के ज़रिए"
+      }
+    },
+    "hilal.sighting.arcl": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "प्रकाश चाप"
+      }
+    },
+    "hilal.sighting.arcv": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दृश्य चाप"
+      }
+    },
+    "hilal.sighting.width": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हिलाल की चौड़ाई"
+      }
+    },
+    "main.hilalWatchTonight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आज रात रुयत-ए-हिलाल"
+      }
+    },
+    "menu.about": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah के बारे में"
+      }
+    },
+    "menu.moonSighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रुयत-ए-हिलाल…"
+      }
+    },
+    "menu.openMainWindow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मुख्य विंडो खोलें"
+      }
+    },
+    "menu.quit": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah बंद करें"
+      }
+    },
+    "menu.settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सेटिंग"
+      }
+    },
+    "moon.phase.a11y": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$#@days@"
+      },
+      "substitutions": {
+        "days": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg दिन का"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg दिन का"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "moon.phase.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "पहली चौथाई"
+      }
+    },
+    "moon.phase.fullMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "पूरा चाँद"
+      }
+    },
+    "moon.phase.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आख़िरी चौथाई"
+      }
+    },
+    "moon.phase.newMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नया चाँद"
+      }
+    },
+    "moon.phase.waningCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "घटता अर्धचंद्र"
+      }
+    },
+    "moon.phase.waningGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "घटता तीन-चौथाई चाँद"
+      }
+    },
+    "moon.phase.waxingCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "बढ़ता अर्धचंद्र"
+      }
+    },
+    "moon.phase.waxingGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "बढ़ता तीन-चौथाई चाँद"
+      }
+    },
+    "moveAlert.currentLocationFallback": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अपने मौजूदा स्थान"
+      }
+    },
+    "popover.moon.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "पहली चौ."
+      }
+    },
+    "popover.moon.full": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "पूरा"
+      }
+    },
+    "popover.moon.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आख़िरी चौ."
+      }
+    },
+    "popover.moon.new": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नया"
+      }
+    },
+    "popover.moon.waning": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "घटता"
+      }
+    },
+    "popover.moon.waxing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "बढ़ता"
+      }
+    },
+    "prayerRow.a11y.adjusted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%lld मिनट समायोजित"
+      }
+    },
+    "prayerRow.a11y.atTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ %2$@ पर"
+      }
+    },
+    "prayerRow.a11y.muted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आवाज़ बंद"
+      }
+    },
+    "prayerRow.a11y.nextPrayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अगली नमाज़"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इस डिवाइस पर वर्ल्ड ट्रैकिंग समर्थित नहीं है।"
+      }
+    },
+    "qiblah.panel.bearing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दिशा कोण"
+      }
+    },
+    "qiblah.panel.from": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आपका स्थान"
+      }
+    },
+    "qiblah.panel.makkah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मक्का मुकर्रमा"
+      }
+    },
+    "qiblah.panel.to": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गंतव्य"
+      }
+    },
+    "settings.language.beta": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "बीटा"
+      }
+    },
+    "settings.language.betaRow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · बीटा"
+      }
+    },
+    "settings.language.dismissNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हटाएँ"
+      }
+    },
+    "settings.language.fallbackNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दूसरे डिवाइस पर चुनी गई भाषा इस संस्करण में उपलब्ध नहीं है, इसलिए Iqamah सिस्टम की भाषा इस्तेमाल करता है।"
+      }
+    },
+    "settings.language.nextLaunchNote.iOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नई भाषा अगली बार Iqamah खोलने पर इस्तेमाल होगी।"
+      }
+    },
+    "settings.language.reportIssue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अनुवाद की समस्या बताएँ"
+      }
+    },
+    "settings.language.restartAlert.later": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "बाद में"
+      }
+    },
+    "settings.language.restartAlert.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah दोबारा शुरू होने के बाद नई भाषा इस्तेमाल करेगा।"
+      }
+    },
+    "settings.language.restartAlert.restartNow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अभी रीस्टार्ट करें"
+      }
+    },
+    "settings.language.restartAlert.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "लागू करने के लिए रीस्टार्ट करें"
+      }
+    },
+    "settings.language.restartNote.macOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नई भाषा इस्तेमाल करने के लिए Iqamah को रीस्टार्ट करें।"
+      }
+    },
+    "settings.launchAtLogin.approvalInfo": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah लॉगइन पर खुलने की अनुमति माँग रहा है। कृपया सिस्टम सेटिंग → सामान्य → लॉगइन आइटम में मंज़ूरी दें।"
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "लॉगइन पर शुरू होना चालू नहीं हो सका: %@। Iqamah को चालू करने के लिए सिस्टम सेटिंग → सामान्य → लॉगइन आइटम खोलकर देखें।"
+      }
+    },
+    "settings.location.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान उपलब्ध नहीं — शहर ख़ुद चुनें"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सुबह की नफ़्ल नमाज़"
+      }
+    },
+    "sunnah.tahajjud.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रात की नफ़्ल नमाज़"
+      }
+    },
+    "until %@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ तक, %2$@ पर"
+      }
+    },
+    "until next": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अगली नमाज़ तक"
+      }
+    },
+    "until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अगली नमाज़ तक"
+      }
+    },
+    "📍 %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %@"
+      }
+    },
+    "📍 %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %1$@ · %2$@"
+      }
+    },
+    "🔔 Alert tones": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🔔 अलर्ट टोन"
+      }
+    },
+    "🕌 Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕌 अज़ान"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "adhaan.name.fajrRecording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "फ़ज्र की अज़ान %@"
+      }
+    },
+    "adhaan.name.recording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अज़ान %@"
+      }
+    },
+    "adhaan.name.silent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ख़ामोश"
+      }
+    },
+    "adhaan.name.tone_breeze": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हल्की हवा"
+      }
+    },
+    "adhaan.name.tone_glass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "काँच की घंटी"
+      }
+    },
+    "adhaan.name.tone_hero": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हीरो"
+      }
+    },
+    "adhaan.name.tone_ping": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हल्की पिंग"
+      }
+    },
+    "adhaan.name.tone_tink": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हल्की घंटी"
+      }
+    },
+    "appearance.dark": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गहरा"
+      }
+    },
+    "appearance.light": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हल्का"
+      }
+    },
+    "appearance.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सिस्टम"
+      }
+    },
+    "asr.method.hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हनफ़ी"
+      }
+    },
+    "asr.method.standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मानक (शाफ़िई/मालिकी/हंबली)"
+      }
+    },
+    "calc.method.egypt.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मिस्र की जनरल अथॉरिटी ऑफ़ सर्वे"
+      }
+    },
+    "calc.method.egypt.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मिस्र"
+      }
+    },
+    "calc.method.isna.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इस्लामिक सोसाइटी ऑफ़ नॉर्थ अमेरिका (ISNA)"
+      }
+    },
+    "calc.method.isna.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ISNA"
+      }
+    },
+    "calc.method.jafari.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "जाफ़री (ईरान के बाहर शिया)"
+      }
+    },
+    "calc.method.jafari.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "जाफ़री"
+      }
+    },
+    "calc.method.karachi.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "यूनिवर्सिटी ऑफ़ इस्लामिक साइंसेज़, कराची"
+      }
+    },
+    "calc.method.karachi.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "कराची"
+      }
+    },
+    "calc.method.mwl.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मुस्लिम वर्ल्ड लीग"
+      }
+    },
+    "calc.method.mwl.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "MWL"
+      }
+    },
+    "calc.method.tehran.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "तेहरान यूनिवर्सिटी का जियोफ़िज़िक्स इंस्टीट्यूट"
+      }
+    },
+    "calc.method.tehran.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "तेहरान"
+      }
+    },
+    "calc.method.ummAlQura.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "उम्मुल क़ुरा यूनिवर्सिटी, मक्का"
+      }
+    },
+    "calc.method.ummAlQura.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "उम्मुल क़ुरा"
+      }
+    },
+    "calc.recommendedFor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ के लिए अनुशंसित"
+      }
+    },
+    "error.citiesDatabaseCorrupted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शहरों का डेटाबेस ख़राब है: %@। कृपया ऐप दोबारा इंस्टॉल करें।"
+      }
+    },
+    "error.citiesDatabaseLoadFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शहरों का डेटाबेस लोड नहीं हो सका: %@"
+      }
+    },
+    "error.citiesDatabaseNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शहरों का डेटाबेस नहीं मिला। कृपया ऐप दोबारा इंस्टॉल करें या सहायता से संपर्क करें।"
+      }
+    },
+    "error.hijriConversionFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ को हिजरी कैलेंडर में बदलने में विफल"
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नमाज़ के वक़्त का %1$@ मिनट का समायोजन मान्य सीमा (%2$@ से %3$@) से बाहर है"
+      }
+    },
+    "error.invalidCalculationMethod": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "गणना की विधि '%@' पहचानी नहीं गई"
+      }
+    },
+    "error.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अमान्य निर्देशांक: अक्षांश %1$@° (-90 से 90 के बीच होना चाहिए), देशांतर %2$@° (-180 से 180 के बीच होना चाहिए)"
+      }
+    },
+    "error.invalidDate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अमान्य तारीख़: %@"
+      }
+    },
+    "error.invalidPrayerTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ के लिए ग़लत वक़्त निकला: %2$@"
+      }
+    },
+    "error.invalidQiblahAngle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अमान्य क़िब्ला कोण: %@° (0-360 के बीच होना चाहिए)"
+      }
+    },
+    "error.invalidTimezone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "टाइमज़ोन '%@' मान्य नहीं है"
+      }
+    },
+    "error.locationServicesDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान की अनुमति नहीं दी गई है। कृपया सिस्टम सेटिंग > गोपनीयता और सुरक्षा > स्थान सेवा में स्थान सेवा चालू करें।"
+      }
+    },
+    "error.locationServicesFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान प्राप्त करने में विफल: %@"
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इस डिवाइस पर स्थान सेवा प्रतिबंधित है। कृपया पैरेंटल कंट्रोल या डिवाइस प्रबंधन की सेटिंग जाँचें।"
+      }
+    },
+    "error.prayerTimeCalculationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नमाज़ के वक़्त की गणना विफल रही: %@"
+      }
+    },
+    "error.reason.citiesDatabase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ऐप का शहरों का डेटाबेस ग़ायब या ख़राब है।"
+      }
+    },
+    "error.reason.locationPermission": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आपके मौजूदा स्थान के लिए सही नमाज़ के वक़्त निकालने के लिए स्थान की अनुमति ज़रूरी है।"
+      }
+    },
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "कृपया सूची से कोई मान्य शहर चुनें या अपना GPS स्थान जाँचें।"
+      }
+    },
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सिस्टम सेटिंग खोलें, गोपनीयता और सुरक्षा > स्थान सेवा में जाएँ और Iqamah के लिए स्थान की अनुमति चालू करें।"
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान सेवा चालू करने के लिए अपने डिवाइस के एडमिनिस्ट्रेटर से संपर्क करें।"
+      }
+    },
+    "error.recovery.reinstall": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ऐप दोबारा इंस्टॉल करके देखें। समस्या बनी रहे तो सहायता से संपर्क करें।"
+      }
+    },
+    "error.resourceNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ज़रूरी रिसोर्स '%@' नहीं मिला"
+      }
+    },
+    "error.serviceInitializationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ शुरू करने में विफल। कृपया ऐप दोबारा शुरू करें।"
+      }
+    },
+    "error.settingsPersistenceFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सेटिंग सहेजने में विफल: %@"
+      }
+    },
+    "error.unexpectedError": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "एक अनपेक्षित त्रुटि हुई: %@"
+      }
+    },
+    "fasting.label.iftar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इफ़्तार"
+      }
+    },
+    "fasting.label.suhoor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सहरी"
+      }
+    },
+    "fasting.prohibited.eidAlAdha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ईदुल-अज़हा"
+      }
+    },
+    "fasting.prohibited.eidAlFitr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ईदुल-फ़ित्र"
+      }
+    },
+    "fasting.prohibited.tashriq11": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "11 ज़ुल-हिज्जा (तशरीक़)"
+      }
+    },
+    "fasting.prohibited.tashriq12": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "12 ज़ुल-हिज्जा (तशरीक़)"
+      }
+    },
+    "fasting.prohibited.tashriq13": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "13 ज़ुल-हिज्जा (तशरीक़)"
+      }
+    },
+    "hilal.visibility.A": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आसानी से दिखता है"
+      }
+    },
+    "hilal.visibility.B": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अच्छे हालात में दिखता है"
+      }
+    },
+    "hilal.visibility.C": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दूरबीन की ज़रूरत पड़ सकती है"
+      }
+    },
+    "hilal.visibility.D": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नहीं दिखता"
+      }
+    },
+    "notification.fasting.iftar.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इफ़्तार में %lld मिनट बाक़ी"
+      }
+    },
+    "notification.fasting.iftar.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इफ़्तार में %1$lld मिनट बाक़ी — मग़रिब %2$@ पर"
+      }
+    },
+    "notification.fasting.iftar.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ इफ़्तार क़रीब है"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आज रात पहली सहरी है"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🌙 रमज़ान कल से शुरू"
+      }
+    },
+    "notification.fasting.suhoor.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सहरी ख़त्म होने में %lld मिनट बाक़ी"
+      }
+    },
+    "notification.fasting.suhoor.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सहरी ख़त्म होने में %1$lld मिनट बाक़ी — फ़ज्र %2$@ पर"
+      }
+    },
+    "notification.fasting.suhoor.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ सहरी की याद"
+      }
+    },
+    "notification.fasting.tomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सहरी की तैयारी आज रात से शुरू"
+      }
+    },
+    "notification.fasting.tomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕗 कल रोज़ा"
+      }
+    },
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सूर्यास्त के लगभग 30 मिनट बाद हिलाल देखने की कोशिश करें।"
+      }
+    },
+    "notification.hilal.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आज रात रुयत-ए-हिलाल"
+      }
+    },
+    "notification.prayerTime.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ का वक़्त हो गया है"
+      }
+    },
+    "notification.prayerTime.watchTitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ का वक़्त"
+      }
+    },
+    "prayer.asr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अस्र"
+      }
+    },
+    "prayer.dhuhr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ज़ुहर"
+      }
+    },
+    "prayer.duha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "चाश्त"
+      }
+    },
+    "prayer.fajr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "फ़ज्र"
+      }
+    },
+    "prayer.isha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "इशा"
+      }
+    },
+    "prayer.maghrib": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मग़रिब"
+      }
+    },
+    "prayer.sunrise": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सूर्योदय"
+      }
+    },
+    "prayer.tahajjud": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "तहज्जुद"
+      }
+    },
+    "settings.language.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सिस्टम की भाषा"
+      }
+    },
+    "settings.language.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "भाषा"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "%@: %@%lldm": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@%3$lldमि"
+      }
+    },
+    "24-hour time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "24-घंटे का समय"
+      }
+    },
+    "All Cities": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सभी शहर"
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "iPhone या Mac पर ट्रिगर और रिमाइंडर सेट करें"
+      }
+    },
+    "Current Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मौजूदा स्थान"
+      }
+    },
+    "Enable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "चालू करें"
+      }
+    },
+    "Hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "हनफ़ी"
+      }
+    },
+    "Heading unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "दिशा उपलब्ध नहीं"
+      }
+    },
+    "Location needed\nfor Qibla": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "क़िब्ले के लिए\nस्थान ज़रूरी"
+      }
+    },
+    "Notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सूचनाएँ"
+      }
+    },
+    "Prayer Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नमाज़ के वक़्त"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "नमाज़ पर हैप्टिक"
+      }
+    },
+    "Set City Manually": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "शहर ख़ुद चुनें"
+      }
+    },
+    "Standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मानक"
+      }
+    },
+    "Sunnah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "सुन्नत"
+      }
+    },
+    "Update via GPS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "GPS से अपडेट करें"
+      }
+    },
+    "Updating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अपडेट हो रहा है…"
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "लगता है आप %1$@ में हैं, %3$@ से ~%2$@ दूर। बदलें?"
+      }
+    },
+    "watch.location.notSet": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "तय नहीं"
+      }
+    },
+    "watch.locationSetup.detecting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आपका स्थान पता किया जा रहा है…"
+      }
+    },
+    "watch.locationSetup.enableInSettings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "वॉच सेटिंग में स्थान चालू करें"
+      }
+    },
+    "watch.locationSetup.timedOut": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान का पता नहीं चला — शहर चुनने के लिए सेटिंग खोलें।"
+      }
+    },
+    "watch.locationSetup.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "स्थान उपलब्ध नहीं — दोबारा कोशिश के लिए टैप करें"
+      }
+    },
+    "watch.qibla.distance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "मक्का · %.0f किमी"
+      }
+    },
+    "watch.qibla.face": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "रुख़ करें: %1$.0f° %2$@"
+      }
+    },
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आपका रुख़ क़िब्ले की ओर है ✓"
+      }
+    },
+    "watch.qibla.turnLeft": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%.0f° बाएँ घूमें"
+      }
+    },
+    "watch.qibla.turnRight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%.0f° दाएँ घूमें"
+      }
+    }
+  },
+  "IqamahLiveActivity/Localizable.xcstrings": {
+    "Open Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah खोलें"
+      }
+    },
+    "at %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ पर · %2$@"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "%@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ %2$@ पर"
+      }
+    },
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आपके वॉच फ़ेस पर अगली नमाज़ की उलटी गिनती।"
+      }
+    },
+    "complication.countdown.hoursMinutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$lldघं %2$lldमि"
+      }
+    },
+    "complication.countdown.minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%lldमि"
+      }
+    },
+    "complication.countdown.now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "अभी"
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "आपके स्थान के लिए अगली नमाज़ की उलटी गिनती।"
+      }
+    },
+    "widget.prayer.dhuhrShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ज़ुहर"
+      }
+    }
+  }
+}

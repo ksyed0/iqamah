@@ -131,7 +131,7 @@
 
         private var adhaanPill: some View {
             let isSet = selectedAdhaan.id != "silent"
-            return Text(isSet ? selectedAdhaan.shortName : L10n.string(
+            return Text(isSet ? selectedAdhaan.localizedShortName(language: LaunchLanguage.current) : L10n.string(
                 "adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
                 comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer."
             ))
@@ -155,16 +155,16 @@
 
         // LocalizedStringKey return types keep these literals visible to string extraction.
         private func adhaanPillAccessibilityLabel(isSet: Bool) -> LocalizedStringKey {
-            isSet ? "Adhaan: \(selectedAdhaan.displayName). Tap to change." : "No adhaan set. Tap to set."
+            isSet ? "Adhaan: \(selectedAdhaan.localizedName(language: LaunchLanguage.current)). Tap to change." : "No adhaan set. Tap to set."
         }
 
         private func alertPillAccessibilityLabel(isSet: Bool) -> LocalizedStringKey {
-            isSet ? "Alert: \(selectedAdhaan.displayName). Tap to change." : "No alert set. Tap to set."
+            isSet ? "Alert: \(selectedAdhaan.localizedName(language: LaunchLanguage.current)). Tap to change." : "No alert set. Tap to set."
         }
 
         private var alertPill: some View {
             let isSet = selectedAdhaan.id != "silent"
-            return Text(isSet ? selectedAdhaan.shortName : L10n.string(
+            return Text(isSet ? selectedAdhaan.localizedShortName(language: LaunchLanguage.current) : L10n.string(
                 "adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
                 comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise."
             ))
@@ -328,7 +328,7 @@
                                     comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer."
                                 )
                             }
-                            return adhaan.shortName
+                            return adhaan.localizedShortName(language: LaunchLanguage.current)
                         }()
                         Button(action: {
                             // Play a preview so the user can hear before committing.

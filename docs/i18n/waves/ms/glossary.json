@@ -1,0 +1,375 @@
+{
+  "fajr": {
+    "term": "Subuh",
+    "alt": [
+      "Fajr"
+    ],
+    "note": "Malaysian/Brunei/JAKIM convention (Subuh)."
+  },
+  "sunrise": {
+    "term": "Syuruk",
+    "alt": [
+      "matahari terbit"
+    ],
+    "note": "Syuruk is the name used in Malaysian prayer timetables for sunrise."
+  },
+  "dhuhr": {
+    "term": "Zohor",
+    "alt": [
+      "Zuhr",
+      "Dhuhr"
+    ],
+    "note": "Malaysian spelling Zohor (Indonesian would be Zuhur)."
+  },
+  "asr": {
+    "term": "Asar",
+    "alt": [
+      "Asr"
+    ],
+    "note": "Malaysian spelling Asar."
+  },
+  "maghrib": {
+    "term": "Maghrib",
+    "alt": [
+      "Mghrb",
+      "Magh"
+    ],
+    "note": "Maghrib in Malaysia; 'Magh' used as the ~5-character arc label."
+  },
+  "isha": {
+    "term": "Isyak",
+    "alt": [
+      "Isha"
+    ],
+    "note": "Malaysian spelling Isyak."
+  },
+  "tahajjud": {
+    "term": "Tahajud",
+    "alt": [
+      "Tahajjud"
+    ],
+    "note": "Common Malay spelling Tahajud."
+  },
+  "duha": {
+    "term": "Dhuha",
+    "alt": [
+      "Duha"
+    ],
+    "note": "Common Malaysian spelling Dhuha (solat sunat Dhuha)."
+  },
+  "qibla": {
+    "term": "Kiblat",
+    "alt": [
+      "Qiblat",
+      "Qibla",
+      "Qiblah"
+    ],
+    "note": "Standard Malay spelling kiblat (DBP)."
+  },
+  "adhan": {
+    "term": "Azan",
+    "alt": [
+      "Adhan",
+      "Adhaan"
+    ],
+    "note": "Standard Malay azan."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [
+      "Iqamat"
+    ],
+    "note": "Brand kept in Latin as 'Iqamah'. The word in Malay is iqamat/iqamah (second call to prayer); not used in the UI."
+  },
+  "suhoor": {
+    "term": "Sahur",
+    "alt": [
+      "Suhoor",
+      "Suhur"
+    ],
+    "note": "Malay sahur."
+  },
+  "iftar": {
+    "term": "Berbuka",
+    "alt": [
+      "Iftar",
+      "berbuka puasa"
+    ],
+    "note": "Malay everyday word for breaking the fast is 'berbuka (puasa)'; 'iftar' is also understood. Used as 'Berbuka' / 'waktu berbuka'."
+  },
+  "ramadan": {
+    "term": "Ramadan",
+    "alt": [
+      "Ramadhan"
+    ],
+    "note": "Malay spelling Ramadan."
+  },
+  "hilal": {
+    "term": "Hilal",
+    "alt": [
+      "anak bulan"
+    ],
+    "note": "Hilal kept; the feature name is 'Cerapan Hilal' (cerapan = observation, official Malaysian usage in rukyah hilal)."
+  },
+  "crescent": {
+    "term": "bulan sabit",
+    "alt": [
+      "sabit"
+    ],
+    "note": "Crescent moon = bulan sabit."
+  },
+  "moon-sighting": {
+    "term": "Cerapan Anak Bulan",
+    "alt": [
+      "Cerapan Hilal",
+      "rukyah"
+    ],
+    "note": "Anak bulan = new crescent; cerapan = sighting/observation. Alternative: Rukyah Hilal."
+  },
+  "hijri": {
+    "term": "Hijrah",
+    "alt": [
+      "Hijri"
+    ],
+    "note": "Malay calendar name is Kalendar Hijrah / Tarikh Hijrah."
+  },
+  "sunnah": {
+    "term": "sunat",
+    "alt": [
+      "Sunnah"
+    ],
+    "note": "Malay 'sunat' (solat sunat, puasa sunat). 'Sunat' alone can also mean circumcision, but 'solat/puasa sunat' is standard."
+  },
+  "makkah": {
+    "term": "Makkah",
+    "alt": [
+      "Mekah",
+      "Mecca"
+    ],
+    "note": "Makkah is the official Malaysian spelling alongside Mekah."
+  },
+  "ayyam-al-beed": {
+    "term": "Ayyamul Bidh",
+    "alt": [
+      "Ayyam al-Beed",
+      "Hari Putih"
+    ],
+    "note": "Established Malay form: puasa Ayyamul Bidh."
+  },
+  "arafah": {
+    "term": "Arafah",
+    "alt": [
+      "Arafat"
+    ],
+    "note": "Hari Arafah."
+  },
+  "eid": {
+    "term": "Hari Raya",
+    "alt": [
+      "Aidil",
+      "Eid"
+    ],
+    "note": "Malay: Hari Raya Aidilfitri / Aidiladha."
+  },
+  "eid-al-fitr": {
+    "term": "Aidilfitri",
+    "alt": [
+      "Hari Raya Aidilfitri",
+      "Eid al-Fitr"
+    ],
+    "note": "Hari Raya Aidilfitri."
+  },
+  "eid-al-adha": {
+    "term": "Aidiladha",
+    "alt": [
+      "Hari Raya Haji",
+      "Hari Raya Korban",
+      "Eid al-Adha"
+    ],
+    "note": "Hari Raya Aidiladha (also Hari Raya Haji / Korban)."
+  },
+  "tashriq": {
+    "term": "Tasyrik",
+    "alt": [
+      "Tashriq"
+    ],
+    "note": "Hari Tasyrik."
+  },
+  "ashura": {
+    "term": "Asyura",
+    "alt": [
+      "Ashura"
+    ],
+    "note": "Malay Asyura (10 Muharram)."
+  },
+  "tasua": {
+    "term": "Tasu'a",
+    "alt": [
+      "Tasuaa",
+      "Tasua"
+    ],
+    "note": "Rarely used in Malay; transliterated as in source. Nine Muharram is commonly just 'puasa 9 Muharram'."
+  },
+  "laylat-al-baraah": {
+    "term": "Nisfu Syaaban",
+    "alt": [
+      "Lailatul Baraah",
+      "Laylat al-Bara'ah"
+    ],
+    "note": "In Malay the night of 15 Sha'ban is 'Malam Nisfu Syaaban'."
+  },
+  "mabath": {
+    "term": "Mab'ath",
+    "alt": [
+      "Mabath"
+    ],
+    "note": "Malay Sunni practice marks 27 Rejab as Israk Mikraj; Mab'ath an-Nabi kept as in source (Shia method)."
+  },
+  "shawwal": {
+    "term": "Syawal",
+    "alt": [
+      "Shawwal"
+    ],
+    "note": "Malay month name Syawal."
+  },
+  "muharram": {
+    "term": "Muharram",
+    "alt": [],
+    "note": "Reviewer: removed alt 'Maal Hijrah'. Maal Hijrah is the Islamic New Year (1 Muharram), not a name of the month; it must not satisfy the Muharram term gate."
+  },
+  "shaban": {
+    "term": "Syaaban",
+    "alt": [
+      "Syaban",
+      "Shaban"
+    ],
+    "note": "Malay month name Syaaban (also written Sya'ban)."
+  },
+  "rajab": {
+    "term": "Rejab",
+    "alt": [
+      "Rajab"
+    ],
+    "note": "Malay month name Rejab."
+  },
+  "dhul-hijjah": {
+    "term": "Zulhijjah",
+    "alt": [
+      "Dhul-Hijjah",
+      "Zulhijah"
+    ],
+    "note": "Malay month name Zulhijjah."
+  },
+  "calc-mwl": {
+    "term": "Liga Muslim Sedunia",
+    "alt": [
+      "MWL",
+      "Liga Dunia Islam",
+      "Liga Dunia Muslim"
+    ],
+    "note": "No single fixed Malay name; 'Liga Muslim Sedunia' used in Malaysian media. Short form MWL kept."
+  },
+  "calc-isna": {
+    "term": "Persatuan Islam Amerika Utara",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Literal translation; acronym ISNA kept."
+  },
+  "calc-egypt": {
+    "term": "Pihak Berkuasa Am Ukur Mesir",
+    "alt": [
+      "Mesir",
+      "Egyptian"
+    ],
+    "note": "Literal translation of Egyptian General Authority of Survey; short form 'Mesir'."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm Al-Qura",
+    "alt": [
+      "Ummul Qura",
+      "Umm al-Qura"
+    ],
+    "note": "Proper name; Universiti Umm Al-Qura."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [],
+    "note": "City name unchanged in Malay."
+  },
+  "calc-tehran": {
+    "term": "Tehran",
+    "alt": [
+      "Teheran"
+    ],
+    "note": "City name unchanged in Malay (Tehran)."
+  },
+  "calc-jafari": {
+    "term": "Ja'fari",
+    "alt": [
+      "Jafari",
+      "Jaafari"
+    ],
+    "note": "School name transliterated."
+  },
+  "asr-standard": {
+    "term": "Piawai",
+    "alt": [
+      "Standard"
+    ],
+    "note": "'Piawai' = standard (DBP). Only used in the Asr method label."
+  },
+  "asr-hanafi": {
+    "term": "Hanafi",
+    "alt": [],
+    "note": "School name, unchanged."
+  },
+  "shafii": {
+    "term": "Syafie",
+    "alt": [
+      "Syafi'i",
+      "Shafi'i"
+    ],
+    "note": "Malaysian spelling Syafie (Mazhab Syafie)."
+  },
+  "maliki": {
+    "term": "Maliki",
+    "alt": [],
+    "note": "Mazhab Maliki."
+  },
+  "hanbali": {
+    "term": "Hanbali",
+    "alt": [
+      "Hambali"
+    ],
+    "note": "Mazhab Hanbali."
+  },
+  "kaaba": {
+    "term": "Kaabah",
+    "alt": [
+      "Kaaba",
+      "Ka'bah"
+    ],
+    "note": "Malay spelling Kaabah."
+  },
+  "shia": {
+    "term": "Syiah",
+    "alt": [
+      "Shia",
+      "Shi'ah"
+    ],
+    "note": "Malay spelling Syiah."
+  },
+  "sunni": {
+    "term": "Sunni",
+    "alt": [],
+    "note": "Same spelling in Malay."
+  },
+  "live-activity": {
+    "term": "Aktiviti Langsung",
+    "alt": [
+      "Live Activity"
+    ],
+    "note": "Apple's own Malay name for Live Activities (from macOS ControlCenterSettings ms localisation)."
+  }
+}

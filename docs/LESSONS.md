@@ -74,6 +74,8 @@ Encodes bug fixes and hard-won lessons as permanent rules. Every AI mistake shou
   - the gates caught plural-form and placeholder drift (`docs/i18n/ar-pilot/TRANSLATION_NOTES.md`, `scripts/check_catalogs.py`).
 
   It is recorded under US-0086; there is no BUG.
+- **Brand in two scripts is an owner decision, not a Step 0 regression.** **"Always list every place the brand is displayed as a standalone title before changing it, and use the `Brand` type (Latin first, so the paragraph stays left-to-right) only there; never in running sentences, notifications, accessibility labels, widgets or the watch."** *Learned when:* the owner chose to show "Iqamah · إقامة" in every language (2026-11-29). English-effective users therefore now see the added Arabic name in the main header (`BrandTitle`), the About title and the macOS menu header. That is the one deliberate exception to "English users see no change". VoiceOver still reads only "Iqamah".
+- **Display names that are persisted need a stable id.** **"Always keep the persisted English `displayName` and the stable `id` as they are, and localize the name at display time from the id (`Adhaan.localizedName(language:)`); never replace a stored name with a translated one."** *Learned when:* BUG-0086. `Adhaan` is `Codable` and the selected adhaan is saved with its English name, so translating the stored value would have changed saved settings and equality. Fixed with `localizedName`/`localizedShortName`, tested against the old English literals.
 
 ---
 

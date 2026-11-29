@@ -1,0 +1,37 @@
+{
+ "duha": {
+  "term": "चाश्त",
+  "alt": [
+   "ज़ुहा"
+  ],
+  "note": "South Asian usage for the forenoon prayer is चाश्त (also ज़ुहा). इशराक़ was dropped as an alt: it is a different, earlier optional prayer and must not satisfy the Duha gate."
+ },
+ "crescent": {
+  "term": "हिलाल",
+  "alt": [
+   "अर्धचंद्र"
+  ],
+  "note": "हिलाल for the crescent of a new month (Hilal Watch, crescent visibility and width). A waning crescent is never a hilal, so the moon-phase names use अर्धचंद्र (बढ़ता / घटता अर्धचंद्र). नया चाँद was dropped as an alt: it means 'new moon' (moon.phase.newMoon), a different phase."
+ },
+ "hilal": {
+  "term": "हिलाल",
+  "alt": [],
+  "note": "हिलाल for the new crescent. The feature 'Hilal Watch' is रुयत-ए-हिलाल (the established Indian Muslim term, as in the Ruyat-e-Hilal committees), not हिलाल दर्शन: दर्शन has Hindu devotional meaning, and चंद्र दर्शन is a Hindu moon-sighting observance."
+ },
+ "moon-sighting": {
+  "term": "रुयत-ए-हिलाल",
+  "alt": [
+   "चाँद देखना",
+   "चाँद की रुयत"
+  ],
+  "note": "The menu item 'Moon Sighting…' opens the Hilal Watch window, so it uses the same name, रुयत-ए-हिलाल…. चाँद देखना is kept as an alt."
+ },
+ "live-activity": {
+  "term": "लाइव ऐक्टिविटी",
+  "alt": [
+   "लाइव ऐक्टिविटीज़",
+   "लाइव एक्टिविटी"
+  ],
+  "note": "Verified against Apple's own Hindi resources on this Mac (2026-11-29 review): 'Live Activities' = लाइव ऐक्टिविटी."
+ }
+}

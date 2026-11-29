@@ -1,0 +1,317 @@
+{
+  "fajr": {
+    "term": "صبح",
+    "alt": [
+      "اذان صبح",
+      "نماز صبح",
+      "فجر"
+    ],
+    "note": "Prayer name is bare «صبح», parallel to the bare ظهر/عصر/مغرب/عشاء. «اذان صبح» names the call, not the prayer, and doubles up in templates such as «اذان %@» / «بی‌صدا کردن اذان %@». «اذان صبح» stays correct where the adhan itself is meant (recording names, 'Fajr at <time>' in notifications)."
+  },
+  "sunrise": {
+    "term": "طلوع آفتاب",
+    "alt": [
+      "طلوع"
+    ],
+    "note": ""
+  },
+  "dhuhr": {
+    "term": "ظهر",
+    "alt": [],
+    "note": "Iranian convention: «اذان ظهر» / «ظهر»; short form used."
+  },
+  "asr": {
+    "term": "عصر",
+    "alt": [],
+    "note": ""
+  },
+  "maghrib": {
+    "term": "مغرب",
+    "alt": [],
+    "note": "Same word in short arc label."
+  },
+  "isha": {
+    "term": "عشاء",
+    "alt": [
+      "عشا"
+    ],
+    "note": "Iranian spelling عشاء."
+  },
+  "tahajjud": {
+    "term": "تهجد",
+    "alt": [
+      "نماز شب"
+    ],
+    "note": "In Iran commonly «نماز شب»; «تهجد» used as the prayer name, «نماز شب» as subtitle."
+  },
+  "duha": {
+    "term": "ضحی",
+    "alt": [
+      "چاشت"
+    ],
+    "note": "«نماز ضحی»; «چاشت» is the Persian word for mid-morning."
+  },
+  "qibla": {
+    "term": "قبله",
+    "alt": [],
+    "note": "One spelling: قبله."
+  },
+  "adhan": {
+    "term": "اذان",
+    "alt": [
+      "آذان"
+    ],
+    "note": "Iranian spelling اذان."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Latin brand kept; Persian sense (اقامه) not used."
+  },
+  "suhoor": {
+    "term": "سحری",
+    "alt": [
+      "سحر"
+    ],
+    "note": ""
+  },
+  "iftar": {
+    "term": "افطار",
+    "alt": [
+      "افطاری"
+    ],
+    "note": ""
+  },
+  "ramadan": {
+    "term": "رمضان",
+    "alt": [],
+    "note": ""
+  },
+  "hilal": {
+    "term": "هلال",
+    "alt": [],
+    "note": "Feature 'Hilal Watch' is rendered «رؤیت هلال» (Iranian usage for moon sighting)."
+  },
+  "crescent": {
+    "term": "هلال",
+    "alt": [],
+    "note": "Waxing/Waning Crescent → هلال فزاینده / هلال کاهنده."
+  },
+  "moon-sighting": {
+    "term": "رؤیت هلال",
+    "alt": [
+      "رویت هلال"
+    ],
+    "note": "Iranian usage رؤیت هلال; the Hilal Watch feature uses the same phrase."
+  },
+  "hijri": {
+    "term": "هجری",
+    "alt": [],
+    "note": "Rendered «هجری قمری» to distinguish from the Solar Hijri (Jalali) calendar used in Iran."
+  },
+  "sunnah": {
+    "term": "سنت",
+    "alt": [
+      "نافله",
+      "مستحبی"
+    ],
+    "note": "'Sunnah Times' → اوقات نافله (Iranian term for optional prayers); 'Sunni Sunnah fast' → روزهٔ مستحبی اهل سنت."
+  },
+  "makkah": {
+    "term": "مکه",
+    "alt": [
+      "مکه مکرمه"
+    ],
+    "note": ""
+  },
+  "ayyam-al-beed": {
+    "term": "ایام‌البیض",
+    "alt": [
+      "ایام البیض"
+    ],
+    "note": ""
+  },
+  "arafah": {
+    "term": "عرفه",
+    "alt": [
+      "عرفات"
+    ],
+    "note": ""
+  },
+  "eid": {
+    "term": "عید",
+    "alt": [],
+    "note": ""
+  },
+  "eid-al-fitr": {
+    "term": "عید فطر",
+    "alt": [
+      "عید فطر"
+    ],
+    "note": ""
+  },
+  "eid-al-adha": {
+    "term": "عید قربان",
+    "alt": [
+      "عید اضحی"
+    ],
+    "note": "Iranian name عید قربان; عید اضحی accepted."
+  },
+  "tashriq": {
+    "term": "تشریق",
+    "alt": [],
+    "note": "ایام تشریق."
+  },
+  "ashura": {
+    "term": "عاشورا",
+    "alt": [
+      "عاشوراء"
+    ],
+    "note": ""
+  },
+  "tasua": {
+    "term": "تاسوعا",
+    "alt": [
+      "تاسوعاء"
+    ],
+    "note": ""
+  },
+  "laylat-al-baraah": {
+    "term": "شب نیمه شعبان",
+    "alt": [
+      "شب برات",
+      "نیمه شعبان"
+    ],
+    "note": "Iranian: شب برات / نیمه شعبان."
+  },
+  "mabath": {
+    "term": "مبعث",
+    "alt": [],
+    "note": "مبعث پیامبر اکرم."
+  },
+  "shawwal": {
+    "term": "شوال",
+    "alt": [],
+    "note": ""
+  },
+  "muharram": {
+    "term": "محرم",
+    "alt": [],
+    "note": ""
+  },
+  "shaban": {
+    "term": "شعبان",
+    "alt": [],
+    "note": ""
+  },
+  "rajab": {
+    "term": "رجب",
+    "alt": [],
+    "note": ""
+  },
+  "dhul-hijjah": {
+    "term": "ذی‌الحجه",
+    "alt": [
+      "ذی الحجه",
+      "ذیحجه"
+    ],
+    "note": ""
+  },
+  "calc-mwl": {
+    "term": "رابطه العالم الاسلامی",
+    "alt": [
+      "MWL"
+    ],
+    "note": "Persian rendering of Muslim World League; short name kept as MWL."
+  },
+  "calc-isna": {
+    "term": "انجمن اسلامی آمریکای شمالی",
+    "alt": [
+      "ISNA"
+    ],
+    "note": ""
+  },
+  "calc-egypt": {
+    "term": "سازمان عمومی نقشه‌برداری مصر",
+    "alt": [
+      "مصر"
+    ],
+    "note": "Short form «مصر»."
+  },
+  "calc-umm-al-qura": {
+    "term": "ام‌القری",
+    "alt": [
+      "ام القری",
+      "اُم‌القری"
+    ],
+    "note": ""
+  },
+  "calc-karachi": {
+    "term": "کراچی",
+    "alt": [],
+    "note": ""
+  },
+  "calc-tehran": {
+    "term": "تهران",
+    "alt": [],
+    "note": ""
+  },
+  "calc-jafari": {
+    "term": "جعفری",
+    "alt": [],
+    "note": "Shia method (outside Iran in this app)."
+  },
+  "asr-standard": {
+    "term": "استاندارد",
+    "alt": [
+      "جمهور"
+    ],
+    "note": "Not necessarily a fixed Persian convention; استاندارد used, with the three schools listed."
+  },
+  "asr-hanafi": {
+    "term": "حنفی",
+    "alt": [],
+    "note": ""
+  },
+  "shafii": {
+    "term": "شافعی",
+    "alt": [],
+    "note": ""
+  },
+  "maliki": {
+    "term": "مالکی",
+    "alt": [],
+    "note": ""
+  },
+  "hanbali": {
+    "term": "حنبلی",
+    "alt": [],
+    "note": ""
+  },
+  "kaaba": {
+    "term": "کعبه",
+    "alt": [],
+    "note": ""
+  },
+  "shia": {
+    "term": "شیعه",
+    "alt": [
+      "شیعی"
+    ],
+    "note": ""
+  },
+  "sunni": {
+    "term": "اهل سنت",
+    "alt": [
+      "سنی"
+    ],
+    "note": ""
+  },
+  "live-activity": {
+    "term": "فعالیت زنده",
+    "alt": [
+      "فعالیت‌های زنده"
+    ],
+    "note": "Apple's Persian name not verified (no fa resources on this Mac); best-guess."
+  }
+}

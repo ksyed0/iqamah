@@ -1,0 +1,18 @@
+{
+ "_about": "Latin-script words legitimately identical to English. Rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist.",
+ "values": [],
+ "keys": [
+  {
+   "key": "Live Activity (Dynamic Island)",
+   "reason": "Apple feature names; Apple has no Hausa localisation, so the English product names are kept."
+  },
+  {
+   "key": "complication.countdown.minutes",
+   "reason": "'m' is also the Hausa abbreviation of minti (minutes); compact watch-face format."
+  },
+  {
+   "key": "%@: %@%lldm",
+   "reason": "'m' is also the Hausa abbreviation of minti (minutes); compact format with no words."
+  }
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "iqamah/Localizable.xcstrings": {
+  "%lld minute adjustment": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%#@minutes@ சீரமைப்பு"
+   },
+   "substitutions": {
+    "minutes": {
+     "argNum": 1,
+     "formatSpecifier": "lld",
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%arg நிமிடச்"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%arg நிமிடச்"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "settings.language.restartAlert.title": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "மாற்றத்தைப் பயன்படுத்த மீண்டும் தொடங்கவும்"
+   }
+  },
+  "settings.language.restartNote.macOS": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "புதிய மொழியைப் பயன்படுத்த Iqamah-ஐ மீண்டும் தொடங்கவும்."
+   }
+  },
+  "settings.language.restartAlert.restartNow": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இப்போது மீண்டும் தொடங்கு"
+   }
+  },
+  "settings.language.restartAlert.message": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Iqamah மீண்டும் தொடங்கிய பிறகு புதிய மொழியைப் பயன்படுத்தும்."
+   }
+  },
+  "Approve in Login Items": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Login Items-இல் அனுமதிக்கவும்"
+   }
+  },
+  "settings.launchAtLogin.approvalInfo": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Iqamah உள்நுழையும்போது தொடங்க அனுமதி கோருகிறது. System Settings → General → Login Items என்பதில் அனுமதிக்கவும்."
+   }
+  },
+  "settings.launchAtLogin.error": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "உள்நுழையும்போது தொடங்குவதை இயக்க முடியவில்லை: %@. Iqamah-ஐ இயக்க System Settings → General → Login Items என்பதைத் திறந்து பாருங்கள்."
+   }
+  },
+  "Mute this prayer": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இந்தத் தொழுகையின் பாங்கை ஒலியடக்கு"
+   }
+  },
+  "Unmute this prayer": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இந்தத் தொழுகையின் பாங்கை ஒலியூட்டு"
+   }
+  },
+  "NEXT": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "அடுத்தது"
+   }
+  },
+  "popover.moon.lastQuarter": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இறுதிக் கால்"
+   }
+  },
+  "moon.phase.lastQuarter": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இறுதிக் கால்பகுதி"
+   }
+  },
+  "settings.language.fallbackNotice": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "மற்றொரு சாதனத்தில் தேர்ந்தெடுத்த மொழி இந்தப் பதிப்பில் இல்லை; எனவே Iqamah இந்தச் சாதனத்தின் மொழியைப் பயன்படுத்துகிறது."
+   }
+  },
+  "Send system notifications": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "சாதன அறிவிப்புகளை அனுப்பு"
+   }
+  },
+  "Easily visible": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "எளிதில் தென்படும்"
+   }
+  },
+  "Not visible": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "தென்படாது"
+   }
+  },
+  "hilal.share.text": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "பிறை கண்காணிப்பு · %1$@ · உலகின் %2$@ பகுதியில் பிறை எளிதில் தென்படும் · Iqamah வழியாக"
+   }
+  },
+  "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "HM கடல்சார் வானியல் அட்டவணை அலுவலகம் (HMNAO) யல்லப் அளவுகோலை மேம்படுத்தியது. அதே q-மதிப்புச் சூத்திரத்தைப் பயன்படுத்துகிறது; நவீன ஒளியளவியல் மதிப்பீடுகளைப் பிரதிபலிக்கும் எளிமையான 4 பிரிவு முறையைக் கொண்டது."
+   }
+  },
+  "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "ஒளி வில் ARCL மற்றும் ARCV ஆகியவற்றைக் கொண்டு q-மதிப்பைக் கணக்கிடுகிறது. ஆறு பிரிவுகள் (A–F) A–D ஆகச் சுருக்கப்பட்டுள்ளன. இந்திய வானியல் அட்டவணைகளை (Indian Astronomical Ephemeris) அடிப்படையாகக் கொண்டது."
+   }
+  },
+  "Fasting is forbidden today": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இன்று நோன்பு நோற்கக் கூடாது"
+   }
+  },
+  "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "வெள்ளிக்கிழமை மட்டும் தனியாக நோன்பு நோற்பது விரும்பத்தகாதது. வியாழன் அல்லது சனிக்கிழமையையும் சேர்த்துக்கொள்ளவும்."
+   }
+  },
+  "Saturday alone is discouraged. Consider adding Friday.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "சனிக்கிழமை மட்டும் தனியாக நோன்பு நோற்பது விரும்பத்தகாதது. வெள்ளிக்கிழமையையும் சேர்த்துக்கொள்ளவும்."
+   }
+  },
+  "Select adhaan for %@": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ பாங்கைத் தேர்ந்தெடுக்கவும்"
+   }
+  },
+  "from %@": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ நகரிலிருந்து"
+   }
+  },
+  "Local Sighting": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "உள்ளூர் பிறை பார்த்தல்"
+   }
+  },
+  "Day-before time": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "முந்தைய நாள் நினைவூட்டல் நேரம்"
+   }
+  },
+  "Recalibrate": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "மீண்டும் சீராக்கு"
+   }
+  },
+  "prayerRow.a11y.adjusted": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%lld நிமி. சீரமைக்கப்பட்டது"
+   }
+  }
+ },
+ "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+  "error.locationServicesDenied": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இருப்பிட அணுகல் மறுக்கப்பட்டது. System Settings > Privacy & Security > Location Services என்பதில் இருப்பிடச் சேவைகளை இயக்கவும்."
+   }
+  },
+  "error.recovery.locationDenied": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "System Settings-ஐத் திறந்து, Privacy & Security > Location Services என்பதற்குச் சென்று, Iqamah-க்கு இருப்பிட அணுகலை இயக்கவும்."
+   }
+  },
+  "asr.method.standard": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "நிலையானது (ஷாஃபிஈ/மாலிகி/ஹன்பலி)"
+   }
+  },
+  "settings.language.system": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "சாதன மொழி"
+   }
+  },
+  "appearance.system": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "சாதனம்"
+   }
+  },
+  "appearance.dark": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இருள்"
+   }
+  },
+  "appearance.light": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "ஒளி"
+   }
+  },
+  "hilal.visibility.A": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "எளிதில் தென்படும்"
+   }
+  },
+  "hilal.visibility.D": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "தென்படாது"
+   }
+  },
+  "hilal.visibility.B": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "நல்ல சூழலில் தென்படும்"
+   }
+  },
+  "error.hijriConversionFailed": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ தேதியை ஹிஜ்ரி நாட்காட்டிக்கு மாற்ற முடியவில்லை"
+   }
+  },
+  "error.invalidPrayerTime": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%1$@ நேரக் கணக்கீடு தவறானது: %2$@"
+   }
+  },
+  "error.serviceInitializationFailed": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ சேவையைத் தொடங்க முடியவில்லை. செயலியை மீண்டும் தொடங்கவும்."
+   }
+  },
+  "notification.hilal.body": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "சூரிய அஸ்தமனத்திலிருந்து ~30 நிமிடங்கள் கழித்துப் பிறையைத் தேடிப் பாருங்கள்."
+   }
+  },
+  "calc.method.tehran.name": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "தெஹ்ரான் பல்கலைக்கழகப் புவி இயற்பியல் நிறுவனம்"
+   }
+  },
+  "notification.fasting.iftar.body": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இஃப்தாருக்கு இன்னும் %lld நிமி."
+   }
+  },
+  "notification.fasting.iftar.bodyWithTime": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "இஃப்தாருக்கு இன்னும் %1$lld நிமி. — மஃக்ரிப் %2$@"
+   }
+  },
+  "notification.fasting.suhoor.body": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "ஸஹர் முடிய இன்னும் %lld நிமி."
+   }
+  },
+  "notification.fasting.suhoor.bodyWithTime": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "ஸஹர் முடிய இன்னும் %1$lld நிமி. — ஃபஜ்ர் %2$@"
+   }
+  }
+ },
+ "IqamahWatch/Localizable.xcstrings": {
+  "Standard": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "நிலையானது"
+   }
+  },
+  "watch.qibla.face": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%1$.0f° %2$@ நோக்கி"
+   }
+  }
+ }
+}

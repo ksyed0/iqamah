@@ -1,0 +1,13 @@
+{
+ "values": [
+  {
+   "value": "OK",
+   "reason": "Malay uses 'OK' for the confirm button, same spelling as English (Apple's Malay UI also uses OK)."
+  },
+  {
+   "value": "al-Mukarramah",
+   "reason": "Arabic honorific in 'Makkah al-Mukarramah', a proper name transliterated identically."
+  }
+ ],
+ "keys": []
+}

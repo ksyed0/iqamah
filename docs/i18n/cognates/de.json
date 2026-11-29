@@ -1,0 +1,10 @@
+{
+  "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
+  "values": [
+    { "value": "OK", "reason": "Apple's German UI uses 'OK' for the confirm button" },
+    { "value": "Support", "reason": "Standard German loanword, same spelling (Apple German uses 'Support')" },
+    { "value": "Version", "reason": "German word, same spelling" },
+    { "value": "Standard", "reason": "German word 'Standard', same spelling (Asr method label)" }
+  ],
+  "keys": []
+}

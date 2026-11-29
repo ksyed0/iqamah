@@ -1,0 +1,357 @@
+{
+  "fajr": {
+    "term": "फ़ज्र",
+    "alt": [
+      "फ़जर"
+    ],
+    "note": "Hindi-speaking Muslim usage (Urdu-derived): फ़ज्र."
+  },
+  "sunrise": {
+    "term": "सूर्योदय",
+    "alt": [
+      "तुलू-ए-आफ़ताब"
+    ],
+    "note": "Plain Hindi 'सूर्योदय' used as the time marker; Muslim usage also says 'तुलू-ए-आफ़ताब' or 'इशराक़' (a later optional prayer), so the neutral word is chosen."
+  },
+  "dhuhr": {
+    "term": "ज़ुहर",
+    "alt": [
+      "ज़ोहर",
+      "ज़ुह्र"
+    ],
+    "note": "Standard spelling ज़ुहर; ज़ोहर is a common variant."
+  },
+  "asr": {
+    "term": "अस्र",
+    "alt": [
+      "असर"
+    ],
+    "note": "अस्र; असर is a common but ambiguous variant (also 'effect')."
+  },
+  "maghrib": {
+    "term": "मग़रिब",
+    "alt": [
+      "मगरिब"
+    ],
+    "note": "मग़रिब; no abbreviation needed (5 characters)."
+  },
+  "isha": {
+    "term": "इशा",
+    "alt": [
+      "ईशा"
+    ],
+    "note": "इशा (also written ईशा / इशा की नमाज़)."
+  },
+  "tahajjud": {
+    "term": "तहज्जुद",
+    "alt": [],
+    "note": "Standard in Hindi/Urdu."
+  },
+  "duha": {
+    "term": "चाश्त",
+    "alt": [
+      "ज़ुहा"
+    ],
+    "note": "South Asian usage for the forenoon prayer is चाश्त (also ज़ुहा). इशराक़ was dropped as an alt: it is a different, earlier optional prayer and must not satisfy the Duha gate."
+  },
+  "qibla": {
+    "term": "क़िब्ला",
+    "alt": [
+      "क़िब्ल",
+      "क़िबला"
+    ],
+    "note": "One spelling क़िब्ला; stem क़िब्ल also matches the oblique form क़िब्ले."
+  },
+  "adhan": {
+    "term": "अज़ान",
+    "alt": [
+      "आज़ान"
+    ],
+    "note": "अज़ान; never 'अलार्म'. Plural/oblique अज़ानें, अज़ान की all contain the term."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand kept in Latin, as in the Arabic pilot. The religious sense (इक़ामत) is not used in the UI."
+  },
+  "suhoor": {
+    "term": "सहरी",
+    "alt": [
+      "सेहरी"
+    ],
+    "note": "सहरी (also सेहरी)."
+  },
+  "iftar": {
+    "term": "इफ़्तार",
+    "alt": [
+      "इफ्तार",
+      "इफ़तार"
+    ],
+    "note": "इफ़्तार."
+  },
+  "ramadan": {
+    "term": "रमज़ान",
+    "alt": [
+      "रमदान"
+    ],
+    "note": "रमज़ान (Hindi-Urdu), not the Arabic-style रमदान."
+  },
+  "hilal": {
+    "term": "हिलाल",
+    "alt": [],
+    "note": "हिलाल for the new crescent. The feature 'Hilal Watch' is रुयत-ए-हिलाल (the established Indian Muslim term, as in the Ruyat-e-Hilal committees), not हिलाल दर्शन: दर्शन has Hindu devotional meaning, and चंद्र दर्शन is a Hindu moon-sighting observance."
+  },
+  "crescent": {
+    "term": "हिलाल",
+    "alt": [
+      "अर्धचंद्र"
+    ],
+    "note": "हिलाल for the crescent of a new month (Hilal Watch, crescent visibility and width). A waning crescent is never a hilal, so the moon-phase names use अर्धचंद्र (बढ़ता / घटता अर्धचंद्र). नया चाँद was dropped as an alt: it means 'new moon' (moon.phase.newMoon), a different phase."
+  },
+  "moon-sighting": {
+    "term": "रुयत-ए-हिलाल",
+    "alt": [
+      "चाँद देखना",
+      "चाँद की रुयत"
+    ],
+    "note": "The menu item 'Moon Sighting…' opens the Hilal Watch window, so it uses the same name, रुयत-ए-हिलाल…. चाँद देखना is kept as an alt."
+  },
+  "hijri": {
+    "term": "हिजरी",
+    "alt": [
+      "हिज्री"
+    ],
+    "note": "हिजरी."
+  },
+  "sunnah": {
+    "term": "सुन्नत",
+    "alt": [
+      "सुन्नतें"
+    ],
+    "note": "सुन्नत (also used for 'Sunnah Times' as 'सुन्नत के वक़्त')."
+  },
+  "makkah": {
+    "term": "मक्का",
+    "alt": [
+      "मक्कह"
+    ],
+    "note": "Hindi standard name मक्का; 'Makkah al-Mukarramah' → मक्का मुकर्रमा."
+  },
+  "ayyam-al-beed": {
+    "term": "अय्याम-ए-बीज़",
+    "alt": [
+      "अय्यामे बीज़",
+      "अय्याम-ए-बैज़"
+    ],
+    "note": "Indian-subcontinent usage अय्याम-ए-बीज़ (13, 14, 15 of the month)."
+  },
+  "arafah": {
+    "term": "अरफ़ा",
+    "alt": [
+      "अरफ़ात"
+    ],
+    "note": "Rendered यौम-ए-अरफ़ा in the string; अरफ़ात is the plain of Arafat."
+  },
+  "eid": {
+    "term": "ईद",
+    "alt": [],
+    "note": "ईद."
+  },
+  "eid-al-fitr": {
+    "term": "ईदुल-फ़ित्र",
+    "alt": [
+      "ईद-उल-फ़ित्र",
+      "ईदुल फ़ित्र",
+      "मीठी ईद"
+    ],
+    "note": "ईदुल-फ़ित्र (Hindi colloquial: मीठी ईद)."
+  },
+  "eid-al-adha": {
+    "term": "ईदुल-अज़हा",
+    "alt": [
+      "ईद-उल-अज़हा",
+      "ईदुल अज़हा",
+      "बक़रीद"
+    ],
+    "note": "ईदुल-अज़हा (colloquial बक़रीद)."
+  },
+  "tashriq": {
+    "term": "तशरीक़",
+    "alt": [
+      "तशरीक"
+    ],
+    "note": "तशरीक़ (अय्याम-ए-तशरीक़)."
+  },
+  "ashura": {
+    "term": "आशूरा",
+    "alt": [
+      "आशूरह"
+    ],
+    "note": "आशूरा (10 मुहर्रम)."
+  },
+  "tasua": {
+    "term": "तासूआ",
+    "alt": [
+      "तासुआ"
+    ],
+    "note": "तासूआ (9 मुहर्रम)."
+  },
+  "laylat-al-baraah": {
+    "term": "शब-ए-बरात",
+    "alt": [
+      "शबे बरात",
+      "शब ए बरात",
+      "शब-ए-बराअत"
+    ],
+    "note": "Indian-subcontinent convention for the night of 15 Sha'ban."
+  },
+  "mabath": {
+    "term": "मबअस",
+    "alt": [
+      "बेअसत",
+      "बि'असत"
+    ],
+    "note": "27 Rajab. In India 27 Rajab is often called शब-ए-मेराज (Isra and Mi'raj) by Sunnis; the English source says Mab'ath, so मबअस with बेअसत-ए-नबवी in brackets is used. Owner/native speaker should confirm."
+  },
+  "shawwal": {
+    "term": "शव्वाल",
+    "alt": [],
+    "note": "शव्वाल."
+  },
+  "muharram": {
+    "term": "मुहर्रम",
+    "alt": [
+      "मोहर्रम"
+    ],
+    "note": "मुहर्रम."
+  },
+  "shaban": {
+    "term": "शाबान",
+    "alt": [
+      "शअबान",
+      "शा'बान"
+    ],
+    "note": "शाबान."
+  },
+  "rajab": {
+    "term": "रजब",
+    "alt": [
+      "रज्जब"
+    ],
+    "note": "रजब."
+  },
+  "dhul-hijjah": {
+    "term": "ज़ुल-हिज्जा",
+    "alt": [
+      "ज़िलहिज्जा",
+      "ज़ुलहिज्जा",
+      "ज़िल-हिज्जा"
+    ],
+    "note": "ज़ुल-हिज्जा (Indian usage also ज़िलहिज्जा)."
+  },
+  "calc-mwl": {
+    "term": "मुस्लिम वर्ल्ड लीग",
+    "alt": [
+      "MWL",
+      "रबिता"
+    ],
+    "note": "Established Hindi rendering of the organisation; acronym MWL kept in the short toolbar form."
+  },
+  "calc-isna": {
+    "term": "इस्लामिक सोसाइटी ऑफ़ नॉर्थ अमेरिका",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Transliterated organisation name; acronym kept for short form."
+  },
+  "calc-egypt": {
+    "term": "मिस्र",
+    "alt": [
+      "मिस्री"
+    ],
+    "note": "'Egyptian General Authority of Survey' → मिस्र की जनरल अथॉरिटी ऑफ़ सर्वे; short form is just मिस्र."
+  },
+  "calc-umm-al-qura": {
+    "term": "उम्मुल क़ुरा",
+    "alt": [
+      "उम्म अल-क़ुरा",
+      "उम्मुल-क़ुरा"
+    ],
+    "note": "Transliterated proper name."
+  },
+  "calc-karachi": {
+    "term": "कराची",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-tehran": {
+    "term": "तेहरान",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-jafari": {
+    "term": "जाफ़री",
+    "alt": [
+      "जाफ़रिया"
+    ],
+    "note": "Name of the Ja'fari school."
+  },
+  "asr-standard": {
+    "term": "मानक",
+    "alt": [],
+    "note": "Translates the meaning 'Standard'; glossed in the phone label by (शाफ़िई/मालिकी/हंबली). Alternatives: जमहूर (majority view; not chosen as lay Hindi users know it less)."
+  },
+  "asr-hanafi": {
+    "term": "हनफ़ी",
+    "alt": [],
+    "note": "Name of the school."
+  },
+  "shafii": {
+    "term": "शाफ़िई",
+    "alt": [
+      "शाफ़ई",
+      "शाफ़ेई"
+    ],
+    "note": "शाफ़िई."
+  },
+  "maliki": {
+    "term": "मालिकी",
+    "alt": [],
+    "note": "मालिकी."
+  },
+  "hanbali": {
+    "term": "हंबली",
+    "alt": [
+      "हनबली"
+    ],
+    "note": "हंबली (also हनबली)."
+  },
+  "kaaba": {
+    "term": "काबा",
+    "alt": [
+      "कअबा",
+      "का'बा"
+    ],
+    "note": "Standard Hindi spelling काबा."
+  },
+  "shia": {
+    "term": "शिया",
+    "alt": [
+      "शीआ"
+    ],
+    "note": "शिया."
+  },
+  "sunni": {
+    "term": "सुन्नी",
+    "alt": [],
+    "note": "सुन्नी (distinct from सुन्नत 'Sunnah')."
+  },
+  "live-activity": {
+    "term": "लाइव ऐक्टिविटी",
+    "alt": [
+      "लाइव ऐक्टिविटीज़",
+      "लाइव एक्टिविटी"
+    ],
+    "note": "Verified against Apple's own Hindi resources on this Mac (2026-11-29 review): 'Live Activities' = लाइव ऐक्टिविटी."
+  }
+}

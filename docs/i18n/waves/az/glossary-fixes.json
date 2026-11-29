@@ -1,0 +1,37 @@
+{
+  "calc-umm-al-qura": {
+    "term": "Ümm əl-Qura",
+    "alt": [
+      "Ümmül-Qura",
+      "Umm Al-Qura"
+    ],
+    "note": "Reviewer: 'Umm' has a double m; 'Üm' is not a standard spelling. Ümmül-Qura is the assimilated Azerbaijani/Ottoman-style form."
+  },
+  "mabath": {
+    "term": "Məbəs",
+    "alt": [
+      "Məb'əs",
+      "Məbəs bayramı"
+    ],
+    "note": "Reviewer: modern Azerbaijani orthography drops the ayn apostrophe; 'Məbəs bayramı' is the form seen in Azerbaijani religious/press usage. Native check."
+  },
+  "suhoor": {
+    "term": "sahur",
+    "alt": [
+      "Sahur"
+    ],
+    "note": "Reviewer: 'səhər yeməyi' removed from alt: it means ordinary breakfast and would let a secularised paraphrase pass the gate (glossary.md §3 bans ambiguous alts, cf. فطور)."
+  },
+  "tahajjud": {
+    "term": "Təhəccüd",
+    "alt": [],
+    "note": "Reviewer: 'Təcəhhüd' removed from alt; it is a metathesis misspelling, not an accepted variant."
+  },
+  "arafah": {
+    "term": "Ərəfə",
+    "alt": [
+      "Ərəfə günü"
+    ],
+    "note": "Reviewer: 'Ərəfat' removed from alt: it is Mount Arafat (the place), not the Day of Arafah."
+  }
+}

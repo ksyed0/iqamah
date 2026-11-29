@@ -1,0 +1,220 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "Launch at Login": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tizimga kirishda ishga tushirish"
+      }
+    },
+    "settings.language.restartNote.macOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yangi tildan foydalanish uchun Iqamahni qayta ishga tushiring."
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tizimga kirishda ishga tushirishni yoqib boʻlmadi: %@. Iqamahni yoqish uchun System Settings → General → Login Items boʻlimini oching."
+      }
+    },
+    "prayerRow.a11y.adjusted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%lld daqiqaga tuzatilgan"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bu qurilmada atrofni kuzatish (world tracking) qoʻllab-quvvatlanmaydi."
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ertalabki nafl namoz"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "masalan, 1:30 TK"
+      }
+    },
+    "Umm Al-Qura": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ummul Quro"
+      }
+    },
+    "from %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@dan"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Siz %1$@ yaqinida, %3$@dan taxminan %2$@ masofada ekansiz. Namoz vaqtlari shahrini almashtirasizmi?"
+      }
+    },
+    "Decrease %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ni 1 daqiqaga kamaytirish"
+      }
+    },
+    "Increase %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ni 1 daqiqaga oshirish"
+      }
+    },
+    "betaNotice.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tarjimaning dastlabki varianti"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Faqat juma kuni roʻza tutish makruh. Payshanba yoki shanba kunini ham qoʻshish tavsiya etiladi."
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Faqat shanba kuni roʻza tutish makruh. Juma kunini ham qoʻshish tavsiya etiladi."
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hilolning koʻrinishi yer yuzida xarakterli S-simon tasma shaklida tarqaladi. Ekvator yaqinida ekliptika koʻproq tik boʻlgani uchun hilolni koʻrish osonroq. Yuqori kengliklarda hilol koʻpincha gorizont ostida yoki juda past burchak ostida boʻladi, shu sababli geometrik jihatdan Quyoshdan uzoqlashgan boʻlsa ham, uni kuzatish qiyin."
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Xaritadagi har bir katak 2°×2° oʻlchamda. 60° dan yuqori kengliklarda Merkator proyeksiyasi tufayli kataklar choʻzilib koʻrinadi — asl qiymatlar aniqligicha qoladi."
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%#@minutes@ tuzatish"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg daqiqalik"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg daqiqalik"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "calc.method.mwl.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Musulmon olami ligasi"
+      }
+    },
+    "calc.method.ummAlQura.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ummul Quro universiteti, Makka"
+      }
+    },
+    "calc.method.ummAlQura.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ummul Quro"
+      }
+    },
+    "fasting.prohibited.tashriq11": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "11 Zulhijja (tashriq kuni)"
+      }
+    },
+    "fasting.prohibited.tashriq12": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "12 Zulhijja (tashriq kuni)"
+      }
+    },
+    "fasting.prohibited.tashriq13": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "13 Zulhijja (tashriq kuni)"
+      }
+    },
+    "adhaan.name.tone_tink": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yengil jarang"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Roʻza kunlari va eslatmalarni iPhone yoki Mac orqali sozlang"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Namoz vaqtida tebranish"
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Siz %1$@ yaqinida, %3$@dan ~%2$@ masofada ekansiz. Almashtirasizmi?"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "complication.countdown.hoursMinutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$lld soat %2$lld daq"
+      }
+    },
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Soat siferblatida keyingi namozgacha qolgan vaqt."
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Joylashuvingiz boʻyicha keyingi namozgacha qolgan vaqt."
+      }
+    }
+  }
+}

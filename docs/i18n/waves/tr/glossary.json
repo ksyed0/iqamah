@@ -1,0 +1,341 @@
+{
+  "fajr": {
+    "term": "İmsak",
+    "alt": [
+      "Fecir",
+      "Sabah ezanı",
+      "Sabah namazı"
+    ],
+    "note": "Diyanet name for the dawn time is İmsak; prayer rows keep İmsak. The dawn call to prayer (with 'prayer is better than sleep') is called 'Sabah ezanı' in Turkey, so the Fajr adhaan recording name uses it. Bare 'Sabah' (morning) is deliberately not an alt."
+  },
+  "sunrise": {
+    "term": "Güneş",
+    "alt": [
+      "güneş doğuşu"
+    ],
+    "note": "Diyanet label for sunrise time. Bare 'Güneş' also used in 'Güneş %@ saatinde doğuyor'."
+  },
+  "dhuhr": {
+    "term": "Öğle",
+    "alt": [
+      "Öğle namazı"
+    ],
+    "note": "Diyanet convention; widget short form 'Zuhr' also Öğle."
+  },
+  "asr": {
+    "term": "İkindi",
+    "alt": [],
+    "note": "Diyanet convention."
+  },
+  "maghrib": {
+    "term": "Akşam",
+    "alt": [],
+    "note": "Diyanet convention; 'Akşam' is already short (5 chars) for the arc label."
+  },
+  "isha": {
+    "term": "Yatsı",
+    "alt": [],
+    "note": "Diyanet convention."
+  },
+  "tahajjud": {
+    "term": "Teheccüd",
+    "alt": [
+      "Teheccud"
+    ],
+    "note": "Turkish form of Tahajjud (Teheccüd namazı)."
+  },
+  "duha": {
+    "term": "Kuşluk",
+    "alt": [
+      "Duha"
+    ],
+    "note": "Turkish name of the Duha prayer is Kuşluk namazı; Duha kept as accepted alternative and used in the subtitle 'Duha namazı'."
+  },
+  "qibla": {
+    "term": "Kıble",
+    "alt": [
+      "Kible"
+    ],
+    "note": "Standard Turkish spelling."
+  },
+  "adhan": {
+    "term": "Ezan",
+    "alt": [
+      "ezan"
+    ],
+    "note": "Standard Turkish word for the call to prayer."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand name kept Latin. Turkish religious term would be Kamet; not used in the UI."
+  },
+  "suhoor": {
+    "term": "Sahur",
+    "alt": [
+      "sahur"
+    ],
+    "note": "Standard Turkish."
+  },
+  "iftar": {
+    "term": "İftar",
+    "alt": [
+      "Iftar"
+    ],
+    "note": "Standard Turkish."
+  },
+  "ramadan": {
+    "term": "Ramazan",
+    "alt": [
+      "Ramadan"
+    ],
+    "note": "Standard Turkish month name."
+  },
+  "hilal": {
+    "term": "Hilal",
+    "alt": [
+      "hilal"
+    ],
+    "note": "Used in Turkish for the new crescent. 'Hilal Watch' is rendered 'Hilal Gözlemi' (Hilal observation)."
+  },
+  "crescent": {
+    "term": "Hilal",
+    "alt": [
+      "hilal"
+    ],
+    "note": "Moon-phase names use 'hilal' (Büyüyen/Küçülen hilal). 'yeni ay' removed as an alt: it means 'new moon' (and 'new month'), which is a different phase and ambiguous next to Hijri dates."
+  },
+  "moon-sighting": {
+    "term": "Hilal Gözlemi",
+    "alt": [
+      "Hilal gözlemi",
+      "Ay Gözlemi"
+    ],
+    "note": "Menu item opens the Hilal Watch window; same wording as the feature name."
+  },
+  "hijri": {
+    "term": "Hicri",
+    "alt": [
+      "hicri"
+    ],
+    "note": "Standard Turkish adjective."
+  },
+  "sunnah": {
+    "term": "Sünnet",
+    "alt": [
+      "sünnet"
+    ],
+    "note": "Turkish 'Sünnet vakitleri' for Sunnah Times; 'sünnet oruç' for Sunnah fast."
+  },
+  "makkah": {
+    "term": "Mekke",
+    "alt": [
+      "Mekke-i Mükerreme"
+    ],
+    "note": "Standard Turkish city name; honorific Mekke-i Mükerreme."
+  },
+  "ayyam-al-beed": {
+    "term": "Eyyâm-ı Bîz",
+    "alt": [
+      "Eyyam-ı Biz",
+      "Eyyâm-ı Biz"
+    ],
+    "note": "Turkish: Eyyâm-ı Bîz (ak günler). Doubt: Diyanet spelling variants exist."
+  },
+  "arafah": {
+    "term": "Arefe",
+    "alt": [
+      "Arafat"
+    ],
+    "note": "Turkish: Arefe günü (day of Arafah, 9 Zilhicce)."
+  },
+  "eid": {
+    "term": "Bayram",
+    "alt": [
+      "bayram"
+    ],
+    "note": "Turkish word for Eid."
+  },
+  "eid-al-fitr": {
+    "term": "Ramazan Bayramı",
+    "alt": [],
+    "note": "Standard Turkish."
+  },
+  "eid-al-adha": {
+    "term": "Kurban Bayramı",
+    "alt": [],
+    "note": "Standard Turkish."
+  },
+  "tashriq": {
+    "term": "Teşrik",
+    "alt": [],
+    "note": "Turkish: Teşrik günleri."
+  },
+  "ashura": {
+    "term": "Aşure",
+    "alt": [],
+    "note": "Turkish: Aşure günü (10 Muharrem)."
+  },
+  "tasua": {
+    "term": "Tasua",
+    "alt": [
+      "Tasûa"
+    ],
+    "note": "Turkish: Tasua (9 Muharrem)."
+  },
+  "laylat-al-baraah": {
+    "term": "Berat Kandili",
+    "alt": [
+      "Berat Gecesi"
+    ],
+    "note": "15 Şaban night; Turkish Kandil tradition."
+  },
+  "mabath": {
+    "term": "Mebas",
+    "alt": [
+      "Mebâs",
+      "Mab'as"
+    ],
+    "note": "Doubt: in Turkey 27 Recep is Miraç Kandili, Mab'ath is mainly a Shia observance and has no common Turkish name; 'Mebas' is the transliteration. Flagged for native review."
+  },
+  "shawwal": {
+    "term": "Şevval",
+    "alt": [],
+    "note": "Standard Turkish month name."
+  },
+  "muharram": {
+    "term": "Muharrem",
+    "alt": [],
+    "note": "Standard Turkish month name."
+  },
+  "shaban": {
+    "term": "Şaban",
+    "alt": [],
+    "note": "Standard Turkish month name."
+  },
+  "rajab": {
+    "term": "Recep",
+    "alt": [],
+    "note": "Standard Turkish month name."
+  },
+  "dhul-hijjah": {
+    "term": "Zilhicce",
+    "alt": [
+      "Zilhicce"
+    ],
+    "note": "Standard Turkish month name."
+  },
+  "calc-mwl": {
+    "term": "Müslüman Dünya Birliği",
+    "alt": [
+      "MWL",
+      "Dünya İslam Birliği"
+    ],
+    "note": "Turkish exonym; also 'İslam Dünyası Birliği' / Rabıta in use. Doubt, flag."
+  },
+  "calc-isna": {
+    "term": "Kuzey Amerika İslam Cemiyeti",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated organisation name; ISNA acronym kept as short form."
+  },
+  "calc-egypt": {
+    "term": "Mısır",
+    "alt": [
+      "Mısır Genel Etüt Kurumu"
+    ],
+    "note": "Mısır Genel Etüt Kurumu is a literal rendering; no established Turkish name known. Flag."
+  },
+  "calc-umm-al-qura": {
+    "term": "Ümmü'l-Kura",
+    "alt": [
+      "Ümmül Kura",
+      "Umm Al-Qura"
+    ],
+    "note": "Turkish spelling Ümmü'l-Kurâ; variants exist."
+  },
+  "calc-karachi": {
+    "term": "Karaçi",
+    "alt": [
+      "Karachi"
+    ],
+    "note": "Turkish spelling of Karachi."
+  },
+  "calc-tehran": {
+    "term": "Tahran",
+    "alt": [
+      "Tehran"
+    ],
+    "note": "Turkish spelling of Tehran."
+  },
+  "calc-jafari": {
+    "term": "Caferi",
+    "alt": [
+      "Ca'feri"
+    ],
+    "note": "Turkish name of the Ja'fari school."
+  },
+  "asr-standard": {
+    "term": "Standart",
+    "alt": [
+      "standart"
+    ],
+    "note": "Generic word, Turkish loanword."
+  },
+  "asr-hanafi": {
+    "term": "Hanefi",
+    "alt": [],
+    "note": "Turkish name of the Hanafi school."
+  },
+  "shafii": {
+    "term": "Şafii",
+    "alt": [
+      "Şâfiî"
+    ],
+    "note": "Turkish: Şafii mezhebi."
+  },
+  "maliki": {
+    "term": "Maliki",
+    "alt": [
+      "Mâlikî"
+    ],
+    "note": "Turkish: Maliki mezhebi."
+  },
+  "hanbali": {
+    "term": "Hanbeli",
+    "alt": [
+      "Hanbelî"
+    ],
+    "note": "Turkish: Hanbeli mezhebi."
+  },
+  "kaaba": {
+    "term": "Kâbe",
+    "alt": [
+      "Kabe"
+    ],
+    "note": "Turkish: Kâbe."
+  },
+  "shia": {
+    "term": "Şii",
+    "alt": [
+      "Şiî",
+      "Şia"
+    ],
+    "note": "Turkish: Şii."
+  },
+  "sunni": {
+    "term": "Sünni",
+    "alt": [
+      "Sünnî"
+    ],
+    "note": "Turkish: Sünni."
+  },
+  "live-activity": {
+    "term": "Canlı Etkinlik",
+    "alt": [
+      "Canlı Etkinlikler"
+    ],
+    "note": "Apple's Turkish name, verified on this Mac: LockScreen.appex tr.lproj contains 'Kilitliyken Canlı Etkinlikleri Göster'. Singular used for the single countdown activity."
+  }
+}

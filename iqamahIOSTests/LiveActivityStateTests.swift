@@ -78,7 +78,7 @@ struct LiveActivityStateTests {
         let settings = SettingsManager.iOSStub()
         settings.appLanguage = "system"
         let before = try #require(PrayerActivityManager.shared.buildContentState(settings: settings))
-        settings.appLanguage = "tr"
+        settings.appLanguage = "xx" // a code no catalog ships ("tr" ships since the ENH-0019 waves)
         let after = try #require(PrayerActivityManager.shared.buildContentState(settings: settings))
         #expect(before.hijriDateString == after.hijriDateString)
     }

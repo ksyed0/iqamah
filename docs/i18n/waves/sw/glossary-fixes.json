@@ -1,0 +1,4 @@
+{
+  "sunni": {"term": "Sunni", "alt": ["Wasunni", "Masunni", "Kisunni"], "note": "Prefer Wasunni (wa- class, parallel to Washia, the form used in Swahili press). Masunni is colloquial and sits oddly next to Washia; kept only as an alt."},
+  "laylat-al-baraah": {"term": "Nisfu Shaabani", "alt": ["Nisfu Shaaban", "Laylat al-Bara'ah", "Laylat al-Baraah"], "note": "East African name of the night of 15 Sha'ban. Spelled Nisfu Shaabani so it matches the month spelling Shaabani used in the same string; Nisfu Shaaban stays as an alt."}
+}

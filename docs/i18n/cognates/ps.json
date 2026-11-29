@@ -1,0 +1,18 @@
+{
+  "_about": "Latin-script words legitimately identical to the English source in this language. Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist.",
+  "values": [
+    {
+      "value": "MWL",
+      "reason": "Acronym of Muslim World League kept Latin (glossary rule 4)"
+    },
+    {
+      "value": "ISNA",
+      "reason": "Acronym of Islamic Society of North America kept Latin (glossary rule 4)"
+    },
+    {
+      "value": "HMNAO",
+      "reason": "Acronym of HM Nautical Almanac Office, used as-is for the criterion name"
+    }
+  ],
+  "keys": []
+}

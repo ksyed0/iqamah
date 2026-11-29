@@ -1,0 +1,34 @@
+{
+  "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
+  "values": [
+    {
+      "value": "OK",
+      "reason": "Apple's Italian UI also writes OK for the confirm button."
+    },
+    {
+      "value": "Standard",
+      "reason": "Italian uses 'standard' unchanged (Apple Italian UI)."
+    },
+    {
+      "value": "Privacy",
+      "reason": "Italian uses the English word 'privacy' (Apple's own Italian UI: Privacy e sicurezza)."
+    },
+    {
+      "value": "Hero",
+      "reason": "Name of an Apple alert tone, not translated by Apple."
+    },
+    {
+      "value": "al-Adha",
+      "reason": "Transliterated festival name (Eid al-Adha), same spelling in Italian."
+    },
+    {
+      "value": "al-Fitr",
+      "reason": "Transliterated festival name (Eid al-Fitr), same spelling in Italian."
+    },
+    {
+      "value": "Dhul-Hijjah",
+      "reason": "Transliterated Hijri month name, same spelling in Italian."
+    }
+  ],
+  "keys": []
+}

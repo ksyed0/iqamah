@@ -1,0 +1,612 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "A valid location is required to calculate the Qiblah direction.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "키블라 방향을 계산하려면 올바른 위치가 필요합니다."
+      }
+    },
+    "Adhaan for %@: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ 아잔: %2$@. 변경하려면 탭하십시오."
+      }
+    },
+    "Adhaan: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "아잔: %@. 변경하려면 탭하십시오."
+      }
+    },
+    "Alert for Sunrise: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "일출 알림: %@. 변경하려면 탭하십시오."
+      }
+    },
+    "Alert: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "알림: %@. 변경하려면 탭하십시오."
+      }
+    },
+    "Audio unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "오디오를 재생할 수 없음"
+      }
+    },
+    "Clear all ± minute adjustments and return to calculated times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "±분 조정을 모두 지우고 계산된 시간으로 되돌립니다"
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "초승달의 가시성은 지구를 가로지르는 특징적인 S자 모양의 띠를 따라 나타납니다. 적도 부근에서는 황도가 더 수직에 가까워 초승달을 보기 쉽습니다. 고위도에서는 초승달이 지평선 아래에 있거나 낮은 각도로 걸려 있는 경우가 많아, 기하학적으로 이각이 크더라도 관측하기 어렵습니다."
+      }
+    },
+    "Different organisations use different angles for Fajr and Isha.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "기관마다 파즈르와 이샤에 사용하는 각도가 다릅니다."
+      }
+    },
+    "Face North, then tap to set Qibla direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "북쪽을 향한 뒤 탭하여 키블라 방향을 설정하십시오"
+      }
+    },
+    "Fasting is forbidden today": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "오늘은 단식이 금지된 날입니다"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "금요일에만 단식하는 것은 권장되지 않습니다. 목요일이나 토요일을 함께 선택해 보십시오."
+      }
+    },
+    "Have you moved?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "이동하셨습니까?"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "얄롭 기준을 영국 HM 항해력 사무소(HMNAO)가 개선한 기준입니다. 같은 q값 공식을 사용하되, 현대의 측광 추정치를 반영해 4개 범주로 단순화했습니다."
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah는 무료 오픈 소스 앱입니다. 도움이 되었다면 지역 사회의 뜻깊은 곳에 기부해 주십시오. 가까운 모스크, 푸드 뱅크 또는 믿을 수 있는 자선 단체 어디든 좋습니다."
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah v1.6부터는 정확한 GPS 위치와 공식 시간대로 예배 시간을 계산합니다. 지금 위치를 다시 감지하여 개선 사항을 적용하시겠습니까?"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "현재 %1$@에 계신 것 같습니다. 저장된 도시 %3$@에서 약 %2$@ 떨어져 있습니다. 예배 시간 도시를 변경하시겠습니까?"
+      }
+    },
+    "Location accuracy improved": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "위치 정확도가 향상되었습니다"
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "지도의 각 칸은 2°×2° 격자입니다. 위도 60° 이상에서는 메르카토르 도법 때문에 칸이 늘어나 보이지만, 실제 값은 정확합니다."
+      }
+    },
+    "No adhaan set for %@. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ 아잔이 설정되지 않았습니다. 설정하려면 탭하십시오."
+      }
+    },
+    "No adhaan set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "아잔이 설정되지 않았습니다. 설정하려면 탭하십시오."
+      }
+    },
+    "No alert for Sunrise. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "일출 알림이 없습니다. 설정하려면 탭하십시오."
+      }
+    },
+    "No alert set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "알림이 설정되지 않았습니다. 설정하려면 탭하십시오."
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "실행할 때 현재 위치를 확인하고, 이동했다면 도시를 변경할지 묻습니다."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "실행할 때 현재 위치를 확인하고, 저장된 도시에서 25km 넘게 이동했다면 도시를 변경할지 묻습니다."
+      }
+    },
+    "Receive a notification ~30 min before sunset on the 29th of the Hijri month": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "히즈라력 29일, 일몰 약 30분 전에 알림을 받습니다"
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "토요일에만 단식하는 것은 권장되지 않습니다. 금요일을 함께 선택해 보십시오."
+      }
+    },
+    "Select a location first": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "먼저 위치를 선택하십시오"
+      }
+    },
+    "Select the calculation method used in your region.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "지역에서 사용하는 계산 방식을 선택하십시오."
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "다이내믹 아일랜드와 잠금 화면에 예배 카운트다운을 하루 종일 표시합니다"
+      }
+    },
+    "Start Iqamah automatically when you log in": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "로그인할 때 Iqamah를 자동으로 시작합니다"
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "순나 시간, 접힘. 펼치려면 탭하십시오."
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "순나 시간, 펼쳐짐. 접으려면 탭하십시오."
+      }
+    },
+    "TIME FOR PRAYER": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "예배 시간"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ 아잔을 설정하려면 탭하십시오"
+      }
+    },
+    "The Hanafi school uses a different shadow length calculation.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "하나피 학파는 그림자 길이 계산 방식이 다릅니다."
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "빛의 호(ARCL)와 시각 호(ARCV)로 q값을 계산합니다. 6개 범주(A–F)를 A–D로 통합했으며, 인도 천문력 표를 바탕으로 합니다."
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "초승달 너비 W(각분)와 시각 호 ARCV를 사용합니다. 737건의 ICOP 관측 결과로 검증했습니다. 범주 A–D는 V = ARCV − f(W)를 기준으로 합니다."
+      }
+    },
+    "We'll use your location to calculate accurate prayer times.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "정확한 예배 시간을 계산하기 위해 위치를 사용합니다."
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "이 번역은 미리 보기이며 오류가 있을 수 있습니다. 잘못된 부분을 알려 주시면 개선하는 데 큰 도움이 됩니다."
+      }
+    },
+    "hilal.share.encodeFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "이미지를 인코딩할 수 없습니다."
+      }
+    },
+    "hilal.share.snapshotFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "지도 스냅샷을 생성할 수 없습니다."
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "이 기기에서는 월드 트래킹을 지원하지 않습니다."
+      }
+    },
+    "settings.language.fallbackNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "다른 기기에서 선택한 언어를 이 버전에서 사용할 수 없어 Iqamah가 시스템 언어를 사용합니다."
+      }
+    },
+    "settings.language.nextLaunchNote.iOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "새 언어는 다음에 Iqamah를 열 때 적용됩니다."
+      }
+    },
+    "settings.language.restartAlert.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah를 다시 시작하면 새 언어가 적용됩니다."
+      }
+    },
+    "settings.language.restartNote.macOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "새 언어를 사용하려면 Iqamah를 다시 시작하십시오."
+      }
+    },
+    "settings.launchAtLogin.approvalInfo": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah가 로그인 시 실행되도록 요청하고 있습니다. 시스템 설정 → 일반 → 로그인 항목에서 승인해 주십시오."
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "로그인 시 실행을 켜지 못했습니다: %@. 시스템 설정 → 일반 → 로그인 항목에서 Iqamah를 직접 켜 보십시오."
+      }
+    },
+    "settings.location.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "위치를 사용할 수 없음 — 도시를 직접 선택하십시오"
+      }
+    },
+    "Annual: 6 days of Shawwal": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "매년: 샤왈 중 6일"
+      }
+    },
+    "Shia tradition: commemoration day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "시아파 전통: 추모의 날"
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "상용력"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "현재 도시 유지"
+      }
+    },
+    "Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "예배 시간"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "error.citiesDatabaseCorrupted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "도시 데이터베이스가 손상되었습니다: %@. 앱을 다시 설치해 주십시오."
+      }
+    },
+    "error.citiesDatabaseNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "도시 데이터베이스를 찾을 수 없습니다. 앱을 다시 설치하거나 지원팀에 문의해 주십시오."
+      }
+    },
+    "error.hijriConversionFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ 날짜를 히즈라력으로 변환하지 못했습니다"
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "예배 시간 조정값 %1$@분이 허용 범위(%2$@분~%3$@분)를 벗어났습니다"
+      }
+    },
+    "error.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "잘못된 좌표입니다: 위도 %1$@°(-90~90 범위여야 함), 경도 %2$@°(-180~180 범위여야 함)"
+      }
+    },
+    "error.invalidQiblahAngle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "잘못된 키블라 각도입니다: %@°(0~360 범위여야 함)"
+      }
+    },
+    "error.locationServicesDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "위치 접근이 거부되었습니다. 시스템 설정 > 개인정보 보호 및 보안 > 위치 서비스에서 위치 서비스를 켜 주십시오."
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "이 기기에서는 위치 서비스가 제한되어 있습니다. 자녀 보호 기능이나 기기 관리 설정을 확인해 주십시오."
+      }
+    },
+    "error.reason.citiesDatabase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "앱의 도시 데이터베이스가 없거나 손상되었습니다."
+      }
+    },
+    "error.reason.locationPermission": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "현재 위치의 정확한 예배 시간을 계산하려면 위치 권한이 필요합니다."
+      }
+    },
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "목록에서 올바른 도시를 선택하거나 GPS 위치를 확인해 주십시오."
+      }
+    },
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "시스템 설정을 열고 개인정보 보호 및 보안 > 위치 서비스로 이동하여 Iqamah의 위치 접근을 허용해 주십시오."
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "위치 서비스를 켜려면 기기 관리자에게 문의하십시오."
+      }
+    },
+    "error.recovery.reinstall": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "앱을 다시 설치해 보십시오. 문제가 계속되면 지원팀에 문의해 주십시오."
+      }
+    },
+    "error.serviceInitializationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "초기화하지 못했습니다: %@. 앱을 다시 시작해 주십시오."
+      }
+    },
+    "error.citiesDatabaseLoadFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "도시 데이터베이스를 불러올 수 없습니다: %@"
+      }
+    },
+    "error.invalidCalculationMethod": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "인식할 수 없는 계산 방식입니다: '%@'"
+      }
+    },
+    "error.invalidDate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "잘못된 날짜입니다: %@"
+      }
+    },
+    "error.invalidPrayerTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@의 계산된 시간이 올바르지 않습니다: %2$@"
+      }
+    },
+    "error.invalidTimezone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "올바르지 않은 시간대입니다: '%@'"
+      }
+    },
+    "error.locationServicesFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "위치를 가져오지 못했습니다: %@"
+      }
+    },
+    "error.prayerTimeCalculationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "예배 시간 계산에 실패했습니다: %@"
+      }
+    },
+    "error.resourceNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "필요한 리소스를 찾을 수 없습니다: '%@'"
+      }
+    },
+    "error.settingsPersistenceFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "설정을 저장하지 못했습니다: %@"
+      }
+    },
+    "error.unexpectedError": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "예기치 않은 오류가 발생했습니다: %@"
+      }
+    },
+    "notification.fasting.iftar.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ 이프타르 시간이 다가옵니다"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "오늘 밤 첫 수후르가 시작됩니다"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🌙 내일부터 라마단입니다"
+      }
+    },
+    "notification.fasting.tomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "오늘 밤부터 수후르를 준비하십시오"
+      }
+    },
+    "notification.fasting.tomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕗 내일은 단식하는 날입니다"
+      }
+    },
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "일몰 약 30분 후에 초승달을 찾아보십시오."
+      }
+    },
+    "notification.prayerTime.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ 시간입니다"
+      }
+    },
+    "calc.recommendedFor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@에서 권장"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "단식 일정과 알림은 iPhone 또는 Mac에서 설정하십시오"
+      }
+    },
+    "Location needed\nfor Qibla": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "키블라 방향을 보려면\n위치가 필요합니다"
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@에 계신 것 같습니다. 저장된 %3$@에서 약 %2$@ 떨어져 있습니다. 변경하시겠습니까?"
+      }
+    },
+    "watch.locationSetup.enableInSettings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "설정에서 위치 서비스를 켜십시오"
+      }
+    },
+    "watch.locationSetup.timedOut": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "위치를 감지하지 못했습니다 — 설정에서 도시를 선택하십시오."
+      }
+    },
+    "watch.locationSetup.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "위치를 사용할 수 없음 — 탭하여 다시 시도"
+      }
+    },
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "키블라를 향하고 있습니다 ✓"
+      }
+    },
+    "watch.qibla.turnLeft": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "왼쪽으로 %.0f° 회전하십시오"
+      }
+    },
+    "watch.qibla.turnRight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "오른쪽으로 %.0f° 회전하십시오"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "예배 시간 햅틱"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "워치 페이스에서 다음 예배까지 남은 시간을 확인합니다."
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "현재 위치 기준으로 다음 예배까지 남은 시간을 표시합니다."
+      }
+    }
+  }
+}

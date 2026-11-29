@@ -2020,7 +2020,7 @@ The budgets (TC-0099/0109/0116/0122) await an owner decision.
 | US-0084 — Adaptive two-panel layout + iPhone Duo | §6.7 | High | M | AC-0430–AC-0437 | 🟡 iPad / iPad mini / Duo outer verified; Duo inner, half-open, widgets on Duo and visionOS compat **unverified** |
 | US-0085 — Translation pipeline, glossary and gates | §6.4 | High | M | AC-0438–AC-0441 | 🟡 Gates pass locally; the CI job has not run (no push) |
 | US-0086 — Arabic pilot (Beta) | §6.4, §7 step 4 | High | L | AC-0442–AC-0448 | 🟡 On the branch as **Beta**, every string `needs_review`. iPhone/iPad verified; macOS, watch UI, widgets, Live Activity and Duo inner unchecked. No native review |
-| US-0087 — Translation waves W1–W4 | §4, §7 step 5 | Medium | XL | AC-0449–AC-0452 | 🔴 **Not started** — deferred (ruling R5) |
+| US-0087 — Translation waves W1–W4 | §4, §7 step 5 | Medium | XL | AC-0449–AC-0452 | 🟡 **Translated, independently reviewed and gated 2026-11-29** (29 languages, all Beta, no native review); see `docs/i18n/WAVE_RESULTS.md` |
 | US-0088 — Locale-aware UI test harness | §6.5 | High | M | AC-0453–AC-0459 | 🟡 iOS / watch verified; macOS UI runner and hosted nightly unverified |
 | *(EPIC-0015)* US-0066–US-0069 — XCUITest suites + nightly gate | §6.5, re-planned here | Medium | L | AC-0317–AC-0348 | 🟡 Implemented in Task 17 (TC-0091–TC-0122); see the EPIC-0015 status |
 

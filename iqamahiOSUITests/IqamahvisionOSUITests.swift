@@ -356,6 +356,51 @@ final class IqamahvisionOSUITests: XCTestCase {
         XCTAssertGreaterThan(rows.name, rows.time, "ar: layoutDirection is RTL, so name.minX > time.minX")
     }
 
+    // MARK: - Wave smoke: one translated language per run (docs/i18n/WAVE_PROCEDURE.md step 8)
+
+    /// Launches the app in `WAVE_LANGUAGE` (xcodebuild: `TEST_RUNNER_WAVE_LANGUAGE=<code>`; default `en`)
+    /// and asserts, without any hard-coded text: it launches, the tab bar is present, the three tab titles
+    /// and the Fajr row title are the catalog's value for that language (so no English-only title on a
+    /// translated screen), and, for RTL languages only, the prayer row is mirrored.
+    func testWaveSmokeLaunchTabsTitlesAndDirection() throws {
+        let language = UILaunch.waveLanguage()
+        guard let ships = UILaunch.catalogShips(language: language) else {
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether \(language) ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
+        }
+        XCTAssertTrue(language == "en" || ships, "\(language) was requested but no catalog ships it (apply_translations.py not run?)")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: language, forceRTL: false, pseudo: false)
+        app.launch()
+        XCTAssertTrue(element("prayerRow-Fajr").waitForExistence(timeout: 15), "app launches and shows the Times tab (\(language))")
+
+        // Tab bar (the floating tab bar on visionOS has no UITabBar; tabItem falls back to the tab identifiers).
+        let tabKeys = ["Times", "Qiblah", "Settings"]
+        for (index, key) in tabKeys.enumerated() {
+            let item = tabItem(index)
+            XCTAssertTrue(item.waitForExistence(timeout: 5), "tab \(index) present (\(language))")
+            // Titles are asserted on a UITabBar (iPhone/iPad). The visionOS floating tab bar exposes the
+            // items by identifier only and its labels are unverified, so there only presence is checked.
+            guard app.tabBars.firstMatch.exists else { continue }
+            let expected = try XCTUnwrap(UILaunch.catalogValue(.app, key: key, language: language),
+                                         "\(language): no value for '\(key)' in iqamah/Localizable.xcstrings")
+            XCTAssertEqual(item.label, expected, "\(language): tab \(index) title must be the catalog value, not English")
+        }
+        let fajr = try XCTUnwrap(UILaunch.catalogValue(.core, key: "prayer.fajr", language: language),
+                                 "\(language): no prayer.fajr value")
+        XCTAssertEqual(element("prayerName-Fajr").label, fajr, "\(language): Fajr row title")
+
+        if UILaunch.isRTL(language) {
+            let rows = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (\(language))")
+            XCTAssertGreaterThan(rows.name, rows.time, "\(language) is RTL: name.minX > time.minX")
+        }
+    }
+
     // MARK: - Arabic pilot F2/F3: date headers follow the launch language (Task 15d)
 
     private static func containsArabicScript(_ s: String) -> Bool {

@@ -1,0 +1,364 @@
+{
+ "fajr": {
+  "term": "Sabah",
+  "alt": [],
+  "note": "Bosniak/IZ BiH convention: Sabah (zora, sabah-namaz)."
+ },
+ "sunrise": {
+  "term": "Izlazak sunca",
+  "alt": [
+   "izlazak"
+  ],
+  "note": "Standard Bosnian."
+ },
+ "dhuhr": {
+  "term": "Podne",
+  "alt": [
+   "podn"
+  ],
+  "note": "Bosniak convention Podne; 'Zuhr' widget label uses the same word."
+ },
+ "asr": {
+  "term": "Ikindija",
+  "alt": [
+   "ikindij"
+  ],
+  "note": "Bosniak convention (Turkish-derived)."
+ },
+ "maghrib": {
+  "term": "Akšam",
+  "alt": [
+   "aksam"
+  ],
+  "note": "Bosniak convention; 5 characters also serves as the short arc label."
+ },
+ "isha": {
+  "term": "Jacija",
+  "alt": [
+   "jacij"
+  ],
+  "note": "Bosniak convention."
+ },
+ "tahajjud": {
+  "term": "Teheddžud",
+  "alt": [
+   "tehedzud"
+  ],
+  "note": "Bosnian spelling of tahajjud; no Turkish-style variant used."
+ },
+ "duha": {
+  "term": "Duha",
+  "alt": [
+   "kušluk"
+  ],
+  "note": "Duha prayer; 'kušluk namaz' is the common Bosniak name (used in the subtitle)."
+ },
+ "qibla": {
+  "term": "kibla",
+  "alt": [
+   "kibl"
+  ],
+  "note": "Bosnian: kibla (acc. kiblu, gen. kible). One form used throughout."
+ },
+ "adhan": {
+  "term": "ezan",
+  "alt": [
+   "ezan"
+  ],
+  "note": "Bosnian: ezan."
+ },
+ "iqamah": {
+  "term": "Iqamah",
+  "alt": [
+   "ikamet"
+  ],
+  "note": "Brand kept Latin. The religious term in Bosnian is 'ikamet', not used in the UI."
+ },
+ "suhoor": {
+  "term": "sehur",
+  "alt": [
+   "sehur"
+  ],
+  "note": "Bosnian: sehur."
+ },
+ "iftar": {
+  "term": "iftar",
+  "alt": [
+   "iftar"
+  ],
+  "note": "Bosnian: iftar."
+ },
+ "ramadan": {
+  "term": "Ramazan",
+  "alt": [
+   "ramazan"
+  ],
+  "note": "Bosnian: Ramazan."
+ },
+ "hilal": {
+  "term": "hilal",
+  "alt": [
+   "hilal"
+  ],
+  "note": "Kept as hilal; 'Hilal Watch' rendered 'Osmatranje hilala'."
+ },
+ "crescent": {
+  "term": "srp",
+  "alt": [
+   "srp"
+  ],
+  "note": "Mjesečev srp (astronomical crescent). Alternatives: polumjesec, mlađak. Doubt: native check wanted."
+ },
+ "moon-sighting": {
+  "term": "osmatranje mjeseca",
+  "alt": [
+   "osmatranje"
+  ],
+  "note": "Alternatives: opažanje/viđenje mlađaka; native check wanted."
+ },
+ "hijri": {
+  "term": "hidžret",
+  "alt": [
+   "hidžr"
+  ],
+  "note": "Hidžretski (kalendar/datum)."
+ },
+ "sunnah": {
+  "term": "sunnet",
+  "alt": [
+   "sunnet"
+  ],
+  "note": "Bosnian everyday form sunnet (sunnah also seen)."
+ },
+ "makkah": {
+  "term": "Mekka",
+  "alt": [
+   "mek"
+  ],
+  "note": "Bosnian name Mekka; 'Mekka Mukerrema' for the honorific."
+ },
+ "ayyam-al-beed": {
+  "term": "Bijeli dani",
+  "alt": [
+   "ejjam",
+   "ajjam"
+  ],
+  "note": "Bosnian 'bijeli dani' (ejjam-i bijd); native check wanted."
+ },
+ "arafah": {
+  "term": "Arefat",
+  "alt": [
+   "arefat"
+  ],
+  "note": "Bosnian: Arefat (Dan Arefata)."
+ },
+ "eid": {
+  "term": "bajram",
+  "alt": [
+   "bajram"
+  ],
+  "note": "Bosnian: bajram."
+ },
+ "eid-al-fitr": {
+  "term": "Ramazanski bajram",
+  "alt": [
+   "ramazanski bajram"
+  ],
+  "note": "Bosnian: Ramazanski bajram."
+ },
+ "eid-al-adha": {
+  "term": "Kurban-bajram",
+  "alt": [
+   "kurban-bajram",
+   "kurban bajram"
+  ],
+  "note": "Bosnian: Kurban-bajram."
+ },
+ "tashriq": {
+  "term": "tešrik",
+  "alt": [
+   "tešrik"
+  ],
+  "note": "Bosnian: tešrik (dani tešrika)."
+ },
+ "ashura": {
+  "term": "Ašura",
+  "alt": [
+   "ašur"
+  ],
+  "note": "Bosnian: Ašura."
+ },
+ "tasua": {
+  "term": "Tasua",
+  "alt": [
+   "tasu'a"
+  ],
+  "note": "Transliteration; no established Bosnian convention known. Native check wanted."
+ },
+ "laylat-al-baraah": {
+  "term": "Lejletul-berat",
+  "alt": [
+   "lejletu-l-berat"
+  ],
+  "note": "Bosniak: Lejletul-berat (Berat); spelling to verify."
+ },
+ "mabath": {
+  "term": "Mab'as",
+  "alt": [
+   "mebas"
+  ],
+  "note": "Transliteration; Bosnian convention unsure. Native check wanted."
+ },
+ "shawwal": {
+  "term": "Ševval",
+  "alt": [
+   "ševval"
+  ],
+  "note": "Bosnian month name Ševval."
+ },
+ "muharram": {
+  "term": "Muharrem",
+  "alt": [
+   "muharrem"
+  ],
+  "note": "Bosnian month name Muharrem."
+ },
+ "shaban": {
+  "term": "Ša'ban",
+  "alt": [
+   "šaban"
+  ],
+  "note": "Bosnian month name Ša'ban / Šaban."
+ },
+ "rajab": {
+  "term": "Redžeb",
+  "alt": [
+   "redžeb"
+  ],
+  "note": "Bosnian month name Redžeb."
+ },
+ "dhul-hijjah": {
+  "term": "Zu-l-hidždže",
+  "alt": [
+   "zulhidždže",
+   "zu-l-hidzdze"
+  ],
+  "note": "Bosnian month name Zu-l-hidždže (also Zulhidždže)."
+ },
+ "calc-mwl": {
+  "term": "Muslimanska svjetska liga",
+  "alt": [
+   "MWL"
+  ],
+  "note": "Proper name; acronym MWL kept for the short form."
+ },
+ "calc-isna": {
+  "term": "Islamsko društvo Sjeverne Amerike",
+  "alt": [
+   "ISNA"
+  ],
+  "note": "Proper name; acronym ISNA kept."
+ },
+ "calc-egypt": {
+  "term": "Egipatska opća geodetska uprava",
+  "alt": [
+   "egipat"
+  ],
+  "note": "Proper name; short form 'Egipat'."
+ },
+ "calc-umm-al-qura": {
+  "term": "Umm al-Qura",
+  "alt": [
+   "umm al-qura"
+  ],
+  "note": "Transliteration kept."
+ },
+ "calc-karachi": {
+  "term": "Karači",
+  "alt": [
+   "karaci"
+  ],
+  "note": "Bosnian city name Karači."
+ },
+ "calc-tehran": {
+  "term": "Teheran",
+  "alt": [
+   "teheran"
+  ],
+  "note": "Bosnian city name Teheran."
+ },
+ "calc-jafari": {
+  "term": "Džaferijski",
+  "alt": [
+   "džafer",
+   "dža'fer"
+  ],
+  "note": "Bosnian: džaferijski (mezheb). Native check wanted."
+ },
+ "asr-standard": {
+  "term": "Standardni",
+  "alt": [
+   "standardn"
+  ],
+  "note": "Generic word translated; Watch label 'Standardni'."
+ },
+ "asr-hanafi": {
+  "term": "Hanefijski",
+  "alt": [
+   "hanefij"
+  ],
+  "note": "Bosnian: hanefijski mezheb."
+ },
+ "shafii": {
+  "term": "šafijski",
+  "alt": [
+   "šafij"
+  ],
+  "note": "Bosnian: šafijski."
+ },
+ "maliki": {
+  "term": "malikijski",
+  "alt": [
+   "malikij"
+  ],
+  "note": "Bosnian: malikijski."
+ },
+ "hanbali": {
+  "term": "hanbelijski",
+  "alt": [
+   "hanbelij"
+  ],
+  "note": "Bosnian: hanbelijski."
+ },
+ "kaaba": {
+  "term": "Kaba",
+  "alt": [
+   "Kabe",
+   "Kabi",
+   "Kabu",
+   "Kabom"
+  ],
+  "note": "Bosnian: Kaba (gen. Kabe)."
+ },
+ "shia": {
+  "term": "šiit",
+  "alt": [
+   "šiit"
+  ],
+  "note": "Bosnian: šiiti / šiitski."
+ },
+ "sunni": {
+  "term": "sunit",
+  "alt": [
+   "sunit"
+  ],
+  "note": "Bosnian: suniti / sunitski."
+ },
+ "live-activity": {
+  "term": "aktivnost uživo",
+  "alt": [
+   "aktivnosti uživo"
+  ],
+  "note": "Apple has no Bosnian localisation (Croatian only); descriptive name. Native check wanted."
+ }
+}

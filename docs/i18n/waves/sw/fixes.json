@@ -1,0 +1,174 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Swala ya Kati ya Asubuhi"
+      }
+    },
+    "A valid location is required to calculate the Qiblah direction.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo sahihi linahitajika ili kukokotoa mwelekeo wa Kibla."
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Funga ya Sunna kwa Wasunni"
+      }
+    },
+    "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kila mwaka: 15 Shaabani — Nisfu Shaabani"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mkeka wa swala unaoelekea Kibla"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Baki na mji wa sasa"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uboreshaji wa Yallop uliofanywa na Ofisi ya Almanaki ya Majini ya Mtukufu Malkia (HMNAO). Fomula ile ile ya thamani ya q, ikiwa na mpango uliorahisishwa wa makundi 4 unaoakisi makadirio ya kisasa ya mwangaza."
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah v1.6 hutumia mahali halisi ulipo kupitia GPS na saa rasmi za eneo kukokotoa nyakati za swala. Tambua eneo lako upya sasa ili kupata maboresho haya?"
+      }
+    },
+    "moon.phase.fullMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwezi Mpevu"
+      }
+    },
+    "popover.moon.full": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mpevu"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyamazisha adhana ya swala hii"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rudisha adhana ya swala hii"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Huonyesha muda uliobaki hadi swala inayofuata ndani ya Dynamic Island na kwenye skrini iliyofungwa siku nzima"
+      }
+    },
+    "City": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mji"
+      }
+    },
+    "Select a city": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Chagua mji"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inaonekana uko katika %1$@, takriban %2$@ kutoka %3$@. Badilisha mji wa nyakati za swala?"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Programu ikifunguliwa, angalia eneo lako la sasa na upendekeze kubadilisha mji ikiwa umehama."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Programu ikifunguliwa, angalia eneo lako la sasa na uulize kubadilisha mji ikiwa umehama zaidi ya kilomita 25 kutoka mji uliouhifadhi."
+      }
+    },
+    "settings.location.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo halipatikani — chagua mji mwenyewe"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tafadhali chagua mji sahihi kutoka kwenye orodha au angalia eneo lako la GPS."
+      }
+    },
+    "error.citiesDatabaseNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hifadhidata ya miji haijapatikana. Tafadhali sakinisha upya programu au wasiliana na timu ya msaada."
+      }
+    },
+    "error.recovery.reinstall": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaribu kusakinisha upya programu. Tatizo likiendelea, wasiliana na timu ya msaada."
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sanidi kuwasha kiotomatiki na vikumbusho kwenye iPhone au Mac"
+      }
+    },
+    "Set City Manually": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weka Mji Mwenyewe"
+      }
+    },
+    "watch.locationSetup.timedOut": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kutambua eneo — fungua Mipangilio ili kuchagua mji."
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Muda uliobaki hadi swala inayofuata kwenye uso wa saa yako."
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Muda uliobaki hadi swala inayofuata kwa eneo lako."
+      }
+    }
+  }
+}

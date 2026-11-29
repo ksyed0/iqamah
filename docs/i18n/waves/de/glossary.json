@@ -1,0 +1,381 @@
+{
+  "fajr": {
+    "term": "Fadschr",
+    "alt": [
+      "Fajr"
+    ],
+    "note": "Deutschsprachig-muslimische Schreibung (DMG-nah, 'sch'); 'Fajr' auch gebräuchlich."
+  },
+  "sunrise": {
+    "term": "Sonnenaufgang",
+    "alt": [
+      "Schuruq"
+    ],
+    "note": "Plain German word; not a prayer."
+  },
+  "dhuhr": {
+    "term": "Dhuhr",
+    "alt": [
+      "Zuhr",
+      "Zuhur"
+    ],
+    "note": "Dhuhr and Zuhr both common in German-Muslim usage; Dhuhr used in the app, Zuhr only for the narrow widget column."
+  },
+  "asr": {
+    "term": "Asr",
+    "alt": [
+      "Asr"
+    ],
+    "note": "Same in German usage."
+  },
+  "maghrib": {
+    "term": "Maghrib",
+    "alt": [
+      "Maghr"
+    ],
+    "note": "'Maghr' is the 5-character arc label."
+  },
+  "isha": {
+    "term": "Ischa",
+    "alt": [
+      "Isha",
+      "Ischaa"
+    ],
+    "note": "German transliteration with 'sch'; 'Isha' also common."
+  },
+  "tahajjud": {
+    "term": "Tahajjud",
+    "alt": [
+      "Tahadschud"
+    ],
+    "note": "Both spellings occur; Latin 'Tahajjud' more common in apps."
+  },
+  "duha": {
+    "term": "Duha",
+    "alt": [
+      "Duhaa",
+      "Dhuha"
+    ],
+    "note": ""
+  },
+  "qibla": {
+    "term": "Qibla",
+    "alt": [
+      "Qiblah",
+      "Kibla"
+    ],
+    "note": "Qibla vs. Kibla both occur; Qibla chosen."
+  },
+  "adhan": {
+    "term": "Adhan",
+    "alt": [
+      "Adhaan",
+      "Azan",
+      "Ezan"
+    ],
+    "note": "Adhan is the usual German-Muslim form; Ezan (Turkish) also common among Turkish-German Muslims."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand kept Latin."
+  },
+  "suhoor": {
+    "term": "Suhur",
+    "alt": [
+      "Suhoor",
+      "Sahur"
+    ],
+    "note": "German-Muslim usage: Suhur or Sahur (Turkish-influenced). Unsure which dominates."
+  },
+  "iftar": {
+    "term": "Iftar",
+    "alt": [],
+    "note": "Same in German."
+  },
+  "ramadan": {
+    "term": "Ramadan",
+    "alt": [
+      "Ramadhan"
+    ],
+    "note": ""
+  },
+  "hilal": {
+    "term": "Hilal",
+    "alt": [],
+    "note": "Kept; 'Hilal Watch' translated as 'Hilal-Sichtung'."
+  },
+  "crescent": {
+    "term": "Mondsichel",
+    "alt": [
+      "Sichel"
+    ],
+    "note": ""
+  },
+  "moon-sighting": {
+    "term": "Mondsichtung",
+    "alt": [
+      "Hilal-Sichtung",
+      "Neumondsichtung"
+    ],
+    "note": ""
+  },
+  "hijri": {
+    "term": "Hidschra",
+    "alt": [
+      "Hidschri",
+      "Hijri",
+      "islamischer Kalender"
+    ],
+    "note": "Apple/CLDR German calendar names use 'Hidschra-Kalender' (Locale de: 'Bürgerlicher Hidschra-Kalender (tabellarisch)', 'Hidschra-Kalender (Umm al-Qura)'); 'Hidschri' as a German compound element is uncommon. Used as Hidschra-Kalender / Hidschra-Monat."
+  },
+  "sunnah": {
+    "term": "Sunna",
+    "alt": [
+      "Sunnah"
+    ],
+    "note": "German standard 'Sunna'."
+  },
+  "makkah": {
+    "term": "Mekka",
+    "alt": [
+      "Makkah",
+      "Mecca"
+    ],
+    "note": "German exonym Mekka."
+  },
+  "ayyam-al-beed": {
+    "term": "Ayyam al-Bid",
+    "alt": [
+      "Ayyam al-Beed",
+      "Ayyam al-Bīd"
+    ],
+    "note": "German-Muslim spelling varies (Bid/Beed/Bidh); 'weiße Tage' is the gloss."
+  },
+  "arafah": {
+    "term": "Arafat",
+    "alt": [
+      "Arafa",
+      "Arafah"
+    ],
+    "note": "German 'Tag von Arafat' (Berg Arafat)."
+  },
+  "eid": {
+    "term": "Eid",
+    "alt": [
+      "Id"
+    ],
+    "note": "Eid used in names; 'Id' alt omitted from matching (too short) intentionally."
+  },
+  "eid-al-fitr": {
+    "term": "Eid al-Fitr",
+    "alt": [
+      "Fastenbrechenfest"
+    ],
+    "note": "Written 'Fastenbrechenfest (Eid al-Fitr)'; 'Zuckerfest' is colloquial and not used."
+  },
+  "eid-al-adha": {
+    "term": "Eid al-Adha",
+    "alt": [
+      "Opferfest"
+    ],
+    "note": "Written 'Opferfest (Eid al-Adha)'."
+  },
+  "tashriq": {
+    "term": "Taschriq",
+    "alt": [
+      "Tashriq",
+      "Taschrik"
+    ],
+    "note": "Rare in German; transliterated."
+  },
+  "ashura": {
+    "term": "Aschura",
+    "alt": [
+      "Ashura",
+      "Aschūra"
+    ],
+    "note": ""
+  },
+  "tasua": {
+    "term": "Tasu'a",
+    "alt": [
+      "Tasua",
+      "Tasuʿa"
+    ],
+    "note": "Rare in German; transliterated."
+  },
+  "laylat-al-baraah": {
+    "term": "Lailat al-Bara'a",
+    "alt": [
+      "Laylat al-Bara'ah",
+      "Laylat al-Bara'a",
+      "Nacht der Vergebung"
+    ],
+    "note": "German 'Nacht der Vergebung' is the descriptive name; spelling Lailat/Laylat varies."
+  },
+  "mabath": {
+    "term": "Mab'ath",
+    "alt": [
+      "Mabath",
+      "Mab'ath an-Nabi"
+    ],
+    "note": "Shia observance, transliterated."
+  },
+  "shawwal": {
+    "term": "Schawwal",
+    "alt": [
+      "Shawwal"
+    ],
+    "note": ""
+  },
+  "muharram": {
+    "term": "Muharram",
+    "alt": [
+      "Muharrem"
+    ],
+    "note": ""
+  },
+  "shaban": {
+    "term": "Schaban",
+    "alt": [
+      "Sha'ban",
+      "Schaaban"
+    ],
+    "note": ""
+  },
+  "rajab": {
+    "term": "Radschab",
+    "alt": [
+      "Rajab"
+    ],
+    "note": ""
+  },
+  "dhul-hijjah": {
+    "term": "Dhul-Hidscha",
+    "alt": [
+      "Dhul-Hijjah",
+      "Dhu l-Hiddscha"
+    ],
+    "note": ""
+  },
+  "calc-mwl": {
+    "term": "Islamische Weltliga",
+    "alt": [
+      "MWL",
+      "Muslimische Weltliga"
+    ],
+    "note": "Established German name of Rabitat al-Alam al-Islami (German Wikipedia/press usage); 'Muslimische Weltliga' is a calque."
+  },
+  "calc-isna": {
+    "term": "Islamische Gesellschaft Nordamerikas",
+    "alt": [
+      "ISNA"
+    ],
+    "note": ""
+  },
+  "calc-egypt": {
+    "term": "Ägyptisch",
+    "alt": [
+      "Ägypt"
+    ],
+    "note": "Name: Ägyptische Generalbehörde für Vermessung."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm Al-Qura",
+    "alt": [
+      "Umm-al-Qura"
+    ],
+    "note": ""
+  },
+  "calc-karachi": {
+    "term": "Karatschi",
+    "alt": [
+      "Karachi"
+    ],
+    "note": "German exonym Karatschi."
+  },
+  "calc-tehran": {
+    "term": "Teheran",
+    "alt": [
+      "Tehran"
+    ],
+    "note": "German exonym Teheran."
+  },
+  "calc-jafari": {
+    "term": "Ja'fari",
+    "alt": [
+      "Dschafari",
+      "Jafari"
+    ],
+    "note": "Kept Latin as in the allowlist."
+  },
+  "asr-standard": {
+    "term": "Standard",
+    "alt": [],
+    "note": "German word identical to English (cognate)."
+  },
+  "asr-hanafi": {
+    "term": "Hanafi",
+    "alt": [
+      "hanafit"
+    ],
+    "note": ""
+  },
+  "shafii": {
+    "term": "Schafi'i",
+    "alt": [
+      "Shafi'i",
+      "Schafii",
+      "schafiit"
+    ],
+    "note": ""
+  },
+  "maliki": {
+    "term": "Maliki",
+    "alt": [
+      "malikit"
+    ],
+    "note": ""
+  },
+  "hanbali": {
+    "term": "Hanbali",
+    "alt": [
+      "hanbalit"
+    ],
+    "note": ""
+  },
+  "kaaba": {
+    "term": "Kaaba",
+    "alt": [
+      "Ka'ba",
+      "Ka'bah",
+      "Kaʿba"
+    ],
+    "note": ""
+  },
+  "shia": {
+    "term": "Schia",
+    "alt": [
+      "Schiit",
+      "schiitisch",
+      "Shia"
+    ],
+    "note": "'Schiiten' / 'schiitisch' is the usual form."
+  },
+  "sunni": {
+    "term": "Sunnit",
+    "alt": [
+      "Sunnit",
+      "sunnitisch"
+    ],
+    "note": "Sunniten / sunnitisch."
+  },
+  "live-activity": {
+    "term": "Live-Aktivität",
+    "alt": [
+      "Live-Aktivitäten"
+    ],
+    "note": "Apple's German UI term (from memory; not verified on this Mac)."
+  }
+}

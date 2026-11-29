@@ -1,0 +1,365 @@
+{
+  "fajr": {
+    "term": "Alfajiri",
+    "alt": [
+      "Fajiri"
+    ],
+    "note": "East African coastal convention (Alfajiri). Bare Fajiri in alt so 'wa Fajiri' also matches."
+  },
+  "sunrise": {
+    "term": "Macheo",
+    "alt": [
+      "Jua kuchomoza"
+    ],
+    "note": "Macheo = sunrise. Not a prayer."
+  },
+  "dhuhr": {
+    "term": "Adhuhuri",
+    "alt": [
+      "Zuhuri",
+      "Dhuhuri"
+    ],
+    "note": "Adhuhuri is the coastal form; Zuhuri (also common) is used only for the narrow widget column header."
+  },
+  "asr": {
+    "term": "Alasiri",
+    "alt": [
+      "Asiri"
+    ],
+    "note": "Coastal convention."
+  },
+  "maghrib": {
+    "term": "Magharibi",
+    "alt": [
+      "Maghr"
+    ],
+    "note": "Magharibi also means 'west'; context is always a prayer or time. Short banner label is 'Maghr' (alt)."
+  },
+  "isha": {
+    "term": "Isha",
+    "alt": [],
+    "note": "Same in Swahili."
+  },
+  "tahajjud": {
+    "term": "Tahajudi",
+    "alt": [
+      "Tahajjud",
+      "Tahajud"
+    ],
+    "note": "Swahili spelling Tahajudi (swala ya Tahajudi)."
+  },
+  "duha": {
+    "term": "Dhuha",
+    "alt": [
+      "Duha"
+    ],
+    "note": "Swahili spelling Dhuha."
+  },
+  "qibla": {
+    "term": "Kibla",
+    "alt": [
+      "Qibla",
+      "Qiblah"
+    ],
+    "note": "Kibla is the standard Swahili form; one form used throughout."
+  },
+  "adhan": {
+    "term": "Adhana",
+    "alt": [
+      "Adhani",
+      "Azana"
+    ],
+    "note": "Adhana (call to prayer). The audio is 'adhana' too; never 'kengele' or 'tahadhari'."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand kept Latin. (Religious sense in Swahili: Ikama.)"
+  },
+  "suhoor": {
+    "term": "Daku",
+    "alt": [
+      "Suhuri"
+    ],
+    "note": "Daku is the East African coastal word for the pre-dawn meal; Suhuri is the Arabic-derived alternative."
+  },
+  "iftar": {
+    "term": "Futari",
+    "alt": [
+      "Iftari"
+    ],
+    "note": "Futari = meal that breaks the fast (not 'kifungua kinywa', breakfast)."
+  },
+  "ramadan": {
+    "term": "Ramadhani",
+    "alt": [
+      "Ramadan"
+    ],
+    "note": "Standard Swahili spelling Ramadhani."
+  },
+  "hilal": {
+    "term": "Hilali",
+    "alt": [],
+    "note": "Hilali (new crescent). Hilal Watch = 'Uangalizi wa Hilali'. The more everyday phrase is 'mwandamo wa mwezi'."
+  },
+  "crescent": {
+    "term": "hilali",
+    "alt": [
+      "mwezi mchanga",
+      "mwandamo"
+    ],
+    "note": "Crescent = hilali; 'mwezi mchanga' (young moon) and 'mwandamo' are accepted."
+  },
+  "moon-sighting": {
+    "term": "Uangalizi wa Mwezi",
+    "alt": [
+      "Mwandamo wa Mwezi",
+      "Kuangalia Mwezi"
+    ],
+    "note": "Menu item that opens Hilal Watch. 'Mwandamo wa Mwezi' is the common East African phrase; chosen wording parallels 'Uangalizi wa Hilali'."
+  },
+  "hijri": {
+    "term": "Hijria",
+    "alt": [
+      "Hijri"
+    ],
+    "note": "Kalenda ya Hijria."
+  },
+  "sunnah": {
+    "term": "Sunna",
+    "alt": [
+      "Sunnah"
+    ],
+    "note": "Swahili spelling Sunna."
+  },
+  "makkah": {
+    "term": "Makka",
+    "alt": [
+      "Makkah",
+      "Mecca"
+    ],
+    "note": "Standard Swahili name Makka."
+  },
+  "ayyam-al-beed": {
+    "term": "Ayyam al-Beed",
+    "alt": [
+      "Siku Nyeupe"
+    ],
+    "note": "Kept transliterated as in the source; 'Siku Nyeupe' (white days) is the descriptive Swahili form."
+  },
+  "arafah": {
+    "term": "Arafa",
+    "alt": [
+      "Arafah"
+    ],
+    "note": "Siku ya Arafa."
+  },
+  "eid": {
+    "term": "Idi",
+    "alt": [
+      "Eid"
+    ],
+    "note": "Swahili Idi (also Eid in print, Idd)."
+  },
+  "eid-al-fitr": {
+    "term": "Idi ya Fitri",
+    "alt": [
+      "Eid al-Fitr",
+      "Idd el Fitr"
+    ],
+    "note": "Idi ya Fitri (also Idd el Fitr)."
+  },
+  "eid-al-adha": {
+    "term": "Idi ya Adha",
+    "alt": [
+      "Eid al-Adha",
+      "Idi ya Hijja"
+    ],
+    "note": "East Africa commonly says 'Idd el Hajj' / 'Idi ya Hijja'; Idi ya Adha is chosen to match the Arabic name. Native review wanted."
+  },
+  "tashriq": {
+    "term": "Tashriki",
+    "alt": [
+      "Tashriq"
+    ],
+    "note": "Tashriki, transliterated."
+  },
+  "ashura": {
+    "term": "Ashura",
+    "alt": [
+      "Ashuraa"
+    ],
+    "note": "Same."
+  },
+  "tasua": {
+    "term": "Tasu'a",
+    "alt": [
+      "Tasua"
+    ],
+    "note": "Same."
+  },
+  "laylat-al-baraah": {
+    "term": "Nisfu Shaabani",
+    "alt": [
+      "Nisfu Shaaban",
+      "Laylat al-Bara'ah",
+      "Laylat al-Baraah"
+    ],
+    "note": "East African name of the night of 15 Sha'ban. Spelled Nisfu Shaabani so it matches the month spelling Shaabani used in the same string; Nisfu Shaaban stays as an alt."
+  },
+  "mabath": {
+    "term": "Mab'ath an-Nabi",
+    "alt": [
+      "Mabath",
+      "Kutumwa kwa Mtume"
+    ],
+    "note": "No established Swahili name known; kept transliterated."
+  },
+  "shawwal": {
+    "term": "Shawwali",
+    "alt": [
+      "Shawwal"
+    ],
+    "note": "Swahili month name Shawwali."
+  },
+  "muharram": {
+    "term": "Muharram",
+    "alt": [
+      "Muharamu"
+    ],
+    "note": "Same."
+  },
+  "shaban": {
+    "term": "Shaabani",
+    "alt": [
+      "Shaaban",
+      "Sha'ban"
+    ],
+    "note": "Swahili Shaabani."
+  },
+  "rajab": {
+    "term": "Rajabu",
+    "alt": [
+      "Rajab"
+    ],
+    "note": "Swahili Rajabu."
+  },
+  "dhul-hijjah": {
+    "term": "Dhul-Hijja",
+    "alt": [
+      "Dhul-Hijjah",
+      "Dhu al-Hijjah",
+      "Dhulhijja"
+    ],
+    "note": "Swahili Dhul-Hijja (Mfungo Tatu in the Swahili calendar is a different system)."
+  },
+  "calc-mwl": {
+    "term": "Rabita ya Ulimwengu wa Kiislamu",
+    "alt": [
+      "MWL",
+      "Muslim World League",
+      "Ligi ya Dunia ya Kiislamu"
+    ],
+    "note": "Rabita (al-Rabita al-Alam al-Islami) = Muslim World League; short form MWL kept."
+  },
+  "calc-isna": {
+    "term": "Jumuiya ya Kiislamu ya Amerika Kaskazini",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated organisation name; ISNA kept as short form."
+  },
+  "calc-egypt": {
+    "term": "Misri",
+    "alt": [
+      "Egypt"
+    ],
+    "note": "Full name 'Mamlaka Kuu ya Upimaji ya Misri'; short form 'Misri'."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm Al-Qura",
+    "alt": [
+      "Umm al-Qura"
+    ],
+    "note": "Proper name kept."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-tehran": {
+    "term": "Tehran",
+    "alt": [
+      "Tehrani"
+    ],
+    "note": "City name."
+  },
+  "calc-jafari": {
+    "term": "Ja'fari",
+    "alt": [
+      "Jafari"
+    ],
+    "note": "Proper name of the school."
+  },
+  "asr-standard": {
+    "term": "Kawaida",
+    "alt": [],
+    "note": "Kawaida = standard/usual; applies to the Asr method label only."
+  },
+  "asr-hanafi": {
+    "term": "Hanafi",
+    "alt": [],
+    "note": "School name."
+  },
+  "shafii": {
+    "term": "Shafi'i",
+    "alt": [
+      "Shafii"
+    ],
+    "note": "School name."
+  },
+  "maliki": {
+    "term": "Maliki",
+    "alt": [],
+    "note": "School name."
+  },
+  "hanbali": {
+    "term": "Hanbali",
+    "alt": [],
+    "note": "School name."
+  },
+  "kaaba": {
+    "term": "Kaaba",
+    "alt": [
+      "Ka'bah",
+      "Ka'ba"
+    ],
+    "note": "Al-Kaaba / Kaaba."
+  },
+  "shia": {
+    "term": "Shia",
+    "alt": [
+      "Washia",
+      "Kishia"
+    ],
+    "note": "Washia = Shia Muslims; Kishia = adjective."
+  },
+  "sunni": {
+    "term": "Sunni",
+    "alt": [
+      "Wasunni",
+      "Masunni",
+      "Kisunni"
+    ],
+    "note": "Prefer Wasunni (wa- class, parallel to Washia, the form used in Swahili press). Masunni is colloquial and sits oddly next to Washia; kept only as an alt."
+  },
+  "live-activity": {
+    "term": "Shughuli ya Moja kwa Moja",
+    "alt": [
+      "Shughuli za Moja kwa Moja",
+      "Live Activity"
+    ],
+    "note": "Apple does not ship Swahili iOS, so no Apple name exists; descriptive translation (shughuli = activity, moja kwa moja = live). Dynamic Island kept in English."
+  }
+}

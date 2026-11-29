@@ -1,0 +1,338 @@
+{
+  "fajr": {
+    "term": "Fajr",
+    "alt": [],
+    "note": "Italian-Muslim usage keeps the Arabic name; Italian 'Alba' is avoided because it is also used for sunrise."
+  },
+  "sunrise": {
+    "term": "Sorgere del sole",
+    "alt": [
+      "sorgere"
+    ],
+    "note": "Italian 'Alba' means dawn (= Fajr) and would clash; 'Sorgere del sole' is the usual prayer-time label for Shuruq."
+  },
+  "dhuhr": {
+    "term": "Dhuhr",
+    "alt": [
+      "Zuhr"
+    ],
+    "note": "Transliteration used in Italian Muslim sources (also Zuhr); one spelling kept in the UI."
+  },
+  "asr": {
+    "term": "Asr",
+    "alt": [],
+    "note": "Transliteration."
+  },
+  "maghrib": {
+    "term": "Maghrib",
+    "alt": [
+      "Mghrb"
+    ],
+    "note": "Transliteration; 'Mghrb' is the short banner form."
+  },
+  "isha": {
+    "term": "Isha",
+    "alt": [],
+    "note": "Transliteration (also seen: Ishaa)."
+  },
+  "tahajjud": {
+    "term": "Tahajjud",
+    "alt": [],
+    "note": "Transliteration."
+  },
+  "duha": {
+    "term": "Duha",
+    "alt": [],
+    "note": "Transliteration (also Dhuha)."
+  },
+  "qibla": {
+    "term": "Qibla",
+    "alt": [
+      "Qiblah"
+    ],
+    "note": "Standard Italian form: la Qibla."
+  },
+  "adhan": {
+    "term": "adhan",
+    "alt": [
+      "adhaan",
+      "azan"
+    ],
+    "note": "Masculine, invariable plural (gli adhan). Italian also has 'azan' (alt)."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand name, kept Latin."
+  },
+  "suhoor": {
+    "term": "Suhur",
+    "alt": [
+      "Suhoor",
+      "Sahur"
+    ],
+    "note": "Italian-Muslim usage: Suhur (also Sahur/Suhoor)."
+  },
+  "iftar": {
+    "term": "Iftar",
+    "alt": [],
+    "note": "Transliteration."
+  },
+  "ramadan": {
+    "term": "Ramadan",
+    "alt": [],
+    "note": "Italian name of the month; takes the article (il Ramadan)."
+  },
+  "hilal": {
+    "term": "Hilal",
+    "alt": [],
+    "note": "Kept as a transliterated term; 'falce' is used for the crescent itself. Masculine (l'Hilal)."
+  },
+  "crescent": {
+    "term": "falce",
+    "alt": [
+      "mezzaluna"
+    ],
+    "note": "'falce (di luna)'; plain 'luna crescente' means the waxing moon in Italian so it is avoided."
+  },
+  "moon-sighting": {
+    "term": "avvistamento della luna",
+    "alt": [
+      "avvistamento lunare"
+    ],
+    "note": "Menu item for the sighting of the new crescent; 'Hilal Watch' is rendered 'Osservazione dell'Hilal'."
+  },
+  "hijri": {
+    "term": "hijri",
+    "alt": [
+      "egira"
+    ],
+    "note": "Used as an invariable adjective (calendario hijri, mese hijri); 'egira' only names the Hijra event, kept as an alt."
+  },
+  "sunnah": {
+    "term": "Sunna",
+    "alt": [
+      "Sunnah"
+    ],
+    "note": "Standard Italian form: la Sunna."
+  },
+  "makkah": {
+    "term": "La Mecca",
+    "alt": [
+      "Mecca"
+    ],
+    "note": "Italian exonym; alt 'Mecca' covers 'della/dalla Mecca'."
+  },
+  "ayyam-al-beed": {
+    "term": "Ayyam al-Beed",
+    "alt": [
+      "giorni bianchi"
+    ],
+    "note": "Transliteration kept, Italian gloss 'giorni bianchi' accepted."
+  },
+  "arafah": {
+    "term": "Arafat",
+    "alt": [
+      "Arafa",
+      "Arafah"
+    ],
+    "note": "Italian sources: giorno di Arafat (also Arafa)."
+  },
+  "eid": {
+    "term": "Eid",
+    "alt": [
+      "Id al-"
+    ],
+    "note": "Eid al-Fitr / Eid al-Adha as in Italian Muslim usage (UCOII also writes 'Id'). Alt 'Id al-' is deliberately qualified."
+  },
+  "eid-al-fitr": {
+    "term": "Eid al-Fitr",
+    "alt": [
+      "Id al-Fitr"
+    ],
+    "note": "Transliteration."
+  },
+  "eid-al-adha": {
+    "term": "Eid al-Adha",
+    "alt": [
+      "Id al-Adha"
+    ],
+    "note": "Transliteration (festa del sacrificio)."
+  },
+  "tashriq": {
+    "term": "Tashriq",
+    "alt": [
+      "Tashreeq"
+    ],
+    "note": "Transliteration."
+  },
+  "ashura": {
+    "term": "Ashura",
+    "alt": [
+      "Ashura'"
+    ],
+    "note": "Transliteration (also Ashura/Aashura)."
+  },
+  "tasua": {
+    "term": "Tasu'a",
+    "alt": [
+      "Tasua"
+    ],
+    "note": "Transliteration."
+  },
+  "laylat-al-baraah": {
+    "term": "Laylat al-Bara'ah",
+    "alt": [
+      "Laylat al-Bara'a",
+      "Notte della Bara'ah"
+    ],
+    "note": "Transliteration kept; no established Italian name."
+  },
+  "mabath": {
+    "term": "Mab'ath an-Nabi",
+    "alt": [
+      "Mab'ath"
+    ],
+    "note": "Transliteration kept; no established Italian name."
+  },
+  "shawwal": {
+    "term": "Shawwal",
+    "alt": [],
+    "note": "Transliteration."
+  },
+  "muharram": {
+    "term": "Muharram",
+    "alt": [],
+    "note": "Transliteration."
+  },
+  "shaban": {
+    "term": "Sha'ban",
+    "alt": [
+      "Shaban"
+    ],
+    "note": "Transliteration."
+  },
+  "rajab": {
+    "term": "Rajab",
+    "alt": [],
+    "note": "Transliteration."
+  },
+  "dhul-hijjah": {
+    "term": "Dhul-Hijjah",
+    "alt": [
+      "Dhu al-Hijjah"
+    ],
+    "note": "Transliteration."
+  },
+  "calc-mwl": {
+    "term": "Lega musulmana mondiale",
+    "alt": [
+      "MWL"
+    ],
+    "note": "Established Italian name of the Muslim World League; acronym MWL kept in short labels."
+  },
+  "calc-isna": {
+    "term": "Società islamica del Nord America",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated organisation name; acronym kept."
+  },
+  "calc-egypt": {
+    "term": "Autorità generale egiziana di rilevamento",
+    "alt": [
+      "egizian"
+    ],
+    "note": "Descriptive Italian rendering of the Egyptian General Authority of Survey; stem 'egizian' covers the short label 'Egiziano'."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm al-Qura",
+    "alt": [],
+    "note": "Transliteration."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-tehran": {
+    "term": "Teheran",
+    "alt": [
+      "Tehran"
+    ],
+    "note": "Italian spelling of the city."
+  },
+  "calc-jafari": {
+    "term": "Ja'fari",
+    "alt": [
+      "Jafari"
+    ],
+    "note": "Transliteration (Italian: giafarita, rare)."
+  },
+  "asr-standard": {
+    "term": "Standard",
+    "alt": [],
+    "note": "Kept 'Standard' (used as such in Italian UI)."
+  },
+  "asr-hanafi": {
+    "term": "hanafita",
+    "alt": [
+      "Hanafi"
+    ],
+    "note": "Italian form of the school adjective (scuola hanafita); alt 'Hanafi' covers the transliterated name."
+  },
+  "shafii": {
+    "term": "shafi'ita",
+    "alt": [
+      "shafi'i",
+      "shafiita",
+      "scafiita"
+    ],
+    "note": "Adjective: shafi'ita."
+  },
+  "maliki": {
+    "term": "malikita",
+    "alt": [
+      "maliki"
+    ],
+    "note": "Adjective: malikita."
+  },
+  "hanbali": {
+    "term": "hanbalita",
+    "alt": [
+      "hanbali"
+    ],
+    "note": "Adjective: hanbalita."
+  },
+  "kaaba": {
+    "term": "Kaaba",
+    "alt": [
+      "Ka'bah",
+      "Ka'ba"
+    ],
+    "note": "Standard Italian spelling (la Kaaba)."
+  },
+  "shia": {
+    "term": "sciita",
+    "alt": [
+      "sciiti",
+      "sciit"
+    ],
+    "note": "Italian: sciita (sciiti, sciismo)."
+  },
+  "sunni": {
+    "term": "sunnita",
+    "alt": [
+      "sunniti",
+      "sunnit"
+    ],
+    "note": "Italian: sunnita (sunniti)."
+  },
+  "live-activity": {
+    "term": "Attività in tempo reale",
+    "alt": [
+      "attività dal vivo"
+    ],
+    "note": "Apple's Italian name for Live Activities on iOS (Attività in tempo reale); to be double-checked against the simulator."
+  }
+}

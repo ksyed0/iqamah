@@ -1,0 +1,13 @@
+{
+  "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
+  "values": [
+    { "value": "OK", "reason": "Apple's Indonesian UI uses OK for the confirm button." },
+    { "value": "Tabular", "reason": "Indonesian word 'tabular' (the tabular Hijri calendar), same spelling as English." },
+    { "value": "al-Mukarramah", "reason": "Arabic honorific in the proper name 'Makkah al-Mukarramah', transliterated the same way in Indonesian." },
+    { "value": "Live", "reason": "Part of Apple's feature name 'Live Activity', kept in English (Indonesian name not verified on this Mac)." },
+    { "value": "Activity", "reason": "Part of Apple's feature name 'Live Activity', kept in English (Indonesian name not verified on this Mac)." },
+    { "value": "Dynamic", "reason": "Part of Apple's product name 'Dynamic Island', never translated." },
+    { "value": "Island", "reason": "Part of Apple's product name 'Dynamic Island', never translated." }
+  ],
+  "keys": []
+}

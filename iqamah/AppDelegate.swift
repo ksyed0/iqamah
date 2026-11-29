@@ -387,8 +387,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let method = SettingsManager.shared.calculationMethod.shortName(language: language)
         let headerView = NSHostingView(rootView:
             VStack(alignment: .leading, spacing: 2) {
-                Text("Iqamah")
+                Text(Brand.combined)
                     .font(.system(size: 13, weight: .semibold))
+                    .accessibilityLabel(Brand.displayName)
                     .foregroundStyle(Color.primary)
                 Text("📍 \(city) · \(method)")
                     .font(.system(size: 11))

@@ -1,0 +1,362 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "Iftar at": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗa baki ƙarfe"
+      }
+    },
+    "Sunrise at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fitowar rana ƙarfe %@"
+      }
+    },
+    "prayerRow.a11y.atTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ ƙarfe %2$@"
+      }
+    },
+    "until %@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "har zuwa %1$@ ƙarfe %2$@"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kashe sautin wannan sallah"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kunna sautin wannan sallah"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sallar hantsi"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wannan na'ura ba ta tallafa wa world tracking ba."
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Na lissafi"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokacin da ya rage kafin %1$@: %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokacin da ya rage kafin sallah ta gaba"
+      }
+    },
+    "Suhoor ends": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙarshen sahur"
+      }
+    },
+    "Implemented by": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "An aiwatar da shi ta hannun"
+      }
+    },
+    "Face North, then tap to set Qibla direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fuskanci Arewa, sannan a taɓa don saita Alƙibla"
+      }
+    },
+    "Have you moved?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kun canza wuri?"
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah kyauta ce kuma buɗaɗɗiyar manhaja (open source). Idan tana amfanar da ku, da fatan ku yi la'akari da ba da gudummawa ga wani aiki na alheri a cikin al'ummarku — masallacin unguwarku, bankin abinci, ko duk wata ƙungiyar agaji da kuka amince da ita."
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah v1.6 tana amfani da ainihin matsayin GPS ɗinku da ingantaccen yankin lokaci wajen lissafin lokutan sallah. A sake gano wurinku yanzu don amfani da wannan ingantawa?"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Da alama kuna a %1$@, kusan %2$@ daga %3$@. A canza birnin lokutan sallah?"
+      }
+    },
+    "Local Sighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ganuwa a Wurinku"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Idan an buɗe manhajar, a duba wurinku na yanzu a ba ku zaɓin canza birni idan kun canza wuri."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Idan an buɗe manhajar, a duba wurinku na yanzu a tambaye ku ko a canza birni idan kun yi nisa fiye da kilomita 25 daga birnin da kuka ajiye."
+      }
+    },
+    "Select Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zaɓi Wurinku"
+      }
+    },
+    "Select the calculation method used in your region.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zaɓi hanyar lissafin da ake amfani da ita a yankinku."
+      }
+    },
+    "Start Iqamah automatically when you log in": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fara Iqamah ta atomatik idan kun shiga"
+      }
+    },
+    "We'll use your location to calculate accurate prayer times.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Za mu yi amfani da wurinku don lissafin ingantattun lokutan sallah."
+      }
+    },
+    "Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wurinku"
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wannan fassarar gwaji ce kuma tana iya ƙunsar kurakurai. Ku taimaka mana mu inganta ta ta hanyar sanar da mu duk abin da ya yi kama da kuskure."
+      }
+    },
+    "moveAlert.currentLocationFallback": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "wurinku na yanzu"
+      }
+    },
+    "settings.language.nextLaunchNote.iOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Za a yi amfani da sabon harshen a lokaci na gaba da kuka buɗe Iqamah."
+      }
+    },
+    "Current adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gyaran yanzu: %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "new",
+        "value": "Gyaran %1$@: %2$#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gyaran %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "minti %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "notification.fasting.iftar.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗa baki cikin %1$lld min — Magariba ƙarfe %2$@"
+      }
+    },
+    "notification.fasting.suhoor.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sahur zai ƙare cikin %1$lld min — Asuba ƙarfe %2$@"
+      }
+    },
+    "fasting.prohibited.eidAlFitr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙaramar Sallah"
+      }
+    },
+    "notification.fasting.tomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Shirin sahur zai fara a daren yau"
+      }
+    },
+    "error.reason.locationPermission": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana buƙatar izinin wuri don lissafin ingantattun lokutan sallah a wurinku na yanzu."
+      }
+    },
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Da fatan a zaɓi birni mai inganci daga jerin ko a duba wurin GPS ɗinku."
+      }
+    },
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Buɗe System Settings, je zuwa Privacy & Security > Location Services, sannan a ba Iqamah izinin wuri."
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tuntuɓi mai kula da na'urarku don kunna ayyukan wuri."
+      }
+    }
+  },
+  "IqamahLiveActivity/Localizable.xcstrings": {
+    "at %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ƙarfe %1$@ · %2$@"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "%@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ ƙarfe %2$@"
+      }
+    },
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙirgen lokacin sallah ta gaba a fuskar agogonku."
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Da alama kuna a %1$@, kusan %2$@ daga %3$@. A canza?"
+      }
+    },
+    "watch.locationSetup.detecting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ana gano wurinku…"
+      }
+    },
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kuna fuskantar Alƙibla ✓"
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ƙirgen lokacin sallah ta gaba a wurinku."
+      }
+    }
+  }
+}

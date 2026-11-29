@@ -1,0 +1,12 @@
+{
+  "hijri": {
+    "term": "Hidschra",
+    "alt": ["Hidschri", "Hijri", "islamischer Kalender"],
+    "note": "Apple/CLDR German calendar names use 'Hidschra-Kalender' (Locale de: 'Bürgerlicher Hidschra-Kalender (tabellarisch)', 'Hidschra-Kalender (Umm al-Qura)'); 'Hidschri' as a German compound element is uncommon. Used as Hidschra-Kalender / Hidschra-Monat."
+  },
+  "calc-mwl": {
+    "term": "Islamische Weltliga",
+    "alt": ["MWL", "Muslimische Weltliga"],
+    "note": "Established German name of Rabitat al-Alam al-Islami (German Wikipedia/press usage); 'Muslimische Weltliga' is a calque."
+  }
+}

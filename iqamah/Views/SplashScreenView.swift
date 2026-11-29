@@ -1,3 +1,4 @@
+import IqamahCore
 import SwiftUI
 
 struct SplashScreenView: View {
@@ -20,7 +21,7 @@ struct SplashScreenView: View {
 
                 // SwiftUI overlay: Arabic text centred in the upper title zone
                 VStack(spacing: 0) {
-                    Text("إقامة")
+                    Text(Brand.arabicName)
                         .font(.system(size: 42, weight: .medium, design: .serif))
                         .foregroundStyle(
                             LinearGradient(

@@ -1,0 +1,5 @@
+{
+  "_about": "Latin-script words that are legitimately identical to the English source in Malayalam. None needed: all Latin words kept in strings (Iqamah, GPS, iPhone, Mac, Dynamic Island, System Settings, Login Items, MWL, ISNA, HMNAO) are either allowlisted or sit inside Malayalam-script strings.",
+  "values": [],
+  "keys": []
+}

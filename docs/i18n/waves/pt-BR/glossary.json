@@ -1,0 +1,340 @@
+{
+  "fajr": {
+    "term": "Fajr",
+    "alt": [],
+    "note": "Transliteration, as Brazilian Muslim communities and apps write it."
+  },
+  "sunrise": {
+    "term": "Nascer do sol",
+    "alt": [],
+    "note": "Not a prayer; plain Portuguese phrase."
+  },
+  "dhuhr": {
+    "term": "Dhuhr",
+    "alt": [
+      "Zuhr"
+    ],
+    "note": "Zuhr/Dhuhr both used in Brazil; Dhuhr in the list, the short widget column keeps Zuhr."
+  },
+  "asr": {
+    "term": "Asr",
+    "alt": [],
+    "note": ""
+  },
+  "maghrib": {
+    "term": "Maghrib",
+    "alt": [
+      "Magh.",
+      "Magrebe"
+    ],
+    "note": "Maghrib chosen over Magrebe (Magrebe is the Maghreb region in Portuguese; ambiguity). Magh. is the 5-character abbreviation for the day-arc label."
+  },
+  "isha": {
+    "term": "Isha",
+    "alt": [],
+    "note": ""
+  },
+  "tahajjud": {
+    "term": "Tahajjud",
+    "alt": [],
+    "note": "No established Portuguese name beyond transliteration."
+  },
+  "duha": {
+    "term": "Duha",
+    "alt": [],
+    "note": ""
+  },
+  "qibla": {
+    "term": "Qibla",
+    "alt": [
+      "Qiblah"
+    ],
+    "note": "One spelling (Qibla) used everywhere; Quibla/Kibla also seen."
+  },
+  "adhan": {
+    "term": "Adhan",
+    "alt": [
+      "Adhaan",
+      "Azan"
+    ],
+    "note": "Adhan kept; Azan/Azã also seen in Brazil. Plural written 'adhans'."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "App brand, kept Latin; the Portuguese text writes 'o Iqamah'."
+  },
+  "suhoor": {
+    "term": "Suhoor",
+    "alt": [
+      "Suhur"
+    ],
+    "note": "Suhoor/Suhur/Sahur all circulate in Portuguese; Suhoor chosen to match the English and common app usage."
+  },
+  "iftar": {
+    "term": "Iftar",
+    "alt": [],
+    "note": ""
+  },
+  "ramadan": {
+    "term": "Ramadã",
+    "alt": [
+      "Ramadan"
+    ],
+    "note": "Ramadã is the established Portuguese spelling."
+  },
+  "hilal": {
+    "term": "Hilal",
+    "alt": [],
+    "note": "Kept; 'Hilal Watch' is rendered 'Observação do Hilal'."
+  },
+  "crescent": {
+    "term": "crescente",
+    "alt": [
+      "Lua crescente",
+      "Lua minguante"
+    ],
+    "note": "'o crescente' for the new crescent (hilal). Moon phases: waxing crescent 'Lua crescente', waning crescent 'Lua minguante' (natural Portuguese; 'Crescente minguante' reads as a contradiction to lay users). 'Lua minguante' added as alt so the glossary check accepts it."
+  },
+  "moon-sighting": {
+    "term": "Observação da Lua",
+    "alt": [
+      "Observação do Hilal",
+      "avistamento da lua"
+    ],
+    "note": ""
+  },
+  "hijri": {
+    "term": "Hijri",
+    "alt": [
+      "hegírico"
+    ],
+    "note": "'calendário Hijri' is common in Brazil; 'hegírico' also exists."
+  },
+  "sunnah": {
+    "term": "Sunna",
+    "alt": [
+      "Sunnah"
+    ],
+    "note": "Sunna is the Portuguese spelling; Sunnah also seen."
+  },
+  "makkah": {
+    "term": "Meca",
+    "alt": [
+      "Makkah"
+    ],
+    "note": "Meca is the established Portuguese name of the city."
+  },
+  "ayyam-al-beed": {
+    "term": "Ayyam al-Beed",
+    "alt": [
+      "dias brancos"
+    ],
+    "note": "Transliteration plus the gloss 'dias brancos' in the string."
+  },
+  "arafah": {
+    "term": "Arafah",
+    "alt": [
+      "Arafat"
+    ],
+    "note": "'Dia de Arafah'; Arafat (the mountain) is the Portuguese form of the place."
+  },
+  "eid": {
+    "term": "Eid",
+    "alt": [
+      "Id"
+    ],
+    "note": "Eid / Id both used in Brazil."
+  },
+  "eid-al-fitr": {
+    "term": "Eid al-Fitr",
+    "alt": [
+      "Id al-Fitr"
+    ],
+    "note": ""
+  },
+  "eid-al-adha": {
+    "term": "Eid al-Adha",
+    "alt": [
+      "Id al-Adha"
+    ],
+    "note": ""
+  },
+  "tashriq": {
+    "term": "Tashriq",
+    "alt": [
+      "Tachrik"
+    ],
+    "note": "No Portuguese convention; transliteration."
+  },
+  "ashura": {
+    "term": "Ashura",
+    "alt": [
+      "Achura"
+    ],
+    "note": ""
+  },
+  "tasua": {
+    "term": "Tasu'a",
+    "alt": [
+      "Tasua"
+    ],
+    "note": "No Portuguese convention; transliteration."
+  },
+  "laylat-al-baraah": {
+    "term": "Laylat al-Bara'ah",
+    "alt": [
+      "Laylat al-Bara'a"
+    ],
+    "note": "Transliteration kept; no Portuguese convention."
+  },
+  "mabath": {
+    "term": "Mab'ath an-Nabi",
+    "alt": [
+      "Mab'ath"
+    ],
+    "note": "Transliteration kept."
+  },
+  "shawwal": {
+    "term": "Shawwal",
+    "alt": [
+      "Xawal"
+    ],
+    "note": ""
+  },
+  "muharram": {
+    "term": "Muharram",
+    "alt": [
+      "Muarram"
+    ],
+    "note": ""
+  },
+  "shaban": {
+    "term": "Sha'ban",
+    "alt": [
+      "Shaban"
+    ],
+    "note": ""
+  },
+  "rajab": {
+    "term": "Rajab",
+    "alt": [],
+    "note": ""
+  },
+  "dhul-hijjah": {
+    "term": "Dhul-Hijjah",
+    "alt": [
+      "Dhu al-Hijjah",
+      "Dhul Hijjah"
+    ],
+    "note": ""
+  },
+  "calc-mwl": {
+    "term": "Liga Mundial Muçulmana",
+    "alt": [
+      "MWL"
+    ],
+    "note": "Established Portuguese name of the Muslim World League."
+  },
+  "calc-isna": {
+    "term": "Sociedade Islâmica da América do Norte",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Literal name; acronym kept."
+  },
+  "calc-egypt": {
+    "term": "Autoridade Geral Egípcia de Levantamento",
+    "alt": [
+      "Egípcio",
+      "Egípcia",
+      "Egito"
+    ],
+    "note": "Literal rendering (Survey = levantamento/topografia); short form 'Egípcio'."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm Al-Qura",
+    "alt": [],
+    "note": "Proper name."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [],
+    "note": ""
+  },
+  "calc-tehran": {
+    "term": "Teerã",
+    "alt": [
+      "Tehran"
+    ],
+    "note": "Teerã is the Portuguese spelling."
+  },
+  "calc-jafari": {
+    "term": "Ja'fari",
+    "alt": [
+      "Jafari",
+      "Jaafari"
+    ],
+    "note": ""
+  },
+  "asr-standard": {
+    "term": "Padrão",
+    "alt": [],
+    "note": "Meaning of Standard."
+  },
+  "asr-hanafi": {
+    "term": "Hanafi",
+    "alt": [
+      "Hanafita"
+    ],
+    "note": ""
+  },
+  "shafii": {
+    "term": "Shafi'i",
+    "alt": [
+      "Shafi"
+    ],
+    "note": ""
+  },
+  "maliki": {
+    "term": "Maliki",
+    "alt": [],
+    "note": ""
+  },
+  "hanbali": {
+    "term": "Hanbali",
+    "alt": [],
+    "note": ""
+  },
+  "kaaba": {
+    "term": "Caaba",
+    "alt": [
+      "Kaaba",
+      "Ka'bah"
+    ],
+    "note": "Caaba is the Portuguese spelling."
+  },
+  "shia": {
+    "term": "xiita",
+    "alt": [
+      "xiitas",
+      "Shia"
+    ],
+    "note": "Portuguese: xiita(s)."
+  },
+  "sunni": {
+    "term": "sunita",
+    "alt": [
+      "sunitas",
+      "Sunni"
+    ],
+    "note": "Portuguese: sunita(s)."
+  },
+  "live-activity": {
+    "term": "Atividade ao Vivo",
+    "alt": [
+      "Atividades ao Vivo"
+    ],
+    "note": "Apple pt-BR name, from memory (not found on this Mac)."
+  }
+}

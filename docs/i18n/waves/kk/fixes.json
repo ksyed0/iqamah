@@ -1,0 +1,180 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Осы намаздың дыбысын өшіру"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Осы намаздың дыбысын қосу"
+      }
+    },
+    "About": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қолданба туралы"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ азанын орнату үшін түртіңіз"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла бағытына қаратылған жайнамаз"
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah — тегін және ашық бастапқы кодты қолданба. Егер ол сізге пайдалы болса, өз қауымыңыздағы игі іске — жергілікті мешітке, азық-түлік банкіне немесе сенімді қайырымдылық ұйымына — көмек беруді ойластырыңыз."
+      }
+    },
+    "Auto-detect if I move > 25 km": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "25 км-ден астам алыстасам, орынды автоматты анықтау"
+      }
+    },
+    "Approve in Login Items": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Login Items бөлімінде растаңыз"
+      }
+    },
+    "Launch at Login": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жүйеге кіргенде іске қосу"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сәске намазы"
+      }
+    },
+    "Tahajjud and Duha prayer windows": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тахаджуд және Дұха намаздарының уақыты"
+      }
+    },
+    "Annual: Day of Arafah (9 Dhul-Hijjah)": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жыл сайын: Арапа күні (9 Зұлхижжа)"
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сүнниттік дәстүр: сүннет ораза"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Намазға дейінгі кері санақты Dynamic Island-та және құлыптау экранында күні бойы көрсетеді"
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%#@minutes@ түзету"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg минуттық"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg минуттық"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "IqamahLiveActivity/Localizable.xcstrings": {
+    "Open Iqamah": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah қолданбасын ашу"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "System Settings қолданбасын ашып, Privacy & Security > Location Services бөліміне өтіп, Iqamah үшін орынды анықтауды қосыңыз."
+      }
+    },
+    "error.serviceInitializationFailed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ қызметін іске қосу мүмкін болмады. Қолданбаны қайта іске қосыңыз."
+      }
+    },
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Күн батқаннан шамамен 30 минут өткен соң жаңа айды іздеңіз."
+      }
+    },
+    "prayer.duha": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Дұха"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбылаға қарап тұрсыз ✓"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Намаз уақытында діріл"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Келесі намазға дейінгі кері санақ сағат циферблатында."
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орныңыз үшін келесі намазға дейінгі кері санақ."
+      }
+    }
+  }
+}

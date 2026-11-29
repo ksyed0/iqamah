@@ -1,0 +1,315 @@
+{
+  "fajr": {
+    "term": "فجر",
+    "alt": [],
+    "note": "Standard Urdu name of the dawn prayer."
+  },
+  "sunrise": {
+    "term": "طلوع آفتاب",
+    "alt": [
+      "طلوع"
+    ],
+    "note": "Urdu word for sunrise; not a prayer. (اشراق names the optional prayer after sunrise, not used.)"
+  },
+  "dhuhr": {
+    "term": "ظہر",
+    "alt": [],
+    "note": "Standard Urdu spelling."
+  },
+  "asr": {
+    "term": "عصر",
+    "alt": [],
+    "note": "Standard Urdu spelling."
+  },
+  "maghrib": {
+    "term": "مغرب",
+    "alt": [],
+    "note": "Also used for the short 'Mghrb' arc label (already 4 letters)."
+  },
+  "isha": {
+    "term": "عشاء",
+    "alt": [
+      "عشا"
+    ],
+    "note": "Urdu usually writes عشاء (also عشا)."
+  },
+  "tahajjud": {
+    "term": "تہجد",
+    "alt": [],
+    "note": ""
+  },
+  "duha": {
+    "term": "چاشت",
+    "alt": [
+      "ضحیٰ",
+      "ضحی"
+    ],
+    "note": "چاشت is the common Urdu name (Pakistan); ضحیٰ is the Arabic form."
+  },
+  "qibla": {
+    "term": "قبلہ",
+    "alt": [],
+    "note": "Urdu spelling قبلہ; compass is قبلہ نما."
+  },
+  "adhan": {
+    "term": "اذان",
+    "alt": [
+      "آذان"
+    ],
+    "note": "Urdu spelling اذان; never 'alarm'."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand name kept Latin (as in the Arabic pilot); sentences are worded to start in Urdu script."
+  },
+  "suhoor": {
+    "term": "سحری",
+    "alt": [
+      "سہری"
+    ],
+    "note": "Urdu سحری."
+  },
+  "iftar": {
+    "term": "افطار",
+    "alt": [],
+    "note": ""
+  },
+  "ramadan": {
+    "term": "رمضان",
+    "alt": [],
+    "note": "Urdu: رمضان (formally رمضان المبارک)."
+  },
+  "hilal": {
+    "term": "ہلال",
+    "alt": [],
+    "note": "'Hilal Watch' is rendered رویت ہلال; bare ہلال in map/criterion strings."
+  },
+  "crescent": {
+    "term": "ہلال",
+    "alt": [],
+    "note": "Crescent moon = ہلال (also 'Waxing/Waning Crescent': بڑھتا/گھٹتا ہوا ہلال)."
+  },
+  "moon-sighting": {
+    "term": "رویت ہلال",
+    "alt": [
+      "چاند کی رویت"
+    ],
+    "note": "Established Urdu/Pakistani term (Ruet-e-Hilal). Written without the kasra on رویت."
+  },
+  "hijri": {
+    "term": "ہجری",
+    "alt": [],
+    "note": ""
+  },
+  "sunnah": {
+    "term": "سنت",
+    "alt": [],
+    "note": "'Sunnah Times' = سنت نمازوں کے اوقات."
+  },
+  "makkah": {
+    "term": "مکہ",
+    "alt": [
+      "مکہ مکرمہ"
+    ],
+    "note": "Urdu name of the city."
+  },
+  "ayyam-al-beed": {
+    "term": "ایام بیض",
+    "alt": [
+      "ایام البیض"
+    ],
+    "note": "Established Urdu form."
+  },
+  "arafah": {
+    "term": "عرفہ",
+    "alt": [
+      "عرفات"
+    ],
+    "note": "Urdu: یوم عرفہ."
+  },
+  "eid": {
+    "term": "عید",
+    "alt": [],
+    "note": ""
+  },
+  "eid-al-fitr": {
+    "term": "عید الفطر",
+    "alt": [
+      "عیدالفطر"
+    ],
+    "note": ""
+  },
+  "eid-al-adha": {
+    "term": "عید الاضحی",
+    "alt": [
+      "عیدالاضحی",
+      "عید الاضحیٰ",
+      "عیدالاضحیٰ"
+    ],
+    "note": "Written with dagger alef (الاضحیٰ) in strings; term stored plain so both match."
+  },
+  "tashriq": {
+    "term": "تشریق",
+    "alt": [],
+    "note": "ایام تشریق."
+  },
+  "ashura": {
+    "term": "عاشورہ",
+    "alt": [
+      "عاشورا"
+    ],
+    "note": ""
+  },
+  "tasua": {
+    "term": "تاسوعا",
+    "alt": [
+      "تاسوعہ"
+    ],
+    "note": ""
+  },
+  "laylat-al-baraah": {
+    "term": "شب برات",
+    "alt": [
+      "شبِ برات",
+      "لیلۃ البراءۃ"
+    ],
+    "note": "شب برات is the established Urdu name of 15 Sha'ban."
+  },
+  "mabath": {
+    "term": "بعثت",
+    "alt": [
+      "مبعث"
+    ],
+    "note": "27 Rajab; Urdu: بعثت نبوی (also عید المبعث among some Shia communities)."
+  },
+  "shawwal": {
+    "term": "شوال",
+    "alt": [],
+    "note": ""
+  },
+  "muharram": {
+    "term": "محرم",
+    "alt": [],
+    "note": ""
+  },
+  "shaban": {
+    "term": "شعبان",
+    "alt": [],
+    "note": ""
+  },
+  "rajab": {
+    "term": "رجب",
+    "alt": [],
+    "note": ""
+  },
+  "dhul-hijjah": {
+    "term": "ذی الحجہ",
+    "alt": [
+      "ذوالحجہ",
+      "ذو الحجہ",
+      "ذوالحجۃ"
+    ],
+    "note": "ذی الحجہ is the usual Urdu form."
+  },
+  "calc-mwl": {
+    "term": "رابطہ عالم اسلامی",
+    "alt": [
+      "مسلم ورلڈ لیگ",
+      "MWL"
+    ],
+    "note": "Urdu name of the Muslim World League; the acronym MWL is kept on the short label."
+  },
+  "calc-isna": {
+    "term": "اسلامک سوسائٹی آف نارتھ امریکا",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Established transliterated name as used in Urdu media; the previous form mixed transliterated 'آف' with the Urdu noun 'شمالی امریکا'. ISNA kept for the short label."
+  },
+  "calc-egypt": {
+    "term": "مصر",
+    "alt": [
+      "مصری"
+    ],
+    "note": "مصری جنرل اتھارٹی برائے سروے; short label مصری."
+  },
+  "calc-umm-al-qura": {
+    "term": "ام القریٰ",
+    "alt": [
+      "ام القری",
+      "ام‌القریٰ"
+    ],
+    "note": ""
+  },
+  "calc-karachi": {
+    "term": "کراچی",
+    "alt": [],
+    "note": ""
+  },
+  "calc-tehran": {
+    "term": "تہران",
+    "alt": [
+      "طہران"
+    ],
+    "note": "تہران is modern Urdu; طہران is the older spelling."
+  },
+  "calc-jafari": {
+    "term": "جعفری",
+    "alt": [],
+    "note": ""
+  },
+  "asr-standard": {
+    "term": "معیاری",
+    "alt": [
+      "جمہور"
+    ],
+    "note": "Translates the meaning 'Standard'; glossed in the phone label by (شافعی/مالکی/حنبلی)."
+  },
+  "asr-hanafi": {
+    "term": "حنفی",
+    "alt": [],
+    "note": ""
+  },
+  "shafii": {
+    "term": "شافعی",
+    "alt": [],
+    "note": ""
+  },
+  "maliki": {
+    "term": "مالکی",
+    "alt": [],
+    "note": ""
+  },
+  "hanbali": {
+    "term": "حنبلی",
+    "alt": [],
+    "note": ""
+  },
+  "kaaba": {
+    "term": "کعبہ",
+    "alt": [],
+    "note": ""
+  },
+  "shia": {
+    "term": "شیعہ",
+    "alt": [
+      "اہل تشیع"
+    ],
+    "note": ""
+  },
+  "sunni": {
+    "term": "سنی",
+    "alt": [
+      "اہل سنت"
+    ],
+    "note": "Not سنت (Sunnah)."
+  },
+  "live-activity": {
+    "term": "لائیو سرگرمی",
+    "alt": [
+      "لائیو سرگرمیاں"
+    ],
+    "note": "Apple's own Urdu name is the plural لائیو سرگرمیاں (found in the iOS simulator's Urdu resources); the singular is used for the single toggle."
+  }
+}

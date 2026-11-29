@@ -1,0 +1,340 @@
+{
+  "fajr": {
+    "term": "Bomdod",
+    "alt": [
+      "bomdod namozi"
+    ],
+    "note": "Uzbek convention: Bomdod (Bomdod namozi)."
+  },
+  "sunrise": {
+    "term": "Quyosh chiqishi",
+    "alt": [
+      "quyosh chiqish"
+    ],
+    "note": "Descriptive; 'Shuruq' is not used in Uzbek."
+  },
+  "dhuhr": {
+    "term": "Peshin",
+    "alt": [
+      "peshin namozi"
+    ],
+    "note": "Uzbek convention: Peshin."
+  },
+  "asr": {
+    "term": "Asr",
+    "alt": [
+      "asr namozi"
+    ],
+    "note": "Uzbek convention: Asr (same spelling as English; cognate allowlisted)."
+  },
+  "maghrib": {
+    "term": "Shom",
+    "alt": [
+      "shom namozi"
+    ],
+    "note": "Uzbek convention: Shom; also the short arc label (4 chars)."
+  },
+  "isha": {
+    "term": "Xufton",
+    "alt": [
+      "xufton namozi"
+    ],
+    "note": "Uzbek convention: Xufton. 'Isha' is also understood but Xufton is the traditional Uzbek name."
+  },
+  "tahajjud": {
+    "term": "Tahajjud",
+    "alt": [
+      "tahajud"
+    ],
+    "note": "Same spelling as English; also called 'tungi namoz' in speech."
+  },
+  "duha": {
+    "term": "Chosht",
+    "alt": [
+      "zuho",
+      "duho"
+    ],
+    "note": "Uzbek: Chosht namozi (Duha prayer). Zuho/Duho are Arabic-derived variants. Unsure which lay users prefer; Chosht is the established Uzbek name."
+  },
+  "qibla": {
+    "term": "Qibla",
+    "alt": [
+      "qiblah"
+    ],
+    "note": "Uzbek: Qibla."
+  },
+  "adhan": {
+    "term": "Azon",
+    "alt": [
+      "adhan",
+      "adhaan"
+    ],
+    "note": "Uzbek: Azon (call to prayer)."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand name kept Latin. Uzbek religious word is 'iqomat'; not used (brand)."
+  },
+  "suhoor": {
+    "term": "Saharlik",
+    "alt": [
+      "sahar"
+    ],
+    "note": "Uzbek: saharlik (sahar = pre-dawn)."
+  },
+  "iftar": {
+    "term": "Iftor",
+    "alt": [
+      "iftorlik"
+    ],
+    "note": "Uzbek: iftor / iftorlik."
+  },
+  "ramadan": {
+    "term": "Ramazon",
+    "alt": [
+      "ramadon"
+    ],
+    "note": "Uzbek: Ramazon."
+  },
+  "hilal": {
+    "term": "Hilol",
+    "alt": [],
+    "note": "Uzbek: hilol (crescent). 'Hilal Watch' rendered 'Hilolni kuzatish'."
+  },
+  "crescent": {
+    "term": "hilol",
+    "alt": [],
+    "note": "Uzbek: hilol; moon-phase names 'Oʻsayotgan/Kamayayotgan hilol'."
+  },
+  "moon-sighting": {
+    "term": "Hilolni kuzatish",
+    "alt": [],
+    "note": "Menu item; same wording as the Hilal Watch feature name."
+  },
+  "hijri": {
+    "term": "Hijriy",
+    "alt": [],
+    "note": "Uzbek: hijriy taqvim."
+  },
+  "sunnah": {
+    "term": "Sunnat",
+    "alt": [],
+    "note": "Uzbek: sunnat."
+  },
+  "makkah": {
+    "term": "Makka",
+    "alt": [
+      "makkai mukarrama"
+    ],
+    "note": "Uzbek: Makka; honorific Makkai Mukarrama."
+  },
+  "ayyam-al-beed": {
+    "term": "Ayyomi bayz",
+    "alt": [
+      "ayyom al-bayz"
+    ],
+    "note": "Uzbek: Ayyomi bayz (oq kunlar). Some sources write 'Ayyom al-bez'; flagged."
+  },
+  "arafah": {
+    "term": "Arafa",
+    "alt": [
+      "arafot"
+    ],
+    "note": "Uzbek: Arafa kuni (also Arafot)."
+  },
+  "eid": {
+    "term": "Hayit",
+    "alt": [
+      "iyd"
+    ],
+    "note": "Uzbek: Hayit (Roʻza hayit, Qurbon hayit)."
+  },
+  "eid-al-fitr": {
+    "term": "Roʻza hayit",
+    "alt": [
+      "ramazon hayit"
+    ],
+    "note": "Uzbek: Roʻza hayit."
+  },
+  "eid-al-adha": {
+    "term": "Qurbon hayit",
+    "alt": [
+      "iydul-adho"
+    ],
+    "note": "Uzbek: Qurbon hayit."
+  },
+  "tashriq": {
+    "term": "Tashriq",
+    "alt": [],
+    "note": "Transliteration (Tashriq kunlari)."
+  },
+  "ashura": {
+    "term": "Oshuro",
+    "alt": [
+      "ashuro"
+    ],
+    "note": "Uzbek: Oshuro (Ashuro) kuni."
+  },
+  "tasua": {
+    "term": "Tosuʼo",
+    "alt": [
+      "tasuʼa",
+      "tasua"
+    ],
+    "note": "Uzbek form uncertain; transliteration Tosuʼo used."
+  },
+  "laylat-al-baraah": {
+    "term": "Baroʼat kechasi",
+    "alt": [
+      "baroat kechasi"
+    ],
+    "note": "Uzbek: Baroʼat kechasi (15 Shaʼbon)."
+  },
+  "mabath": {
+    "term": "Mabʼas",
+    "alt": [
+      "mabas",
+      "mabʼath"
+    ],
+    "note": "Transliteration; no firmly established Uzbek name for this commemoration (27 Rajab is popularly 'Meʼroj kechasi' in Uzbekistan). Flagged."
+  },
+  "shawwal": {
+    "term": "Shavvol",
+    "alt": [
+      "shavval"
+    ],
+    "note": "Uzbek: Shavvol."
+  },
+  "muharram": {
+    "term": "Muharram",
+    "alt": [],
+    "note": "Uzbek: Muharram."
+  },
+  "shaban": {
+    "term": "Shaʼbon",
+    "alt": [
+      "shabon"
+    ],
+    "note": "Uzbek: Shaʼbon."
+  },
+  "rajab": {
+    "term": "Rajab",
+    "alt": [],
+    "note": "Uzbek: Rajab."
+  },
+  "dhul-hijjah": {
+    "term": "Zulhijja",
+    "alt": [
+      "zulhijjah"
+    ],
+    "note": "Uzbek: Zulhijja."
+  },
+  "calc-mwl": {
+    "term": "Musulmon olami ligasi",
+    "alt": [
+      "MWL",
+      "Butunjahon musulmonlar ligasi"
+    ],
+    "note": "Reviewer: the organisation (Rabitat al-Alam al-Islami) is called 'Musulmon olami ligasi' in Uzbek press; acronym MWL kept for the short label."
+  },
+  "calc-isna": {
+    "term": "Shimoliy Amerika islom jamiyati",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Uzbek rendering; acronym ISNA kept."
+  },
+  "calc-egypt": {
+    "term": "Misr geodeziya bosh boshqarmasi",
+    "alt": [
+      "misr"
+    ],
+    "note": "Uzbek: Misr (Egypt); full name descriptive."
+  },
+  "calc-umm-al-qura": {
+    "term": "Ummul Quro",
+    "alt": [
+      "Umm al-Qura",
+      "ummul qura"
+    ],
+    "note": "Reviewer: CLDR uz names the calendar 'hijriy taqvim (Ummul Quro)' (Foundation, this Mac); used for the calendar option and the method names."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [
+      "qarochi"
+    ],
+    "note": "Uzbek spelling of the city Karachi: Karachi (same as English)."
+  },
+  "calc-tehran": {
+    "term": "Tehron",
+    "alt": [
+      "tehran"
+    ],
+    "note": "Uzbek: Tehron."
+  },
+  "calc-jafari": {
+    "term": "Jaʼfariy",
+    "alt": [
+      "jafariy"
+    ],
+    "note": "Uzbek: Jaʼfariy (Jaʼfar school)."
+  },
+  "asr-standard": {
+    "term": "Standart",
+    "alt": [],
+    "note": "Asr method label; 'Standart' (generic word, mirrors English 'Standard')."
+  },
+  "asr-hanafi": {
+    "term": "Hanafiy",
+    "alt": [
+      "hanafiya"
+    ],
+    "note": "Uzbek: Hanafiy mazhab."
+  },
+  "shafii": {
+    "term": "Shofeʼiy",
+    "alt": [
+      "shofiiy",
+      "shofiy"
+    ],
+    "note": "Uzbek: Shofeʼiy."
+  },
+  "maliki": {
+    "term": "Molikiy",
+    "alt": [
+      "malikiy"
+    ],
+    "note": "Uzbek: Molikiy."
+  },
+  "hanbali": {
+    "term": "Hanbaliy",
+    "alt": [],
+    "note": "Uzbek: Hanbaliy."
+  },
+  "kaaba": {
+    "term": "Kaʼba",
+    "alt": [
+      "kaba"
+    ],
+    "note": "Uzbek: Kaʼba."
+  },
+  "shia": {
+    "term": "Shia",
+    "alt": [
+      "shiy"
+    ],
+    "note": "Uzbek: Shia / shialar. Not 'shia'-adjectival forms; kept."
+  },
+  "sunni": {
+    "term": "Sunniy",
+    "alt": [],
+    "note": "Uzbek: Sunniy / sunniylar."
+  },
+  "live-activity": {
+    "term": "Jonli faollik",
+    "alt": [],
+    "note": "Apple's Uzbek wording for Live Activities could not be checked on this Mac; descriptive term used."
+  }
+}

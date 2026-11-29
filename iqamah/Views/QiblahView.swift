@@ -164,7 +164,8 @@ struct QiblahView: View {
 
         private func infoPanelRow(label: String, value: String, detail: String) -> some View {
             VStack(alignment: .leading, spacing: 3) {
-                Text(label.uppercased())
+                Text(label)
+                    .textCase(.uppercase) // environment locale: Turkish/Azerbaijani i -> İ
                     .font(.system(size: 9, weight: .semibold))
                     .foregroundStyle(.secondary)
                     .tracking(0.5)

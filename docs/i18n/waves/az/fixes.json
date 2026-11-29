@@ -1,0 +1,112 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yallop meyarının Britaniya Kral Dəniz Almanaxı İdarəsi tərəfindən təkmilləşdirilmiş variantı. Eyni q-qiyməti düsturundan istifadə olunur, lakin müasir fotometrik qiymətləndirmələri əks etdirən sadələşdirilmiş 4 kateqoriyalı sxem tətbiq edilir."
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "q-qiymətini hesablamaq üçün işıq qövsündən (ARCL) və görünmə qövsündən (ARCV) istifadə olunur. Altı kateqoriya (A–F) A–D-yə birləşdirilib. Hindistan Astronomik Efemerid cədvəllərinə əsaslanır."
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hilalın enindən (W, bucaq dəqiqəsi ilə) və görünmə qövsündən (ARCV) istifadə olunur. 737 ICOP müşahidəsi ilə yoxlanılıb. A–D kateqoriyaları V = ARCV − f(W) əsasında müəyyən edilir."
+      }
+    },
+    "Annual: 27 Rajab — Mab'ath an-Nabi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "İllik: 27 Rəcəb — Məbəs günü"
+      }
+    },
+    "Done": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hazır"
+      }
+    },
+    "popover.moon.full": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tam"
+      }
+    },
+    "Notify night before fasting day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Oruc günündən əvvəlki gecə bildiriş göndər"
+      }
+    },
+    "Umm Al-Qura": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ümm əl-Qura"
+      }
+    },
+    "hilal.monthLabel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ — növbəti hicri ayın başlanğıcını təsdiqləyir"
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%#@minutes@ düzəliş"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg dəqiqəlik"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg dəqiqəlik"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "calc.method.ummAlQura.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ümm əl-Qura Universiteti, Məkkə"
+      }
+    },
+    "calc.method.ummAlQura.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ümm əl-Qura"
+      }
+    },
+    "error.hijriConversionFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ tarixini hicri təqvimə çevirmək mümkün olmadı"
+      }
+    },
+    "error.prayerTimeCalculationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Namaz vaxtını hesablamaq mümkün olmadı: %@"
+      }
+    }
+  }
+}

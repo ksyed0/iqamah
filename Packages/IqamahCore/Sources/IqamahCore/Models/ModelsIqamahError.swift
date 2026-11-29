@@ -42,74 +42,160 @@ public enum IqamahError: Error {
 // MARK: - LocalizedError Conformance
 
 extension IqamahError: LocalizedError {
-    public var errorDescription: String? {
+    /// Localized in the process's launch language (the same language the rest of the UI uses).
+    public var errorDescription: String? { errorDescription(language: LaunchLanguage.current) }
+    public var failureReason: String? { failureReason(language: LaunchLanguage.current) }
+    public var recoverySuggestion: String? { recoverySuggestion(language: LaunchLanguage.current) }
+
+    private static func format(_ template: String, _ args: CVarArg...) -> String {
+        String(format: template, arguments: args)
+    }
+
+    /// The message in `language` (`"system"` or a code). English output is identical to the
+    /// pre-localization literals; interpolated values are formatted as before (`Double`/`Int`
+    /// via their `description`), then substituted into the translated sentence.
+    public func errorDescription(language: String) -> String? {
+        let core = L10n.coreBundle
         switch self {
         // ValidationError
         case let .invalidCoordinates(lat, lon):
-            "Invalid coordinates: latitude \(lat)° (must be -90 to 90), longitude \(lon)° (must be -180 to 180)"
+            return Self.format(
+                L10n.string("error.invalidCoordinates", language: language, bundle: core,
+                            comment: "Error: coordinates out of range. %1$@ is the latitude and %2$@ the longitude, in degrees."),
+                "\(lat)", "\(lon)"
+            )
         case let .invalidDate(message):
-            "Invalid date: \(message)"
+            return Self.format(
+                L10n.string("error.invalidDate", language: language, bundle: core,
+                            comment: "Error: invalid date. %@ is the detail."),
+                message
+            )
         case let .invalidCalculationMethod(method):
-            "Calculation method '\(method)' is not recognized"
+            return Self.format(
+                L10n.string("error.invalidCalculationMethod", language: language, bundle: core,
+                            comment: "Error: unknown calculation method. %@ is the method name the app was given."),
+                method
+            )
         case let .invalidTimezone(timezone):
-            "Timezone '\(timezone)' is not valid"
+            return Self.format(
+                L10n.string("error.invalidTimezone", language: language, bundle: core,
+                            comment: "Error: invalid time zone. %@ is the time zone identifier."),
+                timezone
+            )
         case let .invalidAdjustment(minutes, range):
-            "Prayer time adjustment of \(minutes) minutes is outside allowed range (\(range.lowerBound) to \(range.upperBound))"
+            return Self.format(
+                L10n.string("error.invalidAdjustment", language: language, bundle: core,
+                            comment: "Error: a per-prayer time adjustment is out of range. %1$@ is the adjustment in minutes, %2$@ and %3$@ the allowed minimum and maximum minutes."),
+                "\(minutes)", "\(range.lowerBound)", "\(range.upperBound)"
+            )
         // IntegrationError
         case .locationServicesDenied:
-            "Location access denied. Please enable location services in System Settings > Privacy & Security > Location Services."
+            return L10n.string("error.locationServicesDenied", language: language, bundle: core,
+                               comment: "Error: the user denied location access. Names the System Settings path to turn it back on.")
         case let .locationServicesFailed(error):
-            "Failed to get location: \(error.localizedDescription)"
+            return Self.format(
+                L10n.string("error.locationServicesFailed", language: language, bundle: core,
+                            comment: "Error: location lookup failed. %@ is the system's description of the cause."),
+                error.localizedDescription
+            )
         case .locationServicesRestricted:
-            "Location services are restricted on this device. Please check parental controls or device management settings."
+            return L10n.string("error.locationServicesRestricted", language: language, bundle: core,
+                               comment: "Error: location services are restricted by parental controls or device management.")
         case let .settingsPersistenceFailed(error):
-            "Failed to save settings: \(error.localizedDescription)"
+            return Self.format(
+                L10n.string("error.settingsPersistenceFailed", language: language, bundle: core,
+                            comment: "Error: saving settings failed. %@ is the system's description of the cause."),
+                error.localizedDescription
+            )
         case let .citiesDatabaseLoadFailed(reason):
-            "Unable to load cities database: \(reason)"
+            return Self.format(
+                L10n.string("error.citiesDatabaseLoadFailed", language: language, bundle: core,
+                            comment: "Error: the bundled cities database could not be loaded. %@ is the reason."),
+                reason
+            )
         case .citiesDatabaseNotFound:
-            "Cities database not found. Please reinstall the app or contact support."
+            return L10n.string("error.citiesDatabaseNotFound", language: language, bundle: core,
+                               comment: "Error: the bundled cities database file is missing.")
         case let .citiesDatabaseCorrupted(error):
-            "Cities database is corrupted: \(error.localizedDescription). Please reinstall the app."
+            return Self.format(
+                L10n.string("error.citiesDatabaseCorrupted", language: language, bundle: core,
+                            comment: "Error: the bundled cities database is damaged. %@ is the system's description of the cause."),
+                error.localizedDescription
+            )
         // BusinessLogicError
         case let .invalidPrayerTime(prayer, reason):
-            "Invalid time calculated for \(prayer): \(reason)"
+            return Self.format(
+                L10n.string("error.invalidPrayerTime", language: language, bundle: core,
+                            comment: "Error: a calculated prayer time is invalid. %1$@ is the prayer name, %2$@ the reason."),
+                prayer, reason
+            )
         case let .invalidQiblahAngle(angle):
-            "Invalid Qibla angle: \(angle)° (must be 0-360)"
+            return Self.format(
+                L10n.string("error.invalidQiblahAngle", language: language, bundle: core,
+                            comment: "Error: the computed Qibla angle is out of range. %@ is the angle in degrees."),
+                "\(angle)"
+            )
         case let .prayerTimeCalculationFailed(reason):
-            "Prayer time calculation failed: \(reason)"
+            return Self.format(
+                L10n.string("error.prayerTimeCalculationFailed", language: language, bundle: core,
+                            comment: "Error: prayer time calculation failed. %@ is the reason."),
+                reason
+            )
         case let .hijriConversionFailed(date):
-            "Failed to convert \(date) to Hijri calendar"
+            return Self.format(
+                L10n.string("error.hijriConversionFailed", language: language, bundle: core,
+                            comment: "Error: a date could not be converted to the Hijri calendar. %@ is the date."),
+                "\(date)"
+            )
         // SystemError
         case let .unexpectedError(message):
-            "An unexpected error occurred: \(message)"
+            return Self.format(
+                L10n.string("error.unexpectedError", language: language, bundle: core,
+                            comment: "Error: an unexpected internal error. %@ is the detail."),
+                message
+            )
         case let .serviceInitializationFailed(service):
-            "Failed to initialize \(service). Please restart the app."
+            return Self.format(
+                L10n.string("error.serviceInitializationFailed", language: language, bundle: core,
+                            comment: "Error: an internal service failed to start. %@ is the service name."),
+                service
+            )
         case let .resourceNotFound(resource):
-            "Required resource '\(resource)' not found"
+            return Self.format(
+                L10n.string("error.resourceNotFound", language: language, bundle: core,
+                            comment: "Error: a required bundled resource is missing. %@ is its name."),
+                resource
+            )
         }
     }
 
-    public var failureReason: String? {
+    public func failureReason(language: String) -> String? {
         switch self {
         case .locationServicesDenied, .locationServicesRestricted:
-            "Location permission is required to calculate accurate prayer times for your current location."
+            L10n.string("error.reason.locationPermission", language: language, bundle: L10n.coreBundle,
+                        comment: "Why an error happened: prayer times for the current location need location permission.")
         case .citiesDatabaseNotFound, .citiesDatabaseCorrupted:
-            "The app's cities database is missing or damaged."
+            L10n.string("error.reason.citiesDatabase", language: language, bundle: L10n.coreBundle,
+                        comment: "Why an error happened: the bundled cities database is missing or damaged.")
         default:
             nil
         }
     }
 
-    public var recoverySuggestion: String? {
+    public func recoverySuggestion(language: String) -> String? {
         switch self {
         case .locationServicesDenied:
-            "Open System Settings, go to Privacy & Security > Location Services, and enable location access for Iqamah."
+            L10n.string("error.recovery.locationDenied", language: language, bundle: L10n.coreBundle,
+                        comment: "Recovery hint: how to turn location access back on in System Settings for Iqamah.")
         case .locationServicesRestricted:
-            "Contact your device administrator to enable location services."
+            L10n.string("error.recovery.locationRestricted", language: language, bundle: L10n.coreBundle,
+                        comment: "Recovery hint: location services are restricted; ask the device administrator.")
         case .citiesDatabaseNotFound, .citiesDatabaseCorrupted:
-            "Try reinstalling the app. If the problem persists, contact support."
+            L10n.string("error.recovery.reinstall", language: language, bundle: L10n.coreBundle,
+                        comment: "Recovery hint: reinstall the app, then contact support if it persists.")
         case .invalidCoordinates:
-            "Please select a valid city from the list or check your GPS location."
+            L10n.string("error.recovery.invalidCoordinates", language: language, bundle: L10n.coreBundle,
+                        comment: "Recovery hint: pick a valid city or check the GPS location.")
         default:
             nil
         }

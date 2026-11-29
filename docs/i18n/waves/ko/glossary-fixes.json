@@ -1,0 +1,25 @@
+{
+  "isha": {
+    "term": "이샤",
+    "alt": [],
+    "note": "Korean Muslim usage: 이샤. The alt 이사 was removed because it is an everyday word ('moving house' / 'director'), which glossary.md does not allow as an alt."
+  },
+  "hanbali": {
+    "term": "한발리",
+    "alt": [],
+    "note": "Korean usage: 한발리. The alt 한발 was removed because it is an everyday word ('drought' / 'one step'), which glossary.md does not allow as an alt."
+  },
+  "hijri": {
+    "term": "히즈라력",
+    "alt": [
+      "히즈라",
+      "이슬람력"
+    ],
+    "note": "히즈라력 is also Apple's own Korean calendar name (Foundation ko: islamic = 히즈라력, islamic-civil = 히즈라 상용력, islamic-umalqura = 히즈라력(움 알 쿠라)). Checked on this Mac during the review."
+  },
+  "live-activity": {
+    "term": "실시간 현황",
+    "alt": [],
+    "note": "Checked against Apple's macOS ko loctables (MenuBarCore: 실시간 현황 보기 / 종료; Settings: 잠겨 있는 동안 실시간 현황 보기). The Korean name for Dynamic Island was not found on disk."
+  }
+}

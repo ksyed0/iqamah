@@ -1,0 +1,398 @@
+{
+  "fajr": {
+    "term": "സുബ്ഹി",
+    "alt": [
+      "സുബ്ഹ്"
+    ],
+    "note": "Kerala-Muslim usage (സുബ്ഹി നിസ്കാരം)."
+  },
+  "sunrise": {
+    "term": "സൂര്യോദയം",
+    "alt": [
+      "സൂര്യോദയ",
+      "ശുറൂഖ്"
+    ],
+    "note": "Plain Malayalam for sunrise; inflected stem സൂര്യോദയ in alt."
+  },
+  "dhuhr": {
+    "term": "ളുഹർ",
+    "alt": [
+      "ളുഹ്ർ",
+      "ദുഹർ"
+    ],
+    "note": "Kerala usage ളുഹർ (ض rendered ള). Alt spellings for safety."
+  },
+  "asr": {
+    "term": "അസർ",
+    "alt": [
+      "അസ്വർ"
+    ],
+    "note": "Kerala usage."
+  },
+  "maghrib": {
+    "term": "മഗ്‌രിബ്",
+    "alt": [
+      "മഗ്രിബ്",
+      "മഗ്‌രിബ"
+    ],
+    "note": "Kerala usage; ZWNJ after the virama keeps ഗ്‌ unjoined."
+  },
+  "isha": {
+    "term": "ഇശാ",
+    "alt": [
+      "ഇശാഅ്"
+    ],
+    "note": "Kerala usage ഇശാ. Review: alt ഇശ dropped as an over-broad two-letter stem (matches inside ഇശൽ and similar); all current strings contain ഇശാ."
+  },
+  "tahajjud": {
+    "term": "തഹജ്ജുദ്",
+    "alt": [
+      "തഹജ്ജുദ"
+    ],
+    "note": "Transliteration; Kerala also says രാത്രി നിസ്കാരം."
+  },
+  "duha": {
+    "term": "ളുഹാ",
+    "alt": [
+      "ദുഹാ"
+    ],
+    "note": "Kerala usage often ളുഹാ (distinct from ളുഹർ = Dhuhr); ദുഹാ also seen. Review: alt ദുഹ dropped because it is a substring of the Dhuhr alt ദുഹർ, so a Dhuhr string could satisfy the Duha term. Native check still needed on ളുഹാ vs ദുഹാ."
+  },
+  "qibla": {
+    "term": "ഖിബ്‌ല",
+    "alt": [
+      "ഖിബ്ല",
+      "ഖിബ്‌ല"
+    ],
+    "note": "Standard Kerala spelling ഖിബ്‌ല with ZWNJ."
+  },
+  "adhan": {
+    "term": "ബാങ്ക്",
+    "alt": [
+      "ബാങ്ക",
+      "അദാൻ",
+      "അദാന"
+    ],
+    "note": "Kerala-Muslim word for the call to prayer; ബാങ്ക് is homographic with 'bank' but unambiguous in context. Stem ബാങ്ക (no final virama) in alt for inflected forms."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [
+      "ഇഖാമത്ത്"
+    ],
+    "note": "Brand name kept Latin (owner decision, as in ar). ഇഖാമത്ത് is the religious term, not used in the UI."
+  },
+  "suhoor": {
+    "term": "അത്താഴം",
+    "alt": [
+      "അത്താഴ",
+      "സഹ്ർ",
+      "സുഹൂർ"
+    ],
+    "note": "Kerala term for the pre-dawn meal; stem അത്താഴ for inflected forms."
+  },
+  "iftar": {
+    "term": "നോമ്പുതുറ",
+    "alt": [
+      "നോമ്പ് തുറ",
+      "ഇഫ്ത്വാർ",
+      "ഇഫ്താർ"
+    ],
+    "note": "Kerala term; compound written together."
+  },
+  "ramadan": {
+    "term": "റമദാൻ",
+    "alt": [
+      "റമളാൻ",
+      "റംസാൻ"
+    ],
+    "note": "Kerala-Muslim usage is often റമളാൻ; റമദാൻ chosen as the neutral standard spelling."
+  },
+  "hilal": {
+    "term": "ഹിലാൽ",
+    "alt": [
+      "മാസപ്പിറവി",
+      "ഹിലാല"
+    ],
+    "note": "Feature name 'Hilal Watch' is rendered മാസപ്പിറവി നിരീക്ഷണം (the idiomatic Kerala phrase for new-moon sighting), hence alt."
+  },
+  "crescent": {
+    "term": "ചന്ദ്രക്കല",
+    "alt": [
+      "മാസപ്പിറവി",
+      "ഹിലാൽ"
+    ],
+    "note": "ചന്ദ്രക്കല = crescent; മാസപ്പിറവി used where the sighted new crescent is meant. Review: alt പിറ dropped, it is a substring of common unrelated words (പിറന്നാൾ birthday, പിറകിൽ behind) and would let the gate pass on a missing term."
+  },
+  "moon-sighting": {
+    "term": "മാസപ്പിറവി ദർശനം",
+    "alt": [
+      "മാസപ്പിറവി",
+      "ചന്ദ്രദർശനം"
+    ],
+    "note": "Kerala phrase for moon sighting."
+  },
+  "hijri": {
+    "term": "ഹിജ്‌റ",
+    "alt": [
+      "ഹിജ്റ",
+      "ഹിജ്‌റ"
+    ],
+    "note": "ZWNJ after virama in ഹിജ്‌റ."
+  },
+  "sunnah": {
+    "term": "സുന്നത്ത്",
+    "alt": [
+      "സുന്നത്"
+    ],
+    "note": "Kerala usage സുന്നത്ത്."
+  },
+  "makkah": {
+    "term": "മക്ക",
+    "alt": [
+      "മക്കത്ത്"
+    ],
+    "note": "Established Malayalam name of the city."
+  },
+  "ayyam-al-beed": {
+    "term": "അയ്യാമുൽ ബീദ്",
+    "alt": [
+      "അയ്യാമുൽ ബീള്",
+      "അയ്യാമുൽബീദ്"
+    ],
+    "note": "UNSURE: Kerala sources vary (ബീദ് / ബീള്); no established lay convention verified."
+  },
+  "arafah": {
+    "term": "അറഫ",
+    "alt": [
+      "അറഫാ"
+    ],
+    "note": "Established Malayalam spelling."
+  },
+  "eid": {
+    "term": "ഈദ്",
+    "alt": [
+      "ഈദുൽ",
+      "പെരുന്നാൾ"
+    ],
+    "note": "Compounds ഈദുൽ ഫിത്ർ / ഈദുൽ അദ്ഹ; ഈദുൽ in alt because ഈദ് (ending virama) is not a substring of it."
+  },
+  "eid-al-fitr": {
+    "term": "ഈദുൽ ഫിത്ർ",
+    "alt": [
+      "ഈദുൽ ഫിത്വർ",
+      "ചെറിയ പെരുന്നാൾ"
+    ],
+    "note": "Kerala colloquial: ചെറിയ പെരുന്നാൾ."
+  },
+  "eid-al-adha": {
+    "term": "ഈദുൽ അദ്ഹ",
+    "alt": [
+      "ഈദുൽ അള്ഹ",
+      "ബലി പെരുന്നാൾ",
+      "വലിയ പെരുന്നാൾ"
+    ],
+    "note": "Kerala colloquial: ബലിപെരുന്നാൾ / വലിയ പെരുന്നാൾ."
+  },
+  "tashriq": {
+    "term": "തശ്‌രീഖ്",
+    "alt": [
+      "തശ്രീഖ്",
+      "തശ്‌രീഖ"
+    ],
+    "note": "Spelling തശ്‌രീഖ് (ayyam at-tashriq); UNSURE of lay familiarity."
+  },
+  "ashura": {
+    "term": "ആശൂറാ",
+    "alt": [
+      "ആശൂറ",
+      "ആശൂറാഅ്"
+    ],
+    "note": "Kerala spelling ആശൂറാ."
+  },
+  "tasua": {
+    "term": "താസൂആ",
+    "alt": [
+      "താസൂഅ",
+      "താസൂഅാ"
+    ],
+    "note": "Transliteration; UNSURE of an established Malayalam form."
+  },
+  "laylat-al-baraah": {
+    "term": "ബറാഅത്ത് രാവ്",
+    "alt": [
+      "ബറാഅത്ത്",
+      "ബറാത്ത് രാവ്"
+    ],
+    "note": "Kerala usage ബറാഅത്ത് രാവ് for the night of 15 Sha'ban."
+  },
+  "mabath": {
+    "term": "മബ്അസ്",
+    "alt": [
+      "മബ്അത്ത്",
+      "മബ്അസ"
+    ],
+    "note": "UNSURE: Kerala communities mark 27 Rajab mostly as ഇസ്റാഅ്-മിഅ്റാജ്; മബ്അസ് is a transliteration."
+  },
+  "shawwal": {
+    "term": "ശവ്വാൽ",
+    "alt": [
+      "ശവ്വാലി"
+    ],
+    "note": "Kerala usage."
+  },
+  "muharram": {
+    "term": "മുഹർറം",
+    "alt": [
+      "മുഹറം",
+      "മുഹർറമി"
+    ],
+    "note": "Kerala usage (മുഹറം also common)."
+  },
+  "shaban": {
+    "term": "ശഅ്ബാൻ",
+    "alt": [
+      "ശഅബാൻ",
+      "ശഹ്ബാൻ"
+    ],
+    "note": "Kerala usage."
+  },
+  "rajab": {
+    "term": "റജബ്",
+    "alt": [
+      "റജബ"
+    ],
+    "note": "Kerala usage."
+  },
+  "dhul-hijjah": {
+    "term": "ദുൽഹിജ്ജ",
+    "alt": [
+      "ദുൽ-ഹിജ്ജ",
+      "ദുൽ ഹിജ്ജ",
+      "ദുൽഹജ്ജ്"
+    ],
+    "note": "Kerala usage ദുൽഹിജ്ജ."
+  },
+  "calc-mwl": {
+    "term": "മുസ്‌ലിം വേൾഡ് ലീഗ്",
+    "alt": [
+      "മുസ്ലിം വേൾഡ് ലീഗ്",
+      "MWL",
+      "റാബിത്വ"
+    ],
+    "note": "Transliterated organisation name; the acronym MWL is kept on narrow labels."
+  },
+  "calc-isna": {
+    "term": "ഇസ്‌ലാമിക് സൊസൈറ്റി ഓഫ് നോർത്ത് അമേരിക്ക",
+    "alt": [
+      "ഇസ്ലാമിക് സൊസൈറ്റി ഓഫ് നോർത്ത് അമേരിക്ക",
+      "ISNA"
+    ],
+    "note": "Transliterated organisation name; ISNA kept on narrow labels."
+  },
+  "calc-egypt": {
+    "term": "ഈജിപ്ഷ്യൻ",
+    "alt": [
+      "ഈജിപ്ത്"
+    ],
+    "note": "Short form ഈജിപ്ഷ്യൻ; full name ഈജിപ്ഷ്യൻ ജനറൽ അതോറിറ്റി ഓഫ് സർവേ."
+  },
+  "calc-umm-al-qura": {
+    "term": "ഉമ്മുൽ ഖുറാ",
+    "alt": [
+      "ഉമ്മുൽഖുറാ",
+      "ഉമ്മുൽ ഖുറ"
+    ],
+    "note": "Transliteration."
+  },
+  "calc-karachi": {
+    "term": "കറാച്ചി",
+    "alt": [],
+    "note": "Established Malayalam spelling."
+  },
+  "calc-tehran": {
+    "term": "ടെഹ്‌റാൻ",
+    "alt": [
+      "ടെഹ്റാൻ",
+      "തെഹ്റാൻ",
+      "ടെഹ്‌റാൻ"
+    ],
+    "note": "Established Malayalam spelling ടെഹ്‌റാൻ."
+  },
+  "calc-jafari": {
+    "term": "ജഅ്ഫരി",
+    "alt": [
+      "ജാഫരി",
+      "ജഅ്ഫരീ"
+    ],
+    "note": "Transliteration."
+  },
+  "asr-standard": {
+    "term": "സാധാരണ",
+    "alt": [
+      "സ്റ്റാൻഡേർഡ്"
+    ],
+    "note": "Meaning of 'Standard'; scope-limited to the Asr method keys."
+  },
+  "asr-hanafi": {
+    "term": "ഹനഫി",
+    "alt": [
+      "ഹനഫീ"
+    ],
+    "note": "Name of the school."
+  },
+  "shafii": {
+    "term": "ശാഫിഈ",
+    "alt": [
+      "ശാഫിഇ",
+      "ശാഫി"
+    ],
+    "note": "Kerala usage ശാഫിഈ (the majority Kerala school)."
+  },
+  "maliki": {
+    "term": "മാലികി",
+    "alt": [
+      "മാലിക്കി",
+      "മാലികീ"
+    ],
+    "note": "Transliteration."
+  },
+  "hanbali": {
+    "term": "ഹമ്പലി",
+    "alt": [
+      "ഹൻബലി",
+      "ഹംബലി"
+    ],
+    "note": "Kerala spelling ഹമ്പലി."
+  },
+  "kaaba": {
+    "term": "കഅ്ബ",
+    "alt": [
+      "കഅബ",
+      "കഅ്ബാ"
+    ],
+    "note": "Kerala usage."
+  },
+  "shia": {
+    "term": "ശിയാ",
+    "alt": [
+      "ശീഅ",
+      "ഷിയ",
+      "ശിയ"
+    ],
+    "note": "Transliteration ശിയാ."
+  },
+  "sunni": {
+    "term": "സുന്നി",
+    "alt": [],
+    "note": "Established Malayalam word."
+  },
+  "live-activity": {
+    "term": "ലൈവ് ആക്റ്റിവിറ്റി",
+    "alt": [
+      "ലൈവ് ആക്ടിവിറ്റി",
+      "Live Activity"
+    ],
+    "note": "UNSURE: Apple's own Malayalam name for Live Activities not verified on this Mac (macOS has no Malayalam UI); phonetic loan used."
+  }
+}

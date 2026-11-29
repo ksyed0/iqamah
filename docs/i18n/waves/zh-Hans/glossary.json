@@ -1,0 +1,422 @@
+{
+  "fajr": {
+    "term": "晨礼",
+    "alt": [
+      "晨拜",
+      "法吉尔",
+      "法直尔"
+    ],
+    "note": "Chinese-Muslim convention (Hui): 晨礼 (also 晨拜, Fajr transliterated 法直尔). 晨礼 chosen to match the 礼 series."
+  },
+  "sunrise": {
+    "term": "日出",
+    "alt": [],
+    "note": "Not a prayer; plain word for sunrise."
+  },
+  "dhuhr": {
+    "term": "晌礼",
+    "alt": [
+      "晌拜",
+      "主河尔",
+      "祖哈尔"
+    ],
+    "note": "Chinese-Muslim convention: 晌礼 (晌拜)."
+  },
+  "asr": {
+    "term": "晡礼",
+    "alt": [
+      "晡拜",
+      "底格尔",
+      "阿斯尔"
+    ],
+    "note": "Chinese-Muslim convention: 晡礼 (晡拜)."
+  },
+  "maghrib": {
+    "term": "昏礼",
+    "alt": [
+      "昏拜",
+      "沙目",
+      "马格里布"
+    ],
+    "note": "Chinese-Muslim convention: 昏礼 (昏拜). The 2-character form is already short enough for the arc label."
+  },
+  "isha": {
+    "term": "宵礼",
+    "alt": [
+      "宵拜",
+      "虎夫坦",
+      "虎夫滩",
+      "伊沙"
+    ],
+    "note": "Chinese-Muslim convention: 宵礼 (宵拜)."
+  },
+  "tahajjud": {
+    "term": "夜间拜",
+    "alt": [
+      "夜间礼拜",
+      "夜礼",
+      "台哈直德",
+      "塔哈贾德"
+    ],
+    "note": "Established Chinese term for the optional night prayer is 夜间拜 / 后夜拜; transliteration 台哈直德 also seen. Please confirm with a native speaker."
+  },
+  "duha": {
+    "term": "上午拜",
+    "alt": [
+      "上午礼拜",
+      "前晌拜",
+      "朵哈",
+      "杜哈"
+    ],
+    "note": "Optional forenoon prayer; 上午拜 (descriptive). Transliterations 朵哈 / 杜哈 exist but are less common. Unsure of a single settled convention."
+  },
+  "qibla": {
+    "term": "朝向",
+    "alt": [
+      "礼拜朝向",
+      "克尔白方向",
+      "麦加方向",
+      "朝向"
+    ],
+    "note": "朝向 is used as the head noun; 礼拜朝向 where the bare word would be ambiguous (朝向 also means generic orientation). Alternative 克尔白方向."
+  },
+  "adhan": {
+    "term": "宣礼",
+    "alt": [
+      "邦克",
+      "唤礼"
+    ],
+    "note": "宣礼 is the standard Chinese term for the call to prayer (邦克 is the traditional Hui term, kept as alt)."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "App brand kept in Latin, written without spaces next to Chinese per Apple style."
+  },
+  "suhoor": {
+    "term": "封斋饭",
+    "alt": [
+      "封斋",
+      "赛哈里",
+      "素呼尔"
+    ],
+    "note": "封斋饭 = the pre-dawn meal; 封斋 alone is used for the time/deadline of the fast starting (\"封斋截止\")."
+  },
+  "iftar": {
+    "term": "开斋",
+    "alt": [
+      "开斋饭"
+    ],
+    "note": "开斋 is the standard Chinese term (open the fast)."
+  },
+  "ramadan": {
+    "term": "斋月",
+    "alt": [
+      "莱麦丹",
+      "赖买丹",
+      "拉玛丹"
+    ],
+    "note": "斋月 is the standard Chinese name of the month."
+  },
+  "hilal": {
+    "term": "新月",
+    "alt": [
+      "月牙",
+      "娥眉月",
+      "蛾眉月"
+    ],
+    "note": "Hilal = the new crescent that starts a month; 新月 (the feature is named 新月观测). Note 新月 also means astronomical new moon (朔); context disambiguates."
+  },
+  "crescent": {
+    "term": "蛾眉月",
+    "alt": [
+      "月牙",
+      "娥眉月",
+      "新月",
+      "残月"
+    ],
+    "note": "Astronomical names: 蛾眉月 (waxing crescent), 残月 (waning crescent); generic \"crescent\" in visibility text uses 新月 / 月牙."
+  },
+  "moon-sighting": {
+    "term": "新月观测",
+    "alt": [
+      "观测新月",
+      "观月",
+      "望月",
+      "观新月"
+    ],
+    "note": "Matches the feature name Hilal Watch (新月观测). Alternatives 观月 / 望月 are traditional."
+  },
+  "hijri": {
+    "term": "伊斯兰历",
+    "alt": [
+      "希吉来历",
+      "回历",
+      "希吉拉历"
+    ],
+    "note": "伊斯兰历 is the standard modern Chinese name; 回历 is older and falling out of use."
+  },
+  "sunnah": {
+    "term": "圣行",
+    "alt": [
+      "逊奈",
+      "逊纳"
+    ],
+    "note": "圣行 is the usual Chinese term for sunnah acts."
+  },
+  "makkah": {
+    "term": "麦加",
+    "alt": [
+      "麦加"
+    ],
+    "note": "Established Chinese name."
+  },
+  "ayyam-al-beed": {
+    "term": "白日斋",
+    "alt": [
+      "白日",
+      "月中三日斋",
+      "月中斋"
+    ],
+    "note": "No single settled Chinese name; 白日 translates \"white days\". Please confirm with a native speaker."
+  },
+  "arafah": {
+    "term": "阿拉法特日",
+    "alt": [
+      "阿拉法日",
+      "阿拉法特"
+    ],
+    "note": "Day of Arafah; Chinese Muslims also say 阿拉法日 / 登阿拉法特山日."
+  },
+  "eid": {
+    "term": "节日",
+    "alt": [
+      "开斋节",
+      "古尔邦节",
+      "尔德"
+    ],
+    "note": "Generic Eid; the two festivals use their own established names. 节日 is generic; confirm 尔德 (transliteration) use."
+  },
+  "eid-al-fitr": {
+    "term": "开斋节",
+    "alt": [
+      "尔德·菲图尔",
+      "尔德节"
+    ],
+    "note": "Established name."
+  },
+  "eid-al-adha": {
+    "term": "古尔邦节",
+    "alt": [
+      "宰牲节",
+      "尔德·艾祖哈"
+    ],
+    "note": "Established name (古尔邦节, 宰牲节)."
+  },
+  "tashriq": {
+    "term": "塔什里克日",
+    "alt": [
+      "泰什里格",
+      "太什里格",
+      "塔什里克"
+    ],
+    "note": "Days of Tashriq; transliteration varies (塔什里克 / 泰什里格). Unsure of an established form."
+  },
+  "ashura": {
+    "term": "阿舒拉日",
+    "alt": [
+      "阿舒拉",
+      "阿术拉"
+    ],
+    "note": "Ashura; 阿舒拉 is the common transliteration."
+  },
+  "tasua": {
+    "term": "塔苏阿日",
+    "alt": [
+      "塔苏阿",
+      "塔苏阿"
+    ],
+    "note": "Tasu'a; transliteration, no established Chinese form known."
+  },
+  "laylat-al-baraah": {
+    "term": "拜拉特夜",
+    "alt": [
+      "拜拉特之夜",
+      "白拉特夜",
+      "拜拉提夜"
+    ],
+    "note": "Night of 15 Sha'ban; Hui Muslims call it 拜拉特夜 (白拉特夜). Unsure of preferred character form."
+  },
+  "mabath": {
+    "term": "穆圣受命日",
+    "alt": [
+      "先知受命日",
+      "受命日"
+    ],
+    "note": "Mab'ath an-Nabi; 穆圣 is the usual Hui honorific for Prophet Muhammad; 先知受命日 is the neutral alternative."
+  },
+  "shawwal": {
+    "term": "闪瓦鲁月",
+    "alt": [
+      "闪瓦鲁",
+      "肖瓦勒",
+      "绍瓦尔"
+    ],
+    "note": "Month names follow the Chinese Islamic Association tradition (闪瓦鲁月)."
+  },
+  "muharram": {
+    "term": "穆哈兰姆月",
+    "alt": [
+      "穆哈兰姆",
+      "穆哈兰目",
+      "穆哈拉姆"
+    ],
+    "note": "穆哈兰姆月 (Chinese Islamic Association tradition)."
+  },
+  "shaban": {
+    "term": "舍尔邦月",
+    "alt": [
+      "舍尔邦",
+      "舍尔班",
+      "沙班"
+    ],
+    "note": "舍尔邦月 (Chinese Islamic Association tradition)."
+  },
+  "rajab": {
+    "term": "赖哲卜月",
+    "alt": [
+      "赖哲卜",
+      "拉哲卜",
+      "拉贾卜"
+    ],
+    "note": "赖哲卜月 (Chinese Islamic Association tradition)."
+  },
+  "dhul-hijjah": {
+    "term": "都尔黑哲月",
+    "alt": [
+      "都尔黑哲",
+      "都尔黑哲",
+      "祖勒希哲"
+    ],
+    "note": "都尔黑哲月 (Chinese Islamic Association tradition); also called 朝觐月."
+  },
+  "calc-mwl": {
+    "term": "世界穆斯林联盟",
+    "alt": [
+      "MWL",
+      "穆斯林世界联盟"
+    ],
+    "note": "Established name; acronym kept in short form."
+  },
+  "calc-isna": {
+    "term": "北美伊斯兰协会",
+    "alt": [
+      "ISNA",
+      "北美伊斯兰学会"
+    ],
+    "note": "Established name; acronym kept in short form."
+  },
+  "calc-egypt": {
+    "term": "埃及测绘总局",
+    "alt": [
+      "埃及",
+      "埃及大地测量总局"
+    ],
+    "note": "Egyptian General Authority of Survey; short form is just 埃及."
+  },
+  "calc-umm-al-qura": {
+    "term": "乌姆古拉",
+    "alt": [
+      "乌姆古拉大学",
+      "乌姆库拉",
+      "乌姆盖拉"
+    ],
+    "note": "Transliteration of Umm Al-Qura; no established Chinese form known."
+  },
+  "calc-karachi": {
+    "term": "卡拉奇",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-tehran": {
+    "term": "德黑兰",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-jafari": {
+    "term": "贾法里",
+    "alt": [
+      "加法里",
+      "贾法尔"
+    ],
+    "note": "Ja'fari school; 贾法里 is a transliteration; no widely settled form known."
+  },
+  "asr-standard": {
+    "term": "标准",
+    "alt": [],
+    "note": "Standard (generic word; scoped). Not a brand."
+  },
+  "asr-hanafi": {
+    "term": "哈乃斐",
+    "alt": [
+      "哈奈菲",
+      "哈乃非",
+      "哈纳菲"
+    ],
+    "note": "Hanafi school: 哈乃斐 (Chinese Islamic Association tradition)."
+  },
+  "shafii": {
+    "term": "沙斐仪",
+    "alt": [
+      "沙菲仪",
+      "沙菲伊",
+      "沙斐仪派"
+    ],
+    "note": "Reviewer: 沙斐仪 is the form used in Chinese Islamic reference works (e.g. 沙斐仪学派). 沙菲仪 is kept as an alt. Applied to asr.method.standard."
+  },
+  "maliki": {
+    "term": "马立克",
+    "alt": [
+      "马利克",
+      "马立克派"
+    ],
+    "note": "Maliki school: 马立克."
+  },
+  "hanbali": {
+    "term": "罕百里",
+    "alt": [
+      "罕百里派",
+      "汉巴里",
+      "罕伯里"
+    ],
+    "note": "Hanbali school: 罕百里."
+  },
+  "kaaba": {
+    "term": "克尔白",
+    "alt": [
+      "天房",
+      "卡巴",
+      "凯尔白"
+    ],
+    "note": "克尔白 (also 天房)."
+  },
+  "shia": {
+    "term": "什叶派",
+    "alt": [
+      "什叶"
+    ],
+    "note": "Standard name."
+  },
+  "sunni": {
+    "term": "逊尼派",
+    "alt": [
+      "逊尼"
+    ],
+    "note": "Standard name."
+  },
+  "live-activity": {
+    "term": "实时活动",
+    "alt": [],
+    "note": "Apple's own zh-Hans name for Live Activities (实时活动)."
+  }
+}

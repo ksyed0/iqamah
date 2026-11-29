@@ -1,0 +1,88 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "moon.phase.a11y": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$#@days@"
+      },
+      "substitutions": {
+        "days": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "âge : %arg jour"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "âge : %arg de jours"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "âge : %arg jours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Prière de la matinée"
+      }
+    },
+    "NEXT": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "À VENIR"
+      }
+    },
+    "Day-before time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Heure du rappel de la veille"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Garder la position actuelle"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Temps restant avant %1$@ : %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Temps restant avant la prochaine prière"
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "La visibilité du croissant suit une bande caractéristique en forme de S autour du globe. Près de l’équateur, le croissant est plus facile à voir, car l’écliptique y est plus verticale. Aux hautes latitudes, le croissant se trouve souvent sous l’horizon ou sous un angle faible, ce qui rend l’observation difficile même lorsque l’élongation est géométriquement suffisante."
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertes haptiques des prières"
+      }
+    }
+  }
+}

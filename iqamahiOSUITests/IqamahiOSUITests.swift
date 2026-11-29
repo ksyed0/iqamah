@@ -176,4 +176,75 @@ final class IqamahiOSUITests: XCTestCase {
         XCTAssertGreaterThan(min(frame.width, frame.height), 150, "Compass should be drawn at a usable size")
         XCTAssertFalse(compass.label.isEmpty, "Compass is one labelled accessibility element")
     }
+
+    // MARK: - F7 / B2: one-time Beta notice and the brand title
+
+    /// `ar` is a Beta language (no native review). Skips until the catalogs ship it, like the other Arabic tests.
+    private func requireArabicShipped(file: StaticString = #filePath) throws {
+        guard let ships = UILaunch.catalogShips(language: "ar", testFile: file) else {
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether ar ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
+        }
+        try XCTSkipUnless(ships, "ar is not shipped in the catalogs yet")
+    }
+
+    private func launch(language: String?, showBetaNotice: Bool) {
+        app = XCUIApplication()
+        app.launchArguments = UILaunch.arguments(language: language, forceRTL: false, pseudo: false,
+                                                 showBetaNotice: showBetaNotice)
+        app.launch()
+    }
+
+    func testBetaNoticeAppearsForArabicWithFlagAndDismisses() throws {
+        try requireArabicShipped()
+        launch(language: "ar", showBetaNotice: true)
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 15), "Beta notice should appear for a Beta language")
+        XCTAssertTrue(alert.staticTexts["ترجمة تجريبية"].exists, "Notice title is the Arabic string")
+        XCTAssertTrue(alert.buttons["الإبلاغ عن مشكلة في الترجمة"].exists, "Report a translation issue is offered")
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = "beta-notice-ar"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        alert.buttons["حسنًا"].tap()
+        XCTAssertFalse(alert.exists, "OK dismisses the notice")
+        XCTAssertTrue(element("prayerRow-Fajr").waitForExistence(timeout: 10), "The app is usable behind the notice")
+    }
+
+    func testBetaNoticeIsSuppressedInUITestLaunchesByDefault() throws {
+        try requireArabicShipped()
+        launch(language: "ar", showBetaNotice: false)
+        XCTAssertTrue(element("prayerRow-Fajr").waitForExistence(timeout: 15))
+        XCTAssertFalse(app.alerts.firstMatch.waitForExistence(timeout: 2), "No notice without --show-beta-notice")
+    }
+
+    func testBetaNoticeNeverAppearsForEnglish() {
+        launch(language: nil, showBetaNotice: true)
+        XCTAssertTrue(element("prayerRow-Fajr").waitForExistence(timeout: 15))
+        XCTAssertFalse(app.alerts.firstMatch.waitForExistence(timeout: 2), "English is never Beta")
+    }
+
+    func testBrandTitleIsOneHeaderElementInEnglishAndArabic() throws {
+        launchOnTimes()
+        let english = element("brandTitle")
+        XCTAssertTrue(english.waitForExistence(timeout: 5), "Header shows the brand title")
+        XCTAssertEqual(english.label, "Iqamah", "VoiceOver reads the Latin name only")
+        app.terminate()
+        try requireArabicShipped()
+        launch(language: "ar", showBetaNotice: false)
+        let arabic = element("brandTitle")
+        XCTAssertTrue(arabic.waitForExistence(timeout: 15), "Header shows the brand title in Arabic")
+        XCTAssertEqual(arabic.label, "Iqamah")
+        let screenWidth = app.windows.firstMatch.frame.width
+        XCTAssertGreaterThan(arabic.frame.width, 60, "The combined title has room")
+        XCTAssertLessThanOrEqual(arabic.frame.maxX, screenWidth, "The title stays on screen in RTL")
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = "brand-title-ar"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
 }

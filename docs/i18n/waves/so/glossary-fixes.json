@@ -1,0 +1,22 @@
+{
+ "isha": {
+  "term": "Cishaa",
+  "alt": ["Cisha'"],
+  "note": "Reviewer: Cishaa follows the Arabic long final a (ishaa') the way this glossary writes every other loan (Caashuuraa, Ramadaan, Shawaal) and is unambiguous in running text. Cishe is attested colloquially but was dropped from the alts so the gate flags any leftover copy. Native check still needed."
+ },
+ "shaban": {
+  "term": "Shacbaan",
+  "alt": [],
+  "note": "Reviewer: sh for the Arabic shin, as in Shawaal, Shiico, Shaafici, Tashriiq. Sacbaan dropped so only one spelling is used (glossary rule 3)."
+ },
+ "calc-karachi": {
+  "term": "Karachi",
+  "alt": ["Karaaji"],
+  "note": "Reviewer: Karaaci writes the ch of Karachi with c (ayn), which is wrong in Somali orthography. Karachi is allowlisted in untranslatable.json for Latin scripts; Karaaji is the phonetic Somali alternative."
+ },
+ "laylat-al-baraah": {
+  "term": "Habeenka Baraa'ah",
+  "alt": ["Habeenka Nus Shacbaan"],
+  "note": "Reviewer: alt fixed (typo Nuss, and Shacbaan spelling). Term itself not judged; see review.md."
+ }
+}

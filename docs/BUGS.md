@@ -4,18 +4,18 @@ All bugs and defects tracked here with BUG-XXXX identifiers and status.
 
 ---
 
-**Total Active Bugs:** 10 (as of 2026-11-28)
+**Total Active Bugs:** 9 (as of 2026-11-29)
 **Critical:** 0
 **High:** 0 (BUG-0073 fixed 2026-11-28)
 **Medium:** 3 (BUG-0074, BUG-0082, BUG-0084)
-**Low:** 7 (BUG-0072, BUG-0075, BUG-0076, BUG-0077, BUG-0078, BUG-0085, BUG-0086)
+**Low:** 6 (BUG-0072, BUG-0075, BUG-0076, BUG-0077, BUG-0078, BUG-0085); BUG-0086 fixed 2026-11-29
 
 > **Resolved:**
 > - **BUG-0001 through BUG-0070:** resolved as of 2026-05-24.
 > - **BUG-0071** (LocationServiceTests flake): fixed 2026-07-24.
 > - **BUG-0079, BUG-0080, BUG-0081, BUG-0083:** fixed on the unpushed branch `feat/enh-0028-0029-test-coverage` (2026-11-27/28). BUG-0079 is still unverified on a hosted runner.
 >
-> **Totals:** 86 bugs registered (BUG-0001–BUG-0086); 75 resolved, 11 active.
+> **Totals:** 86 bugs registered (BUG-0001–BUG-0086); 76 resolved, 10 active.
 
 ---
 
@@ -252,7 +252,7 @@ RELEASE_PLAN.md EPIC-0018 and ENHANCEMENTS.md ENH-0021 were corrected on 2026-11
 
 **Severity:** 🟢 P3 — Low (cosmetic or accessibility inconsistency; meaning is kept)
 **Reported:** 2026-11-28. Whole-branch review (M4); recorded in `docs/i18n/ar-pilot/FINDINGS.md`.
-**Status:** 🔴 Open
+**Status:** ✅ Fixed (2026-11-29, local branch `feat/i18n-waves-bug-0086`, not pushed). Adhaan and alert-tone names (`Adhaan.localizedName(language:)` / `localizedShortName(language:)`, keyed on the stable id; the stored English `displayName` is unchanged), every `IqamahError` description, failure reason and recovery suggestion (`errorDescription(language:)` etc., defaulting to `LaunchLanguage.current`) and the adhaan/alert pill labels (iOS and macOS) now go through `L10n`, with `ar` translations (`needs_review`). Tests: `Bug0086LocalizationTests` (English output byte-identical to the old literals; Arabic differs; unknown ids fall back).
 
 **Evidence:**
 - `Packages/IqamahCore/Sources/IqamahCore/Models/Adhaan.swift` ~L54–85: adhaan and alert-tone display names are English literals ("Glass Bell", "Gentle Breeze", "Adhaan 2", "Fajr Adhaan 1", …) and never go through `L10n`.

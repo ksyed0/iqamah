@@ -1,0 +1,348 @@
+{
+  "fajr": {
+    "term": "파즈르",
+    "alt": [
+      "파지르"
+    ],
+    "note": "Korean Muslim usage (KMF/Seoul Central Mosque): 파즈르. Alternative: 새벽 예배."
+  },
+  "sunrise": {
+    "term": "일출",
+    "alt": [],
+    "note": "Plain word for sunrise; not a prayer."
+  },
+  "dhuhr": {
+    "term": "두흐르",
+    "alt": [
+      "주흐르"
+    ],
+    "note": "Korean Muslim usage: 두흐르. Alternative: 정오 예배."
+  },
+  "asr": {
+    "term": "아스르",
+    "alt": [
+      "아쓰르"
+    ],
+    "note": "Korean Muslim usage: 아스르."
+  },
+  "maghrib": {
+    "term": "마그립",
+    "alt": [
+      "마그리브"
+    ],
+    "note": "Korean Muslim usage: 마그립; 'Mghrb' short label uses the same word (4 syllables fits)."
+  },
+  "isha": {
+    "term": "이샤",
+    "alt": [],
+    "note": "Korean Muslim usage: 이샤. The alt 이사 was removed because it is an everyday word ('moving house' / 'director'), which glossary.md does not allow as an alt."
+  },
+  "tahajjud": {
+    "term": "타하주드",
+    "alt": [
+      "타핫주드"
+    ],
+    "note": "Transliteration; no firmly established Korean form, unsure."
+  },
+  "duha": {
+    "term": "두하",
+    "alt": [
+      "두하아"
+    ],
+    "note": "Transliteration; no firmly established Korean form, unsure."
+  },
+  "qibla": {
+    "term": "키블라",
+    "alt": [
+      "끼블라"
+    ],
+    "note": "Korean Muslim usage: 키블라 (Qibla and Qiblah both)."
+  },
+  "adhan": {
+    "term": "아잔",
+    "alt": [
+      "아단"
+    ],
+    "note": "Korean Muslim usage: 아잔 (not 'alarm')."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand kept Latin; the religious term is 이카마 but not used in the UI."
+  },
+  "suhoor": {
+    "term": "수후르",
+    "alt": [
+      "사후르"
+    ],
+    "note": "Korean Muslim usage: 수후르 (Seoul Central Mosque also uses 사후르)."
+  },
+  "iftar": {
+    "term": "이프타르",
+    "alt": [
+      "이프따르"
+    ],
+    "note": "Korean Muslim usage: 이프타르."
+  },
+  "ramadan": {
+    "term": "라마단",
+    "alt": [
+      "라마던"
+    ],
+    "note": "Standard Korean: 라마단."
+  },
+  "hilal": {
+    "term": "힐랄",
+    "alt": [
+      "초승달"
+    ],
+    "note": "힐랄 kept as the feature term (Hilal Watch = 힐랄 관측); 초승달 is the descriptive word, used for crescent."
+  },
+  "crescent": {
+    "term": "초승달",
+    "alt": [
+      "그믐달"
+    ],
+    "note": "초승달 for waxing / the new crescent; 그믐달 for the waning crescent moon phase."
+  },
+  "moon-sighting": {
+    "term": "초승달 관측",
+    "alt": [],
+    "note": "Descriptive; Korean Muslim usage also 월령 관측 / 신월 관측, unsure which is preferred."
+  },
+  "hijri": {
+    "term": "히즈라력",
+    "alt": [
+      "히즈라",
+      "이슬람력"
+    ],
+    "note": "히즈라력 is also Apple's own Korean calendar name (Foundation ko: islamic = 히즈라력, islamic-civil = 히즈라 상용력, islamic-umalqura = 히즈라력(움 알 쿠라)). Checked on this Mac during the review."
+  },
+  "sunnah": {
+    "term": "순나",
+    "alt": [
+      "수나"
+    ],
+    "note": "Korean Muslim usage: 순나 (also 수나)."
+  },
+  "makkah": {
+    "term": "메카",
+    "alt": [
+      "마카"
+    ],
+    "note": "Established Korean name: 메카."
+  },
+  "ayyam-al-beed": {
+    "term": "아이얌 알비드",
+    "alt": [
+      "아이얌 알 비드"
+    ],
+    "note": "Transliteration; 'white days' (흰 날) not used."
+  },
+  "arafah": {
+    "term": "아라파",
+    "alt": [
+      "아라파트"
+    ],
+    "note": "아라파의 날; 아라파트 also seen in Korean media."
+  },
+  "eid": {
+    "term": "이드",
+    "alt": [
+      "이둘"
+    ],
+    "note": "Korean Muslim usage: 이드 (the festival)."
+  },
+  "eid-al-fitr": {
+    "term": "이드 알피트르",
+    "alt": [
+      "이드 알 피트르",
+      "이둘 피트르"
+    ],
+    "note": "Also 라마단 종료 축제; 이드 알피트르 used by Korean Muslim community."
+  },
+  "eid-al-adha": {
+    "term": "이드 알아드하",
+    "alt": [
+      "이드 알 아드하",
+      "이둘 아드하"
+    ],
+    "note": "Also 희생제; 이드 알아드하 used by Korean Muslim community."
+  },
+  "tashriq": {
+    "term": "타슈리크",
+    "alt": [
+      "타쉬리크"
+    ],
+    "note": "Transliteration; no common Korean form, unsure."
+  },
+  "ashura": {
+    "term": "아슈라",
+    "alt": [
+      "아수라"
+    ],
+    "note": "Transliteration: 아슈라."
+  },
+  "tasua": {
+    "term": "타수아",
+    "alt": [
+      "타스아"
+    ],
+    "note": "Transliteration: 타수아; unsure."
+  },
+  "laylat-al-baraah": {
+    "term": "라일라툴 바라아",
+    "alt": [
+      "라일라트 알 바라아",
+      "바라아"
+    ],
+    "note": "Transliteration; unsure (샤아반 15일 밤)."
+  },
+  "mabath": {
+    "term": "마브아스 안나비",
+    "alt": [
+      "마브아스"
+    ],
+    "note": "Transliteration; unsure."
+  },
+  "shawwal": {
+    "term": "샤왈",
+    "alt": [
+      "샤우왈"
+    ],
+    "note": "Korean Muslim usage: 샤왈."
+  },
+  "muharram": {
+    "term": "무하람",
+    "alt": [
+      "무하르람"
+    ],
+    "note": "Korean usage: 무하람."
+  },
+  "shaban": {
+    "term": "샤아반",
+    "alt": [
+      "샤반"
+    ],
+    "note": "Korean usage: 샤아반 / 샤반."
+  },
+  "rajab": {
+    "term": "라자브",
+    "alt": [
+      "라잡"
+    ],
+    "note": "Korean usage: 라자브 (라잡 also seen)."
+  },
+  "dhul-hijjah": {
+    "term": "둘힛자",
+    "alt": [
+      "두 알힛자",
+      "두알힛자"
+    ],
+    "note": "Korean usage: 둘힛자; unsure."
+  },
+  "calc-mwl": {
+    "term": "무슬림 세계 연맹",
+    "alt": [
+      "MWL"
+    ],
+    "note": "Established Korean name; short key keeps MWL."
+  },
+  "calc-isna": {
+    "term": "북미 이슬람 협회",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated name with ISNA kept as acronym."
+  },
+  "calc-egypt": {
+    "term": "이집트 일반 측량국",
+    "alt": [
+      "이집트"
+    ],
+    "note": "Short label 'Egyptian' = 이집트."
+  },
+  "calc-umm-al-qura": {
+    "term": "움 알쿠라",
+    "alt": [
+      "움알쿠라",
+      "움 알쿠르라"
+    ],
+    "note": "Transliteration."
+  },
+  "calc-karachi": {
+    "term": "카라치",
+    "alt": [],
+    "note": "Established city name."
+  },
+  "calc-tehran": {
+    "term": "테헤란",
+    "alt": [],
+    "note": "Established city name."
+  },
+  "calc-jafari": {
+    "term": "자파리",
+    "alt": [
+      "자으파리"
+    ],
+    "note": "Transliteration of the school name."
+  },
+  "asr-standard": {
+    "term": "표준",
+    "alt": [],
+    "note": "Generic word 표준 (Standard); gate applies only to the Asr-method keys."
+  },
+  "asr-hanafi": {
+    "term": "하나피",
+    "alt": [
+      "하니피"
+    ],
+    "note": "Korean usage: 하나피 학파."
+  },
+  "shafii": {
+    "term": "샤피이",
+    "alt": [
+      "샤피이파"
+    ],
+    "note": "Korean usage: 샤피이."
+  },
+  "maliki": {
+    "term": "말리키",
+    "alt": [
+      "말리크"
+    ],
+    "note": "Korean usage: 말리키."
+  },
+  "hanbali": {
+    "term": "한발리",
+    "alt": [],
+    "note": "Korean usage: 한발리. The alt 한발 was removed because it is an everyday word ('drought' / 'one step'), which glossary.md does not allow as an alt."
+  },
+  "kaaba": {
+    "term": "카바",
+    "alt": [
+      "카아바",
+      "카으바"
+    ],
+    "note": "Korean usage: 카바 (카아바 also)."
+  },
+  "shia": {
+    "term": "시아파",
+    "alt": [
+      "시아"
+    ],
+    "note": "Korean usage: 시아파."
+  },
+  "sunni": {
+    "term": "수니파",
+    "alt": [
+      "수니"
+    ],
+    "note": "Korean usage: 수니파."
+  },
+  "live-activity": {
+    "term": "실시간 현황",
+    "alt": [],
+    "note": "Checked against Apple's macOS ko loctables (MenuBarCore: 실시간 현황 보기 / 종료; Settings: 잠겨 있는 동안 실시간 현황 보기). The Korean name for Dynamic Island was not found on disk."
+  }
+}

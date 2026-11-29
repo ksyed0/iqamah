@@ -1,0 +1,373 @@
+{
+  "fajr": {
+    "term": "Fajr",
+    "alt": [],
+    "note": "Convención común en español (Latinoamérica): Fajr. Alternativa poco usada: Sobh."
+  },
+  "sunrise": {
+    "term": "Salida del sol",
+    "alt": [
+      "Amanecer"
+    ],
+    "note": "Not a prayer. 'Amanecer' is dawn in general; 'Salida del sol' is the exact term."
+  },
+  "dhuhr": {
+    "term": "Dhuhr",
+    "alt": [
+      "Zuhr"
+    ],
+    "note": "Spanish-language convention is the transliteration Dhuhr (also seen: Zuhr, Duhr)."
+  },
+  "asr": {
+    "term": "Asr",
+    "alt": [],
+    "note": "Transliteration Asr."
+  },
+  "maghrib": {
+    "term": "Magrib",
+    "alt": [
+      "Maghrib"
+    ],
+    "note": "Spelled Magrib per project brief (Spanish orthography); Maghrib also seen."
+  },
+  "isha": {
+    "term": "Isha",
+    "alt": [],
+    "note": "Transliteration Isha."
+  },
+  "tahajjud": {
+    "term": "Tahajjud",
+    "alt": [
+      "Tahajud"
+    ],
+    "note": "Transliteration; Tahajud (one j) is the Spanish-phonetic variant."
+  },
+  "duha": {
+    "term": "Duha",
+    "alt": [
+      "Zuha"
+    ],
+    "note": "Transliteration Duha."
+  },
+  "qibla": {
+    "term": "Qibla",
+    "alt": [
+      "Quibla",
+      "alquibla"
+    ],
+    "note": "One form: Qibla. RAE lists 'alquibla', rarely used by Spanish-speaking Muslims."
+  },
+  "adhan": {
+    "term": "adhan",
+    "alt": [
+      "adhán",
+      "azán"
+    ],
+    "note": "Invariable; masculine ('el adhan'). RAE form azán is less used in the community."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand name, kept Latin."
+  },
+  "suhoor": {
+    "term": "Suhur",
+    "alt": [
+      "Suhoor",
+      "sahur"
+    ],
+    "note": "Spanish transliteration Suhur."
+  },
+  "iftar": {
+    "term": "Iftar",
+    "alt": [],
+    "note": "Transliteration Iftar."
+  },
+  "ramadan": {
+    "term": "Ramadán",
+    "alt": [
+      "Ramadan"
+    ],
+    "note": "Spanish spelling with accent."
+  },
+  "hilal": {
+    "term": "hilal",
+    "alt": [],
+    "note": "Kept as transliteration; 'Hilal Watch' rendered 'Observación del hilal'; the crescent itself is 'creciente'."
+  },
+  "crescent": {
+    "term": "creciente",
+    "alt": [
+      "luna creciente",
+      "luna menguante",
+      "menguante"
+    ],
+    "note": "Spanish names the waxing crescent 'luna creciente' and the waning crescent 'luna menguante'; 'creciente menguante' is self-contradictory. Alts let moon.phase.waningCrescent = 'Luna menguante' pass the glossary gate."
+  },
+  "moon-sighting": {
+    "term": "avistamiento lunar",
+    "alt": [
+      "observación de la luna",
+      "avistamiento de la luna"
+    ],
+    "note": "Menu item for Hilal Watch; 'avistamiento' = sighting."
+  },
+  "hijri": {
+    "term": "hiyri",
+    "alt": [
+      "hijri",
+      "hégira"
+    ],
+    "note": "Spanish transliteration 'hiyri' (calendario hiyri); 'hijri' also common."
+  },
+  "sunnah": {
+    "term": "Sunna",
+    "alt": [
+      "Sunnah"
+    ],
+    "note": "RAE spelling 'sunna'."
+  },
+  "makkah": {
+    "term": "La Meca",
+    "alt": [
+      "Meca",
+      "Makkah"
+    ],
+    "note": "Established Spanish name of the city."
+  },
+  "ayyam-al-beed": {
+    "term": "Ayyam al-Beed",
+    "alt": [
+      "días blancos"
+    ],
+    "note": "Kept transliterated; 'días blancos' = white days."
+  },
+  "arafah": {
+    "term": "Arafat",
+    "alt": [
+      "Arafah",
+      "Arafa"
+    ],
+    "note": "Spanish name of the Day of Arafah: Día de Arafat."
+  },
+  "eid": {
+    "term": "Eid",
+    "alt": [
+      "Id"
+    ],
+    "note": "Transliteration Eid; Spanish also 'Id' or 'Fiesta'."
+  },
+  "eid-al-fitr": {
+    "term": "Eid al-Fitr",
+    "alt": [],
+    "note": "Kept transliterated (alternatively 'Fiesta del Fin del Ayuno')."
+  },
+  "eid-al-adha": {
+    "term": "Eid al-Adha",
+    "alt": [],
+    "note": "Kept transliterated (alternatively 'Fiesta del Sacrificio')."
+  },
+  "tashriq": {
+    "term": "Tashriq",
+    "alt": [
+      "Tashrik"
+    ],
+    "note": "Kept transliterated."
+  },
+  "ashura": {
+    "term": "Ashura",
+    "alt": [
+      "Áshura",
+      "Ashurá"
+    ],
+    "note": "Unaccented 'Ashura' is the most common form in Spanish (es.wikipedia 'Día de Ashura', Spanish-speaking Muslim usage); 'Áshura' is rare."
+  },
+  "tasua": {
+    "term": "Tasu'a",
+    "alt": [
+      "Tasuá",
+      "Tasua"
+    ],
+    "note": "Transliteration; no established Spanish form."
+  },
+  "laylat-al-baraah": {
+    "term": "Laylat al-Bara'ah",
+    "alt": [
+      "Bara'a",
+      "noche de Bara'a",
+      "Noche de la mitad de Shabán"
+    ],
+    "note": "No established Spanish form; kept transliterated."
+  },
+  "mabath": {
+    "term": "Mab'ath an-Nabi",
+    "alt": [
+      "Mab'ath"
+    ],
+    "note": "Kept transliterated (no Spanish convention)."
+  },
+  "shawwal": {
+    "term": "Shawwal",
+    "alt": [
+      "Chaual",
+      "Shawal"
+    ],
+    "note": "Spanish also 'Chawwal'; kept Shawwal."
+  },
+  "muharram": {
+    "term": "Muharram",
+    "alt": [
+      "Muharrám"
+    ],
+    "note": "Same spelling in Spanish."
+  },
+  "shaban": {
+    "term": "Shabán",
+    "alt": [
+      "Shaban",
+      "Sha'ban"
+    ],
+    "note": "Spanish form with accent."
+  },
+  "rajab": {
+    "term": "Rayab",
+    "alt": [
+      "Rajab"
+    ],
+    "note": "Spanish 'Rayab' (es.wikipedia); Rajab also seen. Unsure; flagged."
+  },
+  "dhul-hijjah": {
+    "term": "Dhu al-Hiyya",
+    "alt": [
+      "Dhul-Hijjah",
+      "Dhu al-Hijjah",
+      "Dhul Hiyya",
+      "Dhul-Hiyya"
+    ],
+    "note": "Spanish 'Dhu al-Hiyya'; flagged for native check."
+  },
+  "calc-mwl": {
+    "term": "Liga Mundial Musulmana",
+    "alt": [
+      "MWL"
+    ],
+    "note": "Established Spanish name of the organisation; acronym MWL kept for short label."
+  },
+  "calc-isna": {
+    "term": "Sociedad Islámica de Norteamérica",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Spanish name of ISNA."
+  },
+  "calc-egypt": {
+    "term": "Autoridad General de Topografía de Egipto",
+    "alt": [
+      "Egipto",
+      "Egipcia",
+      "Egipcio"
+    ],
+    "note": "Short label is 'Egipto'."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm al-Qura",
+    "alt": [
+      "Umm Al-Qura"
+    ],
+    "note": "Proper name, transliterated."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [
+      "Karachi"
+    ],
+    "note": "City name, same spelling in Spanish (also 'Karachi')."
+  },
+  "calc-tehran": {
+    "term": "Teherán",
+    "alt": [
+      "Tehrán"
+    ],
+    "note": "Spanish name of the city."
+  },
+  "calc-jafari": {
+    "term": "Ja'fari",
+    "alt": [
+      "Jafari",
+      "Yafari",
+      "Yafarí"
+    ],
+    "note": "Kept as transliteration; Spanish 'yafarí' is rare. Flagged."
+  },
+  "asr-standard": {
+    "term": "Estándar",
+    "alt": [
+      "Estandar"
+    ],
+    "note": "Translated meaning of 'Standard' (Asr method)."
+  },
+  "asr-hanafi": {
+    "term": "Hanafí",
+    "alt": [
+      "Hanafi"
+    ],
+    "note": "Spanish adjective for the Hanafi school ('escuela hanafí')."
+  },
+  "shafii": {
+    "term": "shafií",
+    "alt": [
+      "Shafi'i",
+      "shafi"
+    ],
+    "note": "Spanish adjective shafií."
+  },
+  "maliki": {
+    "term": "malikí",
+    "alt": [
+      "Maliki"
+    ],
+    "note": "Spanish adjective malikí."
+  },
+  "hanbali": {
+    "term": "hanbalí",
+    "alt": [
+      "Hanbali"
+    ],
+    "note": "Spanish adjective hanbalí."
+  },
+  "kaaba": {
+    "term": "Kaaba",
+    "alt": [
+      "Ka'bah",
+      "Caaba",
+      "Kaba"
+    ],
+    "note": "RAE: Caaba; the community uses Kaaba."
+  },
+  "shia": {
+    "term": "chií",
+    "alt": [
+      "chiita",
+      "chiíes",
+      "chiitas",
+      "shia"
+    ],
+    "note": "RAE: chií / chiita."
+  },
+  "sunni": {
+    "term": "suní",
+    "alt": [
+      "sunita",
+      "suníes",
+      "sunitas"
+    ],
+    "note": "RAE: suní / sunita."
+  },
+  "live-activity": {
+    "term": "Actividad en vivo",
+    "alt": [
+      "Actividades en vivo"
+    ],
+    "note": "Apple Latin American Spanish name for Live Activities (es-ES uses 'en directo'); flagged."
+  }
+}

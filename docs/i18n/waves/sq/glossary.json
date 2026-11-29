@@ -1,0 +1,389 @@
+{
+  "fajr": {
+    "term": "Sabahu",
+    "alt": [
+      "Sabah"
+    ],
+    "note": "Albanian Muslim usage (Albania/Kosovo/N. Macedonia): Sabahu. Stem Sabah for case forms (Sabahun, Sabahut)."
+  },
+  "sunrise": {
+    "term": "Lindja e diellit",
+    "alt": [
+      "lindjen e diellit",
+      "lindjes së diellit"
+    ],
+    "note": "Not a prayer; plain Albanian phrase."
+  },
+  "dhuhr": {
+    "term": "Dreka",
+    "alt": [
+      "Drek"
+    ],
+    "note": "Dreka (lit. noon); stem for Drekën, Drekës."
+  },
+  "asr": {
+    "term": "Ikindia",
+    "alt": [
+      "Ikindi"
+    ],
+    "note": "Ikindia; stem for Ikindinë, Ikindisë."
+  },
+  "maghrib": {
+    "term": "Akshami",
+    "alt": [
+      "Aksham",
+      "Aksh"
+    ],
+    "note": "Akshami; Aksh. is the short form for the day-arc label."
+  },
+  "isha": {
+    "term": "Jacia",
+    "alt": [
+      "Jaci"
+    ],
+    "note": "Jacia; stem for Jacinë, Jacisë."
+  },
+  "tahajjud": {
+    "term": "Tehexhudi",
+    "alt": [
+      "Tehexhud",
+      "Tahajjud"
+    ],
+    "note": "Albanian spelling Tehexhud; unsure how widespread vs Tahajjud."
+  },
+  "duha": {
+    "term": "Duhaja",
+    "alt": [
+      "Duha"
+    ],
+    "note": "Doubt: Duha, Duhaja or Dhuha are all seen."
+  },
+  "qibla": {
+    "term": "Kibla",
+    "alt": [
+      "Kibl"
+    ],
+    "note": "Albanian form Kibla; stem Kibl covers Kiblës, Kiblën."
+  },
+  "adhan": {
+    "term": "Ezani",
+    "alt": [
+      "Ezan"
+    ],
+    "note": "Ezani = the call to prayer; never 'alarm'."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand kept Latin. The Albanian religious term would be ikameti (not used in the UI)."
+  },
+  "suhoor": {
+    "term": "Syfyri",
+    "alt": [
+      "Syfyr"
+    ],
+    "note": "Syfyri per locale usage; sehuri also heard. Stem Syfyr for syfyrin, syfyrit."
+  },
+  "iftar": {
+    "term": "Iftari",
+    "alt": [
+      "Iftar"
+    ],
+    "note": "Iftari; stem Iftar."
+  },
+  "ramadan": {
+    "term": "Ramazani",
+    "alt": [
+      "Ramazan"
+    ],
+    "note": "Ramazani; stem Ramazan for Ramazanit."
+  },
+  "hilal": {
+    "term": "Hilali",
+    "alt": [
+      "Hilal"
+    ],
+    "note": "Kept as Hilal (Hilal Watch = Vëzhgimi i Hilalit); everyday alternative is hëna e re. Doubt: how common hilal is in Albanian."
+  },
+  "crescent": {
+    "term": "hënëza",
+    "alt": [
+      "hënëz",
+      "gjysmëhënë",
+      "hilal"
+    ],
+    "note": "hënëz = crescent. gjysmëhënë also common but also means half moon. Doubt."
+  },
+  "moon-sighting": {
+    "term": "Vëzhgimi i hënës së re",
+    "alt": [
+      "hënës së re",
+      "hënën e re",
+      "vëzhgimi i hilalit"
+    ],
+    "note": "Menu item opening Hilal Watch."
+  },
+  "hijri": {
+    "term": "hixhri",
+    "alt": [
+      "hixhr",
+      "hijri"
+    ],
+    "note": "kalendari hixhri (lowercase in running text)."
+  },
+  "sunnah": {
+    "term": "Suneti",
+    "alt": [
+      "Sunet"
+    ],
+    "note": "Reviewer change: 'synet' is also the common Albanian word for circumcision (Fjalori: synet = rrethprerje), so the Islamic-literature spelling 'suneti' (Kur'ani dhe Suneti) is used. Native reviewer to confirm. Stem Sunet covers sunetit, agjërim sunet."
+  },
+  "makkah": {
+    "term": "Meka",
+    "alt": [
+      "Mekë",
+      "Mekës",
+      "Mekka"
+    ],
+    "note": "Meka (Albanian exonym)."
+  },
+  "ayyam-al-beed": {
+    "term": "Ditët e Bardha",
+    "alt": [
+      "Ditët e bardha"
+    ],
+    "note": "Calque of Ayyam al-Beed (white days)."
+  },
+  "arafah": {
+    "term": "Arafati",
+    "alt": [
+      "Arafat",
+      "Arafah"
+    ],
+    "note": "Dita e Arafatit."
+  },
+  "eid": {
+    "term": "Bajrami",
+    "alt": [
+      "Bajram"
+    ],
+    "note": "Bajram is the established Albanian word for Eid."
+  },
+  "eid-al-fitr": {
+    "term": "Fitër Bajrami",
+    "alt": [
+      "Fitër Bajram"
+    ],
+    "note": "Reviewer change: alt 'Bajrami i Madh' removed. 'Great/Small Bayram' map to different Eids in different regional usages (Turkish 'Büyük Bayram' = Kurban), so they are ambiguous alts (glossary.md section 3 forbids ambiguous alts)."
+  },
+  "eid-al-adha": {
+    "term": "Kurban Bajrami",
+    "alt": [
+      "Kurban Bajram"
+    ],
+    "note": "Reviewer change: alt 'Bajrami i Vogël' removed for the same ambiguity reason as eid-al-fitr."
+  },
+  "tashriq": {
+    "term": "Teshriku",
+    "alt": [
+      "Teshrik",
+      "Tashriq"
+    ],
+    "note": "Transliteration Teshrik; spelling convention uncertain."
+  },
+  "ashura": {
+    "term": "Ashura",
+    "alt": [
+      "Ashure"
+    ],
+    "note": "Ashura / Ashureja."
+  },
+  "tasua": {
+    "term": "Tasua",
+    "alt": [
+      "Tasu'a",
+      "Tasuaja"
+    ],
+    "note": "Transliteration; no firmly established Albanian form known."
+  },
+  "laylat-al-baraah": {
+    "term": "Nata e Beratit",
+    "alt": [
+      "Beratit",
+      "Berat",
+      "Laylat al-Bara'ah"
+    ],
+    "note": "Nata e Beratit (15 Shaban); established Albanian name."
+  },
+  "mabath": {
+    "term": "Mab'ath an-Nabi",
+    "alt": [
+      "Mab'ath",
+      "Mebath"
+    ],
+    "note": "Kept as transliteration; no established Albanian form known."
+  },
+  "shawwal": {
+    "term": "Sheval",
+    "alt": [
+      "Shevali",
+      "Shawwal"
+    ],
+    "note": "Hijri month 10."
+  },
+  "muharram": {
+    "term": "Muharrem",
+    "alt": [
+      "Muharram"
+    ],
+    "note": "Hijri month 1."
+  },
+  "shaban": {
+    "term": "Shaban",
+    "alt": [
+      "Shabani",
+      "Sha'ban"
+    ],
+    "note": "Hijri month 8."
+  },
+  "rajab": {
+    "term": "Rexheb",
+    "alt": [
+      "Rexhebi",
+      "Rajab"
+    ],
+    "note": "Hijri month 7."
+  },
+  "dhul-hijjah": {
+    "term": "Dhul-Hixhe",
+    "alt": [
+      "Dhulhixhe",
+      "Dhul-Hixhxhe",
+      "Dhul-Hijjah"
+    ],
+    "note": "Hijri month 12; spelling variants exist. Doubt."
+  },
+  "calc-mwl": {
+    "term": "Lidhja Botërore Myslimane",
+    "alt": [
+      "MWL"
+    ],
+    "note": "Established Albanian name of the Muslim World League."
+  },
+  "calc-isna": {
+    "term": "Shoqata Islame e Amerikës së Veriut",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated name; acronym ISNA kept for the short form."
+  },
+  "calc-egypt": {
+    "term": "Autoriteti i Përgjithshëm Egjiptian i Gjeodezisë",
+    "alt": [
+      "Egjiptian",
+      "Egjipt"
+    ],
+    "note": "'Survey' rendered as gjeodezi; doubt. Short form Egjiptian."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm Al-Qura",
+    "alt": [
+      "Umm al-Kura"
+    ],
+    "note": "Proper name kept Latin as in English; Albanian transliteration Umm al-Kura possible."
+  },
+  "calc-karachi": {
+    "term": "Karaçi",
+    "alt": [
+      "Karachi"
+    ],
+    "note": "Albanian spelling of Karachi."
+  },
+  "calc-tehran": {
+    "term": "Teheran",
+    "alt": [
+      "Tehran",
+      "Teherani"
+    ],
+    "note": "Albanian spelling Teheran."
+  },
+  "calc-jafari": {
+    "term": "Xhaferi",
+    "alt": [
+      "Ja'fari",
+      "Jafari",
+      "Xhaferit"
+    ],
+    "note": "Albanian transliteration Xhaferi (Ja'far); doubt."
+  },
+  "asr-standard": {
+    "term": "Standard",
+    "alt": [
+      "Standarde"
+    ],
+    "note": "Albanian 'standard' is the same word; the meaning is what matters."
+  },
+  "asr-hanafi": {
+    "term": "Hanefi",
+    "alt": [
+      "Hanafi",
+      "Hanefit"
+    ],
+    "note": "Hanefi (hanefit = adherent)."
+  },
+  "shafii": {
+    "term": "Shafi'i",
+    "alt": [
+      "Shafiu",
+      "Shafii"
+    ],
+    "note": "School; kept Shafi'i."
+  },
+  "maliki": {
+    "term": "Maliki",
+    "alt": [
+      "Maliku"
+    ],
+    "note": "School; Maliki."
+  },
+  "hanbali": {
+    "term": "Hanbeli",
+    "alt": [
+      "Hanbali",
+      "Hanbelit"
+    ],
+    "note": "School; Hanbeli (Albanian spelling)."
+  },
+  "kaaba": {
+    "term": "Kaaba",
+    "alt": [
+      "Kaab",
+      "Ka'b"
+    ],
+    "note": "Kaaba; stem Kaab covers Kaabës."
+  },
+  "shia": {
+    "term": "shiit",
+    "alt": [
+      "shiite",
+      "shi'a",
+      "shia"
+    ],
+    "note": "shiit(ë) / tradita shiite."
+  },
+  "sunni": {
+    "term": "sunit",
+    "alt": [
+      "sunite",
+      "sunni"
+    ],
+    "note": "sunit(ë); distinct from synet (sunnah)."
+  },
+  "live-activity": {
+    "term": "Live Activity",
+    "alt": [
+      "Live Activities"
+    ],
+    "note": "Apple has no Albanian iOS localisation; the English product name is kept."
+  }
+}

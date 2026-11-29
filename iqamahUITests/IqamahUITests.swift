@@ -258,4 +258,36 @@ final class IqamahUITests: XCTestCase {
         XCTAssertEqual(element("prayerName-Fajr").label, "الفجر", "Fajr row should show the Arabic prayer name")
         XCTAssertGreaterThan(rows.name, rows.time, "ar: layoutDirection is RTL, so name.minX > time.minX")
     }
+
+    // MARK: - Wave smoke: one translated language per run (docs/i18n/WAVE_PROCEDURE.md step 8)
+
+    /// Launches the app in `WAVE_LANGUAGE` (xcodebuild: `TEST_RUNNER_WAVE_LANGUAGE=<code>`; default `en`) and
+    /// asserts, without hard-coded text: the app launches with its main window and status item, the Fajr row
+    /// title is the catalog's value for that language (no English-only title on a translated screen), and,
+    /// for RTL languages only, the prayer row is mirrored. (macOS has no tab bar; the iOS suite checks tabs.)
+    func testWaveSmokeLaunchTitlesAndDirection() throws {
+        let language = UILaunch.waveLanguage()
+        guard let ships = UILaunch.catalogShips(language: language) else {
+            let reason = "IqamahCore catalog not readable from the test runner; cannot tell whether \(language) ships"
+            if UILaunch.isCI {
+                XCTFail(reason)
+                return
+            }
+            throw XCTSkip(reason)
+        }
+        XCTAssertTrue(language == "en" || ships, "\(language) was requested but no catalog ships it (apply_translations.py not run?)")
+
+        app.terminate()
+        app.launchArguments = UILaunch.arguments(language: language, forceRTL: false, pseudo: false)
+        app.launch()
+        let rows = try XCTUnwrap(fajrNameAndTimeMinX(), "Fajr name/time labels not found (\(language))")
+        XCTAssertTrue(app.windows.firstMatch.exists, "main window present (\(language))")
+        XCTAssertTrue(app.statusItems.firstMatch.waitForExistence(timeout: 3), "status item present (\(language))")
+        let fajr = try XCTUnwrap(UILaunch.catalogValue(.core, key: "prayer.fajr", language: language),
+                                 "\(language): no prayer.fajr value")
+        XCTAssertEqual(element("prayerName-Fajr").label, fajr, "\(language): Fajr row title")
+        if UILaunch.isRTL(language) {
+            XCTAssertGreaterThan(rows.name, rows.time, "\(language) is RTL: name.minX > time.minX")
+        }
+    }
 }

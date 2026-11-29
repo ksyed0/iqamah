@@ -1,0 +1,381 @@
+{
+  "fajr": {
+    "term": "Fajr",
+    "alt": [],
+    "note": "Nom usuel en français (Fajr/Sobh both seen; Fajr is the most common in apps and mosques)."
+  },
+  "sunrise": {
+    "term": "Lever du soleil",
+    "alt": [
+      "Chourouk"
+    ],
+    "note": "Not a prayer; plain French phrase. 'Chourouk' (Shuruq) is used by some communities; kept as alt only."
+  },
+  "dhuhr": {
+    "term": "Dhuhr",
+    "alt": [
+      "Dohr",
+      "Zuhr"
+    ],
+    "note": "French usage varies: Dhuhr / Dohr / Zohr. Dhuhr chosen for consistency with the English/Arabic transliteration."
+  },
+  "asr": {
+    "term": "Asr",
+    "alt": [
+      "Asr"
+    ],
+    "note": ""
+  },
+  "maghrib": {
+    "term": "Maghrib",
+    "alt": [
+      "Magh."
+    ],
+    "note": "'Magh.' is the 5-character abbreviation for the day-arc label (en 'Mghrb')."
+  },
+  "isha": {
+    "term": "Isha",
+    "alt": [
+      "Icha"
+    ],
+    "note": "Isha / Icha both seen in French."
+  },
+  "tahajjud": {
+    "term": "Tahajjud",
+    "alt": [
+      "Tahajoud"
+    ],
+    "note": "No established French name beyond transliteration."
+  },
+  "duha": {
+    "term": "Duha",
+    "alt": [
+      "Doha"
+    ],
+    "note": "'Doha' also common but clashes with the city name; Duha kept."
+  },
+  "qibla": {
+    "term": "Qibla",
+    "alt": [
+      "Qiblah",
+      "Kibla"
+    ],
+    "note": "One spelling (Qibla) used everywhere; Qibla is the standard French spelling."
+  },
+  "adhan": {
+    "term": "adhan",
+    "alt": [
+      "adhân",
+      "azan"
+    ],
+    "note": "Lowercase in running text; plural 'adhans'. Never 'alarme'."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand, kept Latin."
+  },
+  "suhoor": {
+    "term": "Souhour",
+    "alt": [
+      "Suhoor",
+      "Sohour",
+      "Shour"
+    ],
+    "note": "French spellings vary (souhour, sohour, suhur); Souhour chosen. Flagged for native check."
+  },
+  "iftar": {
+    "term": "Iftar",
+    "alt": [
+      "Ftour"
+    ],
+    "note": "Iftar is understood across French-speaking communities; 'ftour' (Maghreb) kept as alt only."
+  },
+  "ramadan": {
+    "term": "Ramadan",
+    "alt": [
+      "Ramadhan"
+    ],
+    "note": ""
+  },
+  "hilal": {
+    "term": "Hilal",
+    "alt": [],
+    "note": "Kept as the feature name inside 'Observation du Hilal'; Hilal is the term used for the crescent in French Muslim usage."
+  },
+  "crescent": {
+    "term": "croissant",
+    "alt": [],
+    "note": "croissant (lunaire)."
+  },
+  "moon-sighting": {
+    "term": "Observation du croissant",
+    "alt": [
+      "observation de la lune",
+      "observation du hilal"
+    ],
+    "note": "Menu item; 'observation du croissant' is the usual French phrase."
+  },
+  "hijri": {
+    "term": "hégirien",
+    "alt": [
+      "hégirienne",
+      "hégire",
+      "Hijri"
+    ],
+    "note": "Adjective 'hégirien' (calendrier/mois/jour hégirien). Masculine used throughout."
+  },
+  "sunnah": {
+    "term": "Sunna",
+    "alt": [
+      "Sunnah"
+    ],
+    "note": "French spelling Sunna."
+  },
+  "makkah": {
+    "term": "La Mecque",
+    "alt": [
+      "Mecque",
+      "Makkah"
+    ],
+    "note": "Established French name of the city."
+  },
+  "ayyam-al-beed": {
+    "term": "jours blancs",
+    "alt": [
+      "Ayyam al-Bid",
+      "Ayyam al-Beed"
+    ],
+    "note": "French uses 'jours blancs'; the Arabic name is added in the string."
+  },
+  "arafah": {
+    "term": "Arafat",
+    "alt": [
+      "Arafah"
+    ],
+    "note": "'jour d'Arafat' is the French usage."
+  },
+  "eid": {
+    "term": "Aïd",
+    "alt": [
+      "Eid",
+      "Id"
+    ],
+    "note": ""
+  },
+  "eid-al-fitr": {
+    "term": "Aïd al-Fitr",
+    "alt": [
+      "Aïd el-Fitr",
+      "Eid al-Fitr"
+    ],
+    "note": "Maghreb often writes 'Aïd el-Fitr'; al- used for consistency."
+  },
+  "eid-al-adha": {
+    "term": "Aïd al-Adha",
+    "alt": [
+      "Aïd el-Adha",
+      "Eid al-Adha"
+    ],
+    "note": "Maghreb 'Aïd el-Kebir' not used."
+  },
+  "tashriq": {
+    "term": "Tachriq",
+    "alt": [
+      "Tashriq",
+      "Tachrik"
+    ],
+    "note": "French spelling uncertain (Tachriq / Tachrik)."
+  },
+  "ashura": {
+    "term": "Achoura",
+    "alt": [
+      "Ashura",
+      "Ashoura"
+    ],
+    "note": ""
+  },
+  "tasua": {
+    "term": "Tasoua",
+    "alt": [
+      "Tasu'a",
+      "Tassoua"
+    ],
+    "note": "Rare in French; transliteration."
+  },
+  "laylat-al-baraah": {
+    "term": "Laylat al-Bara'a",
+    "alt": [
+      "Laylat al-Bara'ah",
+      "Nuit de la Bara'a",
+      "Nuit du pardon"
+    ],
+    "note": "In French usually 'Nuit du 15 Chaabane'; transliteration kept."
+  },
+  "mabath": {
+    "term": "Mab'ath",
+    "alt": [
+      "Mabath",
+      "Mab'ath an-Nabi"
+    ],
+    "note": "String reads 'Mab'ath du Prophète'."
+  },
+  "shawwal": {
+    "term": "Chawwal",
+    "alt": [
+      "Shawwal"
+    ],
+    "note": ""
+  },
+  "muharram": {
+    "term": "Mouharram",
+    "alt": [
+      "Muharram",
+      "Moharram"
+    ],
+    "note": ""
+  },
+  "shaban": {
+    "term": "Chaabane",
+    "alt": [
+      "Chaaban",
+      "Sha'ban",
+      "Shaban"
+    ],
+    "note": "French usage: Chaabane (Maghreb) / Chaabân."
+  },
+  "rajab": {
+    "term": "Rajab",
+    "alt": [
+      "Radjab"
+    ],
+    "note": ""
+  },
+  "dhul-hijjah": {
+    "term": "Dhou al-Hijja",
+    "alt": [
+      "Dhul-Hijjah",
+      "Dhu al-Hijja",
+      "Dhou el-Hijja"
+    ],
+    "note": ""
+  },
+  "calc-mwl": {
+    "term": "Ligue islamique mondiale",
+    "alt": [
+      "MWL"
+    ],
+    "note": "French name of the Muslim World League (Rabita)."
+  },
+  "calc-isna": {
+    "term": "Société islamique d'Amérique du Nord",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated; acronym ISNA kept."
+  },
+  "calc-egypt": {
+    "term": "Autorité générale égyptienne de topographie",
+    "alt": [
+      "Égypte",
+      "égyptienne",
+      "égyptien"
+    ],
+    "note": "Short form is 'Égypte'."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm al-Qura",
+    "alt": [
+      "Oum al-Qura"
+    ],
+    "note": "Proper name kept."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [],
+    "note": "City name, same in French."
+  },
+  "calc-tehran": {
+    "term": "Téhéran",
+    "alt": [
+      "Tehran"
+    ],
+    "note": "French city name."
+  },
+  "calc-jafari": {
+    "term": "Ja'fari",
+    "alt": [
+      "Jafari",
+      "Jaafari"
+    ],
+    "note": "Proper name of the school, kept."
+  },
+  "asr-standard": {
+    "term": "Standard",
+    "alt": [],
+    "note": "Same word in French."
+  },
+  "asr-hanafi": {
+    "term": "Hanafite",
+    "alt": [
+      "Hanafi",
+      "hanafite"
+    ],
+    "note": "French adjective 'hanafite'."
+  },
+  "shafii": {
+    "term": "chaféite",
+    "alt": [
+      "shafi'i",
+      "chafiite"
+    ],
+    "note": "Adjective used in the 'Standard' label."
+  },
+  "maliki": {
+    "term": "malikite",
+    "alt": [
+      "maliki"
+    ],
+    "note": "Adjective."
+  },
+  "hanbali": {
+    "term": "hanbalite",
+    "alt": [
+      "hanbali"
+    ],
+    "note": "Adjective."
+  },
+  "kaaba": {
+    "term": "Kaaba",
+    "alt": [
+      "Ka'ba",
+      "Kaâba",
+      "Ka'bah"
+    ],
+    "note": "'la Kaaba' is the standard French form."
+  },
+  "shia": {
+    "term": "chiite",
+    "alt": [
+      "chiites",
+      "chi'ite",
+      "shia"
+    ],
+    "note": "Adjective/noun."
+  },
+  "sunni": {
+    "term": "sunnite",
+    "alt": [
+      "sunnites",
+      "sunni"
+    ],
+    "note": "Adjective/noun."
+  },
+  "live-activity": {
+    "term": "Activité en direct",
+    "alt": [
+      "Activités en direct"
+    ],
+    "note": "Apple's French name for Live Activities."
+  }
+}
