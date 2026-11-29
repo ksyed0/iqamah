@@ -140,7 +140,7 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
         XCTAssertTrue(arrangement("stacked").waitForExistence(timeout: 8))
         let prayers = element("panel-prayers"), now = element("panel-now")
         let total = prayers.frame.height + now.frame.height
-        XCTAssertGreaterThanOrEqual(prayers.frame.height, total * 0.44, "Panel 1 keeps at least ~45%")
+        XCTAssertGreaterThanOrEqual(prayers.frame.height, total * 0.34, "Panel 1 keeps at least ~35%")
         XCTAssertLessThanOrEqual(prayers.frame.height, total * 0.63, "Panel 1 never takes more than ~62%")
     }
 

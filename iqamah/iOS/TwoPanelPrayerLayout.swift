@@ -58,13 +58,20 @@
         /// Bounds on the share of the stacked height given to Panel 1 (prayers).
         static var minPrayersShare: CGFloat { 0.45 }
         static var maxPrayersShare: CGFloat { 0.62 }
+        /// Height Panel 2 always keeps (hero card, bearing and a usable compass).
+        static var nowPanelMinimumHeight: CGFloat { 380 }
+        /// Panel 1 never drops below this share, even when Panel 2's minimum asks for more.
+        static var hardMinPrayersShare: CGFloat { 0.35 }
 
         /// Panel 1 takes what its content needs, within 45–62% of the height, so a tall iPad shows
-        /// no empty band under the Sunnah rows and a short one still leaves room for the compass.
+        /// no empty band under the Sunnah rows. Panel 2 keeps at least `nowPanelMinimumHeight`
+        /// (so the compass stays usable on a Duo-sized screen), but Panel 1 keeps at least 35%.
         /// `content` 0 (not measured yet) gives the minimum share.
         static func prayersHeight(forTotal total: CGFloat, content: CGFloat) -> CGFloat {
             let t = max(total, 0)
-            return min(max(content, t * minPrayersShare), t * maxPrayersShare).rounded()
+            let cap = max(min(t * maxPrayersShare, t - nowPanelMinimumHeight), t * hardMinPrayersShare)
+            let floor = min(t * minPrayersShare, cap)
+            return min(max(content, floor), cap).rounded()
         }
 
         private var prayersPanel: some View {

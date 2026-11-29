@@ -123,20 +123,33 @@ struct NextHighlightGatingTests {
 struct StackedPanelSplitTests {
     typealias L = TwoPanelPrayerLayout<EmptyView>
 
-    @Test("unmeasured content gets the minimum share")
+    @Test("unmeasured content gets the minimum share on a tall screen")
     func unmeasured() {
-        #expect(L.prayersHeight(forTotal: 1000, content: 0) == 450)
+        #expect(L.prayersHeight(forTotal: 1400, content: 0) == 630)
     }
 
     @Test("content in range is used as is")
     func inRange() {
-        #expect(L.prayersHeight(forTotal: 1000, content: 520) == 520)
+        #expect(L.prayersHeight(forTotal: 1400, content: 700) == 700)
     }
 
-    @Test("tall content is capped, short content is floored")
-    func clamps() {
-        #expect(L.prayersHeight(forTotal: 1000, content: 5000) == 620)
-        #expect(L.prayersHeight(forTotal: 1000, content: 100) == 450)
+    @Test("tall content is capped at 62% on a tall screen")
+    func capsAtShare() {
+        #expect(L.prayersHeight(forTotal: 1400, content: 5000) == 868)
+    }
+
+    @Test("Panel 2 keeps its minimum height on a Duo-sized screen")
+    func nowPanelKeepsMinimum() {
+        let total: CGFloat = 800
+        let h = L.prayersHeight(forTotal: total, content: 5000)
+        #expect(total - h >= L.nowPanelMinimumHeight)
+        #expect(h == 420)
+    }
+
+    @Test("Panel 1 never drops below 35% even on the shortest stacked window")
+    func hardFloor() {
+        let total: CGFloat = 450
+        #expect(L.prayersHeight(forTotal: total, content: 5000) == (total * L.hardMinPrayersShare).rounded())
     }
 
     @Test("never negative")
