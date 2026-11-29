@@ -4198,6 +4198,60 @@
         }
       }
     },
+    "betaNotice.message" : {
+      "comment" : "Body of the one-time Beta-language notice: the translation is a preview, may contain errors, and the user can report problems.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذه الترجمة تجريبية وقد تحتوي على أخطاء. ساعدنا في تحسينها بالإبلاغ عن أي شيء يبدو غير صحيح."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This translation is a preview and may contain errors. Help us improve it by reporting anything that looks wrong."
+          }
+        }
+      }
+    },
+    "betaNotice.ok" : {
+      "comment" : "Button that dismisses the one-time Beta-language notice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حسنًا"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "betaNotice.title" : {
+      "comment" : "Title of the one-time notice shown the first time the app runs in a language whose translation has not had a native-speaker review (Beta).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ترجمة تجريبية"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Translation preview"
+          }
+        }
+      }
+    },
     "compass.E" : {
       "comment" : "Compass point abbreviation: East. Keep to 1-2 characters.",
       "extractionState" : "manual",

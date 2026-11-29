@@ -19,6 +19,63 @@ public struct Adhaan: Identifiable, Codable, Hashable {
         return displayName
     }
 
+    // MARK: - Localized display names (BUG-0086)
+
+    /// The display name in `language`. The stable `id` selects the catalog entry; the stored
+    /// `displayName` stays the English source (it is persisted and compared). English output is
+    /// byte-identical to `displayName`. An id this build does not know falls back to `displayName`.
+    public func localizedName(language: String) -> String {
+        if id == "silent" {
+            return L10n.string("adhaan.name.silent", language: language, bundle: L10n.coreBundle,
+                               comment: "Adhaan/alert picker: the choice that plays nothing. Shown on a prayer row's pill and in the picker.")
+        }
+        if let number = Self.number(in: id, prefix: "adhaan_fajr_") {
+            let format = L10n.string("adhaan.name.fajrRecording", language: language, bundle: L10n.coreBundle,
+                                     comment: "Name of a Fajr adhaan recording; %@ is its number, e.g. 'Fajr Adhaan 2'. Fajr recordings include 'prayer is better than sleep'.")
+            return String(format: format, number)
+        }
+        if let number = Self.number(in: id, prefix: "adhaan_") {
+            let format = L10n.string("adhaan.name.recording", language: language, bundle: L10n.coreBundle,
+                                     comment: "Name of an adhaan recording; %@ is its number, e.g. 'Adhaan 3'.")
+            return String(format: format, number)
+        }
+        switch id {
+        case "tone_glass":
+            return L10n.string("adhaan.name.tone_glass", language: language, bundle: L10n.coreBundle,
+                               comment: "Alert tone name: a bright glass-bell sound.")
+        case "tone_ping":
+            return L10n.string("adhaan.name.tone_ping", language: language, bundle: L10n.coreBundle,
+                               comment: "Alert tone name: a soft ping.")
+        case "tone_tink":
+            return L10n.string("adhaan.name.tone_tink", language: language, bundle: L10n.coreBundle,
+                               comment: "Alert tone name: a light chime.")
+        case "tone_hero":
+            return L10n.string("adhaan.name.tone_hero", language: language, bundle: L10n.coreBundle,
+                               comment: "Alert tone name: a fanfare-like tone, named 'Hero'.")
+        case "tone_breeze":
+            return L10n.string("adhaan.name.tone_breeze", language: language, bundle: L10n.coreBundle,
+                               comment: "Alert tone name: a gentle, airy tone.")
+        default:
+            return displayName
+        }
+    }
+
+    /// The pill label in `language`: a plain adhaan recording shows just its number (the
+    /// "Adhaan " prefix dropped, like `shortName`); every other name is shown in full.
+    public func localizedShortName(language: String) -> String {
+        if let number = Self.number(in: id, prefix: "adhaan_") {
+            return number
+        }
+        return localizedName(language: language)
+    }
+
+    /// `"adhaan_3"` with prefix `"adhaan_"` → `"3"`; nil when `id` does not match `prefix` + digits.
+    private static func number(in id: String, prefix: String) -> String? {
+        guard id.hasPrefix(prefix) else { return nil }
+        let rest = id.dropFirst(prefix.count)
+        return !rest.isEmpty && rest.allSatisfy(\.isASCII) && Int(rest) != nil ? String(rest) : nil
+    }
+
     // MARK: - Built-in options
 
     public static let silent = Adhaan(id: "silent", displayName: "Silent", filename: "")

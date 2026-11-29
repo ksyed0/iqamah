@@ -1,6 +1,150 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "adhaan.name.fajrRecording" : {
+      "comment" : "Name of a Fajr adhaan recording; %@ is its number, e.g. 'Fajr Adhaan 2'. Fajr recordings include 'prayer is better than sleep'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أذان الفجر %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fajr Adhaan %@"
+          }
+        }
+      }
+    },
+    "adhaan.name.recording" : {
+      "comment" : "Name of an adhaan recording; %@ is its number, e.g. 'Adhaan 3'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أذان %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adhaan %@"
+          }
+        }
+      }
+    },
+    "adhaan.name.silent" : {
+      "comment" : "Adhaan/alert picker: the choice that plays nothing. Shown on a prayer row's pill and in the picker.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "صامت"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silent"
+          }
+        }
+      }
+    },
+    "adhaan.name.tone_breeze" : {
+      "comment" : "Alert tone name: a gentle, airy tone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نسيم لطيف"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gentle Breeze"
+          }
+        }
+      }
+    },
+    "adhaan.name.tone_glass" : {
+      "comment" : "Alert tone name: a bright glass-bell sound.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جرس زجاجي"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glass Bell"
+          }
+        }
+      }
+    },
+    "adhaan.name.tone_hero" : {
+      "comment" : "Alert tone name: a fanfare-like tone, named 'Hero'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "البطل"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hero"
+          }
+        }
+      }
+    },
+    "adhaan.name.tone_ping" : {
+      "comment" : "Alert tone name: a soft ping.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "رنين خفيف"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft Ping"
+          }
+        }
+      }
+    },
+    "adhaan.name.tone_tink" : {
+      "comment" : "Alert tone name: a light chime.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "رنة خفيفة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light Chime"
+          }
+        }
+      }
+    },
     "appearance.dark" : {
       "comment" : "Settings > Appearance segmented picker: always dark mode.",
       "extractionState" : "manual",
@@ -357,6 +501,456 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recommended for %@"
+          }
+        }
+      }
+    },
+    "error.citiesDatabaseCorrupted" : {
+      "comment" : "Error: the bundled cities database is damaged. %@ is the system's description of the cause.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قاعدة بيانات المدن تالفة: %@. يرجى إعادة تثبيت التطبيق."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cities database is corrupted: %@. Please reinstall the app."
+          }
+        }
+      }
+    },
+    "error.citiesDatabaseLoadFailed" : {
+      "comment" : "Error: the bundled cities database could not be loaded. %@ is the reason.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر تحميل قاعدة بيانات المدن: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to load cities database: %@"
+          }
+        }
+      }
+    },
+    "error.citiesDatabaseNotFound" : {
+      "comment" : "Error: the bundled cities database file is missing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يتم العثور على قاعدة بيانات المدن. يرجى إعادة تثبيت التطبيق أو التواصل مع الدعم."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cities database not found. Please reinstall the app or contact support."
+          }
+        }
+      }
+    },
+    "error.hijriConversionFailed" : {
+      "comment" : "Error: a date could not be converted to the Hijri calendar. %@ is the date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر تحويل %@ إلى التقويم الهجري"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to convert %@ to Hijri calendar"
+          }
+        }
+      }
+    },
+    "error.invalidAdjustment" : {
+      "comment" : "Error: a per-prayer time adjustment is out of range. %1$@ is the adjustment in minutes, %2$@ and %3$@ the allowed minimum and maximum minutes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعديل وقت الصلاة (%1$@ د) خارج النطاق المسموح (من %2$@ إلى %3$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer time adjustment of %1$@ minutes is outside allowed range (%2$@ to %3$@)"
+          }
+        }
+      }
+    },
+    "error.invalidCalculationMethod" : {
+      "comment" : "Error: unknown calculation method. %@ is the method name the app was given.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "طريقة الحساب '%@' غير معروفة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculation method '%@' is not recognized"
+          }
+        }
+      }
+    },
+    "error.invalidCoordinates" : {
+      "comment" : "Error: coordinates out of range. %1$@ is the latitude and %2$@ the longitude, in degrees.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إحداثيات غير صالحة: خط العرض %1$@° (يجب أن يكون بين -90 و90)، وخط الطول %2$@° (يجب أن يكون بين -180 و180)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid coordinates: latitude %1$@° (must be -90 to 90), longitude %2$@° (must be -180 to 180)"
+          }
+        }
+      }
+    },
+    "error.invalidDate" : {
+      "comment" : "Error: invalid date. %@ is the detail.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تاريخ غير صالح: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid date: %@"
+          }
+        }
+      }
+    },
+    "error.invalidPrayerTime" : {
+      "comment" : "Error: a calculated prayer time is invalid. %1$@ is the prayer name, %2$@ the reason.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وقت غير صالح تم حسابه لـ%1$@: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid time calculated for %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "error.invalidQiblahAngle" : {
+      "comment" : "Error: the computed Qibla angle is out of range. %@ is the angle in degrees.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "زاوية القبلة غير صالحة: %@° (يجب أن تكون بين 0 و360)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid Qibla angle: %@° (must be 0-360)"
+          }
+        }
+      }
+    },
+    "error.invalidTimezone" : {
+      "comment" : "Error: invalid time zone. %@ is the time zone identifier.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المنطقة الزمنية '%@' غير صالحة"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timezone '%@' is not valid"
+          }
+        }
+      }
+    },
+    "error.locationServicesDenied" : {
+      "comment" : "Error: the user denied location access. Names the System Settings path to turn it back on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم رفض الوصول إلى الموقع. يرجى تفعيل خدمات الموقع من إعدادات النظام ← الخصوصية والأمان ← خدمات الموقع."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location access denied. Please enable location services in System Settings > Privacy & Security > Location Services."
+          }
+        }
+      }
+    },
+    "error.locationServicesFailed" : {
+      "comment" : "Error: location lookup failed. %@ is the system's description of the cause.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر الحصول على الموقع: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to get location: %@"
+          }
+        }
+      }
+    },
+    "error.locationServicesRestricted" : {
+      "comment" : "Error: location services are restricted by parental controls or device management.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "خدمات الموقع مقيّدة على هذا الجهاز. يرجى التحقق من إعدادات الرقابة الأبوية أو إدارة الجهاز."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location services are restricted on this device. Please check parental controls or device management settings."
+          }
+        }
+      }
+    },
+    "error.prayerTimeCalculationFailed" : {
+      "comment" : "Error: prayer time calculation failed. %@ is the reason.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فشل حساب مواقيت الصلاة: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prayer time calculation failed: %@"
+          }
+        }
+      }
+    },
+    "error.reason.citiesDatabase" : {
+      "comment" : "Why an error happened: the bundled cities database is missing or damaged.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قاعدة بيانات المدن في التطبيق مفقودة أو تالفة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app's cities database is missing or damaged."
+          }
+        }
+      }
+    },
+    "error.reason.locationPermission" : {
+      "comment" : "Why an error happened: prayer times for the current location need location permission.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إذن الموقع مطلوب لحساب مواقيت الصلاة بدقة لموقعك الحالي."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location permission is required to calculate accurate prayer times for your current location."
+          }
+        }
+      }
+    },
+    "error.recovery.invalidCoordinates" : {
+      "comment" : "Recovery hint: pick a valid city or check the GPS location.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يرجى اختيار مدينة صالحة من القائمة أو التحقق من موقع GPS لديك."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please select a valid city from the list or check your GPS location."
+          }
+        }
+      }
+    },
+    "error.recovery.locationDenied" : {
+      "comment" : "Recovery hint: how to turn location access back on in System Settings for Iqamah.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "افتح إعدادات النظام، ثم الخصوصية والأمان ← خدمات الموقع، وفعّل الوصول إلى الموقع لتطبيق Iqamah."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open System Settings, go to Privacy & Security > Location Services, and enable location access for Iqamah."
+          }
+        }
+      }
+    },
+    "error.recovery.locationRestricted" : {
+      "comment" : "Recovery hint: location services are restricted; ask the device administrator.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تواصل مع مسؤول جهازك لتفعيل خدمات الموقع."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contact your device administrator to enable location services."
+          }
+        }
+      }
+    },
+    "error.recovery.reinstall" : {
+      "comment" : "Recovery hint: reinstall the app, then contact support if it persists.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جرّب إعادة تثبيت التطبيق. وإذا استمرت المشكلة فتواصل مع الدعم."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try reinstalling the app. If the problem persists, contact support."
+          }
+        }
+      }
+    },
+    "error.resourceNotFound" : {
+      "comment" : "Error: a required bundled resource is missing. %@ is its name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يتم العثور على المورد المطلوب '%@'"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required resource '%@' not found"
+          }
+        }
+      }
+    },
+    "error.serviceInitializationFailed" : {
+      "comment" : "Error: an internal service failed to start. %@ is the service name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّرت تهيئة %@. يرجى إعادة تشغيل التطبيق."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to initialize %@. Please restart the app."
+          }
+        }
+      }
+    },
+    "error.settingsPersistenceFailed" : {
+      "comment" : "Error: saving settings failed. %@ is the system's description of the cause.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ الإعدادات: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to save settings: %@"
+          }
+        }
+      }
+    },
+    "error.unexpectedError" : {
+      "comment" : "Error: an unexpected internal error. %@ is the detail.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حدث خطأ غير متوقع: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An unexpected error occurred: %@"
           }
         }
       }

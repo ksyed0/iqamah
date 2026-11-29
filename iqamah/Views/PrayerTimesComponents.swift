@@ -236,7 +236,7 @@ struct SunriseRow: View {
                         Text(selectedAlert.id == "silent"
                             ? L10n.string("adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
                                           comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
-                            : selectedAlert.shortName)
+                            : selectedAlert.localizedShortName(language: LaunchLanguage.current))
                             .font(.caption.weight(.medium))
                             .foregroundStyle(selectedAlert.id == "silent"
                                 ? Color.orange.opacity(0.55)
@@ -260,7 +260,7 @@ struct SunriseRow: View {
                 .frame(width: 100)
                 .accessibilityLabel(selectedAlert.id == "silent"
                     ? "No alert for Sunrise. Tap to set."
-                    : "Alert for Sunrise: \(selectedAlert.displayName). Tap to change.")
+                    : "Alert for Sunrise: \(selectedAlert.localizedName(language: LaunchLanguage.current)). Tap to change.")
 
                 // Mute placeholder (keeps alignment with prayer rows)
                 Color.clear.frame(width: 36)
@@ -287,7 +287,7 @@ struct SunriseRow: View {
                                     Text(alert.id == "silent"
                                         ? L10n.string("adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
                                                       comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
-                                        : alert.shortName)
+                                        : alert.localizedShortName(language: LaunchLanguage.current))
                                         .font(.caption.weight(.medium))
                                         .foregroundStyle(isSel ? .white : Color.orange)
                                         .padding(.horizontal, 10).padding(.vertical, 5)
@@ -430,7 +430,7 @@ struct PrayerTimeRow: View {
                 Text(selectedAdhaan.id == "silent"
                     ? L10n.string("adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
                                   comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer.")
-                    : selectedAdhaan.shortName)
+                    : selectedAdhaan.localizedShortName(language: LaunchLanguage.current))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(selectedAdhaan.id == "silent"
                         ? Color.secondary.opacity(0.5)
@@ -471,10 +471,10 @@ struct PrayerTimeRow: View {
         .buttonStyle(.plain)
         .help(selectedAdhaan.id == "silent"
             ? "Tap to set adhaan for \(name)"
-            : "Adhaan: \(selectedAdhaan.displayName) — tap to change")
+            : "Adhaan: \(selectedAdhaan.localizedName(language: LaunchLanguage.current)) — tap to change")
         .accessibilityLabel(selectedAdhaan.id == "silent"
             ? "No adhaan set for \(name). Tap to set."
-            : "Adhaan for \(name): \(selectedAdhaan.displayName). Tap to change.")
+            : "Adhaan for \(name): \(selectedAdhaan.localizedName(language: LaunchLanguage.current)). Tap to change.")
         // XCUITest identifier (AC-0323, US-0066)
         .accessibilityIdentifier("adhaanPill-\(id.storageKey)")
     }

@@ -50,13 +50,28 @@ struct LanguagePickerView: View {
     /// Menu rows can only show text, so the Beta mark is part of the row title.
     private func rowTitle(_ option: LanguageOption) -> String {
         if option.isSystem {
-            return L10n.string("settings.language.system", language: language, bundle: L10n.coreBundle,
-                               comment: "Settings: language picker option that follows the device language.")
+            let title = L10n.string("settings.language.system", language: language, bundle: L10n.coreBundle,
+                                    comment: "Settings: language picker option that follows the device language.")
+            // F7 (a): when System resolves to a Beta language, the System row says so too.
+            return systemResolvesToBeta ? betaRowTitle(title) : title
         }
         guard option.isBeta else { return option.endonym }
+        return betaRowTitle(option.endonym)
+    }
+
+    private func betaRowTitle(_ name: String) -> String {
         let format = L10n.string("settings.language.betaRow", language: language, bundle: .main,
                                  comment: "Settings > Language menu row for a Beta (not yet natively reviewed) language; %@ is the language's own name, e.g. 'Türkçe · Beta'.")
-        return String(format: format, option.endonym)
+        return String(format: format, name)
+    }
+
+    /// True when choosing "System Language" gives a Beta language: what System resolves to
+    /// (the one effective-language resolver) is a Beta row of the picker. For a user on System
+    /// that is their effective language; for a user who picked a language explicitly it still
+    /// tells them what System would give. Same Beta rule as the rows themselves.
+    private var systemResolvesToBeta: Bool {
+        let effective = L10n.resolvedLanguage(LanguageOption.systemCode)
+        return options.first { $0.code == effective }?.isBeta == true
     }
 }
 
@@ -132,16 +147,7 @@ struct LanguageSettingsSection: View {
         #endif
     }
 
-    private var reportURL: URL {
-        let info = Bundle.main.infoDictionary
-        let short = info?["CFBundleShortVersionString"] as? String ?? "?"
-        let build = info?["CFBundleVersion"] as? String
-        let version = build.map { "\(short) (\($0))" } ?? short
-        let reported = language == LanguageOption.systemCode
-            ? "system (\(L10n.resolvedLanguage(language)))"
-            : language
-        return TranslationReport.mailtoURL(language: reported, version: version, key: nil)
-    }
+    private var reportURL: URL { TranslationIssueLink.url(language: language) }
 }
 
 #if os(macOS)

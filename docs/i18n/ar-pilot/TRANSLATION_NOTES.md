@@ -6,7 +6,7 @@ the full list is the generated [`../NEEDS_REVIEW.ar.md`](../NEEDS_REVIEW.ar.md).
 
 ## Decisions that apply everywhere
 
-- **Brand:** the Latin "Iqamah" is kept everywhere (comments say "do not translate"; the home-screen name stays Latin; إقامة also means "residence", so «إنهاء إقامة» would be ambiguous). Strings are worded so they do not *start* with the Latin brand (a first strong Latin character would make the bidi paragraph LTR). Owner may switch to the logotype إقامة; the glossary accepts both.
+- **Brand:** sentences keep the Latin "Iqamah" (comments say "do not translate"; إقامة also means "residence", so «إنهاء إقامة» would be ambiguous), and are worded so they do not *start* with the Latin brand (a first strong Latin character would make the bidi paragraph LTR). **Owner decision 2026-11-29:** standalone titles show both, "Iqamah · إقامة" (`Brand.combined`), in every language; see OWNER_DECISIONS item 2.
 - **Compass letters:** Arabic ش ج ق غ (N S E W) and شق شغ جق جغ (NE NW SE SW). `untranslatable.json` exempts `compass.*` only for Latin-script languages, so the gate requires Arabic letters.
 - **Numerals:** only format specifiers produce numbers; literal digits in the English source (25 km, 29th, 15 Sha'ban, 3072 × 2304, 737) are kept as ASCII digits, never hard-coded Arabic-Indic.
 - **Minutes abbreviation:** plural-exempt keys use the count-neutral د (min) and س (h); counted VoiceOver strings use full nouns with six plural forms.
@@ -194,3 +194,14 @@ None were skipped. (The review lists 24 rows. Counted by catalog key, that is 30
 - **`sunnah.duha.subtitle`:** «نافلة الصباح».
 - **Section title:** «أوقات السنن» vs «أوقات النوافل».
 - **Compass abbreviations:** ش/ج/ق/غ and the NBSP pairs.
+| IqamahCore | `adhaan.name.silent` | Silent | صامت | Name of the "plays nothing" choice. Pill text elsewhere says «بلا أذان» / «بلا تنبيه». |
+| IqamahCore | `adhaan.name.fajrRecording` | Fajr Adhaan %@ | أذان الفجر %@ | Number placeholder is a string (not %lld) so it is a label, not a count. |
+| IqamahCore | `adhaan.name.tone_hero` | Hero | البطل | Apple-style tone name; no established Arabic term. Reviewer: keep Latin "Hero"? |
+| IqamahCore | `adhaan.name.tone_glass` | Glass Bell | جرس زجاجي | Descriptive rendering of the tone name. |
+| IqamahCore | `adhaan.name.tone_tink` | Light Chime | رنة خفيفة | Descriptive rendering. |
+| IqamahCore | `error.invalidAdjustment` | Prayer time adjustment of %1$@ minutes is outside allowed range (%2$@ to %3$@) | تعديل وقت الصلاة (%1$@ د) خارج النطاق المسموح (من %2$@ إلى %3$@) | Count-neutral د, because the minute count is a string argument and cannot take plural forms. |
+| IqamahCore | `error.locationServicesDenied` | Location access denied. Please enable location services in System Settings > Privacy & Security > Location Services. | تم رفض الوصول إلى الموقع. يرجى تفعيل خدمات الموقع من إعدادات النظام ← الخصوصية والأمان ← خدمات الموقع. | Apple menu path names from Apple's Arabic resources; `>` flipped to ← per the arrow rule. |
+| IqamahCore | `error.*` (other) | | | Developer-facing messages; the message arguments (reason, error description, service and resource names) are inserted unchanged and may be English. |
+| iqamah | `betaNotice.title` | Translation preview | ترجمة تجريبية | «تجريبية» matches the existing Beta mark (`settings.language.beta`). |
+| iqamah | `betaNotice.message` | This translation is a preview and may contain errors. Help us improve it by reporting anything that looks wrong. | هذه الترجمة تجريبية وقد تحتوي على أخطاء. ساعدنا في تحسينها بالإبلاغ عن أي شيء يبدو غير صحيح. | Plain register. |
+| iqamah | `betaNotice.ok` | OK | حسنًا | Standard iOS Arabic for OK. |

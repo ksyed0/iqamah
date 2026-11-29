@@ -66,6 +66,8 @@ struct IqamahiOSApp: App {
                 .preferredColorScheme(settings.appearance.colorScheme)
                 // i18n Task 10: the launch-time language for the whole process (applies on next launch).
                 .appLaunchLanguageEnvironment(explicitUse24HourTime: settings.explicitUse24HourTime)
+                // F7: one-time "translation preview" notice for a Beta effective language.
+                .betaPreviewNotice()
                 .onAppear {
                     activateWCSession()
                     NotificationScheduler.shared.requestFastingReschedule()

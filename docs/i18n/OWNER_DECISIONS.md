@@ -19,6 +19,8 @@ These are the open items that need the owner's call, as of 2026-11-28. Each has 
 
 ## 1. Beta visibility for system-language users (F7)
 
+**Decided 2026-11-29: options (b) + (a), implemented** (one-time notice per Beta language, plus a Beta mark on the System row). See FINDINGS F7.
+
 Arabic ships inside the bundle (`ar.lproj` in every product). iOS therefore picks Arabic for any device whose system language is Arabic, even though the app's own setting is "System". The **Beta** mark appears only on the picker rows («العربية · Beta»). A system-Arabic user can see Arabic UI without ever being told it is an unreviewed translation.
 
 **Options:**
@@ -29,6 +31,8 @@ Arabic ships inside the bundle (`ar.lproj` in every product). iOS therefore pick
 **Recommendation:** (b), the one-time notice, plus (a), the System-row note. Both are cheap and honest, and neither hides the language. Decide this before more languages ship, because each wave multiplies the exposure.
 
 ## 2. Brand: Latin "Iqamah" vs إقامة
+
+**Decided 2026-11-29: show both, in every language.** The `Brand` type (IqamahCore) gives "Iqamah · إقامة", used only where the brand is a standalone title; sentences, notifications, accessibility labels, widgets, the watch and the App Store name keep the short Latin name. English-effective users now see the added Arabic name in those titles (an explicit owner decision, not a Step 0 regression).
 
 Today the brand stays Latin ("Iqamah" / "IQAMAH", `shouldTranslate: false`) in every catalog.
 

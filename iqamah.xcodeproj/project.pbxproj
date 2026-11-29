@@ -67,6 +67,10 @@
 		FB000000000000000000001 /* FastingBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB000000000000000000001R /* FastingBanner.swift */; };
 		LG000000000000000000001 /* LanguagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LG000000000000000000001R /* LanguagePickerView.swift */; };
 		LG000000000000000000002 /* LanguagePickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LG000000000000000000001R /* LanguagePickerView.swift */; };
+		BN000000000000000000001 /* BetaNoticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BN000000000000000000001R /* BetaNoticeView.swift */; };
+		BN000000000000000000002 /* BetaNoticeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BN000000000000000000001R /* BetaNoticeView.swift */; };
+		BT000000000000000000001 /* BrandTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BT000000000000000000001R /* BrandTitle.swift */; };
+		BT000000000000000000002 /* BrandTitle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BT000000000000000000001R /* BrandTitle.swift */; };
 		FB000000000000000000002 /* FastingBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB000000000000000000001R /* FastingBanner.swift */; };
 		FB000000000000000000003 /* FastingModeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB000000000000000000003R /* FastingModeSection.swift */; };
 		FB000000000000000000004 /* FastingModeSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB000000000000000000003R /* FastingModeSection.swift */; };
@@ -361,6 +365,8 @@
 		EE0000000000000000006002 /* PrayerTimesComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesComponents.swift; sourceTree = "<group>"; };
 		FB000000000000000000001R /* FastingBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingBanner.swift; sourceTree = "<group>"; };
 		LG000000000000000000001R /* LanguagePickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguagePickerView.swift; sourceTree = "<group>"; };
+		BN000000000000000000001R /* BetaNoticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BetaNoticeView.swift; sourceTree = "<group>"; };
+		BT000000000000000000001R /* BrandTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandTitle.swift; sourceTree = "<group>"; };
 		FB000000000000000000003R /* FastingModeSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingModeSection.swift; sourceTree = "<group>"; };
 		FN000000000000000000001R /* FastingNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastingNotificationScheduler.swift; sourceTree = "<group>"; };
 		HC000000000000000000001 /* PrayerHeroCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerHeroCard.swift; sourceTree = "<group>"; };
@@ -714,6 +720,8 @@
 				FB000000000000000000001R /* FastingBanner.swift */,
 				FB000000000000000000003R /* FastingModeSection.swift */,
 				LG000000000000000000001R /* LanguagePickerView.swift */,
+				BN000000000000000000001R /* BetaNoticeView.swift */,
+				BT000000000000000000001R /* BrandTitle.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -1379,6 +1387,8 @@
 				MB000000000000000000BB02 /* MenuBarPopoverView.swift in Sources */,
 				FB000000000000000000001 /* FastingBanner.swift in Sources */,
 				LG000000000000000000001 /* LanguagePickerView.swift in Sources */,
+				BN000000000000000000001 /* BetaNoticeView.swift in Sources */,
+				BT000000000000000000001 /* BrandTitle.swift in Sources */,
 				FB000000000000000000003 /* FastingModeSection.swift in Sources */,
 				BN000000000000000000BB02 /* AdhaanBannerController.swift in Sources */,
 				AA0000000000000000000008 /* LocationSetupView.swift in Sources */,
@@ -1519,6 +1529,8 @@
 				TP000000000000000000006 /* NowAndDirectionPanel.swift in Sources */,
 				FB000000000000000000002 /* FastingBanner.swift in Sources */,
 				LG000000000000000000002 /* LanguagePickerView.swift in Sources */,
+				BN000000000000000000002 /* BetaNoticeView.swift in Sources */,
+				BT000000000000000000002 /* BrandTitle.swift in Sources */,
 				FB000000000000000000004 /* FastingModeSection.swift in Sources */,
 				iOS0000000000000000000002 /* iOSRootView.swift in Sources */,
 				iOS0000000000000000000003 /* PrayerTimesView.swift in Sources */,

@@ -13,6 +13,8 @@ struct iqamahApp: App {
                 .background(HilalWatchWindowOpener())
                 // i18n Task 10: the launch-time language for the whole process (restart to apply).
                 .appLaunchLanguageEnvironment(explicitUse24HourTime: settings.explicitUse24HourTime)
+                // F7: one-time "translation preview" notice for a Beta effective language.
+                .betaPreviewNotice()
         }
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 640, height: 700) // 620×680 content + 10pt border each side

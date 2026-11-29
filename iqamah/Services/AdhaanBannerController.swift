@@ -35,7 +35,7 @@ final class AdhaanBannerController {
         let bannerView = AdhaanBannerView(
             prayerID: prayerID,
             prayerTime: prayerTime,
-            adhaanDisplayName: adhaan.displayName,
+            adhaanDisplayName: adhaan.localizedName(language: LaunchLanguage.current),
             allPrayers: allPrayers.filter { !$0.id.isSunrise },
             timezone: timezone,
             onStop: {

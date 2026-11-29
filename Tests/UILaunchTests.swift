@@ -36,6 +36,12 @@ final class UILaunchTests: XCTestCase {
         XCTAssertEqual(args.filter { $0 == "YES" }.count, 3)
     }
 
+    func testShowBetaNoticeAddsOnlyItsFlag() {
+        XCTAssertEqual(UILaunch.arguments(language: "ar", forceRTL: false, pseudo: false, showBetaNotice: true),
+                       ["--uitesting", "--uilanguage=ar", "-AppleLanguages", "(ar)", "--show-beta-notice"])
+        XCTAssertFalse(UILaunch.arguments(language: "ar", forceRTL: false, pseudo: false).contains("--show-beta-notice"))
+    }
+
     func testCatalogShipsReadsTheRepositoryCatalog() {
         // Tests/ is one folder below the repository root, like every UI-test target's sources.
         XCTAssertEqual(UILaunch.catalogShips(language: "ar"), true, "ar ships in the IqamahCore catalog")

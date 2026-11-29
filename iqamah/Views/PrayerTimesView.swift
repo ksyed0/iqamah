@@ -165,8 +165,7 @@ struct PrayerTimesView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                         .shadow(color: Color.primary.opacity(0.10), radius: 3, x: 0, y: 1)
                 }
-                Text("Iqamah")
-                    .font(.system(size: titleFontSize, weight: .bold, design: .serif))
+                BrandTitle(size: titleFontSize)
                     .foregroundStyle(LinearGradient(
                         colors: [Color.appGoldDim, Color(red: 0.85, green: 0.65, blue: 0.13)],
                         startPoint: .topLeading, endPoint: .bottomTrailing
@@ -223,8 +222,7 @@ struct PrayerTimesView: View {
                         .frame(width: 64, height: 64)
                         .shadow(color: Color.primary.opacity(0.10), radius: 3, x: 0, y: 1)
                 #endif
-                Text("Iqamah")
-                    .font(.system(size: titleFontSize, weight: .bold, design: .serif))
+                BrandTitle(size: titleFontSize)
                     .foregroundStyle(LinearGradient(
                         colors: [Color.appGoldDim, Color(red: 0.85, green: 0.65, blue: 0.13)],
                         startPoint: .topLeading, endPoint: .bottomTrailing

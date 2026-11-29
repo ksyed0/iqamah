@@ -78,6 +78,8 @@ Removing `prayerRow.a11y.adjusted` from `plural-exempt.json` means ru, fr, es, i
 ## F7: Beta label for system-language Arabic users (owner decision, not changed)
 A user on System Language whose device is Arabic sees the Arabic UI. The Beta mark appears only on the picker rows («العربية · Beta»), because the badge is shown next to the selected value only when Arabic is chosen explicitly. Whether such users should see a Beta notice is an owner decision.
 
+**Decided 2026-11-29 (owner: options b + a), implemented on `feat/i18n-waves-bug-0086`:** the System row gets the Beta mark ("System Language · Beta") whenever System resolves to a Beta language, and a one-time dismissible notice ("Translation preview", with "Report a translation issue" and OK) appears the first time the app runs in each Beta language (explicit pick, applied at the next launch, or via System). English-effective users see neither. Shown on iOS, iPadOS and macOS; not on the watch or in widgets. Seen state is local UserDefaults. UI-test launches skip it unless `--show-beta-notice` is passed.
+
 ## F8: Other follow-ups recorded in the 15a–15d review
 - **iPhone Qibla rotation:** `.rotationEffect(-heading)` in `QiblahView.swift` (~113 portrait, ~131 iPad landscape) is applied outside `QiblahCompassView`'s left-to-right pin. A rotation should not mirror, but this has not been verified with a real heading under `ar`. It needs a device pass.
 - **English plural bug kept on purpose:** `moon.phase.a11y` reads "Full, 1 days old" in English (the `one` form says "days"). It is preserved byte-identical for Step 0 and must be fixed deliberately later, together with its snapshot and VoiceOver check.
@@ -87,7 +89,9 @@ A user on System Language whose device is Arabic sees the Arabic UI. The Beta ma
 - `IqamahError` messages (`ModelsIqamahError.swift` ~L49–95) are English literals.
 - The adhaan/alert pill VoiceOver labels in `PrayerRowMobileView.swift` (~L157, ~L161) put the English adhaan name into a translated sentence.
 
-The Arabic UI therefore mixes languages in these places. Registered as BUG-0086; not fixed in the pilot.
+The Arabic UI therefore mixed languages in these places. Registered as BUG-0086.
+
+**Fixed 2026-11-29 (branch `feat/i18n-waves-bug-0086`):** the names, the error messages and the pill labels now resolve through `L10n` (IqamahCore catalog keys `adhaan.name.*`, `error.*`), with `ar` values in state `needs_review`. The same macOS pill labels in `PrayerTimesComponents.swift` and the banner's "<name> · playing" line were fixed too. English output is byte-identical (tests compare with the old literals).
 
 ## F10: Qibla heading in landscape (BUG-0084)
 `QiblahHeadingObserver` now sets `headingOrientation` from the interface orientation, for both the Qiblah tab and the iPad two-panel compass. The mapping is unit-tested, but the landscape heading has not been checked on a device.
