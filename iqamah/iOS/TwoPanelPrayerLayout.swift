@@ -29,19 +29,32 @@
                         now
                     }
                 } else {
-                    VStack(spacing: 0) {
-                        prayersPanel
-                        Divider()
-                        now
+                    // Stacked: the prayer list needs more height than the Now/Qibla panel (two
+                    // columns of six rows plus a Sunnah peek), so it gets the larger share.
+                    GeometryReader { geo in
+                        VStack(spacing: 0) {
+                            prayersPanel
+                                .frame(height: Self.prayersHeight(forTotal: geo.size.height))
+                            Divider()
+                            now
+                        }
                     }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
 
+        /// Share of the stacked height given to Panel 1 (prayers).
+        static var stackedPrayersShare: CGFloat { 0.55 }
+
+        static func prayersHeight(forTotal total: CGFloat) -> CGFloat {
+            (max(total, 0) * stackedPrayersShare).rounded()
+        }
+
         private var prayersPanel: some View {
             prayerList
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .scrollIndicators(.visible)
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier(Self.prayersPanelID)
         }

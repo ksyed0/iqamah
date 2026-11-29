@@ -133,6 +133,50 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
         XCTAssertTrue(element("prayerRow-Fajr").exists)
     }
 
+    func testIPadStackedGivesPrayersMoreHeightThanNowPanel() throws {
+        try XCTSkipUnless(isIPad, "Needs an iPad simulator (got \(deviceName))")
+        XCUIDevice.shared.orientation = .portrait
+        launch()
+        XCTAssertTrue(arrangement("stacked").waitForExistence(timeout: 8))
+        let prayers = element("panel-prayers"), now = element("panel-now")
+        XCTAssertGreaterThan(prayers.frame.height, now.frame.height,
+                             "The prayer list (two columns plus Sunnah) gets the larger share when stacked")
+    }
+
+    func testIPadStackedPrayerPanelScrollsToSunnah() throws {
+        try XCTSkipUnless(isIPad, "Needs an iPad simulator (got \(deviceName))")
+        XCUIDevice.shared.orientation = .portrait
+        launch()
+        XCTAssertTrue(arrangement("stacked").waitForExistence(timeout: 8))
+        let prayers = element("panel-prayers")
+        let tahajjud = app.staticTexts["Tahajjud"].firstMatch
+        var swipes = 0
+        while !(tahajjud.exists && tahajjud.isHittable), swipes < 4 {
+            prayers.swipeUp()
+            swipes += 1
+        }
+        XCTAssertTrue(tahajjud.exists && tahajjud.isHittable,
+                      "Scrolling Panel 1 must reveal the Sunnah rows (Tahajjud)")
+        XCTAssertTrue(element("panelQiblaCompass").exists, "Panel 2 stays in place while Panel 1 scrolls")
+    }
+
+    func testIPadTabsRoundTripKeepsTwoPanelArrangement() throws {
+        try XCTSkipUnless(isIPad, "Needs an iPad simulator (got \(deviceName))")
+        XCUIDevice.shared.orientation = .portrait
+        launch()
+        XCTAssertTrue(arrangement("stacked").waitForExistence(timeout: 8))
+        app.buttons["Qiblah"].firstMatch.tap()
+        XCTAssertTrue(element("qiblahCompass").waitForExistence(timeout: 8), "Qiblah tab should show its compass")
+        XCTAssertFalse(arrangement("stacked").exists, "The two-panel container belongs to the Times tab only")
+        app.buttons["Settings"].firstMatch.tap()
+        XCTAssertFalse(element("qiblahCompass").exists)
+        app.buttons["Times"].firstMatch.tap()
+        XCTAssertTrue(arrangement("stacked").waitForExistence(timeout: 8),
+                      "Returning to Times restores the two-panel arrangement")
+        assertNowPanelContent()
+        assertExactlyOneNextBadge()
+    }
+
     // MARK: - iPhone Duo
 
     func testDuoOuterScreenSingle() throws {

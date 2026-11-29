@@ -1,4 +1,5 @@
 import CoreGraphics
+import SwiftUI
 import UIKit
 import Testing
 @testable import iqamah_iOS
@@ -115,5 +116,16 @@ struct NextHighlightGatingTests {
     func onlyTodayMarksNext() {
         #expect(PrayerTimesTable.canMarkNext(dayOffset: 0))
         #expect(!PrayerTimesTable.canMarkNext(dayOffset: 1))
+    }
+}
+
+@Suite("Stacked panel split")
+struct StackedPanelSplitTests {
+    @Test("prayers get the larger share and the split never goes negative")
+    func share() {
+        #expect(TwoPanelPrayerLayout<EmptyView>.prayersHeight(forTotal: 1000) == 550)
+        #expect(TwoPanelPrayerLayout<EmptyView>.prayersHeight(forTotal: 0) == 0)
+        #expect(TwoPanelPrayerLayout<EmptyView>.prayersHeight(forTotal: -5) == 0)
+        #expect(TwoPanelPrayerLayout<EmptyView>.stackedPrayersShare > 0.5)
     }
 }
