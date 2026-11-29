@@ -198,7 +198,11 @@ jobs:
         run: |
           set -o pipefail   # swift test's status, not tail's, decides the step
           cd Packages/IqamahCore
-          swift test 2>&1 | tail -5
+          # Keep the full log and, on failure, list the failing tests (tail -5 hid them).
+          swift test 2>&1 | tee swift-test.log | tail -5 || {
+            grep -E "✘|Expectation failed|Issue recorded|error:" swift-test.log | head -80
+            exit 1
+          }
 
       - name: Run IqamahWatch tests
         run: |
