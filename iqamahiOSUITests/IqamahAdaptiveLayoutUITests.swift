@@ -199,18 +199,25 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
         launch()
         try XCTSkipIf(min(windowSize.width, windowSize.height) < 600,
                       "Outer screen is lit (window \(windowSize)); open the Duo flat for this test")
-        XCUIDevice.shared.orientation = .portrait
-        XCTAssertTrue(arrangement("stacked").waitForExistence(timeout: 8),
-                      "Duo inner screen portrait (\(windowSize)) should stack the panels")
-        assertStacked()
+        // The inner screen opens in either orientation depending on the simulator's state, and
+        // XCUIDevice.orientation does not rotate the Duo simulator. So the check follows the window
+        // the app actually got: two panels, stacked when portrait and side by side when landscape.
+        let first = expectedArrangement(for: windowSize)
+        XCTAssertNotEqual(first, "single", "The inner screen (\(windowSize)) must show two panels")
+        XCTAssertTrue(arrangement(first).waitForExistence(timeout: 8),
+                      "Duo inner screen (\(windowSize)) should resolve to \(first)")
+        first == "stacked" ? assertStacked() : assertSideBySide()
         assertNowPanelContent()
         assertExactlyOneNextBadge()
-        // The inner screen may rotate (shorter side ≥ 600 pt) and then goes side by side, full-screen.
-        XCUIDevice.shared.orientation = .landscapeLeft
-        XCTAssertTrue(arrangement("sideBySide").waitForExistence(timeout: 8),
-                      "Duo inner screen landscape (\(windowSize)) should place the panels side by side")
-        XCTAssertGreaterThan(windowSize.width, windowSize.height, "Inner screen should rotate to landscape")
-        assertSideBySide()
+        // If the runner can rotate it, the other orientation must resolve correctly too.
+        let before = windowSize
+        XCUIDevice.shared.orientation = before.width > before.height ? .portrait : .landscapeLeft
+        sleep(3)
+        if windowSize != before {
+            let second = expectedArrangement(for: windowSize)
+            XCTAssertTrue(arrangement(second).waitForExistence(timeout: 8),
+                          "Duo inner screen after rotating (\(windowSize)) should resolve to \(second)")
+        }
     }
 
     func testDuoHalfOpenArrangementMatchesLitScreen() throws {
