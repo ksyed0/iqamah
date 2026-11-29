@@ -98,9 +98,12 @@ struct PrayerTimesTab: View {
         let language = LaunchLanguage.current
         let monthName = HijriMonthNames.name(month: c.month ?? 1, language: language, style: .short)
         let weekday = Date.FormatStyle.dateTime.weekday(.abbreviated)
-        let dayName = (DisplayLocale.explicitLocale(language: language).map { Date().formatted(weekday.locale($0)) }
-            ?? Date().formatted(weekday)).uppercased()
-        return "\(c.day ?? 1) \(monthName.uppercased()) \(c.year ?? 1447) · \(dayName)"
+        let explicit = DisplayLocale.explicitLocale(language: language)
+        // Locale-aware uppercasing only for an explicit language (Turkish/Azerbaijani i -> İ); English keeps the
+        // locale-independent mapping so English users see no change.
+        func upper(_ text: String) -> String { explicit.map { text.uppercased(with: $0) } ?? text.uppercased() }
+        let dayName = upper(explicit.map { Date().formatted(weekday.locale($0)) } ?? Date().formatted(weekday))
+        return "\(c.day ?? 1) \(upper(monthName)) \(c.year ?? 1447) · \(dayName)"
     }
 
     private func loadPrayers() {

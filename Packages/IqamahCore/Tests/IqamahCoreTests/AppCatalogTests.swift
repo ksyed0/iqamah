@@ -184,8 +184,10 @@ struct AppCatalogTests {
         let germany = Country(name: "Germany", code: "DE")
         #expect(turkey.displayName(language: "en") == "Turkey")
         #expect(turkey.displayName(language: "en-GB") == "Turkey")
-        // English-only catalogs today: a French user still sees English (no Step 0 change).
-        #expect(germany.displayName(language: "fr") == "Germany")
+        // French ships now (ENH-0019 wave 1): the real bundle follows Foundation's French name.
+        #expect(germany.displayName(language: "fr") == Locale(identifier: "fr").localizedString(forRegionCode: "DE"))
+        // A language no catalog ships still falls back to the cities.json English name.
+        #expect(germany.displayName(language: "xx") == "Germany")
         #expect(germany.displayName(language: "fr", shipped: ["en", "Base"]) == "Germany")
         // Once French ships, Foundation's name is used.
         let french = germany.displayName(language: "fr", shipped: ["en", "fr"])

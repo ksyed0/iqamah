@@ -73,7 +73,8 @@ struct HilalWatchView: View {
     // MARK: - Header
 
     private func pickerLabel(_ text: String) -> some View {
-        Text(text.uppercased())
+        Text(text)
+            .textCase(.uppercase) // environment locale: Turkish/Azerbaijani i -> İ (ENH-0019 review)
             .font(.system(size: 9, weight: .semibold))
             .foregroundStyle(.secondary)
             .tracking(0.5)
