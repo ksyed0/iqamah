@@ -198,8 +198,11 @@ jobs:
         run: |
           set -o pipefail   # swift test's status, not tail's, decides the step
           cd Packages/IqamahCore
-          # Keep the full log and, on failure, list the failing tests (tail -5 hid them).
-          swift test 2>&1 | tee swift-test.log | tail -5 || {
+          # Run through xcodebuild, not `swift test`: Xcode 26's SwiftPM (native build system)
+          # copies Localizable.xcstrings without compiling it, so no non-English .lproj exists
+          # and every localization test fails. xcodebuild compiles the catalog like the app does.
+          xcodebuild test -scheme IqamahCore -destination 'platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee swift-test.log | tail -5 || {
             grep -E "✘|Expectation failed|Issue recorded|error:" swift-test.log | head -80
             exit 1
           }
