@@ -2,7 +2,7 @@
 """Mechanical String Catalog gates for ENH-0019 translations (spec §6.4, Task 14).
 
 Usage:
-  python3 scripts/check_catalogs.py [--lang <code>...] [--catalog <path>...] [--root <repo>]
+  python3 scripts/check_catalogs.py [--lang <code>...] [--require-glossary] [--catalog <path>...] [--root <repo>]
 
 With no --catalog, the six production catalogs (CATALOGS) are checked; the test fixture
 catalog under Packages/IqamahCore/Tests is never a default. Each failure prints one line
@@ -50,7 +50,16 @@ Language gates (per --lang L; entries with shouldTranslate:false are skipped):
   wrong-script         L uses a non-Latin script (SCRIPTS_BY_LANGUAGE) and the value has
                        letters but none in that script, and is not allowlisted
   glossary-term        rule in docs/i18n/glossary.md §3
+  glossary-missing     L has glossary entries for some but not all required terms (a language with
+                       no glossary entries at all skips the glossary-term gate; with
+                       --require-glossary that is itself a failure, the wave-merge setting)
   mirror-drift         see above
+
+Per-language data (all optional, one file per language so parallel translators never collide):
+  docs/i18n/glossary.json           translations[L] of every required term (docs/i18n/glossary.md §2)
+  docs/i18n/cognates/L.json         Latin words that may equal English in L (docs/i18n/WAVE_PROCEDURE.md);
+                                    consulted by untranslated-english and wrong-script like the
+                                    shared allowlist; schema errors are cognates-schema failures
 
 Parse note: like Foundation, the parser reads `% s` (percent, space, letter) as a
 specifier with the space flag, so "50% sure" counts as a placeholder; write `%%` for a
@@ -83,18 +92,20 @@ PLURALS = "docs/i18n/cldr-plurals.json"
 ALLOWLIST = "docs/i18n/untranslatable.json"
 PLURAL_EXEMPT = "docs/i18n/plural-exempt.json"
 
+COGNATES_DIR = "docs/i18n/cognates"
+
 LATIN = ("LATIN",)
 ARABIC = ("ARABIC",)
 # Base language → Unicode script name prefixes (first word of unicodedata.name) that its
 # letters must use. LATIN means "no script check" (Latin-script languages).
 SCRIPTS_BY_LANGUAGE = {
     "en": LATIN, "id": LATIN, "tr": LATIN, "fr": LATIN, "ms": LATIN, "de": LATIN, "es": LATIN,
-    "pt": LATIN, "sw": LATIN, "ha": LATIN, "uz": LATIN, "az": LATIN, "so": LATIN, "it": LATIN,
+    "pt": LATIN, "pt-BR": LATIN, "sw": LATIN, "ha": LATIN, "uz": LATIN, "az": LATIN, "so": LATIN, "it": LATIN,
     "nl": LATIN, "sq": LATIN, "bs": LATIN,
     "ar": ARABIC, "ur": ARABIC, "fa": ARABIC, "ps": ARABIC,
     "hi": ("DEVANAGARI",), "bn": ("BENGALI",), "ta": ("TAMIL",), "ml": ("MALAYALAM",),
     "ru": ("CYRILLIC",), "kk": ("CYRILLIC",),
-    "zh": ("CJK",), "ja": ("CJK", "HIRAGANA", "KATAKANA"), "ko": ("HANGUL", "CJK"),
+    "zh": ("CJK",), "zh-Hans": ("CJK",), "zh-Hant": ("CJK",), "ja": ("CJK", "HIRAGANA", "KATAKANA"), "ko": ("HANGUL", "CJK"),
 }
 PLURAL_CATEGORIES = ("zero", "one", "two", "few", "many", "other")
 ALLOWED_STATES = {"translated", "needs_review"}
@@ -112,6 +123,14 @@ SPEC = re.compile(
 WORD = re.compile(r"[^\W\d_]+(?:['’\-][^\W\d_]+)*")
 TASHKEEL = re.compile("[ً-ْٰـ]")
 # Matching-only folds: alef forms → ا, alif maqsura ى → ي, ta marbuta ة → ه, ئ/ؤ → ء.
+# Extra folds for the Arabic-script languages other than ar (matching only): Persian/Urdu/Pashto
+# yeh and keh forms → ي ك, heh forms → ه.
+ARABIC_SCRIPT_EXTRA_FOLD = {**{ord(c): "ي" for c in "یېۍےۓ"}, ord("ک"): "ك", **{ord(c): "ه" for c in "ہھۀەۃ"}}
+EXTRA_FOLD_LANGUAGES = {"ur", "fa", "ps"}
+# Invisible format characters (ZWSP/ZWNJ/ZWJ/LRM/RLM, bidi embeddings and isolates) and NBSP are
+# ignored when matching glossary terms; apostrophe variants fold to '.
+INVISIBLES = dict.fromkeys([*range(0x200B, 0x2010), *range(0x202A, 0x202F), *range(0x2066, 0x206A)])
+APOSTROPHES = {ord(c): "'" for c in "’ʼʻ‘`´"}
 ARABIC_FOLD = {**{ord(c): "ا" for c in "أإآٱ"}, ord("ى"): "ي", ord("ة"): "ه", ord("ئ"): "ء", ord("ؤ"): "ء"}
 
 
@@ -207,6 +226,11 @@ def base_language(code: str) -> str:
     return code.split("-")[0].split("_")[0]
 
 
+def scripts_for(code: str):
+    """Script tuple for a catalog language code (own entry first, then its base language)."""
+    return SCRIPTS_BY_LANGUAGE.get(code) or SCRIPTS_BY_LANGUAGE.get(base_language(code))
+
+
 def required_plurals(code: str, table: dict):
     return table.get(code) or table.get(base_language(code))
 
@@ -217,7 +241,7 @@ def script_of(ch: str) -> str:
 
 
 def is_latin_language(code: str) -> bool:
-    return SCRIPTS_BY_LANGUAGE.get(base_language(code)) == LATIN
+    return scripts_for(code) == LATIN
 
 
 # ── Data files ──────────────────────────────────────────────────────────────
@@ -239,6 +263,8 @@ def validate_glossary(glossary: dict) -> list:
             problems.append((tid, f"kind must be one of {sorted(GLOSSARY_KINDS)}"))
         if not isinstance(t.get("usage"), str):
             problems.append((tid, "missing 'usage'"))
+        if "required" in t and not isinstance(t["required"], bool):
+            problems.append((tid, "'required' must be true or false"))
         for field in ("en_alt", "scope_keys"):
             if field in t and not (isinstance(t[field], list) and all(isinstance(x, str) for x in t[field])):
                 problems.append((tid, f"'{field}' must be a list of strings"))
@@ -257,10 +283,39 @@ def validate_glossary(glossary: dict) -> list:
     return problems
 
 
+def validate_cognates(data) -> list:
+    """Schema problems of a docs/i18n/cognates/<code>.json as messages; [] when valid.
+    {"values": [{"value": "<one Latin word>", "reason": "…"}], "keys": [{"key": "<catalog key>", "reason": "…"}]}"""
+    if not isinstance(data, dict):
+        return ["top level must be an object"]
+    problems = []
+    for field, name in (("values", "value"), ("keys", "key")):
+        items = data.get(field, [])
+        if not isinstance(items, list):
+            problems.append(f"'{field}' must be a list")
+            continue
+        for i, item in enumerate(items):
+            where = f"{field}[{i}]"
+            if not isinstance(item, dict) or not isinstance(item.get(name), str) or not item[name].strip():
+                problems.append(f"{where}: needs a non-empty '{name}'")
+                continue
+            if not isinstance(item.get("reason"), str) or not item["reason"].strip():
+                problems.append(f"{where}: needs a 'reason'")
+            if field == "values" and not WORD.fullmatch(item[name].replace("’", "'")):
+                problems.append(f"{where}: {item[name]!r} must be a single word (letters, ' and - only)")
+    return problems
+
+
 class Allowlist:
     def __init__(self, data: dict):
         self.values = [(v["value"], v.get("scope", "all")) for v in data.get("values", [])]
         self.keys = [(k["key"], k.get("scope", "all")) for k in data.get("keys", [])]
+        self.cognate_values = {}  # language code → casefolded words
+        self.cognate_keys = {}  # language code → keys
+
+    def add_cognates(self, lang: str, data: dict):
+        self.cognate_values[lang] = {v["value"].replace("’", "'").casefold() for v in data.get("values", [])}
+        self.cognate_keys[lang] = {k["key"] for k in data.get("keys", [])}
 
     @staticmethod
     def covers(scope, lang: str) -> bool:
@@ -271,13 +326,14 @@ class Allowlist:
         return isinstance(scope, list) and (lang in scope or base_language(lang) in scope)
 
     def key_allowed(self, key: str, lang: str) -> bool:
-        return any(k == key and self.covers(s, lang) for k, s in self.keys)
+        return key in self.cognate_keys.get(lang, ()) or any(k == key and self.covers(s, lang) for k, s in self.keys)
 
     def words_allowed(self, text: str, lang: str) -> bool:
         """Every Latin word of `text` is an allowlisted value for `lang` (and there is one)."""
         allowed = {v for v, s in self.values if self.covers(s, lang)}
+        cognates = self.cognate_values.get(lang, ())
         words = [w.replace("’", "'") for w in WORD.findall(text)]
-        return bool(words) and all(w in allowed for w in words)
+        return bool(words) and all(w in allowed or w.casefold() in cognates for w in words)
 
 
 # ── Glossary rule (docs/i18n/glossary.md §3) ────────────────────────────────
@@ -286,14 +342,26 @@ def norm_source(text: str) -> str:
     return unicodedata.normalize("NFC", strip_specifiers(text)).replace("’", "'")
 
 
-def norm_target(text: str) -> str:
-    text = TASHKEEL.sub("", unicodedata.normalize("NFC", text)).translate(ARABIC_FOLD)
-    return text.casefold()
+def norm_target(text: str, lang: str = "ar") -> str:
+    """Matching form of a translation or glossary candidate for language `lang`: NFC, no
+    tashkeel/tatweel, Arabic letter folds, invisible format characters removed, NBSP → space,
+    apostrophe variants → ', casefold. ur/fa/ps also fold Persian/Urdu yeh, keh and heh forms; Latin-script
+    languages are also diacritic-insensitive (İkindi = Ikindi); other scripts keep their marks
+    (Devanagari matras are combining marks)."""
+    text = unicodedata.normalize("NFC", text).replace("\u00a0", " ")
+    text = TASHKEEL.sub("", text).translate(ARABIC_FOLD).translate(INVISIBLES).translate(APOSTROPHES)
+    if base_language(lang) in EXTRA_FOLD_LANGUAGES:
+        text = text.translate(ARABIC_SCRIPT_EXTRA_FOLD)
+    text = text.casefold()
+    if is_latin_language(lang):
+        text = unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", text)
+                                                    if unicodedata.category(c) != "Mn"))
+    return text
 
 
 def glossary_failures(key: str, en_text: str, value: str, lang: str, terms: list) -> list:
     source = norm_source(en_text)
-    target = norm_target(value)
+    target = norm_target(value, lang)
     failed = []
     for t in terms:
         tr = (t.get("translations") or {}).get(lang)
@@ -306,9 +374,22 @@ def glossary_failures(key: str, en_text: str, value: str, lang: str, terms: list
                    for f in forms):
             continue
         candidates = [tr["term"]] + list(tr.get("alt", []))
-        if not any(norm_target(c) in target for c in candidates if c):
+        if not any(norm_target(c, lang) in target for c in candidates if c):
             failed.append(f"term '{t['id']}': expected {' / '.join(candidates)}")
     return failed
+
+
+def required_terms(terms: list) -> list:
+    """Glossary terms every language must cover (all of them unless a term has "required": false)."""
+    return [t for t in terms if t.get("required", True) is not False and isinstance(t.get("id"), str)]
+
+
+def glossary_coverage(terms: list, lang: str):
+    """(required term ids with an entry for lang, required term ids without one)."""
+    required = required_terms(terms)
+    have = [t["id"] for t in required if lang in (t.get("translations") or {})]
+    missing = [t["id"] for t in required if lang not in (t.get("translations") or {})]
+    return have, missing
 
 
 # ── Gates ───────────────────────────────────────────────────────────────────
@@ -411,6 +492,19 @@ class Checker:
                       f"{lang} needs {required} for a count; add plural variations to the en source "
                       f"(or list '{catalog}::{key}' in {PLURAL_EXEMPT} with a reason)")
 
+    def check_glossary_coverage(self, lang: str, require: bool):
+        have, missing = glossary_coverage(self.terms, lang)
+        if not missing:
+            return
+        if not have:
+            if require:
+                self.fail(GLOSSARY, "(all)", "glossary-missing",
+                          f"{lang}: no glossary entries; {len(missing)} required terms "
+                          f"(export_for_translation.py {lang} lists them)")
+            return
+        for term_id in missing:
+            self.fail(GLOSSARY, term_id, "glossary-missing", f"{lang}: required term has no translation")
+
     def check_exemptions(self, catalogs: dict):
         for item in sorted(self.plural_exempt):
             catalog, _, key = item.partition("::")
@@ -448,7 +542,7 @@ class Checker:
             return
         if " ".join(value.split()) == " ".join(en_text.split()) and not self.allow.words_allowed(text, lang):
             self.fail(catalog, key, "untranslated-english", f"{where}: equals English {value!r}")
-        scripts = SCRIPTS_BY_LANGUAGE.get(base_language(lang), LATIN)
+        scripts = scripts_for(lang) or LATIN
         if scripts == LATIN:
             return
         if not any(script_of(c) in scripts for c in letters) and not self.allow.words_allowed(text, lang):
@@ -499,6 +593,8 @@ def display(path: pathlib.Path, root: pathlib.Path) -> str:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--lang", nargs="+", default=[], metavar="CODE", help="languages to gate")
+    parser.add_argument("--require-glossary", action="store_true",
+                        help="a --lang with no glossary entries at all fails (default: its glossary-term gate is skipped)")
     parser.add_argument("--catalog", action="append", default=[], metavar="PATH",
                         help="catalog to check (repeatable; default: the six production catalogs)")
     parser.add_argument("--root", default=str(DEFAULT_ROOT), help="repo root (default: this repo)")
@@ -516,10 +612,25 @@ def main(argv=None) -> int:
         print(f"error: cannot load gate data under {root}/docs/i18n: {error}", file=sys.stderr)
         return 2
     for lang in args.lang:
-        if lang == "en" or not required_plurals(lang, plurals) or base_language(lang) not in SCRIPTS_BY_LANGUAGE:
+        if lang == "en" or not required_plurals(lang, plurals) or not scripts_for(lang):
             print(f"error: unknown or source language {lang!r} (add it to {PLURALS} and SCRIPTS_BY_LANGUAGE)",
                   file=sys.stderr)
             return 2
+
+    cognate_problems = []
+    for lang in args.lang:
+        cognate_path = root / COGNATES_DIR / f"{lang}.json"
+        if not cognate_path.exists():
+            continue
+        try:
+            data = load_json(cognate_path)
+        except (OSError, ValueError) as error:
+            print(f"error: cannot read {cognate_path}: {error}", file=sys.stderr)
+            return 2
+        problems = validate_cognates(data)
+        cognate_problems += [(display(cognate_path, root), lang, problem) for problem in problems]
+        if not problems:
+            allow.add_cognates(lang, data)
 
     paths = [pathlib.Path(c) if pathlib.Path(c).is_absolute() else root / c for c in (args.catalog or CATALOGS)]
     catalogs = {}
@@ -537,6 +648,10 @@ def main(argv=None) -> int:
     checker = Checker(root, glossary, plurals, allow, plain_ok, plural_exempt)
     for term_id, problem in validate_glossary(glossary):
         checker.fail(GLOSSARY, term_id, "glossary-schema", problem)
+    for path, lang, problem in cognate_problems:
+        checker.fail(path, lang, "cognates-schema", problem)
+    for lang in args.lang:
+        checker.check_glossary_coverage(lang, args.require_glossary)
     for catalog, strings in catalogs.items():
         for key, entry in sorted(strings.items()):
             checker.check_source(catalog, key, entry)
@@ -546,6 +661,7 @@ def main(argv=None) -> int:
     checker.check_exemptions(catalogs)
 
     order = {c: i for i, c in enumerate([GLOSSARY] + list(catalogs))}
+    order.update({path: len(order) for path, _, _ in cognate_problems})
     seen = set()
     for failure in sorted(checker.failures, key=lambda f: (order.get(f[0], 99), f[1], f[2], f[3])):
         if failure in seen:

@@ -54,7 +54,9 @@ struct LanguageOptionsTests {
         // present in both survive; with the fixture on both sides, both survive.
         let fixture = Bundle.module
         #expect(Set(LanguageOptions.supportedCodes(core: fixture, app: fixture)) == ["en", "ar"])
-        #expect(Set(LanguageOptions.supportedCodes(core: L10n.coreBundle, app: L10n.coreBundle)) == ["en", "ar"])
+        // Core and app are the same bundle here, so the intersection is the bundle's own set.
+        #expect(Set(LanguageOptions.supportedCodes(core: L10n.coreBundle, app: L10n.coreBundle))
+            == Set(AppLocale.supportedLanguages(bundle: L10n.coreBundle)))
     }
 
     @Test("the checked-in native-reviewed.json is empty (Step 0)")
@@ -65,17 +67,20 @@ struct LanguageOptionsTests {
         #expect(LanguageOptions.nativeReviewed(json: Data("not json".utf8)) == [])
     }
 
-    @Test("production picker lists System, English and the Arabic pilot; only Arabic is Beta")
+    @Test("production picker lists System plus every language the core bundle ships, in plan order; all but English are Beta")
     func productionRows() {
         let rows = LanguageOptions.make(
             supported: LanguageOptions.supportedCodes(core: L10n.coreBundle, app: L10n.coreBundle),
             nativeReviewed: LanguageOptions.nativeReviewed(bundle: L10n.coreBundle)
         )
-        // Order follows Bundle.localizations, which is not guaranteed: compare as a set.
+        let shipped = Set(AppLocale.supportedLanguages(bundle: L10n.coreBundle))
         #expect(rows.first?.code == "system")
-        #expect(Set(rows.map(\.code)) == ["system", "en", "ar"])
-        #expect(rows.first { $0.code == "ar" }?.isBeta == true, "ar has no recorded native review")
-        #expect(rows.filter(\.isBeta).map(\.code) == ["ar"])
+        #expect(Set(rows.map(\.code)) == shipped.union(["system"]))
+        #expect(shipped.isSuperset(of: ["en", "ar"]))
+        let known = LanguageOptions.pickerOrder.filter(shipped.contains)
+        #expect(rows.dropFirst().map(\.code).prefix(known.count).elementsEqual(known), "plan order")
+        // native-reviewed.json is empty (Step 0), so everything except the English source is Beta.
+        #expect(Set(rows.filter(\.isBeta).map(\.code)) == shipped.subtracting(["en"]))
     }
 }
 
@@ -227,9 +232,11 @@ struct LaunchLanguageTests {
 
     @Test("a launch in a language the production bundle does not ship falls back to system")
     func productionUnshippedLaunchFallsBack() {
+        let shipped = AppLocale.supportedLanguages(bundle: L10n.coreBundle)
+        let unshipped = LanguageOptions.pickerOrder.first { !shipped.contains($0) } ?? "xx"
         let snapshot = LanguageSnapshot(
-            source: { "tr" },
-            supported: { AppLocale.supportedLanguages(bundle: L10n.coreBundle) }
+            source: { unshipped },
+            supported: { shipped }
         )
         #expect(snapshot.value == "system")
     }

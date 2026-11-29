@@ -48,4 +48,32 @@ final class UILaunchTests: XCTestCase {
         XCTAssertEqual(UILaunch.catalogShips(language: "xx"), false, "an unknown language does not")
         XCTAssertNil(UILaunch.catalogShips(language: "ar", testFile: "/nonexistent/dir/File.swift"))
     }
+
+    // MARK: - Wave smoke helpers
+
+    func testWaveLanguageDefaultsToEnglishAndReadsTheEnvironment() {
+        XCTAssertEqual(UILaunch.waveLanguage(environment: [:]), "en")
+        XCTAssertEqual(UILaunch.waveLanguage(environment: ["WAVE_LANGUAGE": ""]), "en")
+        XCTAssertEqual(UILaunch.waveLanguage(environment: ["WAVE_LANGUAGE": "ur"]), "ur")
+        XCTAssertEqual(UILaunch.waveLanguage(environment: ["WAVE_LANGUAGE": " zh-Hans "]), "zh-Hans")
+    }
+
+    func testRTLLanguagesAreArUrFaPs() {
+        for code in ["ar", "ur", "fa", "ps", "ar-EG", "fa-IR"] {
+            XCTAssertTrue(UILaunch.isRTL(code), code)
+        }
+        for code in ["en", "tr", "hi", "zh-Hans", "pt-BR", "id", "ja"] {
+            XCTAssertFalse(UILaunch.isRTL(code), code)
+        }
+    }
+
+    func testCatalogValueReadsTheLanguageValueAndFallsBackToTheKeyForEnglish() {
+        XCTAssertEqual(UILaunch.catalogValue(.core, key: "prayer.fajr", language: "en"), "Fajr")
+        XCTAssertEqual(UILaunch.catalogValue(.core, key: "prayer.fajr", language: "ar"), "الفجر")
+        XCTAssertEqual(UILaunch.catalogValue(.app, key: "Times", language: "en"), "Times", "app keys are the English text")
+        XCTAssertEqual(UILaunch.catalogValue(.app, key: "Times", language: "ar"), "المواقيت")
+        XCTAssertNil(UILaunch.catalogValue(.app, key: "Times", language: "xx"))
+        XCTAssertNil(UILaunch.catalogValue(.app, key: "no such key", language: "ar"))
+        XCTAssertNil(UILaunch.catalogValue(.app, key: "Times", language: "ar", testFile: "/nonexistent/dir/File.swift"))
+    }
 }
