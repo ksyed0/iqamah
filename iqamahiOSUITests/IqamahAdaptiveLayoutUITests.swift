@@ -133,14 +133,15 @@ final class IqamahAdaptiveLayoutUITests: XCTestCase {
         XCTAssertTrue(element("prayerRow-Fajr").exists)
     }
 
-    func testIPadStackedGivesPrayersMoreHeightThanNowPanel() throws {
+    func testIPadStackedPrayerShareStaysWithinBounds() throws {
         try XCTSkipUnless(isIPad, "Needs an iPad simulator (got \(deviceName))")
         XCUIDevice.shared.orientation = .portrait
         launch()
         XCTAssertTrue(arrangement("stacked").waitForExistence(timeout: 8))
         let prayers = element("panel-prayers"), now = element("panel-now")
-        XCTAssertGreaterThan(prayers.frame.height, now.frame.height,
-                             "The prayer list (two columns plus Sunnah) gets the larger share when stacked")
+        let total = prayers.frame.height + now.frame.height
+        XCTAssertGreaterThanOrEqual(prayers.frame.height, total * 0.44, "Panel 1 keeps at least ~45%")
+        XCTAssertLessThanOrEqual(prayers.frame.height, total * 0.63, "Panel 1 never takes more than ~62%")
     }
 
     func testIPadStackedPrayerPanelScrollsToSunnah() throws {

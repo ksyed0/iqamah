@@ -682,6 +682,9 @@ struct PrayerTimesView: View {
                     }
                 }
                 .scrollTargetLayout()
+                .background(GeometryReader { geo in
+                    Color.clear.preference(key: PanelContentHeightKey.self, value: geo.size.height)
+                })
             }
             .scrollPosition(id: $scrollAnchor)
         }

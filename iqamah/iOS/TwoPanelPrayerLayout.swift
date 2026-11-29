@@ -1,6 +1,12 @@
 #if os(iOS)
     import SwiftUI
 
+    /// Panel 1's scroll content reports its natural height through this key.
+    struct PanelContentHeightKey: PreferenceKey {
+        static var defaultValue: CGFloat { 0 }
+        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+    }
+
     /// The iPad / iPhone Duo inner-screen / visionOS-compat Times layout (spec §6.7):
     /// Panel 1 is the prayer list (today, tomorrow, Sunnah), Panel 2 is `NowAndDirectionPanel`.
     /// `.sideBySide` puts them leading/trailing (mirrors under RTL); `.stacked` puts Panel 1 on top.
@@ -9,6 +15,8 @@
         let arrangement: PanelArrangement
         let prayerList: PrayerList
         let nowPanel: NowAndDirectionPanel
+        /// Natural height of Panel 1's scroll content, reported by `PanelContentHeightKey`.
+        @State private var contentHeight: CGFloat = 0
 
         static var prayersPanelID: String { "panel-prayers" }
         static var nowPanelID: String { "panel-now" }
@@ -34,7 +42,8 @@
                     GeometryReader { geo in
                         VStack(spacing: 0) {
                             prayersPanel
-                                .frame(height: Self.prayersHeight(forTotal: geo.size.height))
+                                .frame(height: Self.prayersHeight(forTotal: geo.size.height,
+                                                                  content: contentHeight))
                             Divider()
                             now
                         }
@@ -44,17 +53,23 @@
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
 
-        /// Share of the stacked height given to Panel 1 (prayers).
-        static var stackedPrayersShare: CGFloat { 0.55 }
+        /// Bounds on the share of the stacked height given to Panel 1 (prayers).
+        static var minPrayersShare: CGFloat { 0.45 }
+        static var maxPrayersShare: CGFloat { 0.62 }
 
-        static func prayersHeight(forTotal total: CGFloat) -> CGFloat {
-            (max(total, 0) * stackedPrayersShare).rounded()
+        /// Panel 1 takes what its content needs, within 45–62% of the height, so a tall iPad shows
+        /// no empty band under the Sunnah rows and a short one still leaves room for the compass.
+        /// `content` 0 (not measured yet) gives the minimum share.
+        static func prayersHeight(forTotal total: CGFloat, content: CGFloat) -> CGFloat {
+            let t = max(total, 0)
+            return min(max(content, t * minPrayersShare), t * maxPrayersShare).rounded()
         }
 
         private var prayersPanel: some View {
             prayerList
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .scrollIndicators(.visible)
+                .onPreferenceChange(PanelContentHeightKey.self) { contentHeight = $0 }
                 .accessibilityElement(children: .contain)
                 .accessibilityIdentifier(Self.prayersPanelID)
         }

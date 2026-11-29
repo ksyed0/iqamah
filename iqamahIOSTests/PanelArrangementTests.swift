@@ -121,11 +121,27 @@ struct NextHighlightGatingTests {
 
 @Suite("Stacked panel split")
 struct StackedPanelSplitTests {
-    @Test("prayers get the larger share and the split never goes negative")
-    func share() {
-        #expect(TwoPanelPrayerLayout<EmptyView>.prayersHeight(forTotal: 1000) == 550)
-        #expect(TwoPanelPrayerLayout<EmptyView>.prayersHeight(forTotal: 0) == 0)
-        #expect(TwoPanelPrayerLayout<EmptyView>.prayersHeight(forTotal: -5) == 0)
-        #expect(TwoPanelPrayerLayout<EmptyView>.stackedPrayersShare > 0.5)
+    typealias L = TwoPanelPrayerLayout<EmptyView>
+
+    @Test("unmeasured content gets the minimum share")
+    func unmeasured() {
+        #expect(L.prayersHeight(forTotal: 1000, content: 0) == 450)
+    }
+
+    @Test("content in range is used as is")
+    func inRange() {
+        #expect(L.prayersHeight(forTotal: 1000, content: 520) == 520)
+    }
+
+    @Test("tall content is capped, short content is floored")
+    func clamps() {
+        #expect(L.prayersHeight(forTotal: 1000, content: 5000) == 620)
+        #expect(L.prayersHeight(forTotal: 1000, content: 100) == 450)
+    }
+
+    @Test("never negative")
+    func negative() {
+        #expect(L.prayersHeight(forTotal: -5, content: 10) == 0)
+        #expect(L.minPrayersShare < L.maxPrayersShare)
     }
 }
