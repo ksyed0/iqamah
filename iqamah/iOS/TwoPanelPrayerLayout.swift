@@ -4,7 +4,9 @@
     /// Panel 1's scroll content reports its natural height through this key.
     struct PanelContentHeightKey: PreferenceKey {
         static var defaultValue: CGFloat { 0 }
-        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = max(value, nextValue()) }
+        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+            value = max(value, nextValue())
+        }
     }
 
     /// The iPad / iPhone Duo inner-screen / visionOS-compat Times layout (spec §6.7):
