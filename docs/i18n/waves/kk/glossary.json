@@ -1,0 +1,303 @@
+{
+  "fajr": {
+    "term": "Таң",
+    "alt": [
+      "Бамдат"
+    ],
+    "note": "Kazakhstan (DUMK) lists Таң; traditional Kazakh name is Бамдат. Doubt which a lay user expects."
+  },
+  "sunrise": {
+    "term": "Күн шығуы",
+    "alt": [
+      "Күннің шығуы"
+    ],
+    "note": "Plain Kazakh phrase."
+  },
+  "dhuhr": {
+    "term": "Бесін",
+    "alt": [],
+    "note": "Established Kazakh name (also short widget label)."
+  },
+  "asr": {
+    "term": "Екінті",
+    "alt": [],
+    "note": "Established Kazakh name."
+  },
+  "maghrib": {
+    "term": "Ақшам",
+    "alt": [],
+    "note": "Established Kazakh name; 5 letters so it also serves as the short arc label."
+  },
+  "isha": {
+    "term": "Құптан",
+    "alt": [],
+    "note": "Established Kazakh name."
+  },
+  "tahajjud": {
+    "term": "Тахаджуд",
+    "alt": [
+      "Тәһәжжүд"
+    ],
+    "note": "Transliteration; Kazakh spelling not firmly standardised."
+  },
+  "duha": {
+    "term": "Дұха",
+    "alt": [
+      "Духа",
+      "Сәске"
+    ],
+    "note": "ҚМДБ (namaz.muftyat.kz) spells дұха and names the prayer 'Сәске намазы'; Сәске намазы used for the 'Morning Prayer' subtitle so it is not confused with Таң (Fajr)."
+  },
+  "qibla": {
+    "term": "Құбыла",
+    "alt": [],
+    "note": "Standard Kazakh form."
+  },
+  "adhan": {
+    "term": "азан",
+    "alt": [],
+    "note": "Standard Kazakh word; lower-case stem so case suffixes match."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand kept in Latin."
+  },
+  "suhoor": {
+    "term": "сәресі",
+    "alt": [],
+    "note": "Kazakh word for the pre-dawn meal."
+  },
+  "iftar": {
+    "term": "ауызашар",
+    "alt": [],
+    "note": "Kazakh word for the fast-breaking meal."
+  },
+  "ramadan": {
+    "term": "Рамазан",
+    "alt": [],
+    "note": "Kazakh form (not Рамадан)."
+  },
+  "hilal": {
+    "term": "Һилал",
+    "alt": [],
+    "note": "Used for the feature name (Һилалды бақылау); doubt whether lay users prefer жаңа ай."
+  },
+  "crescent": {
+    "term": "орақ ай",
+    "alt": [
+      "жаңа туған ай",
+      "жаңа ай",
+      "жас ай"
+    ],
+    "note": "орақ ай for crescent shapes in phase names; жаңа ай used for the new crescent in prose."
+  },
+  "moon-sighting": {
+    "term": "Айды бақылау",
+    "alt": [
+      "Айды көру"
+    ],
+    "note": "Menu item for Hilal Watch."
+  },
+  "hijri": {
+    "term": "Һижри",
+    "alt": [
+      "Һижра"
+    ],
+    "note": "Һижри күнтізбесі (adjective form)."
+  },
+  "sunnah": {
+    "term": "Сүннет",
+    "alt": [],
+    "note": "Sunnah Times = Сүннет уақыттары."
+  },
+  "makkah": {
+    "term": "Мекке",
+    "alt": [],
+    "note": "Standard Kazakh city name."
+  },
+  "ayyam-al-beed": {
+    "term": "Ақ күндер",
+    "alt": [
+      "Айямул-бид"
+    ],
+    "note": "Kazakh calque of white days; used in Kazakhstan fatwas."
+  },
+  "arafah": {
+    "term": "Арапа",
+    "alt": [
+      "Арафа",
+      "Арафат"
+    ],
+    "note": "ҚМДБ (muftyat.kz, islam.kz) consistently writes 'Арапа күні' for the Day of Arafah; Арафат is the mountain/plain."
+  },
+  "eid": {
+    "term": "Айт",
+    "alt": [],
+    "note": "Kazakh word for festival; Ораза айт, Құрбан айт."
+  },
+  "eid-al-fitr": {
+    "term": "Ораза айт",
+    "alt": [],
+    "note": "Established name."
+  },
+  "eid-al-adha": {
+    "term": "Құрбан айт",
+    "alt": [],
+    "note": "Established name."
+  },
+  "tashriq": {
+    "term": "Тәшриқ",
+    "alt": [],
+    "note": "Transliteration."
+  },
+  "ashura": {
+    "term": "Ашура",
+    "alt": [
+      "Әшүре"
+    ],
+    "note": "Common Kazakh spelling; variants exist."
+  },
+  "tasua": {
+    "term": "Тасуа",
+    "alt": [],
+    "note": "Transliteration; no firm Kazakh convention. Doubt."
+  },
+  "laylat-al-baraah": {
+    "term": "Бараат түні",
+    "alt": [],
+    "note": "Established Kazakh name of the night of 15 Sha'ban."
+  },
+  "mabath": {
+    "term": "Мабғас",
+    "alt": [
+      "Мағбас"
+    ],
+    "note": "Transliteration; no firm Kazakh convention. Doubt."
+  },
+  "shawwal": {
+    "term": "Шәууәл",
+    "alt": [],
+    "note": "Kazakh Hijri month name."
+  },
+  "muharram": {
+    "term": "Мұхаррам",
+    "alt": [
+      "Мухаррам"
+    ],
+    "note": "Kazakh Hijri month name."
+  },
+  "shaban": {
+    "term": "Шағбан",
+    "alt": [],
+    "note": "Kazakh Hijri month name."
+  },
+  "rajab": {
+    "term": "Режеп",
+    "alt": [
+      "Рәжеб"
+    ],
+    "note": "Kazakh Hijri month name; spelling varies."
+  },
+  "dhul-hijjah": {
+    "term": "Зұлхижжа",
+    "alt": [
+      "Зулхижжа"
+    ],
+    "note": "Kazakh Hijri month name; spelling varies."
+  },
+  "calc-mwl": {
+    "term": "Бүкіләлемдік мұсылман лигасы",
+    "alt": [
+      "MWL"
+    ],
+    "note": "Translated organisation name; acronym MWL used in short form."
+  },
+  "calc-isna": {
+    "term": "Солтүстік Американың исламдық қоғамы",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated organisation name; acronym ISNA kept."
+  },
+  "calc-egypt": {
+    "term": "Египет",
+    "alt": [
+      "Египеттің"
+    ],
+    "note": "Egyptian General Authority of Survey rendered as Египеттің жалпы геодезия басқармасы."
+  },
+  "calc-umm-al-qura": {
+    "term": "Умм әл-Қура",
+    "alt": [],
+    "note": "Transliteration."
+  },
+  "calc-karachi": {
+    "term": "Карачи",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-tehran": {
+    "term": "Тегеран",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-jafari": {
+    "term": "Жағфари",
+    "alt": [],
+    "note": "Transliteration of Ja'fari."
+  },
+  "asr-standard": {
+    "term": "Стандартты",
+    "alt": [],
+    "note": "Plain adjective."
+  },
+  "asr-hanafi": {
+    "term": "Ханафи",
+    "alt": [],
+    "note": "School name."
+  },
+  "shafii": {
+    "term": "Шафиғи",
+    "alt": [],
+    "note": "School name."
+  },
+  "maliki": {
+    "term": "Мәлики",
+    "alt": [],
+    "note": "School name."
+  },
+  "hanbali": {
+    "term": "Ханбали",
+    "alt": [
+      "Хәнбәли"
+    ],
+    "note": "School name; spelling varies."
+  },
+  "kaaba": {
+    "term": "Қағба",
+    "alt": [],
+    "note": "Standard Kazakh spelling."
+  },
+  "shia": {
+    "term": "шиіт",
+    "alt": [
+      "шиіттік",
+      "шиа"
+    ],
+    "note": "Lower-case stem."
+  },
+  "sunni": {
+    "term": "сүнниттік",
+    "alt": [
+      "Сүнни",
+      "сүннит"
+    ],
+    "note": "Kazakh adjective from сүннит (cf. Russian суннит); bare Сүннет is Sunnah, not Sunni. Reviewer-confident but not native-verified."
+  },
+  "live-activity": {
+    "term": "Live Activity",
+    "alt": [],
+    "note": "Apple feature name kept in English: Kazakh is not an Apple system language, no Apple Kazakh term found."
+  }
+}

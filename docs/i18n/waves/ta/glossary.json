@@ -1,0 +1,368 @@
+{
+ "fajr": {
+  "term": "ஃபஜ்ர்",
+  "alt": [
+   "ஃபஜ்ர",
+   "ஃபஜர்"
+  ],
+  "note": "Tamil-Muslim usage (ஃபஜ்ர்). Stem alt covers case suffixes (ஃபஜ்ருக்கு)."
+ },
+ "sunrise": {
+  "term": "சூரிய உதயம்",
+  "alt": [
+   "சூரிய உதய"
+  ],
+  "note": "Plain Tamil for sunrise (not a prayer). Stem alt covers inflected சூரிய உதயத்தில்/உதய எச்சரிக்கை. Alternative Tamil-Muslim usage: இஷ்ராக் (a later optional prayer), so the neutral word is used."
+ },
+ "dhuhr": {
+  "term": "லுஹர்",
+  "alt": [
+   "லுஹ்ர்",
+   "ளுஹர்",
+   "லுஹ"
+  ],
+  "note": "Tamil-Muslim usage லுஹர் (user-specified). Alternative spellings ளுஹர்/லுஹ்ர் exist."
+ },
+ "asr": {
+  "term": "அஸர்",
+  "alt": [
+   "அஸ்ர்",
+   "அசர்"
+  ],
+  "note": "Tamil-Muslim usage அஸர் (user-specified); அசர் is also seen."
+ },
+ "maghrib": {
+  "term": "மஃக்ரிப்",
+  "alt": [
+   "மஃக்ரி",
+   "மஃக்"
+  ],
+  "note": "Tamil-Muslim usage மஃக்ரிப் (user-specified). Stem alts cover suffixed forms and the short widget form மஃக். (for Mghrb)."
+ },
+ "isha": {
+  "term": "இஷா",
+  "alt": [],
+  "note": "Tamil-Muslim usage இஷா (user-specified)."
+ },
+ "tahajjud": {
+  "term": "தஹஜ்ஜுத்",
+  "alt": [
+   "தஹஜ்ஜு",
+   "தஹஜ்ஜுது"
+  ],
+  "note": "Transliteration; no distinct Tamil convention known. Alternative: தஹஜ்ஜத்."
+ },
+ "duha": {
+  "term": "ளுஹா",
+  "alt": [
+   "துஹா"
+  ],
+  "note": "Tamil-Muslim usage ளுஹா (ள for ض). Alternative துஹா."
+ },
+ "qibla": {
+  "term": "கிப்லா",
+  "alt": [
+   "கிப்ல",
+   "கிப்லாஹ்"
+  ],
+  "note": "Tamil-Muslim usage கிப்லா; one spelling for Qibla/Qiblah."
+ },
+ "adhan": {
+  "term": "பாங்கு",
+  "alt": [
+   "பாங்க",
+   "அதான்"
+  ],
+  "note": "Tamil Muslims say பாங்கு (not அதான்) for the call to prayer; அதான் is understood and used in some media. Stem பாங்க covers பாங்கை/பாங்கின். Doubt: confirm பாங்கு is preferred over அதான் for Sri Lanka/Malaysia."
+ },
+ "iqamah": {
+  "term": "Iqamah",
+  "alt": [],
+  "note": "Brand name kept Latin. The religious term (இகாமத்) is not used in the UI today."
+ },
+ "suhoor": {
+  "term": "ஸஹர்",
+  "alt": [
+   "ஸஹ",
+   "சஹர்"
+  ],
+  "note": "Tamil-Muslim usage ஸஹர் (user-specified); alt சஹர். Stem ஸஹ covers ஸஹருக்கு."
+ },
+ "iftar": {
+  "term": "இஃப்தார்",
+  "alt": [
+   "இஃப்தா",
+   "இப்தார்"
+  ],
+  "note": "Tamil-Muslim usage இஃப்தார் (user-specified). Stem covers இஃப்தாருக்கு."
+ },
+ "ramadan": {
+  "term": "ரமலான்",
+  "alt": [
+   "ரமழான்",
+   "ரம்ஜான்",
+   "ரமலா"
+  ],
+  "note": "ரமலான் per user. Alternatives ரமழான் (Sri Lanka), ரம்ஜான் (colloquial Tamil Nadu) not used in UI."
+ },
+ "hilal": {
+  "term": "பிறை",
+  "alt": [],
+  "note": "Tamil-Muslim usage: the new crescent is பிறை (கண்காணிப்பு = watch). Feature name Hilal Watch = பிறை கண்காணிப்பு. Alternative transliteration ஹிலால் is understood but less common."
+ },
+ "crescent": {
+  "term": "பிறை",
+  "alt": [],
+  "note": "Same word பிறை (also used in தேயும் பிறை / வளரும் பிறை)."
+ },
+ "moon-sighting": {
+  "term": "பிறை பார்த்தல்",
+  "alt": [
+   "பிறை பார்"
+  ],
+  "note": "Tamil-Muslim idiom for sighting the new moon (பிறை பார்த்தல்)."
+ },
+ "hijri": {
+  "term": "ஹிஜ்ரி",
+  "alt": [
+   "ஹிஜ்ர"
+  ],
+  "note": "Standard Tamil spelling."
+ },
+ "sunnah": {
+  "term": "ஸுன்னத்",
+  "alt": [
+   "ஸுன்னத",
+   "சுன்னத்"
+  ],
+  "note": "Tamil-Muslim usage ஸுன்னத்/சுன்னத். Not to be confused with ஸுன்னி (Sunni)."
+ },
+ "makkah": {
+  "term": "மக்கா",
+  "alt": [],
+  "note": "Established Tamil name மக்கா; Mecca = மெக்கா also seen."
+ },
+ "ayyam-al-beed": {
+  "term": "அய்யாமுல் பீள்",
+  "alt": [
+   "அய்யாமுல்"
+  ],
+  "note": "Transliteration; some say வெள்ளை நாட்கள் (white days) but the Arabic name is more common in Tamil-Muslim texts. Doubt on spelling பீள் vs பீழ்."
+ },
+ "arafah": {
+  "term": "அரஃபா",
+  "alt": [],
+  "note": "Transliteration; அரஃபா நாள் = Day of Arafah."
+ },
+ "eid": {
+  "term": "பெருநாள்",
+  "alt": [],
+  "note": "Tamil-Muslim usage பெருநாள் (festival). Eid al-Fitr நோன்புப் பெருநாள், Eid al-Adha ஹஜ்ஜுப் பெருநாள்; ஈத்/ஈது also used in Sri Lanka and Malaysia."
+ },
+ "eid-al-fitr": {
+  "term": "நோன்புப் பெருநாள்",
+  "alt": [
+   "ஈதுல் ஃபித்ர்"
+  ],
+  "note": "Established Tamil name (also ரம்ஜான் பண்டிகை colloquially)."
+ },
+ "eid-al-adha": {
+  "term": "ஹஜ்ஜுப் பெருநாள்",
+  "alt": [
+   "பக்ரீத்"
+  ],
+  "note": "Established Tamil name; பக்ரீத் is colloquial."
+ },
+ "tashriq": {
+  "term": "தஷ்ரீக்",
+  "alt": [
+   "தஷ்ரீ"
+  ],
+  "note": "Transliteration (no Tamil word); the days are also called அய்யாமுத் தஷ்ரீக்."
+ },
+ "ashura": {
+  "term": "ஆஷூரா",
+  "alt": [
+   "ஆஷுரா",
+   "ஆஷூர"
+  ],
+  "note": "Transliteration ஆஷூரா."
+ },
+ "tasua": {
+  "term": "தாசூஆ",
+  "alt": [
+   "தாசுஆ",
+   "தாசூ"
+  ],
+  "note": "Transliteration. Spelling doubt: தாசூஆ vs தாசுஆ."
+ },
+ "laylat-al-baraah": {
+  "term": "பராஅத் இரவு",
+  "alt": [
+   "பராஅத்",
+   "பராத்"
+  ],
+  "note": "Tamil-Muslim usage பராஅத் இரவு (Shab-e-Barat); source says Laylat al-Bara'ah (15 Sha'ban)."
+ },
+ "mabath": {
+  "term": "மப்அஸ் அந்-நபி",
+  "alt": [
+   "மப்அஸ்"
+  ],
+  "note": "Transliteration; 27 Rajab is more commonly known to Tamil Sunnis as the night of Mi'raj, but the app says Mab'ath (Shia observance). Doubt on spelling."
+ },
+ "shawwal": {
+  "term": "ஷவ்வால்",
+  "alt": [
+   "ஷவ்வாலி",
+   "ஷவ்வா"
+  ],
+  "note": "Standard Tamil spelling."
+ },
+ "muharram": {
+  "term": "முஹர்ரம்",
+  "alt": [
+   "முஹர்ரம"
+  ],
+  "note": "Standard Tamil spelling (also முஹர்ரம் / மொஹரம் colloquial)."
+ },
+ "shaban": {
+  "term": "ஷஃபான்",
+  "alt": [
+   "ஷஃபா",
+   "ஷஅபான்",
+   "ஷாபான்"
+  ],
+  "note": "Standard Tamil spelling ஷஃபான்."
+ },
+ "rajab": {
+  "term": "ரஜப்",
+  "alt": [],
+  "note": "Standard Tamil spelling."
+ },
+ "dhul-hijjah": {
+  "term": "துல்ஹஜ்",
+  "alt": [
+   "துல் ஹஜ்",
+   "துல்ஹிஜ்ஜா"
+  ],
+  "note": "Tamil-Muslim usage துல்ஹஜ் (also துல்ஹிஜ்ஜா)."
+ },
+ "calc-mwl": {
+  "term": "முஸ்லிம் உலக லீக்",
+  "alt": [
+   "MWL"
+  ],
+  "note": "Organisation name; Tamil rendering of Muslim World League. Alternative முஸ்லிம் வேர்ல்டு லீக்."
+ },
+ "calc-isna": {
+  "term": "வட அமெரிக்க இஸ்லாமிய சங்கம்",
+  "alt": [
+   "ISNA"
+  ],
+  "note": "Descriptive Tamil name; acronym ISNA kept in the full name (as in English) and alone as the short name."
+ },
+ "calc-egypt": {
+  "term": "எகிப்திய பொது நில அளவை ஆணையம்",
+  "alt": [
+   "எகிப்து",
+   "எகிப்திய"
+  ],
+  "note": "Descriptive Tamil name (Egyptian General Authority of Survey). Short form uses எகிப்து."
+ },
+ "calc-umm-al-qura": {
+  "term": "உம்முல் குரா",
+  "alt": [
+   "உம்முல்"
+  ],
+  "note": "Transliteration."
+ },
+ "calc-karachi": {
+  "term": "கராச்சி",
+  "alt": [],
+  "note": "Tamil city name."
+ },
+ "calc-tehran": {
+  "term": "தெஹ்ரான்",
+  "alt": [
+   "தெகரான்",
+   "டெஹ்ரான்"
+  ],
+  "note": "Tamil city name; spelling variants தெஹ்ரான்/தெகரான்."
+ },
+ "calc-jafari": {
+  "term": "ஜஃபரி",
+  "alt": [
+   "ஜஅஃபரி",
+   "ஜாஃபரி"
+  ],
+  "note": "Transliteration of Ja'fari; spelling varies."
+ },
+ "asr-standard": {
+  "term": "நிலையான",
+  "alt": [],
+  "note": "\"Standard\" translated by meaning (நிலையான = standard). Scope-limited generic word; reviewer: is நிலையான clear for the Asr method (alternatively ஜும்ஹூர்/பெரும்பான்மை)?"
+ },
+ "asr-hanafi": {
+  "term": "ஹனஃபி",
+  "alt": [
+   "ஹனஃப"
+  ],
+  "note": "School name, transliterated (alternative ஹனபி)."
+ },
+ "shafii": {
+  "term": "ஷாஃபிஈ",
+  "alt": [
+   "ஷாஃபி",
+   "ஷாபிஈ"
+  ],
+  "note": "School name, transliterated (alternative ஷாஃபிஈ/ஷாபி)."
+ },
+ "maliki": {
+  "term": "மாலிகி",
+  "alt": [
+   "மாலிகீ",
+   "மாலிக்"
+  ],
+  "note": "School name, transliterated."
+ },
+ "hanbali": {
+  "term": "ஹன்பலி",
+  "alt": [
+   "ஹம்பலி",
+   "ஹன்பலீ"
+  ],
+  "note": "School name, transliterated (alternative ஹம்பலி)."
+ },
+ "kaaba": {
+  "term": "கஅபா",
+  "alt": [
+   "கஃபா",
+   "கஃபத்"
+  ],
+  "note": "Transliteration; கஃபா/கஅபா both seen."
+ },
+ "shia": {
+  "term": "ஷீஆ",
+  "alt": [
+   "ஷியா",
+   "ஷீயா"
+  ],
+  "note": "Transliteration; ஷியா is the colloquial spelling."
+ },
+ "sunni": {
+  "term": "ஸுன்னி",
+  "alt": [
+   "சுன்னி"
+  ],
+  "note": "Transliteration; distinct from ஸுன்னத் (Sunnah)."
+ },
+ "live-activity": {
+  "term": "நேரடிச் செயல்பாடு",
+  "alt": [
+   "நேரடி செயல்பாடு",
+   "நேரடிச் செயல்பாடுகள்"
+  ],
+  "note": "Apple's Tamil name for Live Activities could not be verified on this Mac (no Tamil system resources on disk); this is a plain translation by meaning."
+ }
+}

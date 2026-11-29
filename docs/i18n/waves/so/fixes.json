@@ -1,0 +1,198 @@
+{
+ "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+  "adhaan.name.tone_glass": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Dawan Muraayad"
+   }
+  },
+  "error.hijriConversionFailed": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ looma beddeli karin kalandarka Hijri"
+   }
+  },
+  "calc.method.karachi.name": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Jaamacadda Sayniska Islaamka, Karachi"
+   }
+  },
+  "calc.method.karachi.short": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Karachi"
+   }
+  },
+  "prayer.isha": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Cishaa"
+   }
+  },
+  "error.reason.citiesDatabase": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Kaydka magaalooyinka ee barnaamijka wuu maqan yahay ama wuu waxyeelloobay."
+   }
+  },
+  "error.resourceNotFound": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Faylka loo baahan yahay '%@' lama helin"
+   }
+  },
+  "notification.fasting.iftar.title": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ Iftarku wuu soo dhowaaday"
+   }
+  },
+  "error.locationServicesDenied": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Helitaanka goobta waa la diiday. Fadlan ka daar adeegyada goobta System Settings > Privacy & Security > Location Services."
+   }
+  },
+  "appearance.dark": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Mugdi"
+   }
+  },
+  "error.settingsPersistenceFailed": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Lama kaydin karin habaynta: %@"
+   }
+  }
+ },
+ "iqamah/Localizable.xcstrings": {
+  "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Wuxuu muujiyaa wakhtiga ka harsan salaadda xigta gudaha Dynamic Island iyo shaashadda xirnaanta maalinta oo dhan"
+   }
+  },
+  "moon.phase.waxingGibbous": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Dayax Kordhaya"
+   }
+  },
+  "moon.phase.waningGibbous": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Dayax Yaraanaya"
+   }
+  },
+  "e.g. 1:30 PM": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "tus. 1:30 GD"
+   }
+  },
+  "Different organisations use different angles for Fajr and Isha.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Hay'ado kala duwan waxay Subax iyo Cishaa u isticmaalaan xaglo kala duwan."
+   }
+  },
+  "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Sannad kasta: 15 Shacbaan — Habeenka Baraa'ah"
+   }
+  },
+  "NEXT": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "XIGTA"
+   }
+  },
+  "Keep current": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Ilaali tan hadda"
+   }
+  },
+  "Iftar at": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Wakhtiga Iftarka"
+   }
+  },
+  "Annual: 6 days of Shawwal": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Sannad kasta: 6 maalmood oo Shawaal ah"
+   }
+  },
+  "Annual: First 9 of Dhul-Hijjah": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Sannad kasta: 9-ka maalmood ee ugu horreeya Dhul-Xijjo"
+   }
+  },
+  "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Hagaajin uu Xafiiska Almanaaxa Badda ee Boqoradda (HMNAO) ku sameeyay halbeegga Yallop. Isla qaacidada q-value, oo leh nidaam fudud oo 4 qaybood ah kana tarjumaya qiyaasaha casriga ah ee iftiinka."
+   }
+  },
+  "Privacy": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Asturnaanta"
+   }
+  },
+  "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Marka la furo, hubi goobtaada hadda oo soo jeedi in magaalada la beddelo haddii aad ka dhaqaaqday in ka badan 25 kiilomitir magaaladii la kaydiyay."
+   }
+  }
+ },
+ "IqamahWatchWidget/Localizable.xcstrings": {
+  "Next prayer countdown on your watch face.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Wakhtiga ka harsan salaadda xigta, oo ku yaal wejiga saacaddaada."
+   }
+  }
+ },
+ "IqamahWidget/Localizable.xcstrings": {
+  "Next prayer countdown for your location.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Wakhtiga ka harsan salaadda xigta ee goobtaada."
+   }
+  }
+ },
+ "IqamahWatch/Localizable.xcstrings": {
+  "Location needed\nfor Qibla": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Goob ayaa loogu baahan yahay\nQiblada"
+   }
+  },
+  "Update via GPS": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Ku cusboonaysii GPS"
+   }
+  },
+  "watch.locationSetup.enableInSettings": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Ka daar goobta Settings ee Watch"
+   }
+  },
+  "Configure triggers + reminders on iPhone or Mac": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Maalmaha soonka iyo xusuusinta ka habee iPhone ama Mac"
+   }
+  }
+ }
+}

@@ -1,0 +1,2688 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "%@ adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rekebisho la %1$@: %2$#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "dakika %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "dakika %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ · finished": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · imeisha"
+      }
+    },
+    "%@ · playing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · inachezwa"
+      }
+    },
+    "%@, %@. Window: %@ to %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$@. Kipindi: %3$@ hadi %4$@"
+      }
+    },
+    "%@: %@, %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@, %3$@"
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rekebisho la %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "dakika %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "dakika %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "24-Hour Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mfumo wa saa 24"
+      }
+    },
+    "29th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29"
+      }
+    },
+    "29th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jioni ya 29"
+      }
+    },
+    "30th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30"
+      }
+    },
+    "30th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jioni ya 30"
+      }
+    },
+    "A Free App for the Community": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Programu ya Bure kwa Jamii"
+      }
+    },
+    "A valid location is required to calculate the Qiblah direction.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo sahihi linahitajika ili kukokotoa mwelekeo wa Kibla."
+      }
+    },
+    "About": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kuhusu"
+      }
+    },
+    "About Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kuhusu Uangalizi wa Hilali"
+      }
+    },
+    "About Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kuhusu Iqamah"
+      }
+    },
+    "Adhaan for %@: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhana ya %1$@: %2$@. Gusa ili kubadilisha."
+      }
+    },
+    "Adhaan muted — tap to unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhana imenyamazishwa — gusa ili kurudisha sauti"
+      }
+    },
+    "Adhaan on — tap to mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhana imewashwa — gusa ili kunyamazisha"
+      }
+    },
+    "Adhaan: %@ — tap to change": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhana: %@ — gusa ili kubadilisha"
+      }
+    },
+    "Adhaan: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhana: %@. Gusa ili kubadilisha."
+      }
+    },
+    "Adj": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rek."
+      }
+    },
+    "Adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Marekebisho"
+      }
+    },
+    "Alert for Sunrise: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tahadhari ya Macheo: %@. Gusa ili kubadilisha."
+      }
+    },
+    "Alert tone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mlio wa tahadhari"
+      }
+    },
+    "Alert: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tahadhari: %@. Gusa ili kubadilisha."
+      }
+    },
+    "All sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sauti zote"
+      }
+    },
+    "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kila mwaka: 15 Shaabani — Nisfu Shaabani"
+      }
+    },
+    "Annual: 27 Rajab — Mab'ath an-Nabi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kila mwaka: 27 Rajabu — Mab'ath an-Nabi"
+      }
+    },
+    "Annual: 6 days of Shawwal": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kila mwaka: siku 6 za Shawwali"
+      }
+    },
+    "Annual: Ashura (9+10 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kila mwaka: Ashura (9+10 Muharram)"
+      }
+    },
+    "Annual: Day of Arafah (9 Dhul-Hijjah)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kila mwaka: Siku ya Arafa (9 Dhul-Hijja)"
+      }
+    },
+    "Annual: First 9 of Dhul-Hijjah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kila mwaka: siku 9 za kwanza za Dhul-Hijja"
+      }
+    },
+    "Annual: Tasu'a (9 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kila mwaka: Tasu'a (9 Muharram)"
+      }
+    },
+    "Appearance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwonekano"
+      }
+    },
+    "Approve in Login Items": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Idhinisha katika Login Items"
+      }
+    },
+    "Asr Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kuhesabu Alasiri"
+      }
+    },
+    "Asr Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Njia ya Alasiri"
+      }
+    },
+    "Audio unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sauti haipatikani"
+      }
+    },
+    "Auto-detect if I move > 25 km": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tambua kiotomatiki nikihama zaidi ya km 25"
+      }
+    },
+    "Auto-enable during Ramadan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Washa kiotomatiki wakati wa Ramadhani"
+      }
+    },
+    "Back": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rudi"
+      }
+    },
+    "CLOSE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "FUNGA"
+      }
+    },
+    "Calc'd": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hesabu"
+      }
+    },
+    "Calc'd → adj → Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hesabu → rek. → Mwisho"
+      }
+    },
+    "Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kuhesabu"
+      }
+    },
+    "Calculation Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Njia ya Kuhesabu"
+      }
+    },
+    "Calculation Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mipangilio ya Kuhesabu"
+      }
+    },
+    "Calibrated": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imesahihishwa"
+      }
+    },
+    "Cancel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ghairi"
+      }
+    },
+    "City": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mji"
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kiraia"
+      }
+    },
+    "Clear all ± minute adjustments and return to calculated times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Futa marekebisho yote ya ± dakika na urudi kwenye nyakati zilizohesabiwa"
+      }
+    },
+    "Close": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Funga"
+      }
+    },
+    "Computing…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inakokotoa…"
+      }
+    },
+    "Continue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Endelea"
+      }
+    },
+    "Country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nchi"
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uonekanaji wa hilali hufuata mkanda wenye umbo la S kuzunguka dunia. Karibu na ikweta, hilali huonekana kwa urahisi zaidi kwa sababu ekliptiki iko wima zaidi. Katika latitudo za juu, hilali mara nyingi huwa chini ya upeo wa macho au kwa pembe ndogo, hivyo kuiona huwa vigumu hata inapokuwa imejitenga vya kutosha kijiometri."
+      }
+    },
+    "Criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kigezo"
+      }
+    },
+    "Current Location: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo la Sasa: %@"
+      }
+    },
+    "Current adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rekebisho la sasa: %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "dakika %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "dakika %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Current moon phase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Awamu ya sasa ya mwezi"
+      }
+    },
+    "Day-before time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saa ya kikumbusho cha usiku uliotangulia"
+      }
+    },
+    "Decrease %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Punguza rekebisho la %@"
+      }
+    },
+    "Decrease %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Punguza %@ kwa dakika 1"
+      }
+    },
+    "Decrease %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Punguza saa ya %@ kwa dakika 1"
+      }
+    },
+    "Decrease display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Punguza ukubwa wa onyesho"
+      }
+    },
+    "Detect my location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tambua eneo langu"
+      }
+    },
+    "Detecting location…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inatambua eneo…"
+      }
+    },
+    "Different organisations use different angles for Fajr and Isha.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mashirika tofauti hutumia pembe tofauti kwa Alfajiri na Isha."
+      }
+    },
+    "Dismiss": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ondoa"
+      }
+    },
+    "Display": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Onyesho"
+      }
+    },
+    "Display Size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ukubwa wa Onyesho"
+      }
+    },
+    "Display size %lld percent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ukubwa wa onyesho: asilimia %lld"
+      }
+    },
+    "Done": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maliza"
+      }
+    },
+    "Easily visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inaonekana kwa urahisi"
+      }
+    },
+    "Enable Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Washa Hali ya Kufunga"
+      }
+    },
+    "End Adhan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maliza Adhana"
+      }
+    },
+    "Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jioni"
+      }
+    },
+    "Export Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hamisha Ramani ya Hilali"
+      }
+    },
+    "Face North, then tap to set Qibla direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Elekea Kaskazini, kisha gusa ili kuweka mwelekeo wa Kibla"
+      }
+    },
+    "Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hali ya Kufunga"
+      }
+    },
+    "Fasting is forbidden today": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kufunga ni haramu leo"
+      }
+    },
+    "Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwisho"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Haipendezi kufunga Ijumaa peke yake. Fikiria kuongeza Alhamisi au Jumamosi."
+      }
+    },
+    "Generating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inaandaa…"
+      }
+    },
+    "Global Summary": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Muhtasari wa Dunia"
+      }
+    },
+    "Global Visibility": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uonekanaji Duniani"
+      }
+    },
+    "Global crescent visibility · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uonekanaji wa hilali duniani · %@"
+      }
+    },
+    "Good conditions": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hali nzuri"
+      }
+    },
+    "Have you moved?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Je, umehama?"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uboreshaji wa Yallop uliofanywa na Ofisi ya Almanaki ya Majini ya Mtukufu Malkia (HMNAO). Fomula ile ile ya thamani ya q, ikiwa na mpango uliorahisishwa wa makundi 4 unaoakisi makadirio ya kisasa ya mwangaza."
+      }
+    },
+    "Hi-res (3072 × 2304)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ubora wa juu (3072 × 2304)"
+      }
+    },
+    "Hijri Calendar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kalenda ya Hijria"
+      }
+    },
+    "Hijri day offset: %@%lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Marekebisho ya siku ya Hijria: %1$@%2$lld"
+      }
+    },
+    "Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uangalizi wa Hilali"
+      }
+    },
+    "Hilal Watch ›": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uangalizi wa Hilali ›"
+      }
+    },
+    "Iftar at": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Futari saa"
+      }
+    },
+    "Iftar lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kikumbusho kabla ya Futari: %lld dk"
+      }
+    },
+    "Implemented by": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeundwa na"
+      }
+    },
+    "Increase %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ongeza rekebisho la %@"
+      }
+    },
+    "Increase %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ongeza %@ kwa dakika 1"
+      }
+    },
+    "Increase %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ongeza saa ya %@ kwa dakika 1"
+      }
+    },
+    "Increase display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ongeza ukubwa wa onyesho"
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah ni programu ya bure yenye msimbo huria. Ikikunufaisha, tafadhali fikiria kutoa mchango kwa jambo jema katika jamii yako — msikiti wa mtaani kwako, benki ya chakula, au shirika lolote la hisani unaloliamini."
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah v1.6 hutumia mahali halisi ulipo kupitia GPS na saa rasmi za eneo kukokotoa nyakati za swala. Tambua eneo lako upya sasa ili kupata maboresho haya?"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inaonekana uko katika %1$@, takriban %2$@ kutoka %3$@. Badilisha mji wa nyakati za swala?"
+      }
+    },
+    "Ka'bah direction marker": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alama ya mwelekeo wa Kaaba"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Baki na mji wa sasa"
+      }
+    },
+    "Launch at Login": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Anzisha Unapoingia"
+      }
+    },
+    "Live Activity (Dynamic Island)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Shughuli ya Moja kwa Moja (Dynamic Island)"
+      }
+    },
+    "Loading cities…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inapakia miji…"
+      }
+    },
+    "Loading…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inapakia…"
+      }
+    },
+    "Local Sighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uangalizi wa Eneo Lako"
+      }
+    },
+    "Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo"
+      }
+    },
+    "Location Unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo Halipatikani"
+      }
+    },
+    "Location accuracy improved": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Usahihi wa eneo umeboreshwa"
+      }
+    },
+    "Location detected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo limetambuliwa"
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Seli za ramani zinaonyesha gridi za 2°×2°. Katika latitudo zaidi ya 60°, seli huonekana zimenyooshwa kwa sababu ya mchoro wa Mercator — thamani halisi hubaki sahihi."
+      }
+    },
+    "Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Njia"
+      }
+    },
+    "Monthly: Ayyam al-Beed (13–15)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kila mwezi: Ayyam al-Beed (13–15)"
+      }
+    },
+    "Mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyamazisha"
+      }
+    },
+    "Mute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyamazisha adhana ya %@"
+      }
+    },
+    "Mute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyamazisha Adhana"
+      }
+    },
+    "Mute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyamazisha adhana zote"
+      }
+    },
+    "Mute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyamazisha sauti zote za adhana"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyamazisha adhana ya swala hii"
+      }
+    },
+    "NEXT": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "IJAYO"
+      }
+    },
+    "No adhaan set for %@. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hakuna adhana iliyowekwa kwa %@. Gusa ili kuweka."
+      }
+    },
+    "No adhaan set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hakuna adhana iliyowekwa. Gusa ili kuweka."
+      }
+    },
+    "No alert for Sunrise. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hakuna tahadhari ya Macheo. Gusa ili kuweka."
+      }
+    },
+    "No alert set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hakuna tahadhari iliyowekwa. Gusa ili kuweka."
+      }
+    },
+    "No upcoming prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hakuna swala inayofuata"
+      }
+    },
+    "Not now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Si sasa"
+      }
+    },
+    "Not visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Haionekani"
+      }
+    },
+    "Notify me on Hilal Watch evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nikumbushe jioni ya Uangalizi wa Hilali"
+      }
+    },
+    "Notify night before fasting day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kumbusha usiku kabla ya siku ya kufunga"
+      }
+    },
+    "OK": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sawa"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Programu ikifunguliwa, angalia eneo lako la sasa na upendekeze kubadilisha mji ikiwa umehama."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Programu ikifunguliwa, angalia eneo lako la sasa na uulize kubadilisha mji ikiwa umehama zaidi ya kilomita 25 kutoka mji uliouhifadhi."
+      }
+    },
+    "Open Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fungua Uangalizi wa Hilali"
+      }
+    },
+    "Open main window →": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fungua dirisha kuu →"
+      }
+    },
+    "Open settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fungua mipangilio"
+      }
+    },
+    "Optical aid": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kifaa cha kuona"
+      }
+    },
+    "Optical aid needed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kifaa cha kuona kinahitajika"
+      }
+    },
+    "Prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Swala"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mkeka wa swala unaoelekea Kibla"
+      }
+    },
+    "Privacy": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Faragha"
+      }
+    },
+    "Qibla compass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dira ya Kibla"
+      }
+    },
+    "Qiblah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kibla"
+      }
+    },
+    "Qiblah Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwelekeo wa Kibla"
+      }
+    },
+    "Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwelekeo wa Kibla"
+      }
+    },
+    "Re-detect": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tambua tena"
+      }
+    },
+    "Recalibrate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sahihisha upya"
+      }
+    },
+    "Receive a notification ~30 min before sunset on the 29th of the Hijri month": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pokea arifa takriban dakika 30 kabla ya machweo siku ya 29 ya mwezi wa Hijria"
+      }
+    },
+    "Reset": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weka upya"
+      }
+    },
+    "Reset adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weka upya marekebisho"
+      }
+    },
+    "Reset all adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weka upya marekebisho yote"
+      }
+    },
+    "Reset display size to default": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rudisha ukubwa wa onyesho kuwa chaguo-msingi"
+      }
+    },
+    "STOP": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "SIMAMISHA"
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Haipendezi kufunga Jumamosi peke yake. Fikiria kuongeza Ijumaa."
+      }
+    },
+    "Save": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hifadhi"
+      }
+    },
+    "Select Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Chagua Eneo Lako"
+      }
+    },
+    "Select a city": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Chagua mji"
+      }
+    },
+    "Select a country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Chagua nchi"
+      }
+    },
+    "Select a location first": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Chagua eneo kwanza"
+      }
+    },
+    "Select adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Chagua adhana ya %@"
+      }
+    },
+    "Select the calculation method used in your region.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Chagua njia ya kuhesabu inayotumika katika eneo lako."
+      }
+    },
+    "Send system notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tuma arifa za mfumo"
+      }
+    },
+    "Set Qibla Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weka Mwelekeo wa Kibla"
+      }
+    },
+    "Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mipangilio"
+      }
+    },
+    "Share": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Shiriki"
+      }
+    },
+    "Share Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Shiriki Ramani ya Hilali"
+      }
+    },
+    "Shia tradition: commemoration day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Desturi ya Washia: siku ya kumbukumbu"
+      }
+    },
+    "Show Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Onyesha mwelekeo wa Kibla"
+      }
+    },
+    "Show Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Onyesha Nyakati za Sunna"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Huonyesha muda uliobaki hadi swala inayofuata ndani ya Dynamic Island na kwenye skrini iliyofungwa siku nzima"
+      }
+    },
+    "Sound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sauti"
+      }
+    },
+    "Start Iqamah automatically when you log in": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Anzisha Iqamah kiotomatiki unapoingia"
+      }
+    },
+    "Step %lld of %lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hatua %1$lld kati ya %2$lld"
+      }
+    },
+    "Stop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Simamisha"
+      }
+    },
+    "Stop adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Simamisha adhana"
+      }
+    },
+    "Stop preview": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Simamisha onyesho la awali"
+      }
+    },
+    "Suhoor ends": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Daku inaisha"
+      }
+    },
+    "Suhoor lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kikumbusho kabla ya Daku kuisha: %lld dk"
+      }
+    },
+    "Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyakati za Sunna"
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyakati za Sunna, imekunjwa. Gusa ili kupanua."
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyakati za Sunna, imepanuliwa. Gusa ili kukunja."
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Funga ya Sunna kwa Wasunni"
+      }
+    },
+    "Sunrise at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Macheo saa %@"
+      }
+    },
+    "Support": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Msaada"
+      }
+    },
+    "Switch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Badilisha"
+      }
+    },
+    "TIME FOR PRAYER": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "NI WAKATI WA SWALA"
+      }
+    },
+    "Tabular": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jedwali"
+      }
+    },
+    "Tahajjud and Duha prayer windows": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Vipindi vya swala za Tahajudi na Dhuha"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gusa ili kuweka adhana ya %@"
+      }
+    },
+    "The Hanafi school uses a different shadow length calculation.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Madhehebu ya Hanafi hutumia hesabu tofauti ya urefu wa kivuli."
+      }
+    },
+    "The S-Curve": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mkunjo wa S"
+      }
+    },
+    "Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saa"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Muda hadi %1$@: %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Muda hadi swala inayofuata"
+      }
+    },
+    "Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyakati"
+      }
+    },
+    "Today · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Leo · %@"
+      }
+    },
+    "Tomorrow · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kesho · %@"
+      }
+    },
+    "Try Again": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaribu Tena"
+      }
+    },
+    "Umm Al-Qura": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Umm Al-Qura"
+      }
+    },
+    "Unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rudisha sauti"
+      }
+    },
+    "Unmute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rudisha sauti ya adhana ya %@"
+      }
+    },
+    "Unmute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rudisha Sauti ya Adhana"
+      }
+    },
+    "Unmute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rudisha adhana zote"
+      }
+    },
+    "Unmute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rudisha sauti zote za adhana"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rudisha adhana ya swala hii"
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hutumia pembe ya mwanga ARCL na ARCV kukokotoa thamani ya q. Makundi sita (A–F) yamepunguzwa hadi A–D. Inategemea majedwali ya Indian Astronomical Ephemeris."
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hutumia upana wa hilali W (dakika-tao) na pembe ya kuona ARCV. Imehakikiwa dhidi ya uchunguzi 737 wa ICOP. Makundi A–D yanatokana na V = ARCV − f(W)."
+      }
+    },
+    "Version %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Toleo %@"
+      }
+    },
+    "Visibility Scale": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kipimo cha Uonekanaji"
+      }
+    },
+    "We'll use your location to calculate accurate prayer times.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tutatumia eneo lako kukokotoa nyakati sahihi za swala."
+      }
+    },
+    "Weekly schedule": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ratiba ya kila wiki"
+      }
+    },
+    "Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo Lako"
+      }
+    },
+    "a11y.listSeparator": {
+      "stringUnit": {
+        "state": "translated",
+        "value": ", "
+      }
+    },
+    "adhaan.option.noAdhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bila adhana"
+      }
+    },
+    "adhaan.option.noAlert": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bila tahadhari"
+      }
+    },
+    "adhaanChip.a11y.selected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@, imechaguliwa"
+      }
+    },
+    "banner.arc.maghribShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maghr"
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tafsiri hii ni ya majaribio na inaweza kuwa na makosa. Tusaidie kuiboresha kwa kuripoti kila kinachoonekana si sahihi."
+      }
+    },
+    "betaNotice.ok": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sawa"
+      }
+    },
+    "betaNotice.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tafsiri ya majaribio"
+      }
+    },
+    "compass.E": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "M"
+      }
+    },
+    "compass.N": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "K"
+      }
+    },
+    "compass.NE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "KM"
+      }
+    },
+    "compass.NW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "KMg"
+      }
+    },
+    "compass.S": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ku"
+      }
+    },
+    "compass.SE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "KuM"
+      }
+    },
+    "compass.SW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "KuMg"
+      }
+    },
+    "compass.W": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mg"
+      }
+    },
+    "e.g. 13:30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "k.m. 13:30"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "k.m. 1:30 PM"
+      }
+    },
+    "from %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "kutoka %@"
+      }
+    },
+    "hilal.criterion.hmnao": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "HMNAO"
+      }
+    },
+    "hilal.criterion.odeh": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Odeh"
+      }
+    },
+    "hilal.criterion.yallop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yallop"
+      }
+    },
+    "hilal.evening.d29": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jioni ya 29"
+      }
+    },
+    "hilal.evening.d30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jioni ya 30"
+      }
+    },
+    "hilal.monthLabel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ — Inathibitisha mwanzo wa mwezi ujao wa Hijria"
+      }
+    },
+    "hilal.picker.criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kigezo"
+      }
+    },
+    "hilal.picker.evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jioni"
+      }
+    },
+    "hilal.share.encodeFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kusimba picha."
+      }
+    },
+    "hilal.share.snapshotFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kutengeneza picha ya ramani."
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uangalizi wa Hilali · %1$@ · %2$@ ya dunia ambapo hilali inaonekana kwa urahisi · kupitia Iqamah"
+      }
+    },
+    "hilal.sighting.arcl": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pembe ya Mwanga"
+      }
+    },
+    "hilal.sighting.arcv": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pembe ya Kuona"
+      }
+    },
+    "hilal.sighting.width": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Upana wa Hilali"
+      }
+    },
+    "main.hilalWatchTonight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uangalizi wa Hilali leo jioni"
+      }
+    },
+    "menu.about": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kuhusu Iqamah"
+      }
+    },
+    "menu.moonSighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uangalizi wa Mwezi…"
+      }
+    },
+    "menu.openMainWindow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fungua Dirisha Kuu"
+      }
+    },
+    "menu.quit": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Funga Iqamah"
+      }
+    },
+    "menu.settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mipangilio"
+      }
+    },
+    "moon.phase.a11y": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$#@days@"
+      },
+      "substitutions": {
+        "days": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "umri wa siku %arg"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "umri wa siku %arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "moon.phase.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Robo ya Kwanza"
+      }
+    },
+    "moon.phase.fullMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwezi Mpevu"
+      }
+    },
+    "moon.phase.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Robo ya Mwisho"
+      }
+    },
+    "moon.phase.newMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwezi Mpya"
+      }
+    },
+    "moon.phase.waningCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hilali Inayopungua"
+      }
+    },
+    "moon.phase.waningGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwezi Unaopungua Kupita Nusu"
+      }
+    },
+    "moon.phase.waxingCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hilali Inayokua"
+      }
+    },
+    "moon.phase.waxingGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwezi Unaokua Kupita Nusu"
+      }
+    },
+    "moveAlert.currentLocationFallback": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "eneo lako la sasa"
+      }
+    },
+    "popover.moon.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Robo 1"
+      }
+    },
+    "popover.moon.full": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mpevu"
+      }
+    },
+    "popover.moon.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Robo 3"
+      }
+    },
+    "popover.moon.new": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mpya"
+      }
+    },
+    "popover.moon.waning": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Unapungua"
+      }
+    },
+    "popover.moon.waxing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Unakua"
+      }
+    },
+    "prayerRow.a11y.adjusted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "imerekebishwa %lld dk"
+      }
+    },
+    "prayerRow.a11y.atTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ saa %2$@"
+      }
+    },
+    "prayerRow.a11y.muted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "imenyamazishwa"
+      }
+    },
+    "prayerRow.a11y.nextPrayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "swala inayofuata"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ufuatiliaji wa ulimwengu halisi hautumiki kwenye kifaa hiki."
+      }
+    },
+    "qiblah.panel.bearing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwelekeo"
+      }
+    },
+    "qiblah.panel.from": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kutoka"
+      }
+    },
+    "qiblah.panel.makkah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Makka al-Mukarrama"
+      }
+    },
+    "qiblah.panel.to": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kwenda"
+      }
+    },
+    "settings.language.beta": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Beta"
+      }
+    },
+    "settings.language.betaRow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · Beta"
+      }
+    },
+    "settings.language.dismissNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ondoa"
+      }
+    },
+    "settings.language.fallbackNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lugha uliyochagua kwenye kifaa kingine haipatikani katika toleo hili, kwa hivyo Iqamah inatumia lugha ya mfumo."
+      }
+    },
+    "settings.language.nextLaunchNote.iOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lugha mpya itatumika utakapofungua Iqamah tena."
+      }
+    },
+    "settings.language.reportIssue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ripoti tatizo la tafsiri"
+      }
+    },
+    "settings.language.restartAlert.later": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Baadaye"
+      }
+    },
+    "settings.language.restartAlert.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah itatumia lugha mpya baada ya kuanza upya."
+      }
+    },
+    "settings.language.restartAlert.restartNow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Anza Upya Sasa"
+      }
+    },
+    "settings.language.restartAlert.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Anza upya ili ibadilike"
+      }
+    },
+    "settings.language.restartNote.macOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Anza upya Iqamah ili kutumia lugha mpya."
+      }
+    },
+    "settings.launchAtLogin.approvalInfo": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah inaomba kuanza unapoingia. Tafadhali idhinisha katika System Settings → General → Login Items."
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kuwezesha kuanza unapoingia: %@. Jaribu kufungua System Settings → General → Login Items ili kuwezesha Iqamah."
+      }
+    },
+    "settings.location.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo halipatikani — chagua mji mwenyewe"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Swala ya Kati ya Asubuhi"
+      }
+    },
+    "sunnah.tahajjud.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Swala ya Usiku"
+      }
+    },
+    "until %@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "hadi %1$@ saa %2$@"
+      }
+    },
+    "until next": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "hadi ijayo"
+      }
+    },
+    "until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "hadi swala inayofuata"
+      }
+    },
+    "📍 %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %@"
+      }
+    },
+    "📍 %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %1$@ · %2$@"
+      }
+    },
+    "🔔 Alert tones": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🔔 Milio ya tahadhari"
+      }
+    },
+    "🕌 Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕌 Adhana"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "adhaan.name.fajrRecording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhana ya Alfajiri %@"
+      }
+    },
+    "adhaan.name.recording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhana %@"
+      }
+    },
+    "adhaan.name.silent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kimya"
+      }
+    },
+    "adhaan.name.tone_breeze": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Upepo Mwanana"
+      }
+    },
+    "adhaan.name.tone_glass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kengele ya Kioo"
+      }
+    },
+    "adhaan.name.tone_hero": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Shujaa"
+      }
+    },
+    "adhaan.name.tone_ping": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mlio Laini"
+      }
+    },
+    "adhaan.name.tone_tink": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kengele Nyepesi"
+      }
+    },
+    "appearance.dark": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Giza"
+      }
+    },
+    "appearance.light": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwanga"
+      }
+    },
+    "appearance.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mfumo"
+      }
+    },
+    "asr.method.hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanafi"
+      }
+    },
+    "asr.method.standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kawaida (Shafi'i/Maliki/Hanbali)"
+      }
+    },
+    "calc.method.egypt.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mamlaka Kuu ya Upimaji ya Misri"
+      }
+    },
+    "calc.method.egypt.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Misri"
+      }
+    },
+    "calc.method.isna.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jumuiya ya Kiislamu ya Amerika Kaskazini (ISNA)"
+      }
+    },
+    "calc.method.isna.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ISNA"
+      }
+    },
+    "calc.method.jafari.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ja'fari (Washia nje ya Iran)"
+      }
+    },
+    "calc.method.jafari.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ja'fari"
+      }
+    },
+    "calc.method.karachi.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Chuo Kikuu cha Sayansi za Kiislamu, Karachi"
+      }
+    },
+    "calc.method.karachi.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Karachi"
+      }
+    },
+    "calc.method.mwl.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rabita ya Ulimwengu wa Kiislamu"
+      }
+    },
+    "calc.method.mwl.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "MWL"
+      }
+    },
+    "calc.method.tehran.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Taasisi ya Jiofizikia, Chuo Kikuu cha Tehran"
+      }
+    },
+    "calc.method.tehran.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tehran"
+      }
+    },
+    "calc.method.ummAlQura.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Chuo Kikuu cha Umm Al-Qura, Makka"
+      }
+    },
+    "calc.method.ummAlQura.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Umm Al-Qura"
+      }
+    },
+    "calc.recommendedFor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inapendekezwa kwa %@"
+      }
+    },
+    "error.citiesDatabaseCorrupted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hifadhidata ya miji imeharibika: %@. Tafadhali sakinisha upya programu."
+      }
+    },
+    "error.citiesDatabaseLoadFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kupakia hifadhidata ya miji: %@"
+      }
+    },
+    "error.citiesDatabaseNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hifadhidata ya miji haijapatikana. Tafadhali sakinisha upya programu au wasiliana na timu ya msaada."
+      }
+    },
+    "error.hijriConversionFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kubadilisha %@ kuwa kalenda ya Hijria"
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Marekebisho ya wakati wa swala ya dakika %1$@ yako nje ya masafa yanayoruhusiwa (%2$@ hadi %3$@)"
+      }
+    },
+    "error.invalidCalculationMethod": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Njia ya kuhesabu '%@' haitambuliki"
+      }
+    },
+    "error.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Viwianishi si sahihi: latitudo %1$@° (lazima iwe -90 hadi 90), longitudo %2$@° (lazima iwe -180 hadi 180)"
+      }
+    },
+    "error.invalidDate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tarehe si sahihi: %@"
+      }
+    },
+    "error.invalidPrayerTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wakati usio sahihi umekokotolewa kwa %1$@: %2$@"
+      }
+    },
+    "error.invalidQiblahAngle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pembe ya Kibla si sahihi: %@° (lazima iwe 0-360)"
+      }
+    },
+    "error.invalidTimezone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saa za eneo '%@' si sahihi"
+      }
+    },
+    "error.locationServicesDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ufikiaji wa eneo umekataliwa. Tafadhali washa huduma za eneo katika System Settings > Privacy & Security > Location Services."
+      }
+    },
+    "error.locationServicesFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kupata eneo: %@"
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Huduma za eneo zimezuiliwa kwenye kifaa hiki. Tafadhali angalia udhibiti wa wazazi au mipangilio ya usimamizi wa kifaa."
+      }
+    },
+    "error.prayerTimeCalculationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kuhesabu nyakati za swala kumeshindwa: %@"
+      }
+    },
+    "error.reason.citiesDatabase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hifadhidata ya miji ya programu haipo au imeharibika."
+      }
+    },
+    "error.reason.locationPermission": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ruhusa ya eneo inahitajika ili kukokotoa nyakati sahihi za swala kwa eneo lako la sasa."
+      }
+    },
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tafadhali chagua mji sahihi kutoka kwenye orodha au angalia eneo lako la GPS."
+      }
+    },
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fungua System Settings, nenda kwenye Privacy & Security > Location Services, kisha washa ufikiaji wa eneo kwa Iqamah."
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wasiliana na msimamizi wa kifaa chako ili kuwezesha huduma za eneo."
+      }
+    },
+    "error.recovery.reinstall": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaribu kusakinisha upya programu. Tatizo likiendelea, wasiliana na timu ya msaada."
+      }
+    },
+    "error.resourceNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rasilimali inayohitajika '%@' haijapatikana"
+      }
+    },
+    "error.serviceInitializationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kuanzisha %@. Tafadhali anzisha upya programu."
+      }
+    },
+    "error.settingsPersistenceFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kuhifadhi mipangilio: %@"
+      }
+    },
+    "error.unexpectedError": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hitilafu isiyotarajiwa imetokea: %@"
+      }
+    },
+    "fasting.label.iftar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Futari"
+      }
+    },
+    "fasting.label.suhoor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Daku"
+      }
+    },
+    "fasting.prohibited.eidAlAdha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Idi ya Adha"
+      }
+    },
+    "fasting.prohibited.eidAlFitr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Idi ya Fitri"
+      }
+    },
+    "fasting.prohibited.tashriq11": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "11 Dhul-Hijja (Tashriki)"
+      }
+    },
+    "fasting.prohibited.tashriq12": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "12 Dhul-Hijja (Tashriki)"
+      }
+    },
+    "fasting.prohibited.tashriq13": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "13 Dhul-Hijja (Tashriki)"
+      }
+    },
+    "hilal.visibility.A": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inaonekana kwa urahisi"
+      }
+    },
+    "hilal.visibility.B": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inaonekana katika hali nzuri"
+      }
+    },
+    "hilal.visibility.C": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Huenda ikahitaji kifaa cha kuona"
+      }
+    },
+    "hilal.visibility.D": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Haionekani"
+      }
+    },
+    "notification.fasting.iftar.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Futari baada ya dk %lld"
+      }
+    },
+    "notification.fasting.iftar.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Futari baada ya dk %1$lld — Magharibi saa %2$@"
+      }
+    },
+    "notification.fasting.iftar.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ Futari inakaribia"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Daku ya kwanza inaanza usiku huu"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🌙 Ramadhani inaanza kesho"
+      }
+    },
+    "notification.fasting.suhoor.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Daku inaisha baada ya dk %lld"
+      }
+    },
+    "notification.fasting.suhoor.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Daku inaisha baada ya dk %1$lld — Alfajiri saa %2$@"
+      }
+    },
+    "notification.fasting.suhoor.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ Kikumbusho cha Daku"
+      }
+    },
+    "notification.fasting.tomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maandalizi ya Daku yanaanza usiku huu"
+      }
+    },
+    "notification.fasting.tomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕗 Kufunga kesho"
+      }
+    },
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tazama hilali takriban dakika 30 baada ya machweo."
+      }
+    },
+    "notification.hilal.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uangalizi wa Hilali Leo Jioni"
+      }
+    },
+    "notification.prayerTime.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ni wakati wa %@"
+      }
+    },
+    "notification.prayerTime.watchTitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wakati wa %@"
+      }
+    },
+    "prayer.asr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alasiri"
+      }
+    },
+    "prayer.dhuhr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhuhuri"
+      }
+    },
+    "prayer.duha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dhuha"
+      }
+    },
+    "prayer.fajr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alfajiri"
+      }
+    },
+    "prayer.isha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Isha"
+      }
+    },
+    "prayer.maghrib": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Magharibi"
+      }
+    },
+    "prayer.sunrise": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Macheo"
+      }
+    },
+    "prayer.tahajjud": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tahajudi"
+      }
+    },
+    "settings.language.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lugha ya Mfumo"
+      }
+    },
+    "settings.language.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lugha"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "%@: %@%lldm": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@%3$lld dk"
+      }
+    },
+    "24-hour time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Saa 24"
+      }
+    },
+    "All Cities": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Miji Yote"
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sanidi kuwasha kiotomatiki na vikumbusho kwenye iPhone au Mac"
+      }
+    },
+    "Current Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo la Sasa"
+      }
+    },
+    "Enable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Washa"
+      }
+    },
+    "Hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanafi"
+      }
+    },
+    "Heading unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mwelekeo haupatikani"
+      }
+    },
+    "Location needed\nfor Qibla": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo linahitajika\nkwa Kibla"
+      }
+    },
+    "Notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Arifa"
+      }
+    },
+    "Prayer Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nyakati za Swala"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mtetemo wa swala"
+      }
+    },
+    "Set City Manually": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weka Mji Mwenyewe"
+      }
+    },
+    "Standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kawaida"
+      }
+    },
+    "Sunnah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sunna"
+      }
+    },
+    "Update via GPS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sasisha kupitia GPS"
+      }
+    },
+    "Updating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inasasisha…"
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inaonekana uko katika %1$@, takriban %2$@ kutoka %3$@. Badilisha?"
+      }
+    },
+    "watch.location.notSet": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Haijawekwa"
+      }
+    },
+    "watch.locationSetup.detecting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inatambua eneo lako…"
+      }
+    },
+    "watch.locationSetup.enableInSettings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Washa huduma za eneo katika Settings za Watch"
+      }
+    },
+    "watch.locationSetup.timedOut": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Imeshindwa kutambua eneo — fungua Mipangilio ili kuchagua mji."
+      }
+    },
+    "watch.locationSetup.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eneo halipatikani — gusa ili ujaribu tena"
+      }
+    },
+    "watch.qibla.distance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Makka · %.0f km"
+      }
+    },
+    "watch.qibla.face": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Elekea %1$.0f° %2$@"
+      }
+    },
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Unaelekea Kibla ✓"
+      }
+    },
+    "watch.qibla.turnLeft": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geuka %.0f° kushoto"
+      }
+    },
+    "watch.qibla.turnRight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geuka %.0f° kulia"
+      }
+    }
+  },
+  "IqamahLiveActivity/Localizable.xcstrings": {
+    "Open Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fungua Iqamah"
+      }
+    },
+    "at %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "saa %1$@ · %2$@"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "%@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ saa %2$@"
+      }
+    },
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Muda uliobaki hadi swala inayofuata kwenye uso wa saa yako."
+      }
+    },
+    "complication.countdown.hoursMinutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$lldsa %2$llddk"
+      }
+    },
+    "complication.countdown.minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%llddk"
+      }
+    },
+    "complication.countdown.now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sasa"
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Muda uliobaki hadi swala inayofuata kwa eneo lako."
+      }
+    },
+    "widget.prayer.dhuhrShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zuhuri"
+      }
+    }
+  }
+}

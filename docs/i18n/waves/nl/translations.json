@@ -1,0 +1,2688 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "%@ adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ aanpassing: %2$#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg minuut"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg minuten"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ · finished": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · afgelopen"
+      }
+    },
+    "%@ · playing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · wordt afgespeeld"
+      }
+    },
+    "%@, %@. Window: %@ to %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$@. Tijdvenster: %3$@ tot %4$@"
+      }
+    },
+    "%@: %@, %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@, %3$@"
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%#@minutes@ aanpassing"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg minuut"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg minuten"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "24-Hour Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "24-uursklok"
+      }
+    },
+    "29th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29e"
+      }
+    },
+    "29th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29e avond"
+      }
+    },
+    "30th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30e"
+      }
+    },
+    "30th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30e avond"
+      }
+    },
+    "A Free App for the Community": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Een gratis app voor de gemeenschap"
+      }
+    },
+    "A valid location is required to calculate the Qiblah direction.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Een geldige locatie is nodig om de Qibla-richting te berekenen."
+      }
+    },
+    "About": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Over"
+      }
+    },
+    "About Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Over Hilal-waarneming"
+      }
+    },
+    "About Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Over Iqamah"
+      }
+    },
+    "Adhaan for %@: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhan voor %1$@: %2$@. Tik om te wijzigen."
+      }
+    },
+    "Adhaan muted — tap to unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhan gedempt – tik om het geluid weer aan te zetten"
+      }
+    },
+    "Adhaan on — tap to mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhan aan – tik om te dempen"
+      }
+    },
+    "Adhaan: %@ — tap to change": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhan: %@ – tik om te wijzigen"
+      }
+    },
+    "Adhaan: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhan: %@. Tik om te wijzigen."
+      }
+    },
+    "Adj": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aanp."
+      }
+    },
+    "Adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aanpassingen"
+      }
+    },
+    "Alert for Sunrise: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Melding voor zonsopgang: %@. Tik om te wijzigen."
+      }
+    },
+    "Alert tone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Meldingstoon"
+      }
+    },
+    "Alert: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Melding: %@. Tik om te wijzigen."
+      }
+    },
+    "All sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alle geluiden"
+      }
+    },
+    "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaarlijks: 15 Sha'ban – Laylat al-Bara'ah"
+      }
+    },
+    "Annual: 27 Rajab — Mab'ath an-Nabi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaarlijks: 27 Rajab – Mab'ath an-Nabi"
+      }
+    },
+    "Annual: 6 days of Shawwal": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaarlijks: 6 dagen van Shawwal"
+      }
+    },
+    "Annual: Ashura (9+10 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaarlijks: Ashura (9+10 Muharram)"
+      }
+    },
+    "Annual: Day of Arafah (9 Dhul-Hijjah)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaarlijks: dag van Arafah (9 Dhul-Hijjah)"
+      }
+    },
+    "Annual: First 9 of Dhul-Hijjah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaarlijks: eerste 9 dagen van Dhul-Hijjah"
+      }
+    },
+    "Annual: Tasu'a (9 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jaarlijks: Tasu'a (9 Muharram)"
+      }
+    },
+    "Appearance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uiterlijk"
+      }
+    },
+    "Approve in Login Items": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Keur goed in Inlogonderdelen"
+      }
+    },
+    "Asr Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Asr-berekening"
+      }
+    },
+    "Asr Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Asr-methode"
+      }
+    },
+    "Audio unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Audio niet beschikbaar"
+      }
+    },
+    "Auto-detect if I move > 25 km": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Automatisch bepalen als ik me > 25 km verplaats"
+      }
+    },
+    "Auto-enable during Ramadan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Automatisch inschakelen tijdens Ramadan"
+      }
+    },
+    "Back": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Terug"
+      }
+    },
+    "CLOSE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "SLUITEN"
+      }
+    },
+    "Calc'd": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ber."
+      }
+    },
+    "Calc'd → adj → Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ber. → aanp. → Eind"
+      }
+    },
+    "Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Berekening"
+      }
+    },
+    "Calculation Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Berekeningsmethode"
+      }
+    },
+    "Calculation Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Berekeningsinstellingen"
+      }
+    },
+    "Calibrated": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gekalibreerd"
+      }
+    },
+    "Cancel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Annuleer"
+      }
+    },
+    "City": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stad"
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Civiel"
+      }
+    },
+    "Clear all ± minute adjustments and return to calculated times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wis alle aanpassingen van ± minuten en keer terug naar de berekende tijden"
+      }
+    },
+    "Close": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sluit"
+      }
+    },
+    "Computing…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Berekenen…"
+      }
+    },
+    "Continue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ga door"
+      }
+    },
+    "Country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Land"
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De zichtbaarheid van de maansikkel volgt een kenmerkende S-vormige band over de aarde. Nabij de evenaar is de maansikkel makkelijker te zien, omdat de ecliptica daar steiler staat. Op hoge breedtegraden staat de maansikkel vaak onder de horizon of onder een geringe hoek, waardoor waarnemen moeilijk is, ook als de afstand tot de zon geometrisch groot is."
+      }
+    },
+    "Criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Criterium"
+      }
+    },
+    "Current Location: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Huidige locatie: %@"
+      }
+    },
+    "Current adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Huidige aanpassing: %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg minuut"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg minuten"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Current moon phase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Huidige maanfase"
+      }
+    },
+    "Day-before time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tijd de avond ervoor"
+      }
+    },
+    "Decrease %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verlaag aanpassing voor %@"
+      }
+    },
+    "Decrease %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verlaag %@ met 1 minuut"
+      }
+    },
+    "Decrease %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verlaag de tijd van %@ met 1 minuut"
+      }
+    },
+    "Decrease display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verklein weergavegrootte"
+      }
+    },
+    "Detect my location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bepaal mijn locatie"
+      }
+    },
+    "Detecting location…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatie bepalen…"
+      }
+    },
+    "Different organisations use different angles for Fajr and Isha.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verschillende organisaties hanteren verschillende hoeken voor Fajr en Isha."
+      }
+    },
+    "Dismiss": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sluit"
+      }
+    },
+    "Display": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weergave"
+      }
+    },
+    "Display Size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weergavegrootte"
+      }
+    },
+    "Display size %lld percent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weergavegrootte %lld procent"
+      }
+    },
+    "Done": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gereed"
+      }
+    },
+    "Easily visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Goed zichtbaar"
+      }
+    },
+    "Enable Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Schakel vastenmodus in"
+      }
+    },
+    "End Adhan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Beëindig adhan"
+      }
+    },
+    "Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Avond"
+      }
+    },
+    "Export Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Exporteer Hilal-kaart"
+      }
+    },
+    "Face North, then tap to set Qibla direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Richt je naar het noorden en tik om de Qibla-richting in te stellen"
+      }
+    },
+    "Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Vastenmodus"
+      }
+    },
+    "Fasting is forbidden today": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Vasten is vandaag verboden"
+      }
+    },
+    "Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eind"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alleen op vrijdag vasten wordt afgeraden. Overweeg donderdag of zaterdag erbij te nemen."
+      }
+    },
+    "Generating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Genereren…"
+      }
+    },
+    "Global Summary": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wereldwijd overzicht"
+      }
+    },
+    "Global Visibility": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wereldwijde zichtbaarheid"
+      }
+    },
+    "Global crescent visibility · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wereldwijde zichtbaarheid van de maansikkel · %@"
+      }
+    },
+    "Good conditions": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Goede omstandigheden"
+      }
+    },
+    "Have you moved?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ben je op een andere locatie?"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verfijning van Yallop door het Nautical Almanac Office van Hare Majesteit. Dezelfde q-waardeformule met een vereenvoudigd schema van 4 categorieën dat moderne fotometrische schattingen weerspiegelt."
+      }
+    },
+    "Hi-res (3072 × 2304)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hoge resolutie (3072 × 2304)"
+      }
+    },
+    "Hijri Calendar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hijri-kalender"
+      }
+    },
+    "Hijri day offset: %@%lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hijri-dagverschil: %1$@%2$lld"
+      }
+    },
+    "Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hilal-waarneming"
+      }
+    },
+    "Hilal Watch ›": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hilal-waarneming ›"
+      }
+    },
+    "Iftar at": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iftar om"
+      }
+    },
+    "Iftar lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Voorlooptijd iftar: %lld min"
+      }
+    },
+    "Implemented by": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ontwikkeld door"
+      }
+    },
+    "Increase %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verhoog aanpassing voor %@"
+      }
+    },
+    "Increase %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verhoog %@ met 1 minuut"
+      }
+    },
+    "Increase %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verhoog de tijd van %@ met 1 minuut"
+      }
+    },
+    "Increase display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Vergroot weergavegrootte"
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah is gratis en open source. Heb je er baat bij, overweeg dan een gift aan een goed doel in je gemeenschap: je moskee, een voedselbank of een andere organisatie die je vertrouwt."
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah v1.6 gebruikt je exacte GPS-positie en de officiële tijdzone om gebedstijden te berekenen. Wil je je locatie nu opnieuw bepalen om de verbetering toe te passen?"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Het lijkt erop dat je in %1$@ bent, ongeveer %2$@ van %3$@. Wil je de stad voor je gebedstijden wijzigen?"
+      }
+    },
+    "Ka'bah direction marker": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Markering voor de richting van de Kaaba"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Behoud huidige"
+      }
+    },
+    "Launch at Login": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Open bij inloggen"
+      }
+    },
+    "Live Activity (Dynamic Island)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Live activiteit (Dynamic Island)"
+      }
+    },
+    "Loading cities…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Steden laden…"
+      }
+    },
+    "Loading…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Laden…"
+      }
+    },
+    "Local Sighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lokale waarneming"
+      }
+    },
+    "Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatie"
+      }
+    },
+    "Location Unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatie niet beschikbaar"
+      }
+    },
+    "Location accuracy improved": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatienauwkeurigheid verbeterd"
+      }
+    },
+    "Location detected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatie bepaald"
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kaartcellen tonen rastercellen van 2°×2°. Boven 60° breedtegraad lijken de cellen uitgerekt door de Mercator-projectie; de onderliggende waarden blijven nauwkeurig."
+      }
+    },
+    "Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Methode"
+      }
+    },
+    "Monthly: Ayyam al-Beed (13–15)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maandelijks: Ayyam al-Beed (13–15)"
+      }
+    },
+    "Mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dempen"
+      }
+    },
+    "Mute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Demp adhan voor %@"
+      }
+    },
+    "Mute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Demp adhan"
+      }
+    },
+    "Mute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Demp alle adhans"
+      }
+    },
+    "Mute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Demp alle adhangeluiden"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Demp adhan voor dit gebed"
+      }
+    },
+    "NEXT": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "VOLGENDE"
+      }
+    },
+    "No adhaan set for %@. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geen adhan ingesteld voor %@. Tik om in te stellen."
+      }
+    },
+    "No adhaan set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geen adhan ingesteld. Tik om in te stellen."
+      }
+    },
+    "No alert for Sunrise. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geen melding voor zonsopgang. Tik om in te stellen."
+      }
+    },
+    "No alert set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geen melding ingesteld. Tik om in te stellen."
+      }
+    },
+    "No upcoming prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geen volgend gebed"
+      }
+    },
+    "Not now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Niet nu"
+      }
+    },
+    "Not visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Niet zichtbaar"
+      }
+    },
+    "Notify me on Hilal Watch evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stuur me een melding op de avond van de Hilal-waarneming"
+      }
+    },
+    "Notify night before fasting day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stuur een melding de avond voor een vastendag"
+      }
+    },
+    "OK": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "OK"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bij het openen wordt je huidige locatie gecontroleerd en wordt voorgesteld van stad te wisselen als je je hebt verplaatst."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bij het openen wordt je huidige locatie gecontroleerd en wordt gevraagd of je van stad wilt wisselen als je je meer dan 25 kilometer van je opgeslagen stad hebt verplaatst."
+      }
+    },
+    "Open Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Open Hilal-waarneming"
+      }
+    },
+    "Open main window →": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Open hoofdvenster →"
+      }
+    },
+    "Open settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Open instellingen"
+      }
+    },
+    "Optical aid": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hulpmiddel"
+      }
+    },
+    "Optical aid needed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Optisch hulpmiddel nodig"
+      }
+    },
+    "Prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gebed"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gebedskleed gericht op de Qibla"
+      }
+    },
+    "Privacy": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Privacy"
+      }
+    },
+    "Qibla compass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Qibla-kompas"
+      }
+    },
+    "Qiblah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Qibla"
+      }
+    },
+    "Qiblah Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Qibla-richting"
+      }
+    },
+    "Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Qibla-richting"
+      }
+    },
+    "Re-detect": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Opnieuw bepalen"
+      }
+    },
+    "Recalibrate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kalibreer opnieuw"
+      }
+    },
+    "Receive a notification ~30 min before sunset on the 29th of the Hijri month": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ontvang een melding ~30 min voor zonsondergang op de 29e van de Hijri-maand"
+      }
+    },
+    "Reset": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Herstel"
+      }
+    },
+    "Reset adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Herstel aanpassingen"
+      }
+    },
+    "Reset all adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Herstel alle aanpassingen"
+      }
+    },
+    "Reset display size to default": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zet weergavegrootte terug naar standaard"
+      }
+    },
+    "STOP": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "STOP"
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alleen op zaterdag vasten wordt afgeraden. Overweeg vrijdag erbij te nemen."
+      }
+    },
+    "Save": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bewaar"
+      }
+    },
+    "Select Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kies je locatie"
+      }
+    },
+    "Select a city": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kies een stad"
+      }
+    },
+    "Select a country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kies een land"
+      }
+    },
+    "Select a location first": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kies eerst een locatie"
+      }
+    },
+    "Select adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kies adhan voor %@"
+      }
+    },
+    "Select the calculation method used in your region.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kies de berekeningsmethode die in jouw regio wordt gebruikt."
+      }
+    },
+    "Send system notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stuur systeemmeldingen"
+      }
+    },
+    "Set Qibla Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stel Qibla-richting in"
+      }
+    },
+    "Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Instellingen"
+      }
+    },
+    "Share": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Deel"
+      }
+    },
+    "Share Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Deel Hilal-kaart"
+      }
+    },
+    "Shia tradition: commemoration day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sjiitische traditie: herdenkingsdag"
+      }
+    },
+    "Show Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Toon Qibla-richting"
+      }
+    },
+    "Show Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Toon Sunnah-tijden"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Toont de hele dag de aftelling tot het gebed in het Dynamic Island en op het toegangsscherm"
+      }
+    },
+    "Sound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geluid"
+      }
+    },
+    "Start Iqamah automatically when you log in": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Open Iqamah automatisch wanneer je inlogt"
+      }
+    },
+    "Step %lld of %lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stap %1$lld van %2$lld"
+      }
+    },
+    "Stop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stop"
+      }
+    },
+    "Stop adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stop adhan"
+      }
+    },
+    "Stop preview": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stop voorbeeld"
+      }
+    },
+    "Suhoor ends": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Suhoor eindigt"
+      }
+    },
+    "Suhoor lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Voorlooptijd suhoor: %lld min"
+      }
+    },
+    "Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sunnah-tijden"
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sunnah-tijden, ingeklapt. Tik om uit te klappen."
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sunnah-tijden, uitgeklapt. Tik om in te klappen."
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sunnah-vasten (soennitisch)"
+      }
+    },
+    "Sunrise at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zonsopgang om %@"
+      }
+    },
+    "Support": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ondersteuning"
+      }
+    },
+    "Switch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wissel"
+      }
+    },
+    "TIME FOR PRAYER": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "TIJD VOOR HET GEBED"
+      }
+    },
+    "Tabular": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tabellarisch"
+      }
+    },
+    "Tahajjud and Duha prayer windows": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tijdvensters van het Tahajjud- en Duha-gebed"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tik om adhan in te stellen voor %@"
+      }
+    },
+    "The Hanafi school uses a different shadow length calculation.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De hanafitische school hanteert een andere berekening van de schaduwlengte."
+      }
+    },
+    "The S-Curve": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De S-curve"
+      }
+    },
+    "Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tijd"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tijd tot %1$@: %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tijd tot het volgende gebed"
+      }
+    },
+    "Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tijden"
+      }
+    },
+    "Today · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Vandaag · %@"
+      }
+    },
+    "Tomorrow · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Morgen · %@"
+      }
+    },
+    "Try Again": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Probeer opnieuw"
+      }
+    },
+    "Umm Al-Qura": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Umm Al-Qura"
+      }
+    },
+    "Unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geluid aan"
+      }
+    },
+    "Unmute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zet adhan voor %@ weer aan"
+      }
+    },
+    "Unmute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zet adhan weer aan"
+      }
+    },
+    "Unmute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zet alle adhans weer aan"
+      }
+    },
+    "Unmute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zet alle adhangeluiden weer aan"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zet adhan voor dit gebed weer aan"
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gebruikt de lichtboog ARCL en ARCV om een q-waarde te berekenen. Zes categorieën (A–F) zijn samengevoegd tot A–D. Gebaseerd op tabellen van de Indian Astronomical Ephemeris."
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gebruikt de breedte W van de maansikkel (boogminuten) en de zichtbaarheidsboog ARCV. Gevalideerd aan de hand van 737 ICOP-waarnemingen. Categorieën A–D gebaseerd op V = ARCV − f(W)."
+      }
+    },
+    "Version %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Versie %@"
+      }
+    },
+    "Visibility Scale": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zichtbaarheidsschaal"
+      }
+    },
+    "We'll use your location to calculate accurate prayer times.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "We gebruiken je locatie om nauwkeurige gebedstijden te berekenen."
+      }
+    },
+    "Weekly schedule": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Weekschema"
+      }
+    },
+    "Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Jouw locatie"
+      }
+    },
+    "a11y.listSeparator": {
+      "stringUnit": {
+        "state": "translated",
+        "value": ", "
+      }
+    },
+    "adhaan.option.noAdhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geen adhan"
+      }
+    },
+    "adhaan.option.noAlert": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Geen melding"
+      }
+    },
+    "adhaanChip.a11y.selected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@, geselecteerd"
+      }
+    },
+    "banner.arc.maghribShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Magh."
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Deze vertaling is voorlopig en kan fouten bevatten. Help ons haar te verbeteren door te melden wat er niet klopt."
+      }
+    },
+    "betaNotice.ok": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "OK"
+      }
+    },
+    "betaNotice.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Voorlopige vertaling"
+      }
+    },
+    "compass.E": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "O"
+      }
+    },
+    "compass.N": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "N"
+      }
+    },
+    "compass.NE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "NO"
+      }
+    },
+    "compass.NW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "NW"
+      }
+    },
+    "compass.S": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Z"
+      }
+    },
+    "compass.SE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ZO"
+      }
+    },
+    "compass.SW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ZW"
+      }
+    },
+    "compass.W": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "W"
+      }
+    },
+    "e.g. 13:30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "bijv. 13:30"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "bijv. 1:30 p.m."
+      }
+    },
+    "from %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "vanuit %@"
+      }
+    },
+    "hilal.criterion.hmnao": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "HMNAO"
+      }
+    },
+    "hilal.criterion.odeh": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Odeh"
+      }
+    },
+    "hilal.criterion.yallop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Yallop"
+      }
+    },
+    "hilal.evening.d29": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29e avond"
+      }
+    },
+    "hilal.evening.d30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30e avond"
+      }
+    },
+    "hilal.monthLabel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ – bevestigt het begin van de volgende Hijri-maand"
+      }
+    },
+    "hilal.picker.criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Criterium"
+      }
+    },
+    "hilal.picker.evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Avond"
+      }
+    },
+    "hilal.share.encodeFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kan de afbeelding niet coderen."
+      }
+    },
+    "hilal.share.snapshotFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kan geen momentopname van de kaart maken."
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hilal-waarneming · %1$@ · %2$@ van de aarde goed zichtbaar · via Iqamah"
+      }
+    },
+    "hilal.sighting.arcl": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lichtboog"
+      }
+    },
+    "hilal.sighting.arcv": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zichtbaarheidsboog"
+      }
+    },
+    "hilal.sighting.width": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Breedte van de maansikkel"
+      }
+    },
+    "main.hilalWatchTonight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hilal-waarneming vanavond"
+      }
+    },
+    "menu.about": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Over Iqamah"
+      }
+    },
+    "menu.moonSighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maanwaarneming…"
+      }
+    },
+    "menu.openMainWindow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Open hoofdvenster"
+      }
+    },
+    "menu.quit": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stop Iqamah"
+      }
+    },
+    "menu.settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Instellingen"
+      }
+    },
+    "moon.phase.a11y": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$#@days@"
+      },
+      "substitutions": {
+        "days": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg dag oud"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg dagen oud"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "moon.phase.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Eerste kwartier"
+      }
+    },
+    "moon.phase.fullMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Volle maan"
+      }
+    },
+    "moon.phase.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Laatste kwartier"
+      }
+    },
+    "moon.phase.newMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nieuwe maan"
+      }
+    },
+    "moon.phase.waningCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Afnemende sikkel"
+      }
+    },
+    "moon.phase.waningGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Afnemende bolle maan"
+      }
+    },
+    "moon.phase.waxingCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wassende sikkel"
+      }
+    },
+    "moon.phase.waxingGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wassende bolle maan"
+      }
+    },
+    "moveAlert.currentLocationFallback": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "je huidige omgeving"
+      }
+    },
+    "popover.moon.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "1e kw."
+      }
+    },
+    "popover.moon.full": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Vol"
+      }
+    },
+    "popover.moon.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "3e kw."
+      }
+    },
+    "popover.moon.new": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nieuw"
+      }
+    },
+    "popover.moon.waning": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Afnemend"
+      }
+    },
+    "popover.moon.waxing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wassend"
+      }
+    },
+    "prayerRow.a11y.adjusted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "aangepast %lld min"
+      }
+    },
+    "prayerRow.a11y.atTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ om %2$@"
+      }
+    },
+    "prayerRow.a11y.muted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "gedempt"
+      }
+    },
+    "prayerRow.a11y.nextPrayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "volgend gebed"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Wereldtracking wordt op dit apparaat niet ondersteund."
+      }
+    },
+    "qiblah.panel.bearing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Peiling"
+      }
+    },
+    "qiblah.panel.from": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Vanaf"
+      }
+    },
+    "qiblah.panel.makkah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mekka al-Mukarramah"
+      }
+    },
+    "qiblah.panel.to": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Naar"
+      }
+    },
+    "settings.language.beta": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bèta"
+      }
+    },
+    "settings.language.betaRow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · Bèta"
+      }
+    },
+    "settings.language.dismissNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sluit"
+      }
+    },
+    "settings.language.fallbackNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De taal die op een ander apparaat is gekozen, is niet beschikbaar in deze versie. Iqamah gebruikt daarom de systeemtaal."
+      }
+    },
+    "settings.language.nextLaunchNote.iOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De nieuwe taal wordt gebruikt als je Iqamah de volgende keer opent."
+      }
+    },
+    "settings.language.reportIssue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Meld een vertaalprobleem"
+      }
+    },
+    "settings.language.restartAlert.later": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Later"
+      }
+    },
+    "settings.language.restartAlert.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah gebruikt de nieuwe taal na het opnieuw opstarten."
+      }
+    },
+    "settings.language.restartAlert.restartNow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Start nu opnieuw op"
+      }
+    },
+    "settings.language.restartAlert.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Start opnieuw op om toe te passen"
+      }
+    },
+    "settings.language.restartNote.macOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Start Iqamah opnieuw op om de nieuwe taal te gebruiken."
+      }
+    },
+    "settings.launchAtLogin.approvalInfo": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah vraagt om bij het inloggen te openen. Keur dit goed in Systeeminstellingen → Algemeen → Inlogonderdelen en extensies."
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kan openen bij inloggen niet inschakelen: %@. Open Systeeminstellingen → Algemeen → Inlogonderdelen en extensies om Iqamah in te schakelen."
+      }
+    },
+    "settings.location.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatie niet beschikbaar – kies handmatig een stad"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ochtendgebed"
+      }
+    },
+    "sunnah.tahajjud.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nachtgebed"
+      }
+    },
+    "until %@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "tot %1$@ om %2$@"
+      }
+    },
+    "until next": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "tot volgende"
+      }
+    },
+    "until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "tot het volgende gebed"
+      }
+    },
+    "📍 %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %@"
+      }
+    },
+    "📍 %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %1$@ · %2$@"
+      }
+    },
+    "🔔 Alert tones": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🔔 Meldingstonen"
+      }
+    },
+    "🕌 Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕌 Adhan"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "adhaan.name.fajrRecording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fajr-adhan %@"
+      }
+    },
+    "adhaan.name.recording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Adhan %@"
+      }
+    },
+    "adhaan.name.silent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stil"
+      }
+    },
+    "adhaan.name.tone_breeze": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zachte bries"
+      }
+    },
+    "adhaan.name.tone_glass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Glazen bel"
+      }
+    },
+    "adhaan.name.tone_hero": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Held"
+      }
+    },
+    "adhaan.name.tone_ping": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zachte ping"
+      }
+    },
+    "adhaan.name.tone_tink": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lichte klank"
+      }
+    },
+    "appearance.dark": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Donker"
+      }
+    },
+    "appearance.light": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Licht"
+      }
+    },
+    "appearance.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Automatisch"
+      }
+    },
+    "asr.method.hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanafi"
+      }
+    },
+    "asr.method.standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Standaard (Shafi'i/Maliki/Hanbali)"
+      }
+    },
+    "calc.method.egypt.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Egyptische Algemene Instantie voor Landmeting"
+      }
+    },
+    "calc.method.egypt.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Egyptisch"
+      }
+    },
+    "calc.method.isna.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Islamitische Vereniging van Noord-Amerika (ISNA)"
+      }
+    },
+    "calc.method.isna.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ISNA"
+      }
+    },
+    "calc.method.jafari.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ja'fari (sjiitisch buiten Iran)"
+      }
+    },
+    "calc.method.jafari.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ja'fari"
+      }
+    },
+    "calc.method.karachi.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Universiteit voor Islamitische Wetenschappen, Karachi"
+      }
+    },
+    "calc.method.karachi.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Karachi"
+      }
+    },
+    "calc.method.mwl.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Moslimwereldliga"
+      }
+    },
+    "calc.method.mwl.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "MWL"
+      }
+    },
+    "calc.method.tehran.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Instituut voor Geofysica, Universiteit van Teheran"
+      }
+    },
+    "calc.method.tehran.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Teheran"
+      }
+    },
+    "calc.method.ummAlQura.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Umm Al-Qura-universiteit, Mekka"
+      }
+    },
+    "calc.method.ummAlQura.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Umm Al-Qura"
+      }
+    },
+    "calc.recommendedFor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aanbevolen voor %@"
+      }
+    },
+    "error.citiesDatabaseCorrupted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De stedendatabase is beschadigd: %@. Installeer de app opnieuw."
+      }
+    },
+    "error.citiesDatabaseLoadFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kan de stedendatabase niet laden: %@"
+      }
+    },
+    "error.citiesDatabaseNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stedendatabase niet gevonden. Installeer de app opnieuw of neem contact op met ondersteuning."
+      }
+    },
+    "error.hijriConversionFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kan %@ niet omzetten naar de Hijri-kalender"
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De aanpassing van %1$@ minuten voor de gebedstijd valt buiten het toegestane bereik (%2$@ tot %3$@)"
+      }
+    },
+    "error.invalidCalculationMethod": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Berekeningsmethode ‘%@’ wordt niet herkend"
+      }
+    },
+    "error.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ongeldige coördinaten: breedtegraad %1$@° (moet tussen -90 en 90 liggen), lengtegraad %2$@° (moet tussen -180 en 180 liggen)"
+      }
+    },
+    "error.invalidDate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ongeldige datum: %@"
+      }
+    },
+    "error.invalidPrayerTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ongeldige tijd berekend voor %1$@: %2$@"
+      }
+    },
+    "error.invalidQiblahAngle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ongeldige Qibla-hoek: %@° (moet tussen 0 en 360 liggen)"
+      }
+    },
+    "error.invalidTimezone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tijdzone ‘%@’ is niet geldig"
+      }
+    },
+    "error.locationServicesDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatietoegang geweigerd. Schakel locatievoorzieningen in via Systeeminstellingen > Privacy en beveiliging > Locatievoorzieningen."
+      }
+    },
+    "error.locationServicesFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatie ophalen mislukt: %@"
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatievoorzieningen zijn beperkt op dit apparaat. Controleer de instellingen voor ouderlijk toezicht of apparaatbeheer."
+      }
+    },
+    "error.prayerTimeCalculationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Berekening van gebedstijden mislukt: %@"
+      }
+    },
+    "error.reason.citiesDatabase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De stedendatabase van de app ontbreekt of is beschadigd."
+      }
+    },
+    "error.reason.locationPermission": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatietoegang is nodig om nauwkeurige gebedstijden voor je huidige locatie te berekenen."
+      }
+    },
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kies een geldige stad uit de lijst of controleer je GPS-locatie."
+      }
+    },
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Open Systeeminstellingen, ga naar Privacy en beveiliging > Locatievoorzieningen en schakel locatietoegang in voor Iqamah."
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Neem contact op met de beheerder van je apparaat om locatievoorzieningen in te schakelen."
+      }
+    },
+    "error.recovery.reinstall": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Probeer de app opnieuw te installeren. Neem contact op met ondersteuning als het probleem zich blijft voordoen."
+      }
+    },
+    "error.resourceNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Vereiste bron ‘%@’ niet gevonden"
+      }
+    },
+    "error.serviceInitializationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kan %@ niet initialiseren. Start de app opnieuw op."
+      }
+    },
+    "error.settingsPersistenceFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kan instellingen niet bewaren: %@"
+      }
+    },
+    "error.unexpectedError": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Er is een onverwachte fout opgetreden: %@"
+      }
+    },
+    "fasting.label.iftar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iftar"
+      }
+    },
+    "fasting.label.suhoor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Suhoor"
+      }
+    },
+    "fasting.prohibited.eidAlAdha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Offerfeest (Eid al-Adha)"
+      }
+    },
+    "fasting.prohibited.eidAlFitr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Suikerfeest (Eid al-Fitr)"
+      }
+    },
+    "fasting.prohibited.tashriq11": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "11 Dhul-Hijjah (tashriq-dag)"
+      }
+    },
+    "fasting.prohibited.tashriq12": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "12 Dhul-Hijjah (tashriq-dag)"
+      }
+    },
+    "fasting.prohibited.tashriq13": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "13 Dhul-Hijjah (tashriq-dag)"
+      }
+    },
+    "hilal.visibility.A": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Goed zichtbaar"
+      }
+    },
+    "hilal.visibility.B": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zichtbaar bij goede omstandigheden"
+      }
+    },
+    "hilal.visibility.C": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mogelijk optisch hulpmiddel nodig"
+      }
+    },
+    "hilal.visibility.D": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Niet zichtbaar"
+      }
+    },
+    "notification.fasting.iftar.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iftar over %lld min"
+      }
+    },
+    "notification.fasting.iftar.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iftar over %1$lld min – Maghrib om %2$@"
+      }
+    },
+    "notification.fasting.iftar.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ Iftar nadert"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De eerste suhoor begint vanavond"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🌙 Ramadan begint morgen"
+      }
+    },
+    "notification.fasting.suhoor.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Suhoor eindigt over %lld min"
+      }
+    },
+    "notification.fasting.suhoor.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Suhoor eindigt over %1$lld min – Fajr om %2$@"
+      }
+    },
+    "notification.fasting.suhoor.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ Suhoor-herinnering"
+      }
+    },
+    "notification.fasting.tomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "De voorbereidingen voor de suhoor beginnen vanavond"
+      }
+    },
+    "notification.fasting.tomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕗 Morgen vasten"
+      }
+    },
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kijk ~30 minuten na zonsondergang uit naar de maansikkel."
+      }
+    },
+    "notification.hilal.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hilal-waarneming vanavond"
+      }
+    },
+    "notification.prayerTime.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Het is tijd voor %@"
+      }
+    },
+    "notification.prayerTime.watchTitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tijd voor %@"
+      }
+    },
+    "prayer.asr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Asr"
+      }
+    },
+    "prayer.dhuhr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dhuhr"
+      }
+    },
+    "prayer.duha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Duha"
+      }
+    },
+    "prayer.fajr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Fajr"
+      }
+    },
+    "prayer.isha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Isha"
+      }
+    },
+    "prayer.maghrib": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Maghrib"
+      }
+    },
+    "prayer.sunrise": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zonsopgang"
+      }
+    },
+    "prayer.tahajjud": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tahajjud"
+      }
+    },
+    "settings.language.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Systeemtaal"
+      }
+    },
+    "settings.language.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Taal"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "%@: %@%lldm": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@%3$lld min"
+      }
+    },
+    "24-hour time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "24-uursklok"
+      }
+    },
+    "All Cities": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alle steden"
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stel schema en herinneringen in op iPhone of Mac"
+      }
+    },
+    "Current Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Huidige locatie"
+      }
+    },
+    "Enable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Inschakelen"
+      }
+    },
+    "Hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hanafi"
+      }
+    },
+    "Heading unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Richting niet beschikbaar"
+      }
+    },
+    "Location needed\nfor Qibla": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatie nodig\nvoor Qibla"
+      }
+    },
+    "Notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Meldingen"
+      }
+    },
+    "Prayer Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gebedstijden"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Haptiek bij gebed"
+      }
+    },
+    "Set City Manually": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stad handmatig kiezen"
+      }
+    },
+    "Standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Standaard"
+      }
+    },
+    "Sunnah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sunnah"
+      }
+    },
+    "Update via GPS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bijwerken via GPS"
+      }
+    },
+    "Updating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bijwerken…"
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Je lijkt in %1$@ te zijn, ~%2$@ van %3$@. Wisselen?"
+      }
+    },
+    "watch.location.notSet": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Niet ingesteld"
+      }
+    },
+    "watch.locationSetup.detecting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Je locatie bepalen…"
+      }
+    },
+    "watch.locationSetup.enableInSettings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Schakel locatie in via de Watch-instellingen"
+      }
+    },
+    "watch.locationSetup.timedOut": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatie kon niet worden bepaald – open Instellingen om een stad te kiezen."
+      }
+    },
+    "watch.locationSetup.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Locatie niet beschikbaar – tik om opnieuw te proberen"
+      }
+    },
+    "watch.qibla.distance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mekka · %.0f km"
+      }
+    },
+    "watch.qibla.face": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Richt je op %1$.0f° %2$@"
+      }
+    },
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gericht op de Qibla ✓"
+      }
+    },
+    "watch.qibla.turnLeft": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Draai %.0f° naar links"
+      }
+    },
+    "watch.qibla.turnRight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Draai %.0f° naar rechts"
+      }
+    }
+  },
+  "IqamahLiveActivity/Localizable.xcstrings": {
+    "Open Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Open Iqamah"
+      }
+    },
+    "at %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "om %1$@ · %2$@"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "%@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ om %2$@"
+      }
+    },
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aftelling tot het volgende gebed op je wijzerplaat."
+      }
+    },
+    "complication.countdown.hoursMinutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$lldu %2$lldm"
+      }
+    },
+    "complication.countdown.minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%lld min"
+      }
+    },
+    "complication.countdown.now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Nu"
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aftelling tot het volgende gebed voor jouw locatie."
+      }
+    },
+    "widget.prayer.dhuhrShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zuhr"
+      }
+    }
+  }
+}

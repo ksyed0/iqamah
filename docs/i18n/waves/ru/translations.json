@@ -1,0 +1,2760 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "%@ adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Корректировка %1$@: %2$#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минута"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минуты"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минут"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минуты"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ · finished": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · завершено"
+      }
+    },
+    "%@ · playing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · воспроизводится"
+      }
+    },
+    "%@, %@. Window: %@ to %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$@. Период: с %3$@ до %4$@"
+      }
+    },
+    "%@: %@, %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@, %3$@"
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Корректировка на %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минуту"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минуты"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минут"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минуты"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "24-Hour Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "24-часовой формат"
+      }
+    },
+    "29th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29-е"
+      }
+    },
+    "29th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вечер 29-го"
+      }
+    },
+    "30th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30-е"
+      }
+    },
+    "30th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вечер 30-го"
+      }
+    },
+    "A Free App for the Community": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Бесплатное приложение для сообщества"
+      }
+    },
+    "A valid location is required to calculate the Qiblah direction.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Для расчёта направления киблы нужно указать корректное местоположение."
+      }
+    },
+    "About": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "О приложении"
+      }
+    },
+    "About Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "О наблюдении за хилалом"
+      }
+    },
+    "About Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Об Iqamah"
+      }
+    },
+    "Adhaan for %@: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азан для %1$@: %2$@. Нажмите, чтобы изменить."
+      }
+    },
+    "Adhaan muted — tap to unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азан выключен — нажмите, чтобы включить"
+      }
+    },
+    "Adhaan on — tap to mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азан включён — нажмите, чтобы выключить"
+      }
+    },
+    "Adhaan: %@ — tap to change": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азан: %@ — нажмите, чтобы изменить"
+      }
+    },
+    "Adhaan: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азан: %@. Нажмите, чтобы изменить."
+      }
+    },
+    "Adj": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Корр."
+      }
+    },
+    "Adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Корректировки"
+      }
+    },
+    "Alert for Sunrise: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сигнал для восхода: %@. Нажмите, чтобы изменить."
+      }
+    },
+    "Alert tone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Звук сигнала"
+      }
+    },
+    "Alert: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сигнал: %@. Нажмите, чтобы изменить."
+      }
+    },
+    "All sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Все звуки"
+      }
+    },
+    "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ежегодно: 15 шаабана — Ляйлят аль-Бараа"
+      }
+    },
+    "Annual: 27 Rajab — Mab'ath an-Nabi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ежегодно: 27 раджаба — Мабъас ан-Наби"
+      }
+    },
+    "Annual: 6 days of Shawwal": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ежегодно: 6 дней шавваля"
+      }
+    },
+    "Annual: Ashura (9+10 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ежегодно: Ашура (9+10 мухаррама)"
+      }
+    },
+    "Annual: Day of Arafah (9 Dhul-Hijjah)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ежегодно: День Арафа (9 зуль-хиджа)"
+      }
+    },
+    "Annual: First 9 of Dhul-Hijjah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ежегодно: первые 9 дней зуль-хиджа"
+      }
+    },
+    "Annual: Tasu'a (9 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ежегодно: Тасуа (9 мухаррама)"
+      }
+    },
+    "Appearance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Оформление"
+      }
+    },
+    "Approve in Login Items": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Подтвердите в «Объектах входа»"
+      }
+    },
+    "Asr Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Расчёт времени Аср"
+      }
+    },
+    "Asr Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Метод расчёта времени Аср"
+      }
+    },
+    "Audio unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Аудио недоступно"
+      }
+    },
+    "Auto-detect if I move > 25 km": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Автоопределение при перемещении более чем на 25 км"
+      }
+    },
+    "Auto-enable during Ramadan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включать автоматически в Рамадан"
+      }
+    },
+    "Back": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Назад"
+      }
+    },
+    "CLOSE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Закрыть"
+      }
+    },
+    "Calc'd": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Расч."
+      }
+    },
+    "Calc'd → adj → Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Расч. → корр. → Итог"
+      }
+    },
+    "Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Расчёт"
+      }
+    },
+    "Calculation Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Метод расчёта"
+      }
+    },
+    "Calculation Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Настройки расчёта"
+      }
+    },
+    "Calibrated": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Откалибровано"
+      }
+    },
+    "Cancel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отмена"
+      }
+    },
+    "City": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Город"
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Гражданский"
+      }
+    },
+    "Clear all ± minute adjustments and return to calculated times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сбросить все корректировки в минутах и вернуться к расчётному времени"
+      }
+    },
+    "Close": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Закрыть"
+      }
+    },
+    "Computing…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вычисление…"
+      }
+    },
+    "Continue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Продолжить"
+      }
+    },
+    "Country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Страна"
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Видимость серпа образует характерную S-образную полосу на земном шаре. Вблизи экватора серп виден легче, так как эклиптика расположена более вертикально. В высоких широтах серп часто находится под горизонтом или под малым углом к нему, поэтому увидеть его трудно, даже если угловое расстояние от Солнца достаточно велико."
+      }
+    },
+    "Criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Критерий"
+      }
+    },
+    "Current Location: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Текущее местоположение: %@"
+      }
+    },
+    "Current adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Текущая корректировка: %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минута"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минуты"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минут"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg минуты"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Current moon phase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Текущая фаза Луны"
+      }
+    },
+    "Day-before time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время накануне"
+      }
+    },
+    "Decrease %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уменьшить корректировку: %@"
+      }
+    },
+    "Decrease %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уменьшить время %@ на 1 минуту"
+      }
+    },
+    "Decrease %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уменьшить время %@ на 1 минуту"
+      }
+    },
+    "Decrease display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уменьшить размер интерфейса"
+      }
+    },
+    "Detect my location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Определить моё местоположение"
+      }
+    },
+    "Detecting location…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Определение местоположения…"
+      }
+    },
+    "Different organisations use different angles for Fajr and Isha.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Разные организации используют разные углы для намазов Фаджр и Иша."
+      }
+    },
+    "Dismiss": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Скрыть"
+      }
+    },
+    "Display": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отображение"
+      }
+    },
+    "Display Size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Размер интерфейса"
+      }
+    },
+    "Display size %lld percent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Размер интерфейса, в процентах: %lld"
+      }
+    },
+    "Done": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Готово"
+      }
+    },
+    "Easily visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Хорошо видно"
+      }
+    },
+    "Enable Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включить режим поста"
+      }
+    },
+    "End Adhan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Завершить азан"
+      }
+    },
+    "Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вечер"
+      }
+    },
+    "Export Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Экспортировать карту хилала"
+      }
+    },
+    "Face North, then tap to set Qibla direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Повернитесь на север, затем нажмите, чтобы задать направление киблы"
+      }
+    },
+    "Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Режим поста"
+      }
+    },
+    "Fasting is forbidden today": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сегодня пост запрещён"
+      }
+    },
+    "Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Итог"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Держать пост только в пятницу нежелательно. Добавьте также четверг или субботу."
+      }
+    },
+    "Generating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Создание…"
+      }
+    },
+    "Global Summary": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Общая сводка"
+      }
+    },
+    "Global Visibility": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Видимость в мире"
+      }
+    },
+    "Global crescent visibility · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Видимость серпа в мире · %@"
+      }
+    },
+    "Good conditions": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Хорошие условия"
+      }
+    },
+    "Have you moved?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вы переехали?"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уточнение критерия Яллопа от Управления морского альманаха Её Величества (HMNAO). Та же формула q-значения, но с упрощённой схемой из 4 категорий, отражающей современные фотометрические оценки."
+      }
+    },
+    "Hi-res (3072 × 2304)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Высокое разрешение (3072 × 2304)"
+      }
+    },
+    "Hijri Calendar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Календарь хиджры"
+      }
+    },
+    "Hijri day offset: %@%lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Смещение даты хиджры: %1$@%2$lld"
+      }
+    },
+    "Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Наблюдение за хилалом"
+      }
+    },
+    "Hilal Watch ›": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Наблюдение за хилалом ›"
+      }
+    },
+    "Iftar at": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ифтар в"
+      }
+    },
+    "Iftar lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Напоминание об ифтаре за %lld мин"
+      }
+    },
+    "Implemented by": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Разработчик"
+      }
+    },
+    "Increase %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Увеличить корректировку: %@"
+      }
+    },
+    "Increase %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Увеличить время %@ на 1 минуту"
+      }
+    },
+    "Increase %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Увеличить время %@ на 1 минуту"
+      }
+    },
+    "Increase display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Увеличить размер интерфейса"
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Приложение Iqamah бесплатное и с открытым исходным кодом. Если оно приносит вам пользу, подумайте о пожертвовании на благое дело в вашей общине — местной мечети, продовольственному банку или любой благотворительной организации, которой вы доверяете."
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "В Iqamah v1.6 для расчёта времени намазов используются ваши точные GPS-координаты и достоверный часовой пояс. Определить местоположение заново, чтобы применить улучшение?"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Похоже, вы сейчас здесь: %1$@ — примерно в %2$@ от города «%3$@». Сменить город для времени намазов?"
+      }
+    },
+    "Ka'bah direction marker": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Метка направления на Каабу"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Оставить текущий"
+      }
+    },
+    "Launch at Login": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Запуск при входе"
+      }
+    },
+    "Live Activity (Dynamic Island)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Live Activity в Dynamic Island"
+      }
+    },
+    "Loading cities…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Загрузка городов…"
+      }
+    },
+    "Loading…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Загрузка…"
+      }
+    },
+    "Local Sighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Местное наблюдение"
+      }
+    },
+    "Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Местоположение"
+      }
+    },
+    "Location Unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Местоположение недоступно"
+      }
+    },
+    "Location accuracy improved": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Точность местоположения повышена"
+      }
+    },
+    "Location detected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Местоположение определено"
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ячейки карты соответствуют сетке 2°×2°. На широтах выше 60° ячейки выглядят растянутыми из-за проекции Меркатора — исходные значения остаются точными."
+      }
+    },
+    "Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Метод"
+      }
+    },
+    "Monthly: Ayyam al-Beed (13–15)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ежемесячно: Аййам аль-Бид (13–15)"
+      }
+    },
+    "Mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отключить"
+      }
+    },
+    "Mute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отключить азан для %@"
+      }
+    },
+    "Mute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отключить азан"
+      }
+    },
+    "Mute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отключить азан для всех намазов"
+      }
+    },
+    "Mute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отключить все звуки азана"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отключить азан для этого намаза"
+      }
+    },
+    "NEXT": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Следующий"
+      }
+    },
+    "No adhaan set for %@. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азан для %@ не выбран. Нажмите, чтобы выбрать."
+      }
+    },
+    "No adhaan set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азан не выбран. Нажмите, чтобы выбрать."
+      }
+    },
+    "No alert for Sunrise. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Нет сигнала для восхода. Нажмите, чтобы задать."
+      }
+    },
+    "No alert set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сигнал не задан. Нажмите, чтобы задать."
+      }
+    },
+    "No upcoming prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Нет предстоящего намаза"
+      }
+    },
+    "Not now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не сейчас"
+      }
+    },
+    "Not visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не видно"
+      }
+    },
+    "Notify me on Hilal Watch evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уведомлять в вечер наблюдения за хилалом"
+      }
+    },
+    "Notify night before fasting day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уведомлять вечером накануне дня поста"
+      }
+    },
+    "OK": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ОК"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "При запуске проверять текущее местоположение и предлагать сменить город, если вы переехали."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "При запуске проверять текущее местоположение и предлагать сменить город, если вы удалились более чем на 25 километров от сохранённого города."
+      }
+    },
+    "Open Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Открыть наблюдение за хилалом"
+      }
+    },
+    "Open main window →": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Открыть главное окно →"
+      }
+    },
+    "Open settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Открыть настройки"
+      }
+    },
+    "Optical aid": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Нужна оптика"
+      }
+    },
+    "Optical aid needed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Нужен оптический прибор"
+      }
+    },
+    "Prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Намаз"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Молитвенный коврик, повёрнутый в сторону киблы"
+      }
+    },
+    "Privacy": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Конфиденциальность"
+      }
+    },
+    "Qibla compass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Компас киблы"
+      }
+    },
+    "Qiblah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Кибла"
+      }
+    },
+    "Qiblah Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Направление киблы"
+      }
+    },
+    "Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Направление киблы"
+      }
+    },
+    "Re-detect": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Определить заново"
+      }
+    },
+    "Recalibrate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Откалибровать заново"
+      }
+    },
+    "Receive a notification ~30 min before sunset on the 29th of the Hijri month": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Получать уведомление примерно за 30 мин до заката 29-го числа месяца по хиджре"
+      }
+    },
+    "Reset": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сбросить"
+      }
+    },
+    "Reset adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сбросить корректировки"
+      }
+    },
+    "Reset all adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сбросить все корректировки"
+      }
+    },
+    "Reset display size to default": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вернуть стандартный размер интерфейса"
+      }
+    },
+    "STOP": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Стоп"
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Держать пост только в субботу нежелательно. Добавьте также пятницу."
+      }
+    },
+    "Save": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сохранить"
+      }
+    },
+    "Select Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Выберите местоположение"
+      }
+    },
+    "Select a city": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Выберите город"
+      }
+    },
+    "Select a country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Выберите страну"
+      }
+    },
+    "Select a location first": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сначала выберите местоположение"
+      }
+    },
+    "Select adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Выберите азан для %@"
+      }
+    },
+    "Select the calculation method used in your region.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Выберите метод расчёта, принятый в вашем регионе."
+      }
+    },
+    "Send system notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Отправлять системные уведомления"
+      }
+    },
+    "Set Qibla Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Задать направление киблы"
+      }
+    },
+    "Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Настройки"
+      }
+    },
+    "Share": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Поделиться"
+      }
+    },
+    "Share Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Поделиться картой хилала"
+      }
+    },
+    "Shia tradition: commemoration day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Шиитская традиция: день поминовения"
+      }
+    },
+    "Show Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Показать направление киблы"
+      }
+    },
+    "Show Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Показывать сунна-намазы"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Показывает обратный отсчёт до намаза в Dynamic Island и на экране блокировки в течение дня"
+      }
+    },
+    "Sound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Звук"
+      }
+    },
+    "Start Iqamah automatically when you log in": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Автоматически запускать Iqamah при входе в систему"
+      }
+    },
+    "Step %lld of %lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Шаг %1$lld из %2$lld"
+      }
+    },
+    "Stop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Стоп"
+      }
+    },
+    "Stop adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Остановить азан"
+      }
+    },
+    "Stop preview": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Остановить прослушивание"
+      }
+    },
+    "Suhoor ends": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сухур заканчивается"
+      }
+    },
+    "Suhoor lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Напоминание о сухуре за %lld мин"
+      }
+    },
+    "Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сунна-намазы"
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сунна-намазы, свёрнуто. Нажмите, чтобы развернуть."
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сунна-намазы, развёрнуто. Нажмите, чтобы свернуть."
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Суннитская традиция: пост-сунна"
+      }
+    },
+    "Sunrise at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Восход в %@"
+      }
+    },
+    "Support": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Поддержка"
+      }
+    },
+    "Switch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сменить"
+      }
+    },
+    "TIME FOR PRAYER": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время намаза"
+      }
+    },
+    "Tabular": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Табличный"
+      }
+    },
+    "Tahajjud and Duha prayer windows": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время намазов Тахаджуд и Духа"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Нажмите, чтобы выбрать азан для %@"
+      }
+    },
+    "The Hanafi school uses a different shadow length calculation.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ханафитский мазхаб использует другой способ расчёта длины тени."
+      }
+    },
+    "The S-Curve": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "S-образная кривая"
+      }
+    },
+    "Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "До %1$@ осталось %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время до следующего намаза"
+      }
+    },
+    "Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время"
+      }
+    },
+    "Today · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сегодня · %@"
+      }
+    },
+    "Tomorrow · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Завтра · %@"
+      }
+    },
+    "Try Again": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Повторить"
+      }
+    },
+    "Umm Al-Qura": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Умм аль-Кура"
+      }
+    },
+    "Unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включить"
+      }
+    },
+    "Unmute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включить азан для %@"
+      }
+    },
+    "Unmute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включить азан"
+      }
+    },
+    "Unmute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включить азан для всех намазов"
+      }
+    },
+    "Unmute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включить все звуки азана"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включить азан для этого намаза"
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Использует дугу света ARCL и ARCV для вычисления q-значения. Шесть категорий (A–F) сведены к A–D. Основано на таблицах Индийского астрономического эфемеридного ежегодника."
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Использует ширину серпа W (в угловых минутах) и дугу видимости ARCV. Проверено по 737 наблюдениям ICOP. Категории A–D основаны на V = ARCV − f(W)."
+      }
+    },
+    "Version %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Версия %@"
+      }
+    },
+    "Visibility Scale": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Шкала видимости"
+      }
+    },
+    "We'll use your location to calculate accurate prayer times.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Мы используем ваше местоположение для точного расчёта времени намазов."
+      }
+    },
+    "Weekly schedule": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Расписание по дням недели"
+      }
+    },
+    "Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ваше местоположение"
+      }
+    },
+    "a11y.listSeparator": {
+      "stringUnit": {
+        "state": "translated",
+        "value": ", "
+      }
+    },
+    "adhaan.option.noAdhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Без азана"
+      }
+    },
+    "adhaan.option.noAlert": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Без сигнала"
+      }
+    },
+    "adhaanChip.a11y.selected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@, выбрано"
+      }
+    },
+    "banner.arc.maghribShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Магр."
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Этот перевод предварительный и может содержать ошибки. Помогите нам улучшить его: сообщайте обо всём, что кажется неверным."
+      }
+    },
+    "betaNotice.ok": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ОК"
+      }
+    },
+    "betaNotice.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Предварительный перевод"
+      }
+    },
+    "compass.E": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "В"
+      }
+    },
+    "compass.N": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "С"
+      }
+    },
+    "compass.NE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "СВ"
+      }
+    },
+    "compass.NW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "СЗ"
+      }
+    },
+    "compass.S": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ю"
+      }
+    },
+    "compass.SE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ЮВ"
+      }
+    },
+    "compass.SW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ЮЗ"
+      }
+    },
+    "compass.W": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "З"
+      }
+    },
+    "e.g. 13:30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "напр., 13:30"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "напр., 1:30 PM"
+      }
+    },
+    "from %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Откуда: %@"
+      }
+    },
+    "hilal.criterion.hmnao": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "HMNAO"
+      }
+    },
+    "hilal.criterion.odeh": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Одех"
+      }
+    },
+    "hilal.criterion.yallop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Яллоп"
+      }
+    },
+    "hilal.evening.d29": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вечер 29-го"
+      }
+    },
+    "hilal.evening.d30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вечер 30-го"
+      }
+    },
+    "hilal.monthLabel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ — подтверждает начало следующего месяца по хиджре"
+      }
+    },
+    "hilal.picker.criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Критерий"
+      }
+    },
+    "hilal.picker.evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вечер"
+      }
+    },
+    "hilal.share.encodeFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось закодировать изображение."
+      }
+    },
+    "hilal.share.snapshotFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось создать снимок карты."
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Наблюдение за хилалом · %1$@ · хорошо виден на %2$@ поверхности Земли · через Iqamah"
+      }
+    },
+    "hilal.sighting.arcl": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Дуга света"
+      }
+    },
+    "hilal.sighting.arcv": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Дуга видимости"
+      }
+    },
+    "hilal.sighting.width": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ширина серпа"
+      }
+    },
+    "main.hilalWatchTonight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сегодня вечером наблюдение за хилалом"
+      }
+    },
+    "menu.about": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Об Iqamah"
+      }
+    },
+    "menu.moonSighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Наблюдение за хилалом…"
+      }
+    },
+    "menu.openMainWindow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Открыть главное окно"
+      }
+    },
+    "menu.quit": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Выйти из Iqamah"
+      }
+    },
+    "menu.settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Настройки"
+      }
+    },
+    "moon.phase.a11y": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, возраст: %2$#@days@"
+      },
+      "substitutions": {
+        "days": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg день"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg дня"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg дней"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg дня"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "moon.phase.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Первая четверть"
+      }
+    },
+    "moon.phase.fullMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Полнолуние"
+      }
+    },
+    "moon.phase.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Последняя четверть"
+      }
+    },
+    "moon.phase.newMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Новолуние"
+      }
+    },
+    "moon.phase.waningCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Убывающий серп"
+      }
+    },
+    "moon.phase.waningGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Убывающая выпуклая Луна"
+      }
+    },
+    "moon.phase.waxingCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Растущий серп"
+      }
+    },
+    "moon.phase.waxingGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Растущая выпуклая Луна"
+      }
+    },
+    "moveAlert.currentLocationFallback": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ваше текущее местоположение"
+      }
+    },
+    "popover.moon.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "1-я четв."
+      }
+    },
+    "popover.moon.full": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Полная"
+      }
+    },
+    "popover.moon.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "3-я четв."
+      }
+    },
+    "popover.moon.new": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Новая"
+      }
+    },
+    "popover.moon.waning": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Убывает"
+      }
+    },
+    "popover.moon.waxing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Растёт"
+      }
+    },
+    "prayerRow.a11y.adjusted": {
+      "variations": {
+        "plural": {
+          "one": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "скорректировано на %lld минуту"
+            }
+          },
+          "few": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "скорректировано на %lld минуты"
+            }
+          },
+          "many": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "скорректировано на %lld минут"
+            }
+          },
+          "other": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "скорректировано на %lld минуты"
+            }
+          }
+        }
+      }
+    },
+    "prayerRow.a11y.atTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ в %2$@"
+      }
+    },
+    "prayerRow.a11y.muted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "звук отключён"
+      }
+    },
+    "prayerRow.a11y.nextPrayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "следующий намаз"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Это устройство не поддерживает отслеживание окружающего пространства."
+      }
+    },
+    "qiblah.panel.bearing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азимут"
+      }
+    },
+    "qiblah.panel.from": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Откуда"
+      }
+    },
+    "qiblah.panel.makkah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Мекка аль-Мукаррама"
+      }
+    },
+    "qiblah.panel.to": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Куда"
+      }
+    },
+    "settings.language.beta": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Бета"
+      }
+    },
+    "settings.language.betaRow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · Бета"
+      }
+    },
+    "settings.language.dismissNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Скрыть"
+      }
+    },
+    "settings.language.fallbackNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Язык, выбранный на другом устройстве, недоступен в этой версии, поэтому Iqamah использует язык системы."
+      }
+    },
+    "settings.language.nextLaunchNote.iOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Новый язык будет применён при следующем открытии Iqamah."
+      }
+    },
+    "settings.language.reportIssue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сообщить об ошибке перевода"
+      }
+    },
+    "settings.language.restartAlert.later": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Позже"
+      }
+    },
+    "settings.language.restartAlert.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah применит новый язык после перезапуска."
+      }
+    },
+    "settings.language.restartAlert.restartNow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Перезапустить"
+      }
+    },
+    "settings.language.restartAlert.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Требуется перезапуск"
+      }
+    },
+    "settings.language.restartNote.macOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Перезапустите Iqamah, чтобы применить новый язык."
+      }
+    },
+    "settings.launchAtLogin.approvalInfo": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah запрашивает запуск при входе. Подтвердите в разделе «Системные настройки» → «Основные» → «Объекты входа»."
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось включить запуск при входе: %@. Откройте Системные настройки → Основные → Объекты входа и включите Iqamah."
+      }
+    },
+    "settings.location.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Местоположение недоступно — выберите город вручную"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Предполуденный намаз"
+      }
+    },
+    "sunnah.tahajjud.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ночной намаз"
+      }
+    },
+    "until %@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "до %1$@ в %2$@"
+      }
+    },
+    "until next": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "до следующего"
+      }
+    },
+    "until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "до следующего намаза"
+      }
+    },
+    "📍 %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %@"
+      }
+    },
+    "📍 %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %1$@ · %2$@"
+      }
+    },
+    "🔔 Alert tones": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🔔 Сигналы"
+      }
+    },
+    "🕌 Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕌 Азан"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "adhaan.name.fajrRecording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азан Фаджр %@"
+      }
+    },
+    "adhaan.name.recording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Азан %@"
+      }
+    },
+    "adhaan.name.silent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Без звука"
+      }
+    },
+    "adhaan.name.tone_breeze": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Лёгкий бриз"
+      }
+    },
+    "adhaan.name.tone_glass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Стеклянный колокольчик"
+      }
+    },
+    "adhaan.name.tone_hero": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Герой"
+      }
+    },
+    "adhaan.name.tone_ping": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Мягкий сигнал"
+      }
+    },
+    "adhaan.name.tone_tink": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Лёгкий звон"
+      }
+    },
+    "appearance.dark": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Тёмное"
+      }
+    },
+    "appearance.light": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Светлое"
+      }
+    },
+    "appearance.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Системное"
+      }
+    },
+    "asr.method.hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ханафитский"
+      }
+    },
+    "asr.method.standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Стандартный (шафиитский/маликитский/ханбалитский)"
+      }
+    },
+    "calc.method.egypt.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Египетское общее управление геодезии"
+      }
+    },
+    "calc.method.egypt.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Египетский"
+      }
+    },
+    "calc.method.isna.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Исламское общество Северной Америки (ISNA)"
+      }
+    },
+    "calc.method.isna.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ISNA"
+      }
+    },
+    "calc.method.jafari.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Джафари (шииты за пределами Ирана)"
+      }
+    },
+    "calc.method.jafari.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Джафари"
+      }
+    },
+    "calc.method.karachi.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Университет исламских наук, Карачи"
+      }
+    },
+    "calc.method.karachi.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Карачи"
+      }
+    },
+    "calc.method.mwl.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Всемирная исламская лига"
+      }
+    },
+    "calc.method.mwl.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "MWL"
+      }
+    },
+    "calc.method.tehran.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Институт геофизики Тегеранского университета"
+      }
+    },
+    "calc.method.tehran.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Тегеран"
+      }
+    },
+    "calc.method.ummAlQura.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Университет Умм аль-Кура, Мекка"
+      }
+    },
+    "calc.method.ummAlQura.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Умм аль-Кура"
+      }
+    },
+    "calc.recommendedFor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Рекомендуется для: %@"
+      }
+    },
+    "error.citiesDatabaseCorrupted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "База городов повреждена: %@. Переустановите приложение."
+      }
+    },
+    "error.citiesDatabaseLoadFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось загрузить базу городов: %@"
+      }
+    },
+    "error.citiesDatabaseNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "База городов не найдена. Переустановите приложение или обратитесь в поддержку."
+      }
+    },
+    "error.hijriConversionFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось преобразовать %@ в календарь хиджры"
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Корректировка времени намаза на %1$@ мин выходит за допустимый диапазон (от %2$@ до %3$@)"
+      }
+    },
+    "error.invalidCalculationMethod": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Метод расчёта «%@» не распознан"
+      }
+    },
+    "error.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Недопустимые координаты: широта %1$@° (должна быть от -90 до 90), долгота %2$@° (должна быть от -180 до 180)"
+      }
+    },
+    "error.invalidDate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Недопустимая дата: %@"
+      }
+    },
+    "error.invalidPrayerTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Недопустимое время, рассчитанное для %1$@: %2$@"
+      }
+    },
+    "error.invalidQiblahAngle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Недопустимый угол киблы: %@° (должен быть от 0 до 360)"
+      }
+    },
+    "error.invalidTimezone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Часовой пояс «%@» недопустим"
+      }
+    },
+    "error.locationServicesDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Доступ к геолокации запрещён. Включите службы геолокации в разделе Системные настройки > Конфиденциальность и безопасность > Службы геолокации."
+      }
+    },
+    "error.locationServicesFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось определить местоположение: %@"
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Службы геолокации ограничены на этом устройстве. Проверьте родительский контроль или настройки управления устройством."
+      }
+    },
+    "error.prayerTimeCalculationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось рассчитать время намаза: %@"
+      }
+    },
+    "error.reason.citiesDatabase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "База городов приложения отсутствует или повреждена."
+      }
+    },
+    "error.reason.locationPermission": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Для точного расчёта времени намазов для вашего текущего местоположения требуется разрешение на геолокацию."
+      }
+    },
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Выберите допустимый город из списка или проверьте GPS-местоположение."
+      }
+    },
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Откройте Системные настройки, перейдите в «Конфиденциальность и безопасность» > «Службы геолокации» и включите доступ для Iqamah."
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Обратитесь к администратору устройства, чтобы включить службы геолокации."
+      }
+    },
+    "error.recovery.reinstall": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Попробуйте переустановить приложение. Если проблема не исчезнет, обратитесь в поддержку."
+      }
+    },
+    "error.resourceNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Необходимый ресурс «%@» не найден"
+      }
+    },
+    "error.serviceInitializationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось инициализировать %@. Перезапустите приложение."
+      }
+    },
+    "error.settingsPersistenceFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось сохранить настройки: %@"
+      }
+    },
+    "error.unexpectedError": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Произошла непредвиденная ошибка: %@"
+      }
+    },
+    "fasting.label.iftar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ифтар"
+      }
+    },
+    "fasting.label.suhoor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сухур"
+      }
+    },
+    "fasting.prohibited.eidAlAdha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ид аль-Адха"
+      }
+    },
+    "fasting.prohibited.eidAlFitr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ид аль-Фитр"
+      }
+    },
+    "fasting.prohibited.tashriq11": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "11 зуль-хиджа (день ташрика)"
+      }
+    },
+    "fasting.prohibited.tashriq12": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "12 зуль-хиджа (день ташрика)"
+      }
+    },
+    "fasting.prohibited.tashriq13": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "13 зуль-хиджа (день ташрика)"
+      }
+    },
+    "hilal.visibility.A": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Хорошо видно"
+      }
+    },
+    "hilal.visibility.B": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Видно при хороших условиях"
+      }
+    },
+    "hilal.visibility.C": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Может понадобиться оптика"
+      }
+    },
+    "hilal.visibility.D": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не видно"
+      }
+    },
+    "notification.fasting.iftar.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ифтар через %lld мин"
+      }
+    },
+    "notification.fasting.iftar.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ифтар через %1$lld мин — Магриб в %2$@"
+      }
+    },
+    "notification.fasting.iftar.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ Скоро ифтар"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Первый сухур — сегодня ночью"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🌙 Рамадан начинается завтра"
+      }
+    },
+    "notification.fasting.suhoor.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сухур заканчивается через %lld мин"
+      }
+    },
+    "notification.fasting.suhoor.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сухур заканчивается через %1$lld мин — Фаджр в %2$@"
+      }
+    },
+    "notification.fasting.suhoor.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ Напоминание о сухуре"
+      }
+    },
+    "notification.fasting.tomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Подготовка к сухуру начинается сегодня вечером"
+      }
+    },
+    "notification.fasting.tomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕗 Завтра пост"
+      }
+    },
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ищите лунный серп примерно через 30 минут после заката."
+      }
+    },
+    "notification.hilal.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сегодня вечером наблюдение за хилалом"
+      }
+    },
+    "notification.prayerTime.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Наступило время %@"
+      }
+    },
+    "notification.prayerTime.watchTitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время %@"
+      }
+    },
+    "prayer.asr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Аср"
+      }
+    },
+    "prayer.dhuhr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Зухр"
+      }
+    },
+    "prayer.duha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Духа"
+      }
+    },
+    "prayer.fajr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Фаджр"
+      }
+    },
+    "prayer.isha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Иша"
+      }
+    },
+    "prayer.maghrib": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Магриб"
+      }
+    },
+    "prayer.sunrise": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Восход"
+      }
+    },
+    "prayer.tahajjud": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Тахаджуд"
+      }
+    },
+    "settings.language.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Язык системы"
+      }
+    },
+    "settings.language.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Язык"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "%@: %@%lldm": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@%3$lld мин"
+      }
+    },
+    "24-hour time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "24-часовой формат"
+      }
+    },
+    "All Cities": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Все города"
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Настройте условия и напоминания на iPhone или Mac"
+      }
+    },
+    "Current Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Текущее местоположение"
+      }
+    },
+    "Enable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включить"
+      }
+    },
+    "Hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ханафитский"
+      }
+    },
+    "Heading unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Направление недоступно"
+      }
+    },
+    "Location needed\nfor Qibla": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Нужно местоположение\nдля киблы"
+      }
+    },
+    "Notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Уведомления"
+      }
+    },
+    "Prayer Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Время намазов"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вибросигнал о намазе"
+      }
+    },
+    "Set City Manually": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Выбрать город вручную"
+      }
+    },
+    "Standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Стандартный"
+      }
+    },
+    "Sunnah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сунна"
+      }
+    },
+    "Update via GPS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Обновить по GPS"
+      }
+    },
+    "Updating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Обновление…"
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вы сейчас здесь: %1$@, ~%2$@ от города «%3$@». Сменить?"
+      }
+    },
+    "watch.location.notSet": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не задано"
+      }
+    },
+    "watch.locationSetup.detecting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Определение местоположения…"
+      }
+    },
+    "watch.locationSetup.enableInSettings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Включите геолокацию в настройках Watch"
+      }
+    },
+    "watch.locationSetup.timedOut": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Не удалось определить местоположение — откройте «Настройки» и выберите город."
+      }
+    },
+    "watch.locationSetup.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Местоположение недоступно — нажмите, чтобы повторить"
+      }
+    },
+    "watch.qibla.distance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Мекка · %.0f км"
+      }
+    },
+    "watch.qibla.face": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Повернитесь: %1$.0f° %2$@"
+      }
+    },
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Вы смотрите в сторону киблы ✓"
+      }
+    },
+    "watch.qibla.turnLeft": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Поверните влево на %.0f°"
+      }
+    },
+    "watch.qibla.turnRight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Поверните вправо на %.0f°"
+      }
+    }
+  },
+  "IqamahLiveActivity/Localizable.xcstrings": {
+    "Open Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Открыть Iqamah"
+      }
+    },
+    "at %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "в %1$@ · %2$@"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "%@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ в %2$@"
+      }
+    },
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Обратный отсчёт до следующего намаза на циферблате."
+      }
+    },
+    "complication.countdown.hoursMinutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$lld ч %2$lld мин"
+      }
+    },
+    "complication.countdown.minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%lld мин"
+      }
+    },
+    "complication.countdown.now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Сейчас"
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Обратный отсчёт до следующего намаза для вашего местоположения."
+      }
+    },
+    "widget.prayer.dhuhrShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Зухр"
+      }
+    }
+  }
+}

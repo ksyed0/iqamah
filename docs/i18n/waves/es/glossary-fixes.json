@@ -1,0 +1,19 @@
+{
+ "crescent": {
+  "term": "creciente",
+  "alt": [
+   "luna creciente",
+   "luna menguante",
+   "menguante"
+  ],
+  "note": "Spanish names the waxing crescent 'luna creciente' and the waning crescent 'luna menguante'; 'creciente menguante' is self-contradictory. Alts let moon.phase.waningCrescent = 'Luna menguante' pass the glossary gate."
+ },
+ "ashura": {
+  "term": "Ashura",
+  "alt": [
+   "Áshura",
+   "Ashurá"
+  ],
+  "note": "Unaccented 'Ashura' is the most common form in Spanish (es.wikipedia 'Día de Ashura', Spanish-speaking Muslim usage); 'Áshura' is rare."
+ }
+}

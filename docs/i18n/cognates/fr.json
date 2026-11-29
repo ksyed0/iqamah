@@ -1,5 +1,42 @@
 {
   "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
-  "values": [],
+  "values": [
+    {
+      "value": "OK",
+      "reason": "Same in French (Apple uses OK)."
+    },
+    {
+      "value": "Notifications",
+      "reason": "French word, same spelling (Apple's own term)."
+    },
+    {
+      "value": "Standard",
+      "reason": "French word, same spelling; used for the Asr standard method."
+    },
+    {
+      "value": "Version",
+      "reason": "French word, same spelling."
+    },
+    {
+      "value": "Civil",
+      "reason": "French word, same spelling (calendrier civil)."
+    },
+    {
+      "value": "Final",
+      "reason": "French adjective, same spelling (heure final(e) column header)."
+    },
+    {
+      "value": "Audio",
+      "reason": "French word, same spelling."
+    },
+    {
+      "value": "minute",
+      "reason": "French word, same spelling as English (singular plural-form '%arg minute')."
+    },
+    {
+      "value": "minutes",
+      "reason": "French word, same spelling as English (plural form '%arg minutes')."
+    }
+  ],
   "keys": []
 }

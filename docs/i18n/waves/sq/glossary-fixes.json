@@ -1,0 +1,17 @@
+{
+  "sunnah": {
+    "term": "Suneti",
+    "alt": ["Sunet"],
+    "note": "Reviewer change: 'synet' is also the common Albanian word for circumcision (Fjalori: synet = rrethprerje), so the Islamic-literature spelling 'suneti' (Kur'ani dhe Suneti) is used. Native reviewer to confirm. Stem Sunet covers sunetit, agjërim sunet."
+  },
+  "eid-al-fitr": {
+    "term": "Fitër Bajrami",
+    "alt": ["Fitër Bajram"],
+    "note": "Reviewer change: alt 'Bajrami i Madh' removed. 'Great/Small Bayram' map to different Eids in different regional usages (Turkish 'Büyük Bayram' = Kurban), so they are ambiguous alts (glossary.md section 3 forbids ambiguous alts)."
+  },
+  "eid-al-adha": {
+    "term": "Kurban Bajrami",
+    "alt": ["Kurban Bajram"],
+    "note": "Reviewer change: alt 'Bajrami i Vogël' removed for the same ambiguity reason as eid-al-fitr."
+  }
+}

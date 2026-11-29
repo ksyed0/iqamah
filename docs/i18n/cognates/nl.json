@@ -1,5 +1,91 @@
 {
   "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
-  "values": [],
-  "keys": []
+  "values": [
+    {
+      "value": "OK",
+      "reason": "Apple's Dutch UI uses 'OK' for the confirm button"
+    },
+    {
+      "value": "Privacy",
+      "reason": "Dutch word 'privacy', same spelling (Apple Dutch uses 'Privacy')"
+    },
+    {
+      "value": "Stop",
+      "reason": "Dutch word 'stop', same spelling"
+    },
+    {
+      "value": "Later",
+      "reason": "Dutch word 'later', same spelling (restart alert button)"
+    },
+    {
+      "value": "Audio",
+      "reason": "Dutch word 'audio', same spelling"
+    },
+    {
+      "value": "Hanafi",
+      "reason": "Name of a school of jurisprudence"
+    },
+    {
+      "value": "Iftar",
+      "reason": "Islamic term, used untranslated in Dutch (fast-breaking meal)"
+    },
+    {
+      "value": "Suhoor",
+      "reason": "Islamic term, used untranslated in Dutch (pre-dawn meal)"
+    },
+    {
+      "value": "Sunnah",
+      "reason": "Islamic term, used untranslated in Dutch"
+    },
+    {
+      "value": "Hilal",
+      "reason": "Islamic term, used untranslated in Dutch"
+    },
+    {
+      "value": "Ramadan",
+      "reason": "Dutch spelling of the month of fasting equals the English"
+    },
+    {
+      "value": "Qibla",
+      "reason": "Islamic term, used untranslated in Dutch"
+    },
+    {
+      "value": "Adhan",
+      "reason": "Islamic term, used untranslated in Dutch"
+    },
+    {
+      "value": "Umm",
+      "reason": "Part of the proper name Umm Al-Qura"
+    },
+    {
+      "value": "Al-Qura",
+      "reason": "Part of the proper name Umm Al-Qura"
+    },
+    {
+      "value": "Odeh",
+      "reason": "Surname of the astronomer, proper name"
+    },
+    {
+      "value": "Yallop",
+      "reason": "Surname of the astronomer, proper name"
+    },
+    {
+      "value": "Open",
+      "reason": "Dutch word 'open' (imperative), same spelling as English ('Open Iqamah')"
+    }
+  ],
+  "keys": [
+    {
+      "key": "compass.N",
+      "reason": "N is the Dutch abbreviation for Noord, same as English North"
+    },
+    {
+      "key": "compass.NW",
+      "reason": "NW is the Dutch abbreviation for Noordwest, same as English"
+    },
+    {
+      "key": "compass.W",
+      "reason": "W is the Dutch abbreviation for West, same as English"
+    }
+  ]
 }

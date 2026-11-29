@@ -1,0 +1,364 @@
+{
+  "fajr": {
+    "term": "Subuh",
+    "alt": [
+      "Shubuh",
+      "Fajar"
+    ],
+    "note": "Indonesian convention (Kemenag, spec): Subuh."
+  },
+  "sunrise": {
+    "term": "Terbit",
+    "alt": [
+      "Matahari terbit"
+    ],
+    "note": "Prayer-time tables in Indonesia label it Terbit; long forms say Matahari terbit."
+  },
+  "dhuhr": {
+    "term": "Zuhur",
+    "alt": [
+      "Dzuhur",
+      "Zhuhur"
+    ],
+    "note": "KBBI spelling Zuhur; Dzuhur is the common alternative."
+  },
+  "asr": {
+    "term": "Asar",
+    "alt": [
+      "Ashar"
+    ],
+    "note": "KBBI spelling Asar."
+  },
+  "maghrib": {
+    "term": "Magrib",
+    "alt": [
+      "Maghrib",
+      "Mgrb"
+    ],
+    "note": "KBBI spelling Magrib; kept at 6 letters for the arc label."
+  },
+  "isha": {
+    "term": "Isya",
+    "alt": [
+      "Isyak"
+    ],
+    "note": "KBBI spelling Isya."
+  },
+  "tahajjud": {
+    "term": "Tahajud",
+    "alt": [
+      "Tahajjud"
+    ],
+    "note": "KBBI spelling Tahajud."
+  },
+  "duha": {
+    "term": "Duha",
+    "alt": [
+      "Dhuha"
+    ],
+    "note": "KBBI spelling Duha; Dhuha is a common alternative."
+  },
+  "qibla": {
+    "term": "Kiblat",
+    "alt": [
+      "Qibla",
+      "Qiblah"
+    ],
+    "note": "KBBI spelling Kiblat."
+  },
+  "adhan": {
+    "term": "Azan",
+    "alt": [
+      "Adzan"
+    ],
+    "note": "KBBI spelling Azan; Adzan is common."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [
+      "Ikamah"
+    ],
+    "note": "Brand name kept Latin (every current occurrence is the app name)."
+  },
+  "suhoor": {
+    "term": "Sahur",
+    "alt": [],
+    "note": "KBBI spelling Sahur."
+  },
+  "iftar": {
+    "term": "Berbuka",
+    "alt": [
+      "Buka puasa",
+      "Iftar"
+    ],
+    "note": "Indonesians say berbuka / buka puasa; Iftar is also understood. Label 'Iftar' (short) rendered Berbuka."
+  },
+  "ramadan": {
+    "term": "Ramadan",
+    "alt": [
+      "Ramadhan"
+    ],
+    "note": "KBBI and Kemenag spelling Ramadan."
+  },
+  "hilal": {
+    "term": "Hilal",
+    "alt": [],
+    "note": "Used as is in Indonesian (rukyatul hilal). 'Hilal Watch' feature name rendered 'Pantau Hilal'."
+  },
+  "crescent": {
+    "term": "sabit",
+    "alt": [],
+    "note": "bulan sabit; bare 'sabit' kept as the stem so 'Bulan sabit' and 'sabit awal/akhir' match."
+  },
+  "moon-sighting": {
+    "term": "Rukyat Hilal",
+    "alt": [
+      "rukyat",
+      "Rukyatul Hilal"
+    ],
+    "note": "Established Indonesian term (rukyatul hilal, Kemenag)."
+  },
+  "hijri": {
+    "term": "Hijriah",
+    "alt": [
+      "Hijri"
+    ],
+    "note": "KBBI and Kemenag spelling Hijriah (kalender Hijriah)."
+  },
+  "sunnah": {
+    "term": "Sunah",
+    "alt": [
+      "Sunnah"
+    ],
+    "note": "KBBI spelling sunah."
+  },
+  "makkah": {
+    "term": "Makkah",
+    "alt": [
+      "Mekah",
+      "Mekkah"
+    ],
+    "note": "Kemenag uses Makkah; KBBI Mekah. Kept Makkah, matching the English UI."
+  },
+  "ayyam-al-beed": {
+    "term": "Ayyamul Bidh",
+    "alt": [
+      "Ayyamul Bid",
+      "Ayyam al-Bidh",
+      "Hari Putih"
+    ],
+    "note": "Common Indonesian form Ayyamul Bidh (puasa Ayyamul Bidh)."
+  },
+  "arafah": {
+    "term": "Arafah",
+    "alt": [],
+    "note": "Hari Arafah."
+  },
+  "eid": {
+    "term": "Idul",
+    "alt": [
+      "Hari Raya"
+    ],
+    "note": "Reviewer: bare 'Id' is a substring of almost every Indonesian sentence (tidak, aplikasi …), so the gate could never fail. 'Idul' matches Idulfitri / Iduladha, the only Eid occurrences. Standalone KBBI 'Id' is still correct Indonesian, just not a usable gate candidate."
+  },
+  "eid-al-fitr": {
+    "term": "Idulfitri",
+    "alt": [
+      "Idul Fitri"
+    ],
+    "note": "KBBI spelling Idulfitri."
+  },
+  "eid-al-adha": {
+    "term": "Iduladha",
+    "alt": [
+      "Idul Adha"
+    ],
+    "note": "KBBI spelling Iduladha."
+  },
+  "tashriq": {
+    "term": "Tasyrik",
+    "alt": [
+      "Tasyriq"
+    ],
+    "note": "Hari Tasyrik (11-13 Zulhijah)."
+  },
+  "ashura": {
+    "term": "Asyura",
+    "alt": [
+      "Asyuro",
+      "Ashura"
+    ],
+    "note": "KBBI spelling Asyura."
+  },
+  "tasua": {
+    "term": "Tasua",
+    "alt": [
+      "Tasu'a"
+    ],
+    "note": "Tasua (9 Muharam)."
+  },
+  "laylat-al-baraah": {
+    "term": "Nisfu Syakban",
+    "alt": [
+      "Nisfu Syaban",
+      "Nisfu Sya'ban",
+      "Lailatul Baraah"
+    ],
+    "note": "Indonesians call 15 Syakban the Malam Nisfu Syakban; Lailatul Baraah is the Arabic-style alternative. Unsure which the owner prefers."
+  },
+  "mabath": {
+    "term": "Mab'ats an-Nabi",
+    "alt": [
+      "Mab'ath an-Nabi",
+      "Bi'tsah"
+    ],
+    "note": "No settled Indonesian name for this Shia observance; Sunni Indonesians mark 27 Rajab as Isra Mikraj, which is a different event and was NOT used. Transliteration is a best guess."
+  },
+  "shawwal": {
+    "term": "Syawal",
+    "alt": [
+      "Syawwal"
+    ],
+    "note": "KBBI spelling Syawal."
+  },
+  "muharram": {
+    "term": "Muharam",
+    "alt": [
+      "Muharram"
+    ],
+    "note": "KBBI spelling Muharam."
+  },
+  "shaban": {
+    "term": "Syakban",
+    "alt": [
+      "Syaban",
+      "Sya'ban"
+    ],
+    "note": "KBBI spelling Syakban; Syaban/Sya'ban are very common in use."
+  },
+  "rajab": {
+    "term": "Rajab",
+    "alt": [],
+    "note": ""
+  },
+  "dhul-hijjah": {
+    "term": "Zulhijah",
+    "alt": [
+      "Dzulhijjah",
+      "Zulhijjah",
+      "Dzulhijah"
+    ],
+    "note": "KBBI spelling Zulhijah."
+  },
+  "calc-mwl": {
+    "term": "Liga Muslim Dunia",
+    "alt": [
+      "Rabithah Alam Islami",
+      "MWL"
+    ],
+    "note": "Established Indonesian name Liga Muslim Dunia; short label keeps the acronym MWL."
+  },
+  "calc-isna": {
+    "term": "Masyarakat Islam Amerika Utara",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated organisation name; acronym ISNA kept in the short label."
+  },
+  "calc-egypt": {
+    "term": "Mesir",
+    "alt": [
+      "Egyptian"
+    ],
+    "note": "Full name 'Otoritas Survei Umum Mesir'; short label 'Mesir'."
+  },
+  "calc-umm-al-qura": {
+    "term": "Ummul Qura",
+    "alt": [
+      "Umm Al-Qura",
+      "Umm al-Qura"
+    ],
+    "note": "Indonesian form Ummul Qura (Universitas Ummul Qura)."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [],
+    "note": "City name unchanged in Indonesian."
+  },
+  "calc-tehran": {
+    "term": "Teheran",
+    "alt": [
+      "Tehran"
+    ],
+    "note": "KBBI spelling Teheran."
+  },
+  "calc-jafari": {
+    "term": "Ja'fari",
+    "alt": [
+      "Jafari",
+      "Jakfari"
+    ],
+    "note": "Ja'fari / Jakfari (mazhab Ja'fari)."
+  },
+  "asr-standard": {
+    "term": "Standar",
+    "alt": [
+      "Standard"
+    ],
+    "note": "Translated meaning of Standard; scoped to asr.method.standard and the watch label."
+  },
+  "asr-hanafi": {
+    "term": "Hanafi",
+    "alt": [],
+    "note": "School name unchanged."
+  },
+  "shafii": {
+    "term": "Syafi'i",
+    "alt": [
+      "Syafii",
+      "Syafi’i",
+      "Shafi'i"
+    ],
+    "note": "KBBI spelling Syafii; the apostrophe form Syafi'i is the common written form."
+  },
+  "maliki": {
+    "term": "Maliki",
+    "alt": [],
+    "note": ""
+  },
+  "hanbali": {
+    "term": "Hambali",
+    "alt": [
+      "Hanbali"
+    ],
+    "note": "KBBI spelling Hambali."
+  },
+  "kaaba": {
+    "term": "Ka'bah",
+    "alt": [
+      "Kabah",
+      "Kakbah"
+    ],
+    "note": "KBBI Kakbah / Kabah; Ka'bah is the common written form and matches the English UI."
+  },
+  "shia": {
+    "term": "Syiah",
+    "alt": [
+      "Syi'ah",
+      "Shia"
+    ],
+    "note": "KBBI spelling Syiah."
+  },
+  "sunni": {
+    "term": "Sunni",
+    "alt": [],
+    "note": ""
+  },
+  "live-activity": {
+    "term": "Aktivitas Langsung",
+    "alt": [
+      "Live Activity"
+    ],
+    "note": "Reviewer: Apple's Indonesian iOS UI names Live Activities 'Aktivitas Langsung' (e.g. lock-screen access list); 'Dynamic Island' stays English in Apple's Indonesian. Reviewer confidence high but not verified on device; revert to 'Live Activity' if Apple's id resources say otherwise."
+  }
+}

@@ -1,0 +1,2688 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "%@ adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@ түзетуі: %2$#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg минут"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg минут"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ · finished": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ · аяқталды"
+      }
+    },
+    "%@ · playing": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ · ойнатылуда"
+      }
+    },
+    "%@, %@. Window: %@ to %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@, %2$@. Аралығы: %3$@ – %4$@"
+      }
+    },
+    "%@: %@, %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@: %2$@, %3$@"
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%#@minutes@ түзету"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg минуттық"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg минуттық"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "24-Hour Time": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "24 сағаттық уақыт"
+      }
+    },
+    "29th": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "29-шы"
+      }
+    },
+    "29th Evening": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "29-шы кеш"
+      }
+    },
+    "30th": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "30-шы"
+      }
+    },
+    "30th Evening": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "30-шы кеш"
+      }
+    },
+    "A Free App for the Community": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қауымға арналған тегін қолданба"
+      }
+    },
+    "A valid location is required to calculate the Qiblah direction.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла бағытын есептеу үшін жарамды орналасқан жер қажет."
+      }
+    },
+    "About": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қолданба туралы"
+      }
+    },
+    "About Hilal Watch": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һилалды бақылау туралы"
+      }
+    },
+    "About Iqamah": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah туралы"
+      }
+    },
+    "Adhaan for %@: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@ азаны: %2$@. Өзгерту үшін түртіңіз."
+      }
+    },
+    "Adhaan muted — tap to unmute": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азан өшірулі — қосу үшін түртіңіз"
+      }
+    },
+    "Adhaan on — tap to mute": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азан қосулы — өшіру үшін түртіңіз"
+      }
+    },
+    "Adhaan: %@ — tap to change": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азан: %@ — өзгерту үшін түртіңіз"
+      }
+    },
+    "Adhaan: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азан: %@. Өзгерту үшін түртіңіз."
+      }
+    },
+    "Adj": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Түз."
+      }
+    },
+    "Adjustments": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Түзетулер"
+      }
+    },
+    "Alert for Sunrise: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Күн шығуына ескерту: %@. Өзгерту үшін түртіңіз."
+      }
+    },
+    "Alert tone": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ескерту дыбысы"
+      }
+    },
+    "Alert: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ескерту: %@. Өзгерту үшін түртіңіз."
+      }
+    },
+    "All sounds": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Барлық дыбыстар"
+      }
+    },
+    "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жыл сайын: 15 Шағбан — Бараат түні"
+      }
+    },
+    "Annual: 27 Rajab — Mab'ath an-Nabi": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жыл сайын: 27 Режеп — Мабғас ан-Наби"
+      }
+    },
+    "Annual: 6 days of Shawwal": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жыл сайын: Шәууәлдің 6 күні"
+      }
+    },
+    "Annual: Ashura (9+10 Muharram)": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жыл сайын: Ашура (9+10 Мұхаррам)"
+      }
+    },
+    "Annual: Day of Arafah (9 Dhul-Hijjah)": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жыл сайын: Арапа күні (9 Зұлхижжа)"
+      }
+    },
+    "Annual: First 9 of Dhul-Hijjah": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жыл сайын: Зұлхижжаның алғашқы 9 күні"
+      }
+    },
+    "Annual: Tasu'a (9 Muharram)": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жыл сайын: Тасуа (9 Мұхаррам)"
+      }
+    },
+    "Appearance": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Көрініс"
+      }
+    },
+    "Approve in Login Items": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Login Items бөлімінде растаңыз"
+      }
+    },
+    "Asr Calculation": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Екінті есебі"
+      }
+    },
+    "Asr Method": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Екінті әдісі"
+      }
+    },
+    "Audio unavailable": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Аудио қолжетімсіз"
+      }
+    },
+    "Auto-detect if I move > 25 km": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "25 км-ден астам алыстасам, орынды автоматты анықтау"
+      }
+    },
+    "Auto-enable during Ramadan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Рамазанда автоматты қосу"
+      }
+    },
+    "Back": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Артқа"
+      }
+    },
+    "CLOSE": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жабу"
+      }
+    },
+    "Calc'd": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Есепт."
+      }
+    },
+    "Calc'd → adj → Final": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Есепт. → түз. → Соңғы"
+      }
+    },
+    "Calculation": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Есептеу"
+      }
+    },
+    "Calculation Method": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Есептеу әдісі"
+      }
+    },
+    "Calculation Settings": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Есептеу баптаулары"
+      }
+    },
+    "Calibrated": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Калибрленді"
+      }
+    },
+    "Cancel": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бас тарту"
+      }
+    },
+    "City": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қала"
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азаматтық"
+      }
+    },
+    "Clear all ± minute adjustments and return to calculated times": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Барлық ± минуттық түзетулерді өшіріп, есептелген уақытқа оралу"
+      }
+    },
+    "Close": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жабу"
+      }
+    },
+    "Computing…": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Есептелуде…"
+      }
+    },
+    "Continue": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жалғастыру"
+      }
+    },
+    "Country": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ел"
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаңа айдың көрінуі Жер шарында S-тәрізді ерекше белдеу бойымен таралады. Экваторға жақын жерде эклиптика тіктеу болғандықтан, жаңа айды көру оңайырақ. Жоғары ендіктерде жаңа ай жиі көкжиектен төмен немесе таяз бұрышта болады, сондықтан геометриялық тұрғыдан Күннен жеткілікті алшақ болса да, оны көру қиын."
+      }
+    },
+    "Criterion": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Критерий"
+      }
+    },
+    "Current Location: %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ағымдағы орын: %@"
+      }
+    },
+    "Current adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ағымдағы түзету: %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg минут"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg минут"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Current moon phase": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Айдың ағымдағы фазасы"
+      }
+    },
+    "Day-before time": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Алдыңғы күнгі уақыт"
+      }
+    },
+    "Decrease %@ adjustment": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ түзетуін азайту"
+      }
+    },
+    "Decrease %@ by 1 minute": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ уақытын 1 минутқа азайту"
+      }
+    },
+    "Decrease %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ уақытын 1 минутқа азайту"
+      }
+    },
+    "Decrease display size": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Экран өлшемін кішірейту"
+      }
+    },
+    "Detect my location": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орнымды анықтау"
+      }
+    },
+    "Detecting location…": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орын анықталуда…"
+      }
+    },
+    "Different organisations use different angles for Fajr and Isha.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Әртүрлі ұйымдар Таң мен Құптан үшін әртүрлі бұрыштарды қолданады."
+      }
+    },
+    "Dismiss": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жабу"
+      }
+    },
+    "Display": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Экран"
+      }
+    },
+    "Display Size": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Экран өлшемі"
+      }
+    },
+    "Display size %lld percent": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Экран өлшемі: %lld пайыз"
+      }
+    },
+    "Done": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Дайын"
+      }
+    },
+    "Easily visible": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Оңай көрінеді"
+      }
+    },
+    "Enable Fasting Mode": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ораза режимін қосу"
+      }
+    },
+    "End Adhan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азанды аяқтау"
+      }
+    },
+    "Evening": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Кеш"
+      }
+    },
+    "Export Hilal Map": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һилал картасын экспорттау"
+      }
+    },
+    "Face North, then tap to set Qibla direction": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Солтүстікке қараңыз, содан кейін Құбыла бағытын орнату үшін түртіңіз"
+      }
+    },
+    "Fasting Mode": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ораза режимі"
+      }
+    },
+    "Fasting is forbidden today": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бүгін ораза ұстауға болмайды"
+      }
+    },
+    "Final": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Соңғы"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тек жұма күні ораза ұстау ұнамсыз. Бейсенбіні немесе сенбіні қосып көріңіз."
+      }
+    },
+    "Generating…": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жасалуда…"
+      }
+    },
+    "Global Summary": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаһандық шолу"
+      }
+    },
+    "Global Visibility": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаһандық көріну"
+      }
+    },
+    "Global crescent visibility · %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаңа айдың жаһандық көрінуі · %@"
+      }
+    },
+    "Good conditions": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қолайлы жағдай"
+      }
+    },
+    "Have you moved?": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орныңыз өзгерді ме?"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Her Majesty's Nautical Almanac Office (HMNAO) жетілдірген Яллоп өлшемі. Q-мәнінің сол формуласы, бірақ заманауи фотометриялық бағалауды көрсететін 4 санаттан тұратын жеңілдетілген схема."
+      }
+    },
+    "Hi-res (3072 × 2304)": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жоғары ажыратымдылық (3072 × 2304)"
+      }
+    },
+    "Hijri Calendar": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һижри күнтізбесі"
+      }
+    },
+    "Hijri day offset: %@%lld": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һижри күн ығысуы: %1$@%2$lld"
+      }
+    },
+    "Hilal Watch": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һилалды бақылау"
+      }
+    },
+    "Hilal Watch ›": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һилалды бақылау ›"
+      }
+    },
+    "Iftar at": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ауызашар уақыты"
+      }
+    },
+    "Iftar lead time: %lld min": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ауызашарға дейін ескерту: %lld мин"
+      }
+    },
+    "Implemented by": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Әзірлеген"
+      }
+    },
+    "Increase %@ adjustment": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ түзетуін арттыру"
+      }
+    },
+    "Increase %@ by 1 minute": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ уақытын 1 минутқа арттыру"
+      }
+    },
+    "Increase %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ уақытын 1 минутқа арттыру"
+      }
+    },
+    "Increase display size": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Экран өлшемін үлкейту"
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah — тегін және ашық бастапқы кодты қолданба. Егер ол сізге пайдалы болса, өз қауымыңыздағы игі іске — жергілікті мешітке, азық-түлік банкіне немесе сенімді қайырымдылық ұйымына — көмек беруді ойластырыңыз."
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah v1.6 намаз уақыттарын есептеу үшін дәл GPS орнын және сенімді уақыт белдеуін пайдаланады. Жақсартуды қолдану үшін орныңызды қазір қайта анықтайсыз ба?"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қазіргі орныңыз: %1$@ — %3$@ қаласынан шамамен %2$@ қашықтықта. Намаз уақыттарының қаласын ауыстырасыз ба?"
+      }
+    },
+    "Ka'bah direction marker": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қағба бағытының белгісі"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қазіргісін қалдыру"
+      }
+    },
+    "Launch at Login": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жүйеге кіргенде іске қосу"
+      }
+    },
+    "Live Activity (Dynamic Island)": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Live Activity (Dynamic Island)"
+      }
+    },
+    "Loading cities…": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қалалар жүктелуде…"
+      }
+    },
+    "Loading…": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жүктелуде…"
+      }
+    },
+    "Local Sighting": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жергілікті бақылау"
+      }
+    },
+    "Location": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орналасқан жер"
+      }
+    },
+    "Location Unavailable": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орналасқан жер қолжетімсіз"
+      }
+    },
+    "Location accuracy improved": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орынды анықтау дәлдігі жақсарды"
+      }
+    },
+    "Location detected": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орын анықталды"
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Карта ұяшықтары 2°×2° тор ұяшықтарын көрсетеді. 60°-тан жоғары ендіктерде Меркатор проекциясына байланысты ұяшықтар созылып көрінеді — негізгі мәндер дәл күйінде қалады."
+      }
+    },
+    "Method": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Әдіс"
+      }
+    },
+    "Monthly: Ayyam al-Beed (13–15)": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ай сайын: Ақ күндер (13–15)"
+      }
+    },
+    "Mute": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Дыбысты өшіру"
+      }
+    },
+    "Mute %@ adhaan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ азанын өшіру"
+      }
+    },
+    "Mute Adhaan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азанды өшіру"
+      }
+    },
+    "Mute all adhaan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Барлық азанды өшіру"
+      }
+    },
+    "Mute all adhaan sounds": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Барлық азан дыбыстарын өшіру"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Осы намаздың дыбысын өшіру"
+      }
+    },
+    "NEXT": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Келесі"
+      }
+    },
+    "No adhaan set for %@. Tap to set.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ үшін азан орнатылмаған. Орнату үшін түртіңіз."
+      }
+    },
+    "No adhaan set. Tap to set.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азан орнатылмаған. Орнату үшін түртіңіз."
+      }
+    },
+    "No alert for Sunrise. Tap to set.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Күн шығуына ескерту жоқ. Орнату үшін түртіңіз."
+      }
+    },
+    "No alert set. Tap to set.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ескерту орнатылмаған. Орнату үшін түртіңіз."
+      }
+    },
+    "No upcoming prayer": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Келесі намаз жоқ"
+      }
+    },
+    "Not now": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қазір емес"
+      }
+    },
+    "Not visible": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Көрінбейді"
+      }
+    },
+    "Notify me on Hilal Watch evening": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һилалды бақылау кешінде хабарлау"
+      }
+    },
+    "Notify night before fasting day": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ораза күнінің алдыңғы түнінде хабарлау"
+      }
+    },
+    "OK": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жарайды"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Іске қосылғанда ағымдағы орныңыз тексеріліп, егер орныңыз өзгерсе, қаланы ауыстыру ұсынылады."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Іске қосылғанда ағымдағы орныңыз тексеріліп, сақталған қаладан 25 километрден астам алыстасаңыз, қаланы ауыстыру ұсынылады."
+      }
+    },
+    "Open Hilal Watch": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һилалды бақылауды ашу"
+      }
+    },
+    "Open main window →": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Негізгі терезені ашу →"
+      }
+    },
+    "Open settings": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Баптауларды ашу"
+      }
+    },
+    "Optical aid": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Оптикалық құрал"
+      }
+    },
+    "Optical aid needed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Оптикалық құрал қажет"
+      }
+    },
+    "Prayer": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Намаз"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла бағытына қаратылған жайнамаз"
+      }
+    },
+    "Privacy": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құпиялылық"
+      }
+    },
+    "Qibla compass": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла компасы"
+      }
+    },
+    "Qiblah": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла"
+      }
+    },
+    "Qiblah Direction": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла бағыты"
+      }
+    },
+    "Qiblah direction": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла бағыты"
+      }
+    },
+    "Re-detect": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қайта анықтау"
+      }
+    },
+    "Recalibrate": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қайта калибрлеу"
+      }
+    },
+    "Receive a notification ~30 min before sunset on the 29th of the Hijri month": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һижри айдың 29-шы күні күн батуына ~30 мин қалғанда хабарландыру алу"
+      }
+    },
+    "Reset": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қалпына келтіру"
+      }
+    },
+    "Reset adjustments": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Түзетулерді қалпына келтіру"
+      }
+    },
+    "Reset all adjustments": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Барлық түзетулерді қалпына келтіру"
+      }
+    },
+    "Reset display size to default": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Экран өлшемін бастапқы мәнге қайтару"
+      }
+    },
+    "STOP": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тоқтату"
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тек сенбі күні ораза ұстау ұнамсыз. Жұманы қосып көріңіз."
+      }
+    },
+    "Save": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сақтау"
+      }
+    },
+    "Select Your Location": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орныңызды таңдаңыз"
+      }
+    },
+    "Select a city": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қаланы таңдаңыз"
+      }
+    },
+    "Select a country": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Елді таңдаңыз"
+      }
+    },
+    "Select a location first": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Алдымен орынды таңдаңыз"
+      }
+    },
+    "Select adhaan for %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ үшін азанды таңдаңыз"
+      }
+    },
+    "Select the calculation method used in your region.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Аймағыңызда қолданылатын есептеу әдісін таңдаңыз."
+      }
+    },
+    "Send system notifications": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жүйелік хабарландыру жіберу"
+      }
+    },
+    "Set Qibla Direction": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла бағытын орнату"
+      }
+    },
+    "Settings": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Баптаулар"
+      }
+    },
+    "Share": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бөлісу"
+      }
+    },
+    "Share Hilal Map": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һилал картасымен бөлісу"
+      }
+    },
+    "Shia tradition: commemoration day": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Шиіт дәстүрі: еске алу күні"
+      }
+    },
+    "Show Qiblah direction": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла бағытын көрсету"
+      }
+    },
+    "Show Sunnah Times": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сүннет уақыттарын көрсету"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Намазға дейінгі кері санақты Dynamic Island-та және құлыптау экранында күні бойы көрсетеді"
+      }
+    },
+    "Sound": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Дыбыс"
+      }
+    },
+    "Start Iqamah automatically when you log in": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жүйеге кіргенде Iqamah қолданбасын автоматты түрде іске қосу"
+      }
+    },
+    "Step %lld of %lld": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қадам %1$lld / %2$lld"
+      }
+    },
+    "Stop": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тоқтату"
+      }
+    },
+    "Stop adhaan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азанды тоқтату"
+      }
+    },
+    "Stop preview": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тыңдап көруді тоқтату"
+      }
+    },
+    "Suhoor ends": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сәресі аяқталады"
+      }
+    },
+    "Suhoor lead time: %lld min": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сәресі аяқталуына дейін ескерту: %lld мин"
+      }
+    },
+    "Sunnah Times": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сүннет уақыттары"
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сүннет уақыттары, жиналған. Жаю үшін түртіңіз."
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сүннет уақыттары, жайылған. Жию үшін түртіңіз."
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сүнниттік дәстүр: сүннет ораза"
+      }
+    },
+    "Sunrise at %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Күн шығуы: %@"
+      }
+    },
+    "Support": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қолдау"
+      }
+    },
+    "Switch": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ауыстыру"
+      }
+    },
+    "TIME FOR PRAYER": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Намаз уақыты"
+      }
+    },
+    "Tabular": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Кестелік"
+      }
+    },
+    "Tahajjud and Duha prayer windows": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тахаджуд және Дұха намаздарының уақыты"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ азанын орнату үшін түртіңіз"
+      }
+    },
+    "The Hanafi school uses a different shadow length calculation.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ханафи мазһабы көлеңке ұзындығын басқаша есептейді."
+      }
+    },
+    "The S-Curve": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "S-қисық"
+      }
+    },
+    "Time": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Уақыт"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@ уақытына дейін: %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Келесі намазға дейінгі уақыт"
+      }
+    },
+    "Times": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Уақыттар"
+      }
+    },
+    "Today · %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бүгін · %@"
+      }
+    },
+    "Tomorrow · %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ертең · %@"
+      }
+    },
+    "Try Again": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қайталау"
+      }
+    },
+    "Umm Al-Qura": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Умм әл-Қура"
+      }
+    },
+    "Unmute": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Дыбысты қосу"
+      }
+    },
+    "Unmute %@ adhaan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ азанын қосу"
+      }
+    },
+    "Unmute Adhaan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азанды қосу"
+      }
+    },
+    "Unmute all adhaan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Барлық азанды қосу"
+      }
+    },
+    "Unmute all adhaan sounds": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Барлық азан дыбыстарын қосу"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Осы намаздың дыбысын қосу"
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "ARCL жарық доғасын және ARCV пайдаланып q-мәнін есептейді. Алты санат (A–F) A–D-ға біріктірілген. Үнді астрономиялық эфемеридасының кестелеріне негізделген."
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаңа айдың ені W (бұрыштық минут) және көру доғасы ARCV пайдаланылады. 737 ICOP бақылауымен расталған. A–D санаттары V = ARCV − f(W) бойынша анықталады."
+      }
+    },
+    "Version %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Нұсқа %@"
+      }
+    },
+    "Visibility Scale": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Көріну шкаласы"
+      }
+    },
+    "We'll use your location to calculate accurate prayer times.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Намаз уақыттарын дәл есептеу үшін орныңыз пайдаланылады."
+      }
+    },
+    "Weekly schedule": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Апталық кесте"
+      }
+    },
+    "Your Location": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сіздің орныңыз"
+      }
+    },
+    "a11y.listSeparator": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": ", "
+      }
+    },
+    "adhaan.option.noAdhaan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азан жоқ"
+      }
+    },
+    "adhaan.option.noAlert": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ескерту жоқ"
+      }
+    },
+    "adhaanChip.a11y.selected": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@, таңдалған"
+      }
+    },
+    "banner.arc.maghribShort": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ақшам"
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бұл аударма алдын ала нұсқа және қателер болуы мүмкін. Қате болып көрінген нәрсені хабарлап, жақсартуға көмектесіңіз."
+      }
+    },
+    "betaNotice.ok": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жарайды"
+      }
+    },
+    "betaNotice.title": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Аударманың алдын ала нұсқасы"
+      }
+    },
+    "compass.E": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ш"
+      }
+    },
+    "compass.N": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "С"
+      }
+    },
+    "compass.NE": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "СШ"
+      }
+    },
+    "compass.NW": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "СБ"
+      }
+    },
+    "compass.S": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "О"
+      }
+    },
+    "compass.SE": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "ОШ"
+      }
+    },
+    "compass.SW": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "ОБ"
+      }
+    },
+    "compass.W": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Б"
+      }
+    },
+    "e.g. 13:30": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "мысалы, 13:30"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "мысалы, 1:30 PM"
+      }
+    },
+    "from %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ қаласынан"
+      }
+    },
+    "hilal.criterion.hmnao": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "HMNAO"
+      }
+    },
+    "hilal.criterion.odeh": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Одех"
+      }
+    },
+    "hilal.criterion.yallop": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Яллоп"
+      }
+    },
+    "hilal.evening.d29": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "29-шы кеш"
+      }
+    },
+    "hilal.evening.d30": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "30-шы кеш"
+      }
+    },
+    "hilal.monthLabel": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ — келесі Һижри айдың басталуын растайды"
+      }
+    },
+    "hilal.picker.criterion": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Критерий"
+      }
+    },
+    "hilal.picker.evening": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Кеш"
+      }
+    },
+    "hilal.share.encodeFailed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Суретті кодтау мүмкін болмады."
+      }
+    },
+    "hilal.share.snapshotFailed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Карта суретін жасау мүмкін болмады."
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Һилалды бақылау · %1$@ · жер шарының %2$@ бөлігінде оңай көрінеді · Iqamah арқылы"
+      }
+    },
+    "hilal.sighting.arcl": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жарық доғасы"
+      }
+    },
+    "hilal.sighting.arcv": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Көру доғасы"
+      }
+    },
+    "hilal.sighting.width": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаңа айдың ені"
+      }
+    },
+    "main.hilalWatchTonight": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бүгін кеште Һилалды бақылау"
+      }
+    },
+    "menu.about": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah туралы"
+      }
+    },
+    "menu.moonSighting": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Айды бақылау…"
+      }
+    },
+    "menu.openMainWindow": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Негізгі терезені ашу"
+      }
+    },
+    "menu.quit": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah қолданбасынан шығу"
+      }
+    },
+    "menu.settings": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Баптаулар"
+      }
+    },
+    "moon.phase.a11y": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@, жасы %2$#@days@"
+      },
+      "substitutions": {
+        "days": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg күн"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "needs_review",
+                  "value": "%arg күн"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "moon.phase.firstQuarter": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бірінші ширек"
+      }
+    },
+    "moon.phase.fullMoon": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Толған ай"
+      }
+    },
+    "moon.phase.lastQuarter": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Соңғы ширек"
+      }
+    },
+    "moon.phase.newMoon": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаңа ай"
+      }
+    },
+    "moon.phase.waningCrescent": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Кемитін орақ ай"
+      }
+    },
+    "moon.phase.waningGibbous": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Кемитін дөңес ай"
+      }
+    },
+    "moon.phase.waxingCrescent": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Өсетін орақ ай"
+      }
+    },
+    "moon.phase.waxingGibbous": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Өсетін дөңес ай"
+      }
+    },
+    "moveAlert.currentLocationFallback": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "анықталған орын"
+      }
+    },
+    "popover.moon.firstQuarter": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "1-ширек"
+      }
+    },
+    "popover.moon.full": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Толған"
+      }
+    },
+    "popover.moon.lastQuarter": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "3-ширек"
+      }
+    },
+    "popover.moon.new": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаңа"
+      }
+    },
+    "popover.moon.waning": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Кемитін"
+      }
+    },
+    "popover.moon.waxing": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Өсетін"
+      }
+    },
+    "prayerRow.a11y.adjusted": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "түзетілді: %lld мин"
+      }
+    },
+    "prayerRow.a11y.atTime": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@ — %2$@"
+      }
+    },
+    "prayerRow.a11y.muted": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "дыбысы өшірулі"
+      }
+    },
+    "prayerRow.a11y.nextPrayer": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "келесі намаз"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бұл құрылғы кеңістікті бақылауды қолдамайды."
+      }
+    },
+    "qiblah.panel.bearing": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азимут"
+      }
+    },
+    "qiblah.panel.from": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қайдан"
+      }
+    },
+    "qiblah.panel.makkah": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Мүкәррам Мекке"
+      }
+    },
+    "qiblah.panel.to": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қайда"
+      }
+    },
+    "settings.language.beta": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бета"
+      }
+    },
+    "settings.language.betaRow": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ · Бета"
+      }
+    },
+    "settings.language.dismissNotice": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жабу"
+      }
+    },
+    "settings.language.fallbackNotice": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Басқа құрылғыда таңдалған тіл осы нұсқада жоқ, сондықтан Iqamah жүйелік тілді пайдаланады."
+      }
+    },
+    "settings.language.nextLaunchNote.iOS": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаңа тіл Iqamah қолданбасын келесі ашқанда қолданылады."
+      }
+    },
+    "settings.language.reportIssue": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Аудармадағы қатені хабарлау"
+      }
+    },
+    "settings.language.restartAlert.later": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Кейінірек"
+      }
+    },
+    "settings.language.restartAlert.message": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah қайта іске қосылғаннан кейін жаңа тілді пайдаланады."
+      }
+    },
+    "settings.language.restartAlert.restartNow": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қазір қайта іске қосу"
+      }
+    },
+    "settings.language.restartAlert.title": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қолдану үшін қайта іске қосыңыз"
+      }
+    },
+    "settings.language.restartNote.macOS": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаңа тілді пайдалану үшін Iqamah қолданбасын қайта іске қосыңыз."
+      }
+    },
+    "settings.launchAtLogin.approvalInfo": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah жүйеге кіргенде іске қосылуға рұқсат сұрайды. System Settings → General → Login Items бөлімінде рұқсат беріңіз."
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жүйеге кіргенде іске қосуды қосу мүмкін болмады: %@. Iqamah қолданбасын қосу үшін System Settings → General → Login Items бөлімін ашып көріңіз."
+      }
+    },
+    "settings.location.unavailable": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орын қолжетімсіз — қаланы қолмен таңдаңыз"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сәске намазы"
+      }
+    },
+    "sunnah.tahajjud.subtitle": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Түнгі намаз"
+      }
+    },
+    "until %@ at %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%2$@ — %1$@ уақытына дейін"
+      }
+    },
+    "until next": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "келесіге дейін"
+      }
+    },
+    "until next prayer": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "келесі намазға дейін"
+      }
+    },
+    "📍 %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "📍 %@"
+      }
+    },
+    "📍 %@ · %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "📍 %1$@ · %2$@"
+      }
+    },
+    "🔔 Alert tones": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "🔔 Ескерту дыбыстары"
+      }
+    },
+    "🕌 Adhaan": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "🕌 Азан"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "adhaan.name.fajrRecording": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Таң азаны %@"
+      }
+    },
+    "adhaan.name.recording": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Азан %@"
+      }
+    },
+    "adhaan.name.silent": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Үнсіз"
+      }
+    },
+    "adhaan.name.tone_breeze": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жеңіл самал"
+      }
+    },
+    "adhaan.name.tone_glass": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Шыны қоңырау"
+      }
+    },
+    "adhaan.name.tone_hero": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қаһарман"
+      }
+    },
+    "adhaan.name.tone_ping": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жұмсақ дыбыс"
+      }
+    },
+    "adhaan.name.tone_tink": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жеңіл қоңырау"
+      }
+    },
+    "appearance.dark": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қараңғы"
+      }
+    },
+    "appearance.light": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жарық"
+      }
+    },
+    "appearance.system": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жүйелік"
+      }
+    },
+    "asr.method.hanafi": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ханафи"
+      }
+    },
+    "asr.method.standard": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Стандартты (Шафиғи/Мәлики/Ханбали)"
+      }
+    },
+    "calc.method.egypt.name": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Египеттің жалпы геодезия басқармасы"
+      }
+    },
+    "calc.method.egypt.short": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Египет"
+      }
+    },
+    "calc.method.isna.name": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Солтүстік Американың исламдық қоғамы (ISNA)"
+      }
+    },
+    "calc.method.isna.short": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "ISNA"
+      }
+    },
+    "calc.method.jafari.name": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жағфари (Ираннан тыс шиіттер)"
+      }
+    },
+    "calc.method.jafari.short": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жағфари"
+      }
+    },
+    "calc.method.karachi.name": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Карачи ислам ғылымдары университеті"
+      }
+    },
+    "calc.method.karachi.short": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Карачи"
+      }
+    },
+    "calc.method.mwl.name": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бүкіләлемдік мұсылман лигасы"
+      }
+    },
+    "calc.method.mwl.short": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "MWL"
+      }
+    },
+    "calc.method.tehran.name": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тегеран университетінің геофизика институты"
+      }
+    },
+    "calc.method.tehran.short": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тегеран"
+      }
+    },
+    "calc.method.ummAlQura.name": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Умм әл-Қура университеті, Мекке"
+      }
+    },
+    "calc.method.ummAlQura.short": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Умм әл-Қура"
+      }
+    },
+    "calc.recommendedFor": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ үшін ұсынылады"
+      }
+    },
+    "error.citiesDatabaseCorrupted": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қалалар дерекқоры зақымдалған: %@. Қолданбаны қайта орнатыңыз."
+      }
+    },
+    "error.citiesDatabaseLoadFailed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қалалар дерекқорын жүктеу мүмкін болмады: %@"
+      }
+    },
+    "error.citiesDatabaseNotFound": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қалалар дерекқоры табылмады. Қолданбаны қайта орнатыңыз немесе қолдау қызметіне хабарласыңыз."
+      }
+    },
+    "error.hijriConversionFailed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ күнін Һижри күнтізбесіне ауыстыру мүмкін болмады"
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@ минуттық намаз уақытының түзетуі рұқсат етілген ауқымнан тыс (%2$@ – %3$@)"
+      }
+    },
+    "error.invalidCalculationMethod": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "'%@' есептеу әдісі танылмады"
+      }
+    },
+    "error.invalidCoordinates": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жарамсыз координаттар: ендік %1$@° (-90 мен 90 аралығында болуы тиіс), бойлық %2$@° (-180 мен 180 аралығында болуы тиіс)"
+      }
+    },
+    "error.invalidDate": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жарамсыз күн: %@"
+      }
+    },
+    "error.invalidPrayerTime": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@ үшін есептелген уақыт жарамсыз: %2$@"
+      }
+    },
+    "error.invalidQiblahAngle": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жарамсыз Құбыла бұрышы: %@° (0–360 аралығында болуы тиіс)"
+      }
+    },
+    "error.invalidTimezone": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "'%@' уақыт белдеуі жарамсыз"
+      }
+    },
+    "error.locationServicesDenied": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орналасқан жерге рұқсат берілмеген. System Settings > Privacy & Security > Location Services бөлімінде орынды анықтау қызметтерін қосыңыз."
+      }
+    },
+    "error.locationServicesFailed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орынды анықтау мүмкін болмады: %@"
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бұл құрылғыда орынды анықтау қызметтері шектелген. Ата-ана бақылауын немесе құрылғыны басқару баптауларын тексеріңіз."
+      }
+    },
+    "error.prayerTimeCalculationFailed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Намаз уақыттарын есептеу сәтсіз аяқталды: %@"
+      }
+    },
+    "error.reason.citiesDatabase": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қолданбаның қалалар дерекқоры жоқ немесе зақымдалған."
+      }
+    },
+    "error.reason.locationPermission": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ағымдағы орныңыз үшін намаз уақыттарын дәл есептеу үшін орынды анықтауға рұқсат қажет."
+      }
+    },
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тізімнен жарамды қаланы таңдаңыз немесе GPS орныңызды тексеріңіз."
+      }
+    },
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "System Settings қолданбасын ашып, Privacy & Security > Location Services бөліміне өтіп, Iqamah үшін орынды анықтауды қосыңыз."
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орынды анықтау қызметтерін қосу үшін құрылғы әкімшісіне хабарласыңыз."
+      }
+    },
+    "error.recovery.reinstall": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қолданбаны қайта орнатып көріңіз. Мәселе жойылмаса, қолдау қызметіне хабарласыңыз."
+      }
+    },
+    "error.resourceNotFound": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қажетті '%@' ресурсы табылмады"
+      }
+    },
+    "error.serviceInitializationFailed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ қызметін іске қосу мүмкін болмады. Қолданбаны қайта іске қосыңыз."
+      }
+    },
+    "error.settingsPersistenceFailed": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Баптауларды сақтау мүмкін болмады: %@"
+      }
+    },
+    "error.unexpectedError": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Күтпеген қате орын алды: %@"
+      }
+    },
+    "fasting.label.iftar": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ауызашар"
+      }
+    },
+    "fasting.label.suhoor": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сәресі"
+      }
+    },
+    "fasting.prohibited.eidAlAdha": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құрбан айт"
+      }
+    },
+    "fasting.prohibited.eidAlFitr": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ораза айт"
+      }
+    },
+    "fasting.prohibited.tashriq11": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "11 Зұлхижжа (Тәшриқ)"
+      }
+    },
+    "fasting.prohibited.tashriq12": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "12 Зұлхижжа (Тәшриқ)"
+      }
+    },
+    "fasting.prohibited.tashriq13": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "13 Зұлхижжа (Тәшриқ)"
+      }
+    },
+    "hilal.visibility.A": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Оңай көрінеді"
+      }
+    },
+    "hilal.visibility.B": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қолайлы жағдайда көрінеді"
+      }
+    },
+    "hilal.visibility.C": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Оптикалық құрал қажет болуы мүмкін"
+      }
+    },
+    "hilal.visibility.D": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Көрінбейді"
+      }
+    },
+    "notification.fasting.iftar.body": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ауызашарға %lld мин қалды"
+      }
+    },
+    "notification.fasting.iftar.bodyWithTime": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ауызашарға %1$lld мин қалды — Ақшам: %2$@"
+      }
+    },
+    "notification.fasting.iftar.title": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ Ауызашарға аз қалды"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.body": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Алғашқы сәресі бүгін түнде"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.title": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "🌙 Рамазан ертең басталады"
+      }
+    },
+    "notification.fasting.suhoor.body": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сәресі аяқталуына %lld мин қалды"
+      }
+    },
+    "notification.fasting.suhoor.bodyWithTime": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сәресі аяқталуына %1$lld мин қалды — Таң: %2$@"
+      }
+    },
+    "notification.fasting.suhoor.title": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ Сәресі туралы еске салу"
+      }
+    },
+    "notification.fasting.tomorrow.body": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сәресіге бүгін түнде дайындалыңыз"
+      }
+    },
+    "notification.fasting.tomorrow.title": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "🕗 Ертең ораза"
+      }
+    },
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Күн батқаннан шамамен 30 минут өткен соң жаңа айды іздеңіз."
+      }
+    },
+    "notification.hilal.title": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бүгін кеште Һилалды бақылау"
+      }
+    },
+    "notification.prayerTime.body": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ уақыты болды"
+      }
+    },
+    "notification.prayerTime.watchTitle": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%@ уақыты"
+      }
+    },
+    "prayer.asr": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Екінті"
+      }
+    },
+    "prayer.dhuhr": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бесін"
+      }
+    },
+    "prayer.duha": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Дұха"
+      }
+    },
+    "prayer.fajr": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Таң"
+      }
+    },
+    "prayer.isha": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құптан"
+      }
+    },
+    "prayer.maghrib": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ақшам"
+      }
+    },
+    "prayer.sunrise": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Күн шығуы"
+      }
+    },
+    "prayer.tahajjud": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тахаджуд"
+      }
+    },
+    "settings.language.system": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жүйелік тіл"
+      }
+    },
+    "settings.language.title": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Тіл"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "%@: %@%lldm": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@: %2$@%3$lldмин"
+      }
+    },
+    "24-hour time": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "24 сағаттық уақыт"
+      }
+    },
+    "All Cities": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Барлық қалалар"
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Іске қосу шарттары мен еске салғыштарды iPhone немесе Mac құрылғысында баптаңыз"
+      }
+    },
+    "Current Location": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ағымдағы орын"
+      }
+    },
+    "Enable": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қосу"
+      }
+    },
+    "Hanafi": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Ханафи"
+      }
+    },
+    "Heading unavailable": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бағыт қолжетімсіз"
+      }
+    },
+    "Location needed\nfor Qibla": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбыла үшін\nорын қажет"
+      }
+    },
+    "Notifications": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Хабарландырулар"
+      }
+    },
+    "Prayer Times": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Намаз уақыттары"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Намаз уақытында діріл"
+      }
+    },
+    "Set City Manually": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қаланы қолмен таңдау"
+      }
+    },
+    "Standard": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Стандартты"
+      }
+    },
+    "Sunnah": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Сүннет"
+      }
+    },
+    "Update via GPS": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "GPS арқылы жаңарту"
+      }
+    },
+    "Updating…": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Жаңартылуда…"
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қазіргі орныңыз: %1$@, %3$@ қаласынан ~%2$@ қашықтықта. Ауыстырасыз ба?"
+      }
+    },
+    "watch.location.notSet": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орнатылмаған"
+      }
+    },
+    "watch.locationSetup.detecting": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орныңыз анықталуда…"
+      }
+    },
+    "watch.locationSetup.enableInSettings": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Watch баптауларында орынды анықтауды қосыңыз"
+      }
+    },
+    "watch.locationSetup.timedOut": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орынды анықтау мүмкін болмады — қаланы таңдау үшін Баптауларды ашыңыз."
+      }
+    },
+    "watch.locationSetup.unavailable": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орын қолжетімсіз — қайталау үшін түртіңіз"
+      }
+    },
+    "watch.qibla.distance": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Мекке · %.0f км"
+      }
+    },
+    "watch.qibla.face": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бағыт: %1$.0f° %2$@"
+      }
+    },
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Құбылаға қарап тұрсыз ✓"
+      }
+    },
+    "watch.qibla.turnLeft": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%.0f° солға бұрылыңыз"
+      }
+    },
+    "watch.qibla.turnRight": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%.0f° оңға бұрылыңыз"
+      }
+    }
+  },
+  "IqamahLiveActivity/Localizable.xcstrings": {
+    "Open Iqamah": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Iqamah қолданбасын ашу"
+      }
+    },
+    "at %@ · %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@ · %2$@"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "%@ at %@": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$@ — %2$@"
+      }
+    },
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Келесі намазға дейінгі кері санақ сағат циферблатында."
+      }
+    },
+    "complication.countdown.hoursMinutes": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%1$lldсағ %2$lldмин"
+      }
+    },
+    "complication.countdown.minutes": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "%lldмин"
+      }
+    },
+    "complication.countdown.now": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Қазір"
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Орныңыз үшін келесі намазға дейінгі кері санақ."
+      }
+    },
+    "widget.prayer.dhuhrShort": {
+      "stringUnit": {
+        "state": "needs_review",
+        "value": "Бесін"
+      }
+    }
+  }
+}

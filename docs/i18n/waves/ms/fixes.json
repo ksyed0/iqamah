@@ -1,0 +1,126 @@
+{
+ "iqamah/Localizable.xcstrings": {
+  "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Keterlihatan bulan sabit mengikut jalur berbentuk S yang tersendiri merentasi glob. Berhampiran khatulistiwa, bulan sabit lebih mudah dilihat kerana ekliptik yang lebih tegak. Pada latitud tinggi, bulan sabit sering berada di bawah ufuk atau pada sudut yang rendah, menyukarkan cerapan walaupun elongasinya mencukupi dari segi geometri."
+   }
+  },
+  "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Penambahbaikan kriteria Yallop oleh Pejabat Almanak Nautika Diraja British (HMNAO). Formula nilai-q yang sama dengan skema 4 kategori yang dipermudah, mencerminkan anggaran fotometri moden."
+   }
+  },
+  "STOP": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "HENTI"
+   }
+  },
+  "Stop": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Henti"
+   }
+  },
+  "Launch at Login": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Buka apabila Log Masuk"
+   }
+  },
+  "On launch, check your current location and offer to switch cities if you've moved.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Apabila dibuka, aplikasi menyemak lokasi semasa anda dan menawarkan pertukaran bandar jika anda telah berpindah."
+   }
+  },
+  "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Apabila dibuka, aplikasi menyemak lokasi semasa anda dan bertanya sama ada anda mahu menukar bandar jika anda telah berpindah lebih daripada 25 kilometer dari bandar yang disimpan."
+   }
+  },
+  "Fasting is forbidden today": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Haram berpuasa hari ini"
+   }
+  },
+  "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Berpuasa pada hari Jumaat sahaja tidak digalakkan. Pertimbangkan untuk menambah hari Khamis atau Sabtu."
+   }
+  },
+  "Saturday alone is discouraged. Consider adding Friday.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Berpuasa pada hari Sabtu sahaja tidak digalakkan. Pertimbangkan untuk menambah hari Jumaat."
+   }
+  },
+  "Implemented by": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Dibangunkan oleh"
+   }
+  },
+  "compass.SE": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "TG"
+   }
+  },
+  "prayerRow.a11y.adjusted": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "dilaraskan %lld min"
+   }
+  },
+  "settings.language.restartAlert.title": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Mulakan semula untuk menggunakan perubahan"
+   }
+  },
+  "hilal.share.text": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Cerapan Hilal · %1$@ · mudah dilihat di %2$@ glob · melalui Iqamah"
+   }
+  },
+  "settings.launchAtLogin.approvalInfo": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Iqamah meminta untuk dibuka apabila log masuk. Sila luluskan dalam Seting Sistem → Umum → Item Log Masuk."
+   }
+  },
+  "settings.launchAtLogin.error": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Tidak dapat mendayakan buka apabila log masuk: %@. Cuba buka Seting Sistem → Umum → Item Log Masuk untuk mendayakan Iqamah."
+   }
+  }
+ },
+ "IqamahWatch/Localizable.xcstrings": {
+  "Configure triggers + reminders on iPhone or Mac": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Tetapkan hari puasa + peringatan pada iPhone atau Mac"
+   }
+  },
+  "Sunnah": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Solat Sunat"
+   }
+  },
+  "You appear to be in %@, ~%@ from %@. Switch?": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Nampaknya anda berada di %1$@, ~%2$@ dari %3$@. Tukar?"
+   }
+  }
+ }
+}

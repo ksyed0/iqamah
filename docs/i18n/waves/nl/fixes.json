@@ -1,0 +1,92 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bij het openen wordt je huidige locatie gecontroleerd en wordt voorgesteld van stad te wisselen als je je hebt verplaatst."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bij het openen wordt je huidige locatie gecontroleerd en wordt gevraagd of je van stad wilt wisselen als je je meer dan 25 kilometer van je opgeslagen stad hebt verplaatst."
+      }
+    },
+    "Appearance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Uiterlijk"
+      }
+    },
+    "Show Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Toon Sunnah-tijden"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "bijv. 1:30 p.m."
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Demp adhan voor dit gebed"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Zet adhan voor dit gebed weer aan"
+      }
+    },
+    "TIME FOR PRAYER": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "TIJD VOOR HET GEBED"
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah v1.6 gebruikt je exacte GPS-positie en de officiële tijdzone om gebedstijden te berekenen. Wil je je locatie nu opnieuw bepalen om de verbetering toe te passen?"
+      }
+    },
+    "betaNotice.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Voorlopige vertaling"
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Deze vertaling is voorlopig en kan fouten bevatten. Help ons haar te verbeteren door te melden wat er niet klopt."
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kijk ~30 minuten na zonsondergang uit naar de maansikkel."
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gericht op de Qibla ✓"
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Stel schema en herinneringen in op iPhone of Mac"
+      }
+    }
+  }
+}

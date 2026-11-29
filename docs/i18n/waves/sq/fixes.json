@@ -1,0 +1,230 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "moon.phase.a11y": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, mosha: %2$#@days@"
+      },
+      "substitutions": {
+        "days": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg ditë"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg ditë"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Mute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hiq zërin e të gjitha ezaneve"
+      }
+    },
+    "Unmute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kthe zërin e të gjitha ezaneve"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "p.sh. 1:30 m.d."
+      }
+    },
+    "Show Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Shfaq kohët e sunetit"
+      }
+    },
+    "Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kohët e sunetit"
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kohët e sunetit, të palosura. Trokit për t'i zgjeruar."
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kohët e sunetit, të zgjeruara. Trokit për t'i palosur."
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tradita sunite: agjërim sunet"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Agjërimi vetëm të premten nuk këshillohet. Mendo ta shtosh të enjten ose të shtunën."
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Agjërimi vetëm të shtunën nuk këshillohet. Mendo ta shtosh të premten."
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Në nisje, kontrollohet vendndodhja jote aktuale dhe ofrohet ndërrimi i qytetit nëse je zhvendosur."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Në nisje, kontrollohet vendndodhja jote aktuale dhe, nëse je zhvendosur më shumë se 25 kilometra nga qyteti i ruajtur, pyetesh nëse do ta ndërrosh qytetin."
+      }
+    },
+    "until %@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "deri te %1$@, në %2$@"
+      }
+    },
+    "NEXT": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "I RADHËS"
+      }
+    },
+    "Not visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "E padukshme"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mbaj qytetin aktual"
+      }
+    },
+    "menu.quit": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dil nga Iqamah"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Përmirësim i kriterit Yallop nga Zyra e Almanakut Detar të Madhërisë së Saj (HMNAO). Formulë e njëjtë e vlerës q, me një skemë të thjeshtuar me 4 kategori që pasqyron vlerësimet fotometrike moderne."
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Përdor gjerësinë e hënëzës W (minuta harku) dhe harkun e dukshmërisë ARCV. Vleftësuar me 737 vëzhgime ICOP. Kategoritë A–D bazohen te V = ARCV − f(W)."
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Dukshmëria e hënëzës ndjek një brez karakteristik në formë S nëpër glob. Pranë ekuatorit, hënëza shihet më lehtë për shkak të një ekliptike më vertikale. Në gjerësi të larta, hënëza shpesh është nën horizont ose në kënd të cekët, çka e bën vëzhgimin të vështirë edhe kur largimi këndor nga Dielli është i mjaftueshëm."
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah është falas dhe me kod të hapur. Nëse të sjell dobi, të lutem mendo të dhurosh për një qëllim të mirë në komunitetin tënd — xhaminë e lagjes, një bankë ushqimore ose çdo organizatë bamirëse që i beson."
+      }
+    },
+    "adhaanChip.a11y.selected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@, zgjedhur"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Gjurmimi i hapësirës përreth nuk mbështetet në këtë pajisje."
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "Sunnah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Suneti"
+      }
+    },
+    "watch.qibla.turnLeft": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kthehu %.0f° majtas"
+      }
+    },
+    "watch.qibla.turnRight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Kthehu %.0f° djathtas"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "hilal.visibility.D": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "E padukshme"
+      }
+    },
+    "adhaan.name.tone_ping": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ping i butë"
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Shërbimet e vendndodhjes janë të kufizuara në këtë pajisje. Shiko kontrollin prindëror ose cilësimet e menaxhimit të pajisjes."
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Rregullimi i kohës së namazit prej %1$@ minutash është jashtë intervalit të lejuar (nga %2$@ deri në %3$@)"
+      }
+    },
+    "notification.prayerTime.watchTitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Koha e namazit: %@"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Numërimi mbrapsht deri te namazi i radhës në ekranin e orës tënde."
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "duha": {
+    "term": "Дұха",
+    "alt": [
+      "Духа",
+      "Сәске"
+    ],
+    "note": "ҚМДБ (namaz.muftyat.kz) spells дұха and names the prayer 'Сәске намазы'; Сәске намазы used for the 'Morning Prayer' subtitle so it is not confused with Таң (Fajr)."
+  },
+  "arafah": {
+    "term": "Арапа",
+    "alt": [
+      "Арафа",
+      "Арафат"
+    ],
+    "note": "ҚМДБ (muftyat.kz, islam.kz) consistently writes 'Арапа күні' for the Day of Arafah; Арафат is the mountain/plain."
+  },
+  "sunni": {
+    "term": "сүнниттік",
+    "alt": [
+      "Сүнни",
+      "сүннит"
+    ],
+    "note": "Kazakh adjective from сүннит (cf. Russian суннит); bare Сүннет is Sunnah, not Sunni. Reviewer-confident but not native-verified."
+  }
+}

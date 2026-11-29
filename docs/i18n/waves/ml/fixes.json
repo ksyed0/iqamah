@@ -1,0 +1,66 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "പൂർവാഹ്ന നമസ്കാരം"
+      }
+    },
+    "Unmute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "എല്ലാ ബാങ്കും ഓണാക്കുക"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ഈ നമസ്കാരത്തിന്റെ ബാങ്ക് നിശ്ശബ്ദമാക്കുക"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ഈ നമസ്കാരത്തിന്റെ ബാങ്ക് ഓണാക്കുക"
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "പ്രകാശ കമാനം ARCL-ഉം ARCV-യും ഉപയോഗിച്ച് ഒരു q-മൂല്യം കണക്കാക്കുന്നു. ആറ് വിഭാഗങ്ങൾ (A–F) A–D ആയി ചുരുക്കിയിരിക്കുന്നു. ഇന്ത്യൻ ജ്യോതിശാസ്ത്ര എഫെമെറിസ് പട്ടികകളെ അടിസ്ഥാനമാക്കിയുള്ളത്."
+      }
+    },
+    "popover.moon.new": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "പുതുചന്ദ്രൻ"
+      }
+    },
+    "popover.moon.waning": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ക്ഷയിക്കുന്നു"
+      }
+    },
+    "popover.moon.waxing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "വളരുന്നു"
+      }
+    },
+    "hilal.criterion.odeh": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ഓദെ"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "Enable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ഓണാക്കുക"
+      }
+    }
+  }
+}

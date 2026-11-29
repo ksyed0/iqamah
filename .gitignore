@@ -203,3 +203,4 @@ coverage-report/
 # Git worktrees (local development isolation)
 # ========================================
 .worktrees/
+docs/i18n/waves/*/work.json

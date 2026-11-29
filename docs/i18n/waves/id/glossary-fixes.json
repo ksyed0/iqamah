@@ -1,0 +1,16 @@
+{
+  "eid": {
+    "term": "Idul",
+    "alt": [
+      "Hari Raya"
+    ],
+    "note": "Reviewer: bare 'Id' is a substring of almost every Indonesian sentence (tidak, aplikasi …), so the gate could never fail. 'Idul' matches Idulfitri / Iduladha, the only Eid occurrences. Standalone KBBI 'Id' is still correct Indonesian, just not a usable gate candidate."
+  },
+  "live-activity": {
+    "term": "Aktivitas Langsung",
+    "alt": [
+      "Live Activity"
+    ],
+    "note": "Reviewer: Apple's Indonesian iOS UI names Live Activities 'Aktivitas Langsung' (e.g. lock-screen access list); 'Dynamic Island' stays English in Apple's Indonesian. Reviewer confidence high but not verified on device; revert to 'Live Activity' if Apple's id resources say otherwise."
+  }
+}

@@ -1,0 +1,96 @@
+{
+ "iqamah/Localizable.xcstrings": {
+  "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Godišnje: 15. Ša'bana — Lejletul-berat"
+   }
+  },
+  "Annual: 27 Rajab — Mab'ath an-Nabi": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Godišnje: 27. Redžeba — Mab'as (početak poslanstva)"
+   }
+  },
+  "Annual: Ashura (9+10 Muharram)": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Godišnje: Ašura (9. i 10. Muharrema)"
+   }
+  },
+  "Annual: Tasu'a (9 Muharram)": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Godišnje: Tasua (9. Muharrema)"
+   }
+  },
+  "%@ · playing": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ · reprodukuje se"
+   }
+  },
+  "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Usavršena verzija Yallopovog kriterija koju je izradio Ured za nautički almanah Njenog Veličanstva. Ista formula q-vrijednosti, uz pojednostavljenu shemu sa 4 kategorije koja odražava savremene fotometrijske procjene."
+   }
+  },
+  "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Iqamah je besplatna aplikacija otvorenog koda. Ako vam koristi, razmislite o donaciji za dobru svrhu u svojoj zajednici — lokalnu džamiju, narodnu kuhinju ili bilo koju humanitarnu organizaciju kojoj vjerujete."
+   }
+  },
+  "Mute this prayer": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Utišaj ezan za ovaj namaz"
+   }
+  },
+  "Unmute this prayer": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Uključi ezan za ovaj namaz"
+   }
+  },
+  "Reset": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Vrati podrazumijevano"
+   }
+  }
+ },
+ "IqamahWatch/Localizable.xcstrings": {
+  "Configure triggers + reminders on iPhone or Mac": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Podesite dane posta i podsjetnike na iPhoneu ili Macu"
+   }
+  },
+  "Prayer haptics": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Vibracija za namaz"
+   }
+  },
+  "watch.qibla.face": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Okrenite se prema %1$.0f° %2$@"
+   }
+  },
+  "watch.qibla.turnLeft": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Okrenite se %.0f° ulijevo"
+   }
+  },
+  "watch.qibla.turnRight": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Okrenite se %.0f° udesno"
+   }
+  }
+ }
+}

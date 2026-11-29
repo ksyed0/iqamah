@@ -1,5 +1,10 @@
 {
-  "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
+  "_about": "Latin-script words that are legitimately identical to the English source in this language. Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist.",
   "values": [],
-  "keys": []
+  "keys": [
+    {
+      "key": "Live Activity (Dynamic Island)",
+      "reason": "Apple feature names; Kazakh is not an Apple system language so no official Kazakh names exist."
+    }
+  ]
 }

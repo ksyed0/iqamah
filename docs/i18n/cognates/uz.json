@@ -1,5 +1,46 @@
 {
   "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
-  "values": [],
+  "values": [
+    {
+      "value": "OK",
+      "reason": "Apple's Uzbek UI uses the Latin 'OK' for the confirm button; same spelling"
+    },
+    {
+      "value": "Asr",
+      "reason": "Name of the afternoon prayer; spelled Asr in Uzbek"
+    },
+    {
+      "value": "Tahajjud",
+      "reason": "Name of the night prayer; same transliteration used in Uzbek"
+    },
+    {
+      "value": "Karachi",
+      "reason": "City name; Uzbek Latin spelling is the same"
+    },
+    {
+      "value": "Odeh",
+      "reason": "Surname of the astronomer (Odeh criterion); Latin proper name kept"
+    },
+    {
+      "value": "Yallop",
+      "reason": "Surname of the astronomer (Yallop criterion); Latin proper name kept"
+    },
+    {
+      "value": "HMNAO",
+      "reason": "Acronym of HM Nautical Almanac Office, kept as-is"
+    },
+    {
+      "value": "MWL",
+      "reason": "Acronym of Muslim World League, kept as-is (glossary rule 4)"
+    },
+    {
+      "value": "ISNA",
+      "reason": "Acronym of Islamic Society of North America, kept as-is (glossary rule 4)"
+    },
+    {
+      "value": "Beta",
+      "reason": "'Beta' is the software-maturity label, written the same in Uzbek"
+    }
+  ],
   "keys": []
 }

@@ -1,0 +1,84 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "Optical aid": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "دوربین"
+      }
+    },
+    "Optical aid needed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "دوربین ته اړتیا ده"
+      }
+    },
+    "Live Activity (Dynamic Island)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ژوندی فعالیت (Dynamic Island)"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "لکه 1:30 غ.و."
+      }
+    },
+    "from %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "له %@ څخه"
+      }
+    },
+    "qiblah.panel.from": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "مبدأ"
+      }
+    },
+    "qiblah.panel.to": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "مقصد"
+      }
+    },
+    "settings.language.reportIssue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "د ژباړې د ستونزې راپور ورکړئ"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "د لمر راختو وروسته نفل"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "hilal.visibility.C": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "کېدای شي دوربین ته اړتیا وي"
+      }
+    },
+    "adhaan.name.silent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "بې غږه"
+      }
+    },
+    "adhaan.name.tone_breeze": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "نرمه وږمه"
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "د لمانځه د وخت %1$@ دقیقې تعدیل له مجاز حد څخه بهر دی (%2$@ تر %3$@)"
+      }
+    }
+  }
+}

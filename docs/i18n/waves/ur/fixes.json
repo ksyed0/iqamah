@@ -1,0 +1,126 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ہلال کی چوڑائی W (آرک منٹ) اور قوس رویت ARCV استعمال کرتا ہے۔ 737 ICOP مشاہدات سے پرکھا گیا۔ زمرے A–D کی بنیاد V = ARCV − f(W)‎ پر ہے۔"
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "رویت ہلال · %1$@ · دنیا کے %2$@ حصے میں ہلال آسانی سے نظر آ سکتا ہے · بذریعہ Iqamah"
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "قوس نور ARCL اور قوس رویت ARCV سے q قدر کا حساب لگاتا ہے۔ چھ زمرے (A–F) سمٹ کر A–D بن جاتے ہیں۔ بنیاد: انڈین آسٹرونومیکل ایفیمیرس کے جدول۔"
+      }
+    },
+    "hilal.sighting.arcv": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "قوس رویت"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ کی اذان مقرر کرنے کے لیے ٹیپ کریں"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "اس نماز کی آواز میوٹ کریں"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "اس نماز کی آواز اَن میوٹ کریں"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "قبلہ رخ جائے نماز"
+      }
+    },
+    "Tomorrow · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "آئندہ کل · %@"
+      }
+    },
+    "Optical aid": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "دوربین سے"
+      }
+    },
+    "Optical aid needed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "دوربین درکار"
+      }
+    },
+    "Auto-detect if I move > 25 km": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "25 کلومیٹر سے زیادہ دور جانے پر خودکار شناخت"
+      }
+    },
+    "Appearance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "شکل"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "hilal.visibility.C": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "دوربین کی ضرورت پڑ سکتی ہے"
+      }
+    },
+    "calc.method.isna.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "اسلامک سوسائٹی آف نارتھ امریکا (ISNA)"
+      }
+    },
+    "calc.method.karachi.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "جامعۃ العلوم الاسلامیہ، کراچی"
+      }
+    },
+    "error.locationServicesDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "لوکیشن تک رسائی مسترد کر دی گئی۔ براہ کرم سسٹم سیٹنگ ← رازداری اور تحفظ ← لوکیشن کی خدمات میں جا کر انہیں فعال کریں۔"
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "اس ڈیوائس پر لوکیشن کی خدمات محدود ہیں۔ براہ کرم پیرنٹل کنٹرولز یا ڈیوائس مینجمنٹ کی سیٹنگ دیکھیں۔"
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "لوکیشن کی خدمات فعال کرنے کے لیے اپنے ڈیوائس ایڈمنسٹریٹر سے رابطہ کریں۔"
+      }
+    },
+    "error.invalidQiblahAngle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "قبلہ کا غلط زاویہ: %@° (لازماً 0 سے 360 کے درمیان)"
+      }
+    }
+  }
+}

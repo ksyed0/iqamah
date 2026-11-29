@@ -1,0 +1,24 @@
+{
+  "duha": {
+    "term": "ളുഹാ",
+    "alt": [
+      "ദുഹാ"
+    ],
+    "note": "Kerala usage often ളുഹാ (distinct from ളുഹർ = Dhuhr); ദുഹാ also seen. Review: alt ദുഹ dropped because it is a substring of the Dhuhr alt ദുഹർ, so a Dhuhr string could satisfy the Duha term. Native check still needed on ളുഹാ vs ദുഹാ."
+  },
+  "crescent": {
+    "term": "ചന്ദ്രക്കല",
+    "alt": [
+      "മാസപ്പിറവി",
+      "ഹിലാൽ"
+    ],
+    "note": "ചന്ദ്രക്കല = crescent; മാസപ്പിറവി used where the sighted new crescent is meant. Review: alt പിറ dropped, it is a substring of common unrelated words (പിറന്നാൾ birthday, പിറകിൽ behind) and would let the gate pass on a missing term."
+  },
+  "isha": {
+    "term": "ഇശാ",
+    "alt": [
+      "ഇശാഅ്"
+    ],
+    "note": "Kerala usage ഇശാ. Review: alt ഇശ dropped as an over-broad two-letter stem (matches inside ഇശൽ and similar); all current strings contain ഇശാ."
+  }
+}

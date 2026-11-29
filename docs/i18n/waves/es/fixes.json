@@ -1,0 +1,196 @@
+{
+ "iqamah/Localizable.xcstrings": {
+  "Adjustments": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Ajustes de minutos"
+   }
+  },
+  "Reset adjustments": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Restablecer ajustes de minutos"
+   }
+  },
+  "Reset all adjustments": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Restablecer todos los ajustes de minutos"
+   }
+  },
+  "moon.phase.waningCrescent": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Luna menguante"
+   }
+  },
+  "Annual: Ashura (9+10 Muharram)": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Anual: Ashura (9 y 10 de Muharram)"
+   }
+  },
+  "Display Size": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Tamaño de la interfaz"
+   }
+  },
+  "Display size %lld percent": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Tamaño de la interfaz: %lld por ciento"
+   }
+  },
+  "Decrease display size": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Reducir el tamaño de la interfaz"
+   }
+  },
+  "Increase display size": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Aumentar el tamaño de la interfaz"
+   }
+  },
+  "Reset display size to default": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Restablecer el tamaño predeterminado de la interfaz"
+   }
+  },
+  "29th": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Día 29"
+   }
+  },
+  "30th": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Día 30"
+   }
+  },
+  "Keep current": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Mantener la actual"
+   }
+  },
+  "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "No se recomienda ayunar solo el viernes. Considera agregar el jueves o el sábado."
+   }
+  },
+  "Saturday alone is discouraged. Consider adding Friday.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "No se recomienda ayunar solo el sábado. Considera agregar el viernes."
+   }
+  },
+  "settings.language.reportIssue": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Reportar un problema de traducción"
+   }
+  },
+  "betaNotice.message": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Esta traducción es una versión preliminar y puede contener errores. Ayúdanos a mejorarla reportando cualquier cosa que no parezca correcta."
+   }
+  },
+  "On launch, check your current location and offer to switch cities if you've moved.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Al abrir la app, se verifica tu ubicación actual y se ofrece cambiar de ciudad si cambiaste de lugar."
+   }
+  },
+  "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Al abrir la app, se verifica tu ubicación actual y se propone cambiar de ciudad si estás a más de 25 kilómetros de tu ciudad guardada."
+   }
+  },
+  "settings.launchAtLogin.error": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "No se pudo activar la apertura al iniciar sesión: %@. Intenta abrir Configuración del Sistema → General → Ítems de inicio para activar Iqamah."
+   }
+  },
+  "Auto-enable during Ramadan": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Activar automáticamente durante el Ramadán"
+   }
+  },
+  "sunnah.duha.subtitle": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Oración de media mañana"
+   }
+  },
+  "hilal.share.text": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Observación del hilal · %1$@ · fácilmente visible en el %2$@ del planeta · vía Iqamah"
+   }
+  }
+ },
+ "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+  "error.citiesDatabaseNotFound": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "No se encontró la base de datos de ciudades. Reinstala la app o comunícate con soporte."
+   }
+  },
+  "error.recovery.reinstall": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Intenta reinstalar la app. Si el problema continúa, comunícate con soporte."
+   }
+  },
+  "error.recovery.locationRestricted": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Comunícate con el administrador de tu dispositivo para activar los servicios de localización."
+   }
+  },
+  "error.invalidAdjustment": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "El ajuste de %1$@ minutos del horario de oración está fuera del rango permitido (de %2$@ a %3$@)"
+   }
+  },
+  "notification.fasting.ramadanTomorrow.title": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "🌙 Mañana comienza el Ramadán"
+   }
+  },
+  "notification.fasting.tomorrow.title": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "🕗 Mañana es día de ayuno"
+   }
+  }
+ },
+ "IqamahWatch/Localizable.xcstrings": {
+  "watch.qibla.facing": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Frente a la Qibla ✓"
+   }
+  }
+ },
+ "IqamahWidget/Localizable.xcstrings": {
+  "widget.prayer.dhuhrShort": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Zuhr"
+   }
+  }
+ }
+}

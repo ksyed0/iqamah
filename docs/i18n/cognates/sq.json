@@ -1,5 +1,22 @@
 {
   "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
-  "values": [],
+  "values": [
+    {
+      "value": "OK",
+      "reason": "Same word and spelling in Albanian UI."
+    },
+    {
+      "value": "Civil",
+      "reason": "Albanian 'civil' is spelled identically (Hijri calendar variant)."
+    },
+    {
+      "value": "Final",
+      "reason": "Albanian loanword 'final', used as the narrow column header."
+    },
+    {
+      "value": "Standard",
+      "reason": "Albanian 'standard' is spelled identically (Asr method label)."
+    }
+  ],
   "keys": []
 }

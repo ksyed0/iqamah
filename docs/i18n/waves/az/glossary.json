@@ -1,0 +1,364 @@
+{
+  "fajr": {
+    "term": "Sübh",
+    "alt": [
+      "Sübh namazı"
+    ],
+    "note": "Azerbaijani convention (Qafqaz Müsəlmanları İdarəsi calendars): Sübh. Alternative in Turkish-influenced usage: Fəcr / İmsak."
+  },
+  "sunrise": {
+    "term": "Gün doğuşu",
+    "alt": [
+      "Günəş çıxışı"
+    ],
+    "note": "Not a prayer. Prayer calendars in Azerbaijan list it as 'Günəş'; 'Gün doğuşu' is used because 'Günəş' alone means the Sun."
+  },
+  "dhuhr": {
+    "term": "Zöhr",
+    "alt": [
+      "Günorta"
+    ],
+    "note": "Zöhr is the religious name; 'Günorta' (noon) is the colloquial name. Zöhr used consistently; short widget label 'Zuhr' also Zöhr."
+  },
+  "asr": {
+    "term": "Əsr",
+    "alt": [
+      "İkindi"
+    ],
+    "note": "Əsr is the religious/Shia-majority-community name; İkindi is the colloquial/Turkish-influenced one (alt)."
+  },
+  "maghrib": {
+    "term": "Məğrib",
+    "alt": [
+      "Axşam namazı",
+      "Məğr"
+    ],
+    "note": "Məğrib religious name; Axşam is colloquial. Short banner form 'Məğr.' (Mghrb slot, ~5 chars) is accepted through the alt 'Məğr'."
+  },
+  "isha": {
+    "term": "İşa",
+    "alt": [
+      "Xüftən"
+    ],
+    "note": "İşa religious name; Xüftən is the traditional Azerbaijani name (alt). Verify with a native speaker."
+  },
+  "tahajjud": {
+    "term": "Təhəccüd",
+    "alt": [],
+    "note": "Reviewer: 'Təcəhhüd' removed from alt; it is a metathesis misspelling, not an accepted variant."
+  },
+  "duha": {
+    "term": "Zühə",
+    "alt": [
+      "Duha"
+    ],
+    "note": "Zühə namazı in Azerbaijani usage; Duha also seen. Unsure which is preferred."
+  },
+  "qibla": {
+    "term": "Qiblə",
+    "alt": [
+      "Qibləgah"
+    ],
+    "note": "Azerbaijani spelling Qiblə (qiblə). One form used throughout."
+  },
+  "adhan": {
+    "term": "azan",
+    "alt": [
+      "Azan"
+    ],
+    "note": "Standard Azerbaijani word (azan). Not 'çağırış' or 'siqnal'."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "App brand; kept Latin. The religious term in Azerbaijani is 'iqamə' (not used in the UI)."
+  },
+  "suhoor": {
+    "term": "sahur",
+    "alt": [
+      "Sahur"
+    ],
+    "note": "Reviewer: 'səhər yeməyi' removed from alt: it means ordinary breakfast and would let a secularised paraphrase pass the gate (glossary.md §3 bans ambiguous alts, cf. فطور)."
+  },
+  "iftar": {
+    "term": "iftar",
+    "alt": [
+      "İftar"
+    ],
+    "note": "Standard: iftar."
+  },
+  "ramadan": {
+    "term": "Ramazan",
+    "alt": [
+      "ramazan"
+    ],
+    "note": "Azerbaijani spelling Ramazan."
+  },
+  "hilal": {
+    "term": "hilal",
+    "alt": [
+      "Hilal"
+    ],
+    "note": "Hilal used as in Azerbaijani religious usage; 'Hilal Watch' = 'Hilal müşahidəsi' (müşahidə = observation)."
+  },
+  "crescent": {
+    "term": "hilal",
+    "alt": [
+      "aypara",
+      "hilalın"
+    ],
+    "note": "Crescent rendered with 'hilal' (new crescent). 'aypara' is the crescent shape; used as alt but not in strings."
+  },
+  "moon-sighting": {
+    "term": "Ay müşahidəsi",
+    "alt": [
+      "ayın müşahidəsi"
+    ],
+    "note": "Menu item for Hilal Watch; 'Ay' = Moon."
+  },
+  "hijri": {
+    "term": "Hicri",
+    "alt": [
+      "hicri"
+    ],
+    "note": "Azerbaijani: Hicri təqvim."
+  },
+  "sunnah": {
+    "term": "sünnə",
+    "alt": [
+      "Sünnə"
+    ],
+    "note": "Azerbaijani spelling sünnə (not 'sünnət', which means circumcision)."
+  },
+  "makkah": {
+    "term": "Məkkə",
+    "alt": [
+      "Məkkeyi"
+    ],
+    "note": "Azerbaijani: Məkkə. Panel honorific rendered 'Məkkə əl-Mükərrəmə'."
+  },
+  "ayyam-al-beed": {
+    "term": "Əyyami-beyz",
+    "alt": [
+      "Əyyam əl-bid",
+      "Ağ günlər"
+    ],
+    "note": "Azerbaijani-Muslim usage: Əyyami-beyz. Unsure of exact spelling; 'Ağ günlər' (white days) is the calque."
+  },
+  "arafah": {
+    "term": "Ərəfə",
+    "alt": [
+      "Ərəfə günü"
+    ],
+    "note": "Reviewer: 'Ərəfat' removed from alt: it is Mount Arafat (the place), not the Day of Arafah."
+  },
+  "eid": {
+    "term": "bayram",
+    "alt": [
+      "Bayram"
+    ],
+    "note": "Azerbaijani uses 'bayram' for both Eids."
+  },
+  "eid-al-fitr": {
+    "term": "Ramazan bayramı",
+    "alt": [
+      "Fitr bayramı"
+    ],
+    "note": "Azerbaijani standard name."
+  },
+  "eid-al-adha": {
+    "term": "Qurban bayramı",
+    "alt": [
+      "Qurbanlıq bayramı"
+    ],
+    "note": "Azerbaijani standard name."
+  },
+  "tashriq": {
+    "term": "Təşriq",
+    "alt": [
+      "Təşrik"
+    ],
+    "note": "Azerbaijani: Təşriq günləri."
+  },
+  "ashura": {
+    "term": "Aşura",
+    "alt": [
+      "Aşura günü"
+    ],
+    "note": "Azerbaijani: Aşura (Shia-majority commemoration day, Caferi context)."
+  },
+  "tasua": {
+    "term": "Tasua",
+    "alt": [
+      "Təsua"
+    ],
+    "note": "Azerbaijani: Tasua (9 Muharram). Spelling uncertain."
+  },
+  "laylat-al-baraah": {
+    "term": "Bəraət gecəsi",
+    "alt": [
+      "Bəraət"
+    ],
+    "note": "Azerbaijani: Bəraət gecəsi (15 Şaban night)."
+  },
+  "mabath": {
+    "term": "Məbəs",
+    "alt": [
+      "Məb'əs",
+      "Məbəs bayramı"
+    ],
+    "note": "Reviewer: modern Azerbaijani orthography drops the ayn apostrophe; 'Məbəs bayramı' is the form seen in Azerbaijani religious/press usage. Native check."
+  },
+  "shawwal": {
+    "term": "Şəvval",
+    "alt": [
+      "Şəvval ayı"
+    ],
+    "note": "Azerbaijani spelling Şəvval."
+  },
+  "muharram": {
+    "term": "Məhərrəm",
+    "alt": [
+      "Məhərrəmlik"
+    ],
+    "note": "Azerbaijani spelling Məhərrəm."
+  },
+  "shaban": {
+    "term": "Şaban",
+    "alt": [
+      "Şəban"
+    ],
+    "note": "Azerbaijani: Şaban (Şəban also seen)."
+  },
+  "rajab": {
+    "term": "Rəcəb",
+    "alt": [
+      "Rəcəb ayı"
+    ],
+    "note": "Azerbaijani spelling Rəcəb."
+  },
+  "dhul-hijjah": {
+    "term": "Zilhiccə",
+    "alt": [
+      "Zülhiccə"
+    ],
+    "note": "Azerbaijani: Zilhiccə (Zülhiccə also seen)."
+  },
+  "calc-mwl": {
+    "term": "Müsəlman Dünyası Liqası",
+    "alt": [
+      "Müsəlman Dünya Liqası",
+      "MWL"
+    ],
+    "note": "Translated name of the organisation; acronym MWL used as the short name."
+  },
+  "calc-isna": {
+    "term": "Şimali Amerika İslam Cəmiyyəti",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated name; acronym ISNA kept."
+  },
+  "calc-egypt": {
+    "term": "Misir",
+    "alt": [
+      "Misir Ümumi Geodeziya İdarəsi"
+    ],
+    "note": "'Egyptian' = Misir (Azerbaijani). 'Survey' rendered as 'Geodeziya' (geodetic survey); unsure of official name."
+  },
+  "calc-umm-al-qura": {
+    "term": "Ümm əl-Qura",
+    "alt": [
+      "Ümmül-Qura",
+      "Umm Al-Qura"
+    ],
+    "note": "Reviewer: 'Umm' has a double m; 'Üm' is not a standard spelling. Ümmül-Qura is the assimilated Azerbaijani/Ottoman-style form."
+  },
+  "calc-karachi": {
+    "term": "Karaçi",
+    "alt": [
+      "Kəraçi"
+    ],
+    "note": "Azerbaijani spelling Karaçi."
+  },
+  "calc-tehran": {
+    "term": "Tehran",
+    "alt": [
+      "Tehran Universiteti"
+    ],
+    "note": "Same spelling as English (Azerbaijani: Tehran)."
+  },
+  "calc-jafari": {
+    "term": "Cəfəri",
+    "alt": [
+      "Cəfəri məzhəbi",
+      "Ja'fari"
+    ],
+    "note": "Caferi: Azerbaijani spelling Cəfəri (Shia-majority context)."
+  },
+  "asr-standard": {
+    "term": "Standart",
+    "alt": [
+      "standart"
+    ],
+    "note": "'Standart' (Azerbaijani spelling of Standard)."
+  },
+  "asr-hanafi": {
+    "term": "Hənəfi",
+    "alt": [
+      "Hənəfi məzhəbi"
+    ],
+    "note": "Azerbaijani spelling Hənəfi."
+  },
+  "shafii": {
+    "term": "Şafei",
+    "alt": [
+      "Şafi",
+      "Şafii"
+    ],
+    "note": "Azerbaijani spelling Şafei (variants Şafi/Şafii)."
+  },
+  "maliki": {
+    "term": "Maliki",
+    "alt": [
+      "Məliki"
+    ],
+    "note": "Azerbaijani: Maliki (Məliki also seen)."
+  },
+  "hanbali": {
+    "term": "Hənbəli",
+    "alt": [
+      "Hənbəli məzhəbi"
+    ],
+    "note": "Azerbaijani spelling Hənbəli."
+  },
+  "kaaba": {
+    "term": "Kəbə",
+    "alt": [
+      "Kəbə evi"
+    ],
+    "note": "Azerbaijani: Kəbə."
+  },
+  "shia": {
+    "term": "Şiə",
+    "alt": [
+      "şiə",
+      "Şiə məzhəbi"
+    ],
+    "note": "Azerbaijani: Şiə."
+  },
+  "sunni": {
+    "term": "Sünni",
+    "alt": [
+      "sünni"
+    ],
+    "note": "Azerbaijani: Sünni (not 'sünnə')."
+  },
+  "live-activity": {
+    "term": "Canlı fəaliyyət",
+    "alt": [
+      "Canlı Fəaliyyət"
+    ],
+    "note": "Apple has no Azerbaijani localisation; own rendering of 'Live Activity'. Unverified against Apple wording."
+  }
+}

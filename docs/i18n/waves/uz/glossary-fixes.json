@@ -1,0 +1,12 @@
+{
+  "calc-mwl": {
+    "term": "Musulmon olami ligasi",
+    "alt": ["MWL", "Butunjahon musulmonlar ligasi"],
+    "note": "Reviewer: the organisation (Rabitat al-Alam al-Islami) is called 'Musulmon olami ligasi' in Uzbek press; acronym MWL kept for the short label."
+  },
+  "calc-umm-al-qura": {
+    "term": "Ummul Quro",
+    "alt": ["Umm al-Qura", "ummul qura"],
+    "note": "Reviewer: CLDR uz names the calendar 'hijriy taqvim (Ummul Quro)' (Foundation, this Mac); used for the calendar option and the method names."
+  }
+}

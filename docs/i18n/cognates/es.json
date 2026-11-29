@@ -1,5 +1,12 @@
 {
   "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
-  "values": [],
+  "values": [
+    { "value": "Civil", "reason": "Spanish adjective, same spelling (calendario civil)." },
+    { "value": "Final", "reason": "Spanish adjective, same spelling (hora final)." },
+    { "value": "OK", "reason": "Universal button label; Apple Latin American Spanish uses OK." },
+    { "value": "Tabular", "reason": "Spanish adjective, same spelling (calendario tabular)." },
+    { "value": "al-Adha", "reason": "Part of the festival name Eid al-Adha, kept transliterated in Spanish." },
+    { "value": "al-Fitr", "reason": "Part of the festival name Eid al-Fitr, kept transliterated in Spanish." }
+  ],
   "keys": []
 }

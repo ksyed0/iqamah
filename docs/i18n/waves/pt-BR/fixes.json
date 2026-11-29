@@ -1,0 +1,72 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "moon.phase.waningCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Lua minguante"
+      }
+    },
+    "Adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Ajustes de horário"
+      }
+    },
+    "Display Size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tamanho da interface"
+      }
+    },
+    "Decrease display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Diminuir tamanho da interface"
+      }
+    },
+    "Increase display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aumentar tamanho da interface"
+      }
+    },
+    "Display size %lld percent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tamanho da interface: %lld por cento"
+      }
+    },
+    "Reset display size to default": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Redefinir tamanho da interface para o padrão"
+      }
+    },
+    "Notify me on Hilal Watch evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Avisar no entardecer da Observação do Hilal"
+      }
+    },
+    "Stop preview": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Parar prévia"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Alertas táteis das orações"
+      }
+    },
+    "watch.qibla.face": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Vire-se para %1$.0f° %2$@"
+      }
+    }
+  }
+}

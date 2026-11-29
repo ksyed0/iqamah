@@ -1,0 +1,258 @@
+{
+ "iqamah/Localizable.xcstrings": {
+  "About Hilal Watch": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "रुयत-ए-हिलाल के बारे में"
+   }
+  },
+  "Hilal Watch": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "रुयत-ए-हिलाल"
+   }
+  },
+  "Hilal Watch ›": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "रुयत-ए-हिलाल ›"
+   }
+  },
+  "Local Sighting": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "स्थानीय रुयत"
+   }
+  },
+  "Notify me on Hilal Watch evening": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "रुयत-ए-हिलाल की शाम को सूचना दें"
+   }
+  },
+  "Open Hilal Watch": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "रुयत-ए-हिलाल खोलें"
+   }
+  },
+  "hilal.share.text": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "रुयत-ए-हिलाल · %1$@ · दुनिया के %2$@ हिस्से में आसानी से दिखता है · Iqamah के ज़रिए"
+   }
+  },
+  "main.hilalWatchTonight": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "आज रात रुयत-ए-हिलाल"
+   }
+  },
+  "menu.moonSighting": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "रुयत-ए-हिलाल…"
+   }
+  },
+  "sunnah.duha.subtitle": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "सुबह की नफ़्ल नमाज़"
+   }
+  },
+  "sunnah.tahajjud.subtitle": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "रात की नफ़्ल नमाज़"
+   }
+  },
+  "moon.phase.waningCrescent": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "घटता अर्धचंद्र"
+   }
+  },
+  "moon.phase.waxingCrescent": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "बढ़ता अर्धचंद्र"
+   }
+  },
+  "Have you moved?": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "क्या आपका स्थान बदल गया है?"
+   }
+  },
+  "On launch, check your current location and offer to switch cities if you've moved.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "ऐप खुलने पर आपका मौजूदा स्थान जाँचा जाएगा, और अगर यह बदल गया है तो शहर बदलने का सुझाव दिया जाएगा।"
+   }
+  },
+  "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "ऐप खुलने पर आपका मौजूदा स्थान जाँचा जाएगा, और अगर यह सहेजे गए शहर से 25 किलोमीटर से ज़्यादा दूर है तो शहर बदलने के लिए पूछा जाएगा।"
+   }
+  },
+  "moveAlert.currentLocationFallback": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "अपने मौजूदा स्थान"
+   }
+  },
+  "settings.launchAtLogin.approvalInfo": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "Iqamah लॉगइन पर खुलने की अनुमति माँग रहा है। कृपया सिस्टम सेटिंग → सामान्य → लॉगइन आइटम में मंज़ूरी दें।"
+   }
+  },
+  "settings.launchAtLogin.error": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "लॉगइन पर शुरू होना चालू नहीं हो सका: %@। Iqamah को चालू करने के लिए सिस्टम सेटिंग → सामान्य → लॉगइन आइटम खोलकर देखें।"
+   }
+  },
+  "Approve in Login Items": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "लॉगइन आइटम में मंज़ूरी दें"
+   }
+  },
+  "Launch at Login": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "लॉगइन पर खोलें"
+   }
+  },
+  "Start Iqamah automatically when you log in": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "लॉगइन करते ही Iqamah अपने-आप शुरू करें"
+   }
+  },
+  "Done": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "पूर्ण"
+   }
+  },
+  "Appearance": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "प्रकटन"
+   }
+  },
+  "Version %@": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "संस्करण %@"
+   }
+  },
+  "settings.language.fallbackNotice": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "दूसरे डिवाइस पर चुनी गई भाषा इस संस्करण में उपलब्ध नहीं है, इसलिए Iqamah सिस्टम की भाषा इस्तेमाल करता है।"
+   }
+  },
+  "%@ · finished": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ · पूरी हुई"
+   }
+  },
+  "qiblah.panel.from": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "आपका स्थान"
+   }
+  },
+  "qiblah.panel.to": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "गंतव्य"
+   }
+  },
+  "Tap to set adhaan for %@": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%@ के लिए अज़ान तय करने के लिए टैप करें"
+   }
+  },
+  "moon.phase.a11y": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%1$@, %2$#@days@"
+   },
+   "substitutions": {
+    "days": {
+     "argNum": 2,
+     "formatSpecifier": "lld",
+     "variations": {
+      "plural": {
+       "one": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%arg दिन का"
+        }
+       },
+       "other": {
+        "stringUnit": {
+         "state": "translated",
+         "value": "%arg दिन का"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+  "notification.hilal.title": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "आज रात रुयत-ए-हिलाल"
+   }
+  },
+  "error.locationServicesDenied": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "स्थान की अनुमति नहीं दी गई है। कृपया सिस्टम सेटिंग > गोपनीयता और सुरक्षा > स्थान सेवा में स्थान सेवा चालू करें।"
+   }
+  },
+  "error.recovery.locationDenied": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "सिस्टम सेटिंग खोलें, गोपनीयता और सुरक्षा > स्थान सेवा में जाएँ और Iqamah के लिए स्थान की अनुमति चालू करें।"
+   }
+  },
+  "error.locationServicesRestricted": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "इस डिवाइस पर स्थान सेवा प्रतिबंधित है। कृपया पैरेंटल कंट्रोल या डिवाइस प्रबंधन की सेटिंग जाँचें।"
+   }
+  },
+  "error.recovery.locationRestricted": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "स्थान सेवा चालू करने के लिए अपने डिवाइस के एडमिनिस्ट्रेटर से संपर्क करें।"
+   }
+  }
+ },
+ "IqamahWatch/Localizable.xcstrings": {
+  "You appear to be in %@, ~%@ from %@. Switch?": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "लगता है आप %1$@ में हैं, %3$@ से ~%2$@ दूर। बदलें?"
+   }
+  },
+  "watch.qibla.facing": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "आपका रुख़ क़िब्ले की ओर है ✓"
+   }
+  }
+ }
+}

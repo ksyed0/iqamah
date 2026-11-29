@@ -1,5 +1,30 @@
 {
   "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
-  "values": [],
+  "values": [
+    {
+      "value": "OK",
+      "reason": "Same in Brazilian Portuguese (Apple uses OK)."
+    },
+    {
+      "value": "Final",
+      "reason": "Portuguese adjective, same spelling (column header: horário final)."
+    },
+    {
+      "value": "Civil",
+      "reason": "Portuguese word, same spelling (calendário civil)."
+    },
+    {
+      "value": "Tabular",
+      "reason": "Portuguese word, same spelling (calendário tabular)."
+    },
+    {
+      "value": "al-Fitr",
+      "reason": "Part of the transliterated festival name Eid al-Fitr, same in Portuguese."
+    },
+    {
+      "value": "al-Adha",
+      "reason": "Part of the transliterated festival name Eid al-Adha, same in Portuguese."
+    }
+  ],
   "keys": []
 }

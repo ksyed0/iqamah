@@ -1,0 +1,391 @@
+{
+ "fajr": {
+  "term": "Fajr",
+  "alt": [],
+  "note": "Nederlandse moslims gebruiken Fajr (ook Fadjr/Sobh in Marokkaanse gemeenschap); internationale spelling gekozen."
+ },
+ "sunrise": {
+  "term": "Zonsopgang",
+  "alt": [
+   "Zonsopkomst"
+  ],
+  "note": "Gewoon Nederlands woord; geen gebed."
+ },
+ "dhuhr": {
+  "term": "Dhuhr",
+  "alt": [
+   "Zuhr",
+   "Zoehr",
+   "Dohr"
+  ],
+  "note": "Dhuhr in de app, Zuhr alleen voor de smalle widgetkolom. Zoehr/Dohr komen voor in Nederlands-Marokkaans/Turks gebruik; zeker weten dat er een Nederlandse conventie bestaat doe ik niet."
+ },
+ "asr": {
+  "term": "Asr",
+  "alt": [
+   "Asr"
+  ],
+  "note": "Zelfde in Nederlands gebruik."
+ },
+ "maghrib": {
+  "term": "Maghrib",
+  "alt": [
+   "Magh",
+   "Maghreb"
+  ],
+  "note": "'Magh.' is de ruimtebeperkte afkorting (banner)."
+ },
+ "isha": {
+  "term": "Isha",
+  "alt": [
+   "Ishaa",
+   "Icha"
+  ],
+  "note": "Internationale spelling."
+ },
+ "tahajjud": {
+  "term": "Tahajjud",
+  "alt": [
+   "Tahadjoed"
+  ],
+  "note": "Onveranderd."
+ },
+ "duha": {
+  "term": "Duha",
+  "alt": [
+   "Doha"
+  ],
+  "note": "Onveranderd."
+ },
+ "qibla": {
+  "term": "Qibla",
+  "alt": [
+   "Qiblah",
+   "Kibla"
+  ],
+  "note": "Eén spelling: Qibla (Engels Qibla/Qiblah)."
+ },
+ "adhan": {
+  "term": "adhan",
+  "alt": [
+   "adhaan",
+   "azan",
+   "ezan"
+  ],
+  "note": "Kleine letter midden in de zin; ezan is gebruikelijk onder Nederlandse Turken, adhaan/azan elders."
+ },
+ "iqamah": {
+  "term": "Iqamah",
+  "alt": [],
+  "note": "Merknaam; Latijns."
+ },
+ "suhoor": {
+  "term": "suhoor",
+  "alt": [
+   "soehoer",
+   "sahoor",
+   "sehri"
+  ],
+  "note": "Soehoer is de Nederlandse transcriptie; 'suhoor' gekozen als internationaal herkenbaar. Alternatief: sahoor."
+ },
+ "iftar": {
+  "term": "iftar",
+  "alt": [
+   "iftaar"
+  ],
+  "note": "Algemeen gebruikt in het Nederlands."
+ },
+ "ramadan": {
+  "term": "Ramadan",
+  "alt": [
+   "Ramazan"
+  ],
+  "note": "Standaard Nederlands."
+ },
+ "hilal": {
+  "term": "Hilal",
+  "alt": [
+   "hilaal"
+  ],
+  "note": "Als eigennaam voor de nieuwe maan gebruikt in 'Hilal-waarneming'."
+ },
+ "crescent": {
+  "term": "maansikkel",
+  "alt": [
+   "sikkel"
+  ],
+  "note": "Nederlands: maansikkel (wassende/afnemende sikkel in maanfasenamen)."
+ },
+ "moon-sighting": {
+  "term": "Maanwaarneming",
+  "alt": [
+   "maanwaarneming",
+   "maanzichting"
+  ],
+  "note": "Menu-item voor Hilal-waarneming."
+ },
+ "hijri": {
+  "term": "Hijri",
+  "alt": [
+   "hidjri",
+   "hidjra"
+  ],
+  "note": "In het Nederlands ook 'islamitische kalender'; 'Hijri-kalender' gekozen."
+ },
+ "sunnah": {
+  "term": "Sunnah",
+  "alt": [
+   "soenna",
+   "sunna"
+  ],
+  "note": "Internationale spelling; Nederlandse transcriptie is soenna."
+ },
+ "makkah": {
+  "term": "Mekka",
+  "alt": [
+   "Makkah",
+   "Mecca"
+  ],
+  "note": "Nederlandse naam voor de stad: Mekka."
+ },
+ "ayyam-al-beed": {
+  "term": "Ayyam al-Beed",
+  "alt": [
+   "witte dagen"
+  ],
+  "note": "Spelling varieert (Bid, Bidh, Beed); 'witte dagen' is de Nederlandse omschrijving."
+ },
+ "arafah": {
+  "term": "Arafah",
+  "alt": [
+   "Arafa",
+   "Arafat"
+  ],
+  "note": "Dag van Arafah (9 Dhul-Hijjah)."
+ },
+ "eid": {
+  "term": "Eid",
+  "alt": [
+   "Id al"
+  ],
+  "note": "Eid; Nederlandse feestnamen volgen tussen haakjes."
+ },
+ "eid-al-fitr": {
+  "term": "Eid al-Fitr",
+  "alt": [
+   "Suikerfeest",
+   "Id al-Fitr"
+  ],
+  "note": "Het Nederlandse 'Suikerfeest' is gangbaar (vooral Turks/Marokkaans-Nederlands); beide vormen staan in de tekst."
+ },
+ "eid-al-adha": {
+  "term": "Eid al-Adha",
+  "alt": [
+   "Offerfeest",
+   "Id al-Adha"
+  ],
+  "note": "'Offerfeest' is gangbaar Nederlands; beide vormen staan in de tekst."
+ },
+ "tashriq": {
+  "term": "tashriq",
+  "alt": [
+   "tasjriek",
+   "tashreeq"
+  ],
+  "note": "Tashriq-dagen (11–13 Dhul-Hijjah); geen vaste Nederlandse benaming."
+ },
+ "ashura": {
+  "term": "Ashura",
+  "alt": [
+   "Asjoera",
+   "Ashoura"
+  ],
+  "note": "10 Muharram."
+ },
+ "tasua": {
+  "term": "Tasu'a",
+  "alt": [
+   "Tasua",
+   "Tasoea"
+  ],
+  "note": "9 Muharram."
+ },
+ "laylat-al-baraah": {
+  "term": "Laylat al-Bara'ah",
+  "alt": [
+   "Laylat al-Bara'a",
+   "Lailat al-Bara'at"
+  ],
+  "note": "Nacht van 15 Sha'ban; geen vaste Nederlandse naam bekend ('Nacht van de vergeving' is een omschrijving)."
+ },
+ "mabath": {
+  "term": "Mab'ath an-Nabi",
+  "alt": [
+   "Mab'ath"
+  ],
+  "note": "27 Rajab; transliteratie behouden."
+ },
+ "shawwal": {
+  "term": "Shawwal",
+  "alt": [
+   "Sjawwal"
+  ],
+  "note": "Hijri-maand 10."
+ },
+ "muharram": {
+  "term": "Muharram",
+  "alt": [
+   "Moeharram"
+  ],
+  "note": "Hijri-maand 1."
+ },
+ "shaban": {
+  "term": "Sha'ban",
+  "alt": [
+   "Shaban",
+   "Sjaaban"
+  ],
+  "note": "Hijri-maand 8."
+ },
+ "rajab": {
+  "term": "Rajab",
+  "alt": [
+   "Radjab"
+  ],
+  "note": "Hijri-maand 7."
+ },
+ "dhul-hijjah": {
+  "term": "Dhul-Hijjah",
+  "alt": [
+   "Dhu al-Hijjah",
+   "Dhoe al-Hidjdja"
+  ],
+  "note": "Hijri-maand 12."
+ },
+ "calc-mwl": {
+  "term": "Moslimwereldliga",
+  "alt": [
+   "Muslim World League",
+   "MWL"
+  ],
+  "note": "Nederlandse naam 'Moslimwereldliga'; afkorting MWL blijft."
+ },
+ "calc-isna": {
+  "term": "Islamitische Vereniging van Noord-Amerika",
+  "alt": [
+   "ISNA"
+  ],
+  "note": "Vertaalde organisatienaam; afkorting ISNA blijft."
+ },
+ "calc-egypt": {
+  "term": "Egyptische Algemene Instantie voor Landmeting",
+  "alt": [
+   "Egyptisch",
+   "Egyptische"
+  ],
+  "note": "Vertaalde organisatienaam; korte vorm 'Egyptisch'."
+ },
+ "calc-umm-al-qura": {
+  "term": "Umm Al-Qura",
+  "alt": [
+   "Umm al-Qura"
+  ],
+  "note": "Eigennaam, ongewijzigd."
+ },
+ "calc-karachi": {
+  "term": "Karachi",
+  "alt": [],
+  "note": "Stadsnaam, Nederlandse spelling gelijk."
+ },
+ "calc-tehran": {
+  "term": "Teheran",
+  "alt": [
+   "Tehran"
+  ],
+  "note": "Nederlandse spelling: Teheran."
+ },
+ "calc-jafari": {
+  "term": "Ja'fari",
+  "alt": [
+   "Jafari",
+   "Ja'farie"
+  ],
+  "note": "Eigennaam van de school."
+ },
+ "asr-standard": {
+  "term": "Standaard",
+  "alt": [
+   "standaard"
+  ],
+  "note": "Alleen op de Asr-methode-sleutels van toepassing."
+ },
+ "asr-hanafi": {
+  "term": "Hanafi",
+  "alt": [
+   "hanafitisch",
+   "hanafitische"
+  ],
+  "note": "Eigennaam van de school."
+ },
+ "shafii": {
+  "term": "Shafi'i",
+  "alt": [
+   "Shafi'ï",
+   "Sjafi'i",
+   "Shafii"
+  ],
+  "note": "Naam van een rechtsschool."
+ },
+ "maliki": {
+  "term": "Maliki",
+  "alt": [
+   "Malikitisch"
+  ],
+  "note": "Naam van een rechtsschool."
+ },
+ "hanbali": {
+  "term": "Hanbali",
+  "alt": [
+   "Hanbalitisch"
+  ],
+  "note": "Naam van een rechtsschool."
+ },
+ "kaaba": {
+  "term": "Kaaba",
+  "alt": [
+   "Ka'bah",
+   "Ka'ba",
+   "Ka'aba"
+  ],
+  "note": "Gangbare Nederlandse spelling: Kaaba."
+ },
+ "shia": {
+  "term": "sjiitisch",
+  "alt": [
+   "sjiiet",
+   "sjiieten",
+   "sjiitische",
+   "sjia",
+   "shia"
+  ],
+  "note": "Nederlandse spelling: sjiitisch/sjiieten (Van Dale); 'sjia' ook gebruikt."
+ },
+ "sunni": {
+  "term": "soennitisch",
+  "alt": [
+   "soenniet",
+   "soennieten",
+   "soennitische",
+   "sunni"
+  ],
+  "note": "Nederlandse spelling: soennitisch/soennieten (Van Dale)."
+ },
+ "live-activity": {
+  "term": "Live activiteit",
+  "alt": [
+   "Live activiteiten",
+   "Live-activiteit"
+  ],
+  "note": "Apple's Nederlandse naam 'Live activiteiten' geverifieerd in macOS ControlCenterSettings; iOS-naam niet apart gecontroleerd."
+ }
+}

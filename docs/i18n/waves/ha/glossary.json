@@ -1,0 +1,354 @@
+{
+  "fajr": {
+    "term": "Asuba",
+    "alt": [
+      "Subhi",
+      "Subuh"
+    ],
+    "note": "Hausa-Muslim usage: Asuba. Subhi (arabised) is also heard."
+  },
+  "sunrise": {
+    "term": "Fitowar rana",
+    "alt": [
+      "Hudowar rana"
+    ],
+    "note": "Plain Hausa 'fitowar rana' (sun coming out). Not a prayer."
+  },
+  "dhuhr": {
+    "term": "Azahar",
+    "alt": [
+      "Zuhr"
+    ],
+    "note": "Hausa Azahar (from Arabic al-zuhr). Same word used for the short widget label."
+  },
+  "asr": {
+    "term": "La'asar",
+    "alt": [
+      "Laasar",
+      "Asr"
+    ],
+    "note": "Hausa La'asar."
+  },
+  "maghrib": {
+    "term": "Magariba",
+    "alt": [
+      "Maghariba",
+      "Mgrb"
+    ],
+    "note": "Hausa Magariba; 'Mgrb' is the short arc label."
+  },
+  "isha": {
+    "term": "Isha'i",
+    "alt": [
+      "Isha"
+    ],
+    "note": "Hausa Isha'i (Isha is the Arabic form also written)."
+  },
+  "tahajjud": {
+    "term": "Tahajjud",
+    "alt": [],
+    "note": "Arabic loan used as-is; Hausa also says 'sallar dare' (night prayer), used as subtitle."
+  },
+  "duha": {
+    "term": "Walaha",
+    "alt": [
+      "Duha"
+    ],
+    "note": "Hausa 'walaha' (sallar walaha). Doubt: some write Duha; confirm."
+  },
+  "qibla": {
+    "term": "Alƙibla",
+    "alt": [
+      "Alkibla",
+      "Kibla"
+    ],
+    "note": "Hausa Alƙibla (hooked ƙ). Used for both English spellings."
+  },
+  "adhan": {
+    "term": "kiran sallah",
+    "alt": [
+      "kiran salla",
+      "azan"
+    ],
+    "note": "Hausa 'kiran sallah' (call to prayer); never 'alarm'."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand kept Latin."
+  },
+  "suhoor": {
+    "term": "Sahur",
+    "alt": [
+      "sahur"
+    ],
+    "note": "Hausa 'sahur' (cin sahur)."
+  },
+  "iftar": {
+    "term": "Buɗa baki",
+    "alt": [
+      "Buda baki",
+      "buɗar baki"
+    ],
+    "note": "Hausa 'buɗa baki' (breaking the fast)."
+  },
+  "ramadan": {
+    "term": "Ramadan",
+    "alt": [
+      "Ramadana"
+    ],
+    "note": "Hausa also 'watan azumi'; Ramadan used."
+  },
+  "hilal": {
+    "term": "Jinjirin Wata",
+    "alt": [
+      "jinjirin wata",
+      "Hilal"
+    ],
+    "note": "Hausa 'jinjirin wata' (new crescent). 'Hilal Watch' = Kallon Jinjirin Wata."
+  },
+  "crescent": {
+    "term": "jinjirin wata",
+    "alt": [
+      "Jinjirin Wata"
+    ],
+    "note": "Hausa 'jinjirin wata'."
+  },
+  "moon-sighting": {
+    "term": "Ganin Wata",
+    "alt": [
+      "ganin wata"
+    ],
+    "note": "Hausa 'ganin wata' is the standard phrase for moon sighting."
+  },
+  "hijri": {
+    "term": "Hijira",
+    "alt": [
+      "Hijra"
+    ],
+    "note": "Hausa 'Hijira' (kalandar Hijira)."
+  },
+  "sunnah": {
+    "term": "Sunna",
+    "alt": [
+      "Sunnah"
+    ],
+    "note": "Hausa 'Sunna'."
+  },
+  "makkah": {
+    "term": "Makka",
+    "alt": [
+      "Makkah"
+    ],
+    "note": "Hausa 'Makka'."
+  },
+  "ayyam-al-beed": {
+    "term": "Ayyamul Bid",
+    "alt": [
+      "Ayyam al-Beed",
+      "Ayyamul-Bid"
+    ],
+    "note": "Transliterated; Hausa has no certain established phrase for 'white days' (doubt)."
+  },
+  "arafah": {
+    "term": "Arafa",
+    "alt": [
+      "Arafah"
+    ],
+    "note": "Hausa 'Arafa' (Ranar Arafa)."
+  },
+  "eid": {
+    "term": "Sallah",
+    "alt": [
+      "sallah"
+    ],
+    "note": "Hausa 'sallah' is also the word for the festival (Karamar/Babbar Sallah); same word as prayer."
+  },
+  "eid-al-fitr": {
+    "term": "Ƙaramar Sallah",
+    "alt": [
+      "Karamar Sallah",
+      "Karama Sallah"
+    ],
+    "note": "Hausa 'Ƙaramar Sallah' (small festival); standard orthography has hooked ƙ (ƙarami/ƙarama). Unhooked spelling kept as alt for matching."
+  },
+  "eid-al-adha": {
+    "term": "Babbar Sallah",
+    "alt": [
+      "Babba Sallah"
+    ],
+    "note": "Hausa 'Babbar Sallah' (big festival)."
+  },
+  "tashriq": {
+    "term": "Tashriƙ",
+    "alt": [
+      "Tashriq",
+      "Tashriki"
+    ],
+    "note": "Transliterated with hooked ƙ."
+  },
+  "ashura": {
+    "term": "Ashura",
+    "alt": [
+      "Ashurah"
+    ],
+    "note": "Transliterated."
+  },
+  "tasua": {
+    "term": "Tasu'a",
+    "alt": [
+      "Tasua"
+    ],
+    "note": "Transliterated."
+  },
+  "laylat-al-baraah": {
+    "term": "Lailatul Bara'a",
+    "alt": [
+      "Nisfu Sha'aban",
+      "Laylatul Bara'a"
+    ],
+    "note": "Hausa usage: Lailatul Bara'a / daren Nisfu Sha'aban."
+  },
+  "mabath": {
+    "term": "Mab'ath na Annabi",
+    "alt": [
+      "Mab'ath"
+    ],
+    "note": "Transliterated plus Hausa 'na Annabi'; doubt."
+  },
+  "shawwal": {
+    "term": "Shawwal",
+    "alt": [
+      "Shawal"
+    ],
+    "note": "Hausa Shawwal."
+  },
+  "muharram": {
+    "term": "Muharram",
+    "alt": [
+      "Muharram"
+    ],
+    "note": "Hausa Muharram."
+  },
+  "shaban": {
+    "term": "Sha'aban",
+    "alt": [
+      "Shaaban",
+      "Sha'ban"
+    ],
+    "note": "Hausa Sha'aban."
+  },
+  "rajab": {
+    "term": "Rajab",
+    "alt": [],
+    "note": "Hausa Rajab."
+  },
+  "dhul-hijjah": {
+    "term": "Zulhijja",
+    "alt": [
+      "Zulhajji",
+      "Zul-Hijja",
+      "Dhul-Hijjah"
+    ],
+    "note": "Hausa Zulhijja (Zulhajji also heard)."
+  },
+  "calc-mwl": {
+    "term": "Ƙungiyar Musulmin Duniya",
+    "alt": [
+      "MWL"
+    ],
+    "note": "Translated organisation name; acronym kept for short form."
+  },
+  "calc-isna": {
+    "term": "Ƙungiyar Musulunci ta Arewacin Amurka",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated organisation name; acronym kept."
+  },
+  "calc-egypt": {
+    "term": "Hukumar Binciken Ƙasa ta Masar",
+    "alt": [
+      "Masar"
+    ],
+    "note": "Masar = Egypt in Hausa. Short form uses 'Masar'."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm Al-Qura",
+    "alt": [
+      "Umm al-Qura"
+    ],
+    "note": "Proper name kept."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-tehran": {
+    "term": "Tehran",
+    "alt": [],
+    "note": "City name."
+  },
+  "calc-jafari": {
+    "term": "Ja'fari",
+    "alt": [
+      "Jafari"
+    ],
+    "note": "Proper name of school."
+  },
+  "asr-standard": {
+    "term": "Daidaitacce",
+    "alt": [
+      "daidaitacce"
+    ],
+    "note": "'Daidaitacce' = standard."
+  },
+  "asr-hanafi": {
+    "term": "Hanafi",
+    "alt": [],
+    "note": "Name of school."
+  },
+  "shafii": {
+    "term": "Shafi'i",
+    "alt": [
+      "Shafii"
+    ],
+    "note": "Name of school."
+  },
+  "maliki": {
+    "term": "Maliki",
+    "alt": [],
+    "note": "Name of school (dominant in Hausaland)."
+  },
+  "hanbali": {
+    "term": "Hanbali",
+    "alt": [],
+    "note": "Name of school."
+  },
+  "kaaba": {
+    "term": "Ka'aba",
+    "alt": [
+      "Ka'bah",
+      "Kaaba"
+    ],
+    "note": "Hausa Ka'aba."
+  },
+  "shia": {
+    "term": "Shi'a",
+    "alt": [
+      "Shia"
+    ],
+    "note": "Hausa Shi'a."
+  },
+  "sunni": {
+    "term": "Sunni",
+    "alt": [],
+    "note": "Hausa Sunni."
+  },
+  "live-activity": {
+    "term": "Live Activity",
+    "alt": [],
+    "note": "Apple has no Hausa localisation; English product feature name kept."
+  }
+}

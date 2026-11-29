@@ -1,0 +1,2688 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "%@ adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ சீரமைப்பு: %2$#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg நிமிடம்"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg நிமிடங்கள்"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ · finished": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · முடிந்தது"
+      }
+    },
+    "%@ · playing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · ஒலிக்கிறது"
+      }
+    },
+    "%@, %@. Window: %@ to %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$@. நேரம்: %3$@ முதல் %4$@ வரை"
+      }
+    },
+    "%@: %@, %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@, %3$@"
+      }
+    },
+    "%lld minute adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%#@minutes@ சீரமைப்பு"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg நிமிடச்"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg நிமிடச்"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "24-Hour Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "24 மணி நேர வடிவம்"
+      }
+    },
+    "29th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29-ஆம்"
+      }
+    },
+    "29th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29-ஆம் மாலை"
+      }
+    },
+    "30th": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30-ஆம்"
+      }
+    },
+    "30th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30-ஆம் மாலை"
+      }
+    },
+    "A Free App for the Community": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சமூகத்திற்கான இலவசச் செயலி"
+      }
+    },
+    "A valid location is required to calculate the Qiblah direction.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கிப்லா திசையைக் கணக்கிட சரியான இருப்பிடம் தேவை."
+      }
+    },
+    "About": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பற்றி"
+      }
+    },
+    "About Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை கண்காணிப்பு பற்றி"
+      }
+    },
+    "About Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah பற்றி"
+      }
+    },
+    "Adhaan for %@: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ பாங்கு: %2$@. மாற்ற தட்டவும்."
+      }
+    },
+    "Adhaan muted — tap to unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கு ஒலியடக்கப்பட்டுள்ளது — ஒலியூட்ட தட்டவும்"
+      }
+    },
+    "Adhaan on — tap to mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கு இயக்கத்தில் உள்ளது — ஒலியடக்க தட்டவும்"
+      }
+    },
+    "Adhaan: %@ — tap to change": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கு: %@ — மாற்ற தட்டவும்"
+      }
+    },
+    "Adhaan: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கு: %@. மாற்ற தட்டவும்."
+      }
+    },
+    "Adj": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சீர்"
+      }
+    },
+    "Adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சீரமைப்புகள்"
+      }
+    },
+    "Alert for Sunrise: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சூரிய உதய எச்சரிக்கை: %@. மாற்ற தட்டவும்."
+      }
+    },
+    "Alert tone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எச்சரிக்கை ஒலி"
+      }
+    },
+    "Alert: %@. Tap to change.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எச்சரிக்கை: %@. மாற்ற தட்டவும்."
+      }
+    },
+    "All sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அனைத்து ஒலிகள்"
+      }
+    },
+    "Annual: 15 Sha'ban — Laylat al-Bara'ah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஆண்டுதோறும்: 15 ஷஃபான் — பராஅத் இரவு"
+      }
+    },
+    "Annual: 27 Rajab — Mab'ath an-Nabi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஆண்டுதோறும்: 27 ரஜப் — மப்அஸ் அந்-நபி"
+      }
+    },
+    "Annual: 6 days of Shawwal": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஆண்டுதோறும்: ஷவ்வாலின் 6 நோன்புகள்"
+      }
+    },
+    "Annual: Ashura (9+10 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஆண்டுதோறும்: ஆஷூரா (9+10 முஹர்ரம்)"
+      }
+    },
+    "Annual: Day of Arafah (9 Dhul-Hijjah)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஆண்டுதோறும்: அரஃபா நாள் (9 துல்ஹஜ்)"
+      }
+    },
+    "Annual: First 9 of Dhul-Hijjah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஆண்டுதோறும்: துல்ஹஜ்ஜின் முதல் 9 நாட்கள்"
+      }
+    },
+    "Annual: Tasu'a (9 Muharram)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஆண்டுதோறும்: தாசூஆ (9 முஹர்ரம்)"
+      }
+    },
+    "Appearance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தோற்றம்"
+      }
+    },
+    "Approve in Login Items": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Login Items-இல் அனுமதிக்கவும்"
+      }
+    },
+    "Asr Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அஸர் கணக்கீடு"
+      }
+    },
+    "Asr Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அஸர் முறை"
+      }
+    },
+    "Audio unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒலி கிடைக்கவில்லை"
+      }
+    },
+    "Auto-detect if I move > 25 km": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நான் 25 கி.மீ.க்கு மேல் இடம் மாறினால் தானாகக் கண்டறியவும்"
+      }
+    },
+    "Auto-enable during Ramadan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ரமலானில் தானாக இயக்கவும்"
+      }
+    },
+    "Back": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பின்செல்"
+      }
+    },
+    "CLOSE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மூடு"
+      }
+    },
+    "Calc'd": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கணக்கு"
+      }
+    },
+    "Calc'd → adj → Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கணக்கிட்டது → சீர் → இறுதி"
+      }
+    },
+    "Calculation": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கணக்கீடு"
+      }
+    },
+    "Calculation Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கணக்கீட்டு முறை"
+      }
+    },
+    "Calculation Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கணக்கீட்டு அமைப்புகள்"
+      }
+    },
+    "Calibrated": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சீராக்கப்பட்டது"
+      }
+    },
+    "Cancel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ரத்துசெய்"
+      }
+    },
+    "City": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நகரம்"
+      }
+    },
+    "Civil": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சிவில்"
+      }
+    },
+    "Clear all ± minute adjustments and return to calculated times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அனைத்து ± நிமிடச் சீரமைப்புகளையும் நீக்கிக் கணக்கிட்ட நேரங்களுக்குத் திரும்பவும்"
+      }
+    },
+    "Close": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மூடு"
+      }
+    },
+    "Computing…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கணக்கிடப்படுகிறது…"
+      }
+    },
+    "Continue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தொடரவும்"
+      }
+    },
+    "Country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நாடு"
+      }
+    },
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை தெரியும் பகுதி உலகெங்கும் S வடிவப் பட்டையாக அமைகிறது. நிலநடுக்கோட்டுக்கு அருகில் சூரியனின் தோற்றப் பாதை செங்குத்தாக இருப்பதால் பிறையைப் பார்ப்பது எளிது. உயர் அகலாங்குகளில் பிறை பெரும்பாலும் அடிவானத்துக்குக் கீழே அல்லது மிகக் குறைந்த கோணத்தில் இருக்கும்; வடிவியல் ரீதியாக விலகல் இருந்தாலும் பிறையைப் பார்ப்பது கடினம்."
+      }
+    },
+    "Criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அளவுகோல்"
+      }
+    },
+    "Current Location: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தற்போதைய இருப்பிடம்: %@"
+      }
+    },
+    "Current adjustment: %lld minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தற்போதைய சீரமைப்பு: %#@minutes@"
+      },
+      "substitutions": {
+        "minutes": {
+          "argNum": 1,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg நிமிடம்"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%arg நிமிடங்கள்"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Current moon phase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நிலவின் தற்போதைய கட்டம்"
+      }
+    },
+    "Day-before time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முந்தைய நாள் நினைவூட்டல் நேரம்"
+      }
+    },
+    "Decrease %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ சீரமைப்பைக் குறைக்கவும்"
+      }
+    },
+    "Decrease %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ நேரத்தை 1 நிமிடம் குறைக்கவும்"
+      }
+    },
+    "Decrease %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ நேரத்தை 1 நிமிடம் குறைக்கவும்"
+      }
+    },
+    "Decrease display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "காட்சி அளவைக் குறைக்கவும்"
+      }
+    },
+    "Detect my location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "என் இருப்பிடத்தைக் கண்டறி"
+      }
+    },
+    "Detecting location…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடம் கண்டறியப்படுகிறது…"
+      }
+    },
+    "Different organisations use different angles for Fajr and Isha.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஃபஜ்ர் மற்றும் இஷாவுக்கு வெவ்வேறு அமைப்புகள் வெவ்வேறு கோணங்களைப் பயன்படுத்துகின்றன."
+      }
+    },
+    "Dismiss": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மறை"
+      }
+    },
+    "Display": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "காட்சி"
+      }
+    },
+    "Display Size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "காட்சி அளவு"
+      }
+    },
+    "Display size %lld percent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "காட்சி அளவு %lld சதவீதம்"
+      }
+    },
+    "Done": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முடிந்தது"
+      }
+    },
+    "Easily visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எளிதில் தென்படும்"
+      }
+    },
+    "Enable Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நோன்பு பயன்முறையை இயக்கவும்"
+      }
+    },
+    "End Adhan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கை முடிக்கவும்"
+      }
+    },
+    "Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மாலை"
+      }
+    },
+    "Export Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை வரைபடத்தை ஏற்றுமதி செய்யவும்"
+      }
+    },
+    "Face North, then tap to set Qibla direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வடக்கு நோக்கி நின்று, கிப்லா திசையை அமைக்க தட்டவும்"
+      }
+    },
+    "Fasting Mode": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நோன்பு பயன்முறை"
+      }
+    },
+    "Fasting is forbidden today": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இன்று நோன்பு நோற்கக் கூடாது"
+      }
+    },
+    "Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இறுதி"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வெள்ளிக்கிழமை மட்டும் தனியாக நோன்பு நோற்பது விரும்பத்தகாதது. வியாழன் அல்லது சனிக்கிழமையையும் சேர்த்துக்கொள்ளவும்."
+      }
+    },
+    "Generating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உருவாக்கப்படுகிறது…"
+      }
+    },
+    "Global Summary": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உலகளாவிய சுருக்கம்"
+      }
+    },
+    "Global Visibility": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உலகளாவிய தெரிவுநிலை"
+      }
+    },
+    "Global crescent visibility · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உலகளாவிய பிறை தெரிவுநிலை · %@"
+      }
+    },
+    "Good conditions": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நல்ல சூழல்"
+      }
+    },
+    "Have you moved?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இடம் மாறிவிட்டீர்களா?"
+      }
+    },
+    "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "HM கடல்சார் வானியல் அட்டவணை அலுவலகம் (HMNAO) யல்லப் அளவுகோலை மேம்படுத்தியது. அதே q-மதிப்புச் சூத்திரத்தைப் பயன்படுத்துகிறது; நவீன ஒளியளவியல் மதிப்பீடுகளைப் பிரதிபலிக்கும் எளிமையான 4 பிரிவு முறையைக் கொண்டது."
+      }
+    },
+    "Hi-res (3072 × 2304)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உயர் தெளிவு (3072 × 2304)"
+      }
+    },
+    "Hijri Calendar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஹிஜ்ரி நாட்காட்டி"
+      }
+    },
+    "Hijri day offset: %@%lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஹிஜ்ரி நாள் சரிசெய்தல்: %1$@%2$lld"
+      }
+    },
+    "Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை கண்காணிப்பு"
+      }
+    },
+    "Hilal Watch ›": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை கண்காணிப்பு ›"
+      }
+    },
+    "Iftar at": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இஃப்தார் நேரம்"
+      }
+    },
+    "Iftar lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இஃப்தாருக்கு முன் அறிவிப்பு: %lld நிமி."
+      }
+    },
+    "Implemented by": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உருவாக்கியவர்"
+      }
+    },
+    "Increase %@ adjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ சீரமைப்பை அதிகரிக்கவும்"
+      }
+    },
+    "Increase %@ by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ நேரத்தை 1 நிமிடம் அதிகரிக்கவும்"
+      }
+    },
+    "Increase %@ time by 1 minute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ நேரத்தை 1 நிமிடம் அதிகரிக்கவும்"
+      }
+    },
+    "Increase display size": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "காட்சி அளவை அதிகரிக்கவும்"
+      }
+    },
+    "Iqamah is free and open source. If it brings you benefit, please consider donating to a worthy cause in your community — your local mosque, a food bank, or any charity you trust.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah இலவசமானது; திறந்த மூலமும் கூட. இது உங்களுக்குப் பயனளித்தால், உங்கள் சமூகத்தில் உள்ள நல்ல பணிக்கு — உங்கள் ஊர்ப் பள்ளிவாசல், உணவு வங்கி அல்லது நீங்கள் நம்பும் ஏதேனும் அறக்கட்டளைக்கு — நன்கொடை அளிப்பதைப் பரிசீலியுங்கள்."
+      }
+    },
+    "Iqamah v1.6 uses your exact GPS position and authoritative timezone for prayer-time calculations. Re-detect your location now to apply the improvement?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah v1.6 தொழுகை நேரக் கணக்கீடுகளுக்கு உங்கள் துல்லியமான GPS நிலையையும் அதிகாரப்பூர்வ நேர மண்டலத்தையும் பயன்படுத்துகிறது. இந்த மேம்பாட்டைப் பெற இப்போது உங்கள் இருப்பிடத்தை மீண்டும் கண்டறியவா?"
+      }
+    },
+    "It looks like you're in %@, about %@ from %@. Switch your prayer-times city?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நீங்கள் %1$@ பகுதியில் இருப்பது போல் தெரிகிறது; இது %3$@ நகரிலிருந்து சுமார் %2$@ தொலைவு. தொழுகை நேர நகரத்தை மாற்றவா?"
+      }
+    },
+    "Ka'bah direction marker": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கஅபா திசைக் குறியீடு"
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தற்போதையதையே வைத்திரு"
+      }
+    },
+    "Launch at Login": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உள்நுழையும்போது தொடங்கு"
+      }
+    },
+    "Live Activity (Dynamic Island)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நேரடிச் செயல்பாடு (Dynamic Island)"
+      }
+    },
+    "Loading cities…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நகரங்கள் ஏற்றப்படுகின்றன…"
+      }
+    },
+    "Loading…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஏற்றப்படுகிறது…"
+      }
+    },
+    "Local Sighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உள்ளூர் பிறை பார்த்தல்"
+      }
+    },
+    "Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடம்"
+      }
+    },
+    "Location Unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடம் கிடைக்கவில்லை"
+      }
+    },
+    "Location accuracy improved": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடத் துல்லியம் மேம்பட்டது"
+      }
+    },
+    "Location detected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடம் கண்டறியப்பட்டது"
+      }
+    },
+    "Map cells show 2°×2° grid cells. At latitudes above 60°, cells appear stretched due to the Mercator projection — the underlying values remain accurate.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வரைபடக் கலங்கள் 2°×2° கட்டக் கலங்களைக் காட்டுகின்றன. 60°க்கு மேற்பட்ட அகலாங்குகளில் மெர்க்கேட்டர் வரைவு முறையால் கலங்கள் நீண்டு தோன்றும் — அடிப்படை மதிப்புகள் துல்லியமாகவே இருக்கும்."
+      }
+    },
+    "Method": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முறை"
+      }
+    },
+    "Monthly: Ayyam al-Beed (13–15)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மாதந்தோறும்: அய்யாமுல் பீள் (13–15)"
+      }
+    },
+    "Mute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒலியடக்கு"
+      }
+    },
+    "Mute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ பாங்கை ஒலியடக்கு"
+      }
+    },
+    "Mute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கை ஒலியடக்கு"
+      }
+    },
+    "Mute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அனைத்துப் பாங்குகளையும் ஒலியடக்கு"
+      }
+    },
+    "Mute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அனைத்துப் பாங்கு ஒலிகளையும் ஒலியடக்கு"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இந்தத் தொழுகையின் பாங்கை ஒலியடக்கு"
+      }
+    },
+    "NEXT": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அடுத்தது"
+      }
+    },
+    "No adhaan set for %@. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ பாங்கு அமைக்கப்படவில்லை. அமைக்க தட்டவும்."
+      }
+    },
+    "No adhaan set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கு அமைக்கப்படவில்லை. அமைக்க தட்டவும்."
+      }
+    },
+    "No alert for Sunrise. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சூரிய உதய எச்சரிக்கை இல்லை. அமைக்க தட்டவும்."
+      }
+    },
+    "No alert set. Tap to set.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எச்சரிக்கை அமைக்கப்படவில்லை. அமைக்க தட்டவும்."
+      }
+    },
+    "No upcoming prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அடுத்த தொழுகை இல்லை"
+      }
+    },
+    "Not now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இப்போது வேண்டாம்"
+      }
+    },
+    "Not visible": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தென்படாது"
+      }
+    },
+    "Notify me on Hilal Watch evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை கண்காணிப்பு மாலையில் எனக்கு அறிவிக்கவும்"
+      }
+    },
+    "Notify night before fasting day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நோன்பு நாளுக்கு முந்தைய இரவில் அறிவிக்கவும்"
+      }
+    },
+    "OK": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சரி"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தொடங்கும்போது உங்கள் தற்போதைய இருப்பிடத்தைச் சரிபார்த்து, இடம் மாறியிருந்தால் நகரத்தை மாற்றக் கேட்கவும்."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தொடங்கும்போது உங்கள் தற்போதைய இருப்பிடத்தைச் சரிபார்த்து, சேமித்த நகரத்திலிருந்து 25 கிலோமீட்டருக்கு மேல் இடம் மாறியிருந்தால் நகரத்தை மாற்றக் கேட்கவும்."
+      }
+    },
+    "Open Hilal Watch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை கண்காணிப்பைத் திறக்கவும்"
+      }
+    },
+    "Open main window →": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முதன்மைச் சாளரத்தைத் திறக்கவும் →"
+      }
+    },
+    "Open settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அமைப்புகளைத் திறக்கவும்"
+      }
+    },
+    "Optical aid": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒளியியல் கருவி"
+      }
+    },
+    "Optical aid needed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒளியியல் கருவி தேவை"
+      }
+    },
+    "Prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தொழுகை"
+      }
+    },
+    "Prayer mat facing Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கிப்லா திசையை நோக்கிய தொழுகை விரிப்பு"
+      }
+    },
+    "Privacy": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தனியுரிமை"
+      }
+    },
+    "Qibla compass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கிப்லா திசைகாட்டி"
+      }
+    },
+    "Qiblah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கிப்லா"
+      }
+    },
+    "Qiblah Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கிப்லா திசை"
+      }
+    },
+    "Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கிப்லா திசை"
+      }
+    },
+    "Re-detect": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மீண்டும் கண்டறி"
+      }
+    },
+    "Recalibrate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மீண்டும் சீராக்கு"
+      }
+    },
+    "Receive a notification ~30 min before sunset on the 29th of the Hijri month": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஹிஜ்ரி மாதத்தின் 29-ஆம் நாளில் சூரிய அஸ்தமனத்துக்கு ~30 நிமிடங்களுக்கு முன் அறிவிப்பைப் பெறவும்"
+      }
+    },
+    "Reset": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மீட்டமை"
+      }
+    },
+    "Reset adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சீரமைப்புகளை மீட்டமை"
+      }
+    },
+    "Reset all adjustments": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அனைத்துச் சீரமைப்புகளையும் மீட்டமை"
+      }
+    },
+    "Reset display size to default": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "காட்சி அளவை இயல்புநிலைக்கு மீட்டமைக்கவும்"
+      }
+    },
+    "STOP": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நிறுத்து"
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சனிக்கிழமை மட்டும் தனியாக நோன்பு நோற்பது விரும்பத்தகாதது. வெள்ளிக்கிழமையையும் சேர்த்துக்கொள்ளவும்."
+      }
+    },
+    "Save": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சேமி"
+      }
+    },
+    "Select Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உங்கள் இருப்பிடத்தைத் தேர்ந்தெடுக்கவும்"
+      }
+    },
+    "Select a city": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நகரத்தைத் தேர்ந்தெடுக்கவும்"
+      }
+    },
+    "Select a country": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நாட்டைத் தேர்ந்தெடுக்கவும்"
+      }
+    },
+    "Select a location first": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முதலில் இருப்பிடத்தைத் தேர்ந்தெடுக்கவும்"
+      }
+    },
+    "Select adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ பாங்கைத் தேர்ந்தெடுக்கவும்"
+      }
+    },
+    "Select the calculation method used in your region.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உங்கள் பகுதியில் பயன்படுத்தப்படும் கணக்கீட்டு முறையைத் தேர்ந்தெடுக்கவும்."
+      }
+    },
+    "Send system notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சாதன அறிவிப்புகளை அனுப்பு"
+      }
+    },
+    "Set Qibla Direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கிப்லா திசையை அமை"
+      }
+    },
+    "Settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அமைப்புகள்"
+      }
+    },
+    "Share": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பகிர்"
+      }
+    },
+    "Share Hilal Map": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை வரைபடத்தைப் பகிரவும்"
+      }
+    },
+    "Shia tradition: commemoration day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஷீஆ மரபு: நினைவு நாள்"
+      }
+    },
+    "Show Qiblah direction": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கிப்லா திசையைக் காட்டு"
+      }
+    },
+    "Show Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸுன்னத் நேரங்களைக் காட்டு"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அடுத்த தொழுகைக்கான மீதமுள்ள நேரத்தை நாள் முழுவதும் Dynamic Island-லும் பூட்டுத் திரையிலும் காட்டும்"
+      }
+    },
+    "Sound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒலி"
+      }
+    },
+    "Start Iqamah automatically when you log in": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நீங்கள் உள்நுழையும்போது Iqamah தானாகத் தொடங்கும்"
+      }
+    },
+    "Step %lld of %lld": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "படி %1$lld / %2$lld"
+      }
+    },
+    "Stop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நிறுத்து"
+      }
+    },
+    "Stop adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கை நிறுத்து"
+      }
+    },
+    "Stop preview": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முன்னோட்டத்தை நிறுத்து"
+      }
+    },
+    "Suhoor ends": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸஹர் முடிவு"
+      }
+    },
+    "Suhoor lead time: %lld min": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸஹருக்கு முன் அறிவிப்பு: %lld நிமி."
+      }
+    },
+    "Sunnah Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸுன்னத் நேரங்கள்"
+      }
+    },
+    "Sunnah Times, collapsed. Tap to expand.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸுன்னத் நேரங்கள், சுருக்கப்பட்டுள்ளது. விரிவாக்க தட்டவும்."
+      }
+    },
+    "Sunnah Times, expanded. Tap to collapse.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸுன்னத் நேரங்கள், விரிவாக்கப்பட்டுள்ளது. சுருக்க தட்டவும்."
+      }
+    },
+    "Sunni Sunnah fast": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸுன்னி ஸுன்னத் நோன்பு"
+      }
+    },
+    "Sunrise at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சூரிய உதயம்: %@"
+      }
+    },
+    "Support": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஆதரவு"
+      }
+    },
+    "Switch": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மாற்று"
+      }
+    },
+    "TIME FOR PRAYER": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தொழுகை நேரம்"
+      }
+    },
+    "Tabular": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அட்டவணை முறை"
+      }
+    },
+    "Tahajjud and Duha prayer windows": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தஹஜ்ஜுத் மற்றும் ளுஹா தொழுகை நேரங்கள்"
+      }
+    },
+    "Tap to set adhaan for %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ பாங்கு அமைக்க தட்டவும்"
+      }
+    },
+    "The Hanafi school uses a different shadow length calculation.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஹனஃபி மத்ஹப் நிழல் நீளத்தை வேறு விதமாகக் கணக்கிடுகிறது."
+      }
+    },
+    "The S-Curve": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "S வளைவு"
+      }
+    },
+    "Time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நேரம்"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ வரை நேரம்: %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அடுத்த தொழுகை வரை நேரம்"
+      }
+    },
+    "Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நேரங்கள்"
+      }
+    },
+    "Today · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இன்று · %@"
+      }
+    },
+    "Tomorrow · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நாளை · %@"
+      }
+    },
+    "Try Again": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மீண்டும் முயலவும்"
+      }
+    },
+    "Umm Al-Qura": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உம்முல் குரா"
+      }
+    },
+    "Unmute": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒலியூட்டு"
+      }
+    },
+    "Unmute %@ adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ பாங்கை ஒலியூட்டு"
+      }
+    },
+    "Unmute Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கை ஒலியூட்டு"
+      }
+    },
+    "Unmute all adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அனைத்துப் பாங்குகளையும் ஒலியூட்டு"
+      }
+    },
+    "Unmute all adhaan sounds": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அனைத்துப் பாங்கு ஒலிகளையும் ஒலியூட்டு"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இந்தத் தொழுகையின் பாங்கை ஒலியூட்டு"
+      }
+    },
+    "Uses arc of light ARCL and ARCV to compute a q-value. Six categories (A–F) collapsed to A–D. Based on Indian Astronomical Ephemeris tabulations.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒளி வில் ARCL மற்றும் ARCV ஆகியவற்றைக் கொண்டு q-மதிப்பைக் கணக்கிடுகிறது. ஆறு பிரிவுகள் (A–F) A–D ஆகச் சுருக்கப்பட்டுள்ளன. இந்திய வானியல் அட்டவணைகளை (Indian Astronomical Ephemeris) அடிப்படையாகக் கொண்டது."
+      }
+    },
+    "Uses crescent width W (arcminutes) and arc of vision ARCV. Validated against 737 ICOP observations. Categories A–D based on V = ARCV − f(W).": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை அகலம் W (கோண நிமிடங்கள்) மற்றும் பார்வை வில் ARCV ஆகியவற்றைப் பயன்படுத்துகிறது. 737 ICOP கண்காணிப்புகளுடன் சரிபார்க்கப்பட்டது. A–D பிரிவுகள் V = ARCV − f(W) அடிப்படையிலானவை."
+      }
+    },
+    "Version %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பதிப்பு %@"
+      }
+    },
+    "Visibility Scale": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தெரிவுநிலை அளவு"
+      }
+    },
+    "We'll use your location to calculate accurate prayer times.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "துல்லியமான தொழுகை நேரங்களைக் கணக்கிட உங்கள் இருப்பிடத்தைப் பயன்படுத்துவோம்."
+      }
+    },
+    "Weekly schedule": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வாராந்திர அட்டவணை"
+      }
+    },
+    "Your Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உங்கள் இருப்பிடம்"
+      }
+    },
+    "a11y.listSeparator": {
+      "stringUnit": {
+        "state": "translated",
+        "value": ", "
+      }
+    },
+    "adhaan.option.noAdhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கு இல்லை"
+      }
+    },
+    "adhaan.option.noAlert": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எச்சரிக்கை இல்லை"
+      }
+    },
+    "adhaanChip.a11y.selected": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@, தேர்ந்தெடுக்கப்பட்டது"
+      }
+    },
+    "banner.arc.maghribShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மஃக்."
+      }
+    },
+    "betaNotice.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இந்த மொழிபெயர்ப்பு முன்னோட்டமே; பிழைகள் இருக்கலாம். தவறாகத் தோன்றுவதைத் தெரிவித்து இதை மேம்படுத்த உதவுங்கள்."
+      }
+    },
+    "betaNotice.ok": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சரி"
+      }
+    },
+    "betaNotice.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மொழிபெயர்ப்பு முன்னோட்டம்"
+      }
+    },
+    "compass.E": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கி"
+      }
+    },
+    "compass.N": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வ"
+      }
+    },
+    "compass.NE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வகி"
+      }
+    },
+    "compass.NW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வமே"
+      }
+    },
+    "compass.S": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தெ"
+      }
+    },
+    "compass.SE": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தெகி"
+      }
+    },
+    "compass.SW": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தெமே"
+      }
+    },
+    "compass.W": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மே"
+      }
+    },
+    "e.g. 13:30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எ.கா. 13:30"
+      }
+    },
+    "e.g. 1:30 PM": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எ.கா. பிற்பகல் 1:30"
+      }
+    },
+    "from %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ நகரிலிருந்து"
+      }
+    },
+    "hilal.criterion.hmnao": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "HMNAO"
+      }
+    },
+    "hilal.criterion.odeh": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஓடே"
+      }
+    },
+    "hilal.criterion.yallop": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "யல்லப்"
+      }
+    },
+    "hilal.evening.d29": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "29-ஆம் மாலை"
+      }
+    },
+    "hilal.evening.d30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "30-ஆம் மாலை"
+      }
+    },
+    "hilal.monthLabel": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ — அடுத்த ஹிஜ்ரி மாதத்தின் தொடக்கத்தை உறுதிசெய்கிறது"
+      }
+    },
+    "hilal.picker.criterion": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அளவுகோல்"
+      }
+    },
+    "hilal.picker.evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மாலை"
+      }
+    },
+    "hilal.share.encodeFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "படத்தைக் குறியாக்க முடியவில்லை."
+      }
+    },
+    "hilal.share.snapshotFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வரைபடப் படத்தை உருவாக்க முடியவில்லை."
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை கண்காணிப்பு · %1$@ · உலகின் %2$@ பகுதியில் பிறை எளிதில் தென்படும் · Iqamah வழியாக"
+      }
+    },
+    "hilal.sighting.arcl": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒளி வில்"
+      }
+    },
+    "hilal.sighting.arcv": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பார்வை வில்"
+      }
+    },
+    "hilal.sighting.width": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை அகலம்"
+      }
+    },
+    "main.hilalWatchTonight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இன்றிரவு பிறை கண்காணிப்பு"
+      }
+    },
+    "menu.about": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah பற்றி"
+      }
+    },
+    "menu.moonSighting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறை பார்த்தல்…"
+      }
+    },
+    "menu.openMainWindow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முதன்மைச் சாளரத்தைத் திற"
+      }
+    },
+    "menu.quit": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah-ஐ விட்டு வெளியேறு"
+      }
+    },
+    "menu.settings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அமைப்புகள்"
+      }
+    },
+    "moon.phase.a11y": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@, %2$#@days@"
+      },
+      "substitutions": {
+        "days": {
+          "argNum": 2,
+          "formatSpecifier": "lld",
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "வயது %arg நாள்"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "வயது %arg நாட்கள்"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "moon.phase.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முதல் கால்பகுதி"
+      }
+    },
+    "moon.phase.fullMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முழு நிலவு"
+      }
+    },
+    "moon.phase.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இறுதிக் கால்பகுதி"
+      }
+    },
+    "moon.phase.newMoon": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "புதிய நிலவு"
+      }
+    },
+    "moon.phase.waningCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தேயும் பிறை"
+      }
+    },
+    "moon.phase.waningGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தேயும் முக்கால் நிலவு"
+      }
+    },
+    "moon.phase.waxingCrescent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வளரும் பிறை"
+      }
+    },
+    "moon.phase.waxingGibbous": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வளரும் முக்கால் நிலவு"
+      }
+    },
+    "moveAlert.currentLocationFallback": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உங்கள் தற்போதைய இருப்பிடம்"
+      }
+    },
+    "popover.moon.firstQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முதல் கால்"
+      }
+    },
+    "popover.moon.full": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முழு"
+      }
+    },
+    "popover.moon.lastQuarter": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இறுதிக் கால்"
+      }
+    },
+    "popover.moon.new": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "புதிய"
+      }
+    },
+    "popover.moon.waning": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தேயும்"
+      }
+    },
+    "popover.moon.waxing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வளரும்"
+      }
+    },
+    "prayerRow.a11y.adjusted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%lld நிமி. சீரமைக்கப்பட்டது"
+      }
+    },
+    "prayerRow.a11y.atTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@"
+      }
+    },
+    "prayerRow.a11y.muted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒலியடக்கப்பட்டது"
+      }
+    },
+    "prayerRow.a11y.nextPrayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அடுத்த தொழுகை"
+      }
+    },
+    "qibla.visionOS.worldTrackingUnsupported": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இந்தச் சாதனம் உலகக் கண்காணிப்பை (world tracking) ஆதரிக்கவில்லை."
+      }
+    },
+    "qiblah.panel.bearing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "திசைக்கோணம்"
+      }
+    },
+    "qiblah.panel.from": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தொடக்கம்"
+      }
+    },
+    "qiblah.panel.makkah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மக்கா அல்-முகர்ரமா"
+      }
+    },
+    "qiblah.panel.to": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சேருமிடம்"
+      }
+    },
+    "settings.language.beta": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பீட்டா"
+      }
+    },
+    "settings.language.betaRow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ · பீட்டா"
+      }
+    },
+    "settings.language.dismissNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மறை"
+      }
+    },
+    "settings.language.fallbackNotice": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மற்றொரு சாதனத்தில் தேர்ந்தெடுத்த மொழி இந்தப் பதிப்பில் இல்லை; எனவே Iqamah இந்தச் சாதனத்தின் மொழியைப் பயன்படுத்துகிறது."
+      }
+    },
+    "settings.language.nextLaunchNote.iOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அடுத்த முறை Iqamah-ஐத் திறக்கும்போது புதிய மொழி பயன்படுத்தப்படும்."
+      }
+    },
+    "settings.language.reportIssue": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மொழிபெயர்ப்புச் சிக்கலைத் தெரிவிக்கவும்"
+      }
+    },
+    "settings.language.restartAlert.later": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பிறகு"
+      }
+    },
+    "settings.language.restartAlert.message": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah மீண்டும் தொடங்கிய பிறகு புதிய மொழியைப் பயன்படுத்தும்."
+      }
+    },
+    "settings.language.restartAlert.restartNow": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இப்போது மீண்டும் தொடங்கு"
+      }
+    },
+    "settings.language.restartAlert.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மாற்றத்தைப் பயன்படுத்த மீண்டும் தொடங்கவும்"
+      }
+    },
+    "settings.language.restartNote.macOS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "புதிய மொழியைப் பயன்படுத்த Iqamah-ஐ மீண்டும் தொடங்கவும்."
+      }
+    },
+    "settings.launchAtLogin.approvalInfo": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah உள்நுழையும்போது தொடங்க அனுமதி கோருகிறது. System Settings → General → Login Items என்பதில் அனுமதிக்கவும்."
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உள்நுழையும்போது தொடங்குவதை இயக்க முடியவில்லை: %@. Iqamah-ஐ இயக்க System Settings → General → Login Items என்பதைத் திறந்து பாருங்கள்."
+      }
+    },
+    "settings.location.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடம் கிடைக்கவில்லை — நகரத்தைக் கைமுறையாகத் தேர்ந்தெடுக்கவும்"
+      }
+    },
+    "sunnah.duha.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முற்பகல் தொழுகை"
+      }
+    },
+    "sunnah.tahajjud.subtitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இரவுத் தொழுகை"
+      }
+    },
+    "until %@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ வரை (%2$@)"
+      }
+    },
+    "until next": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அடுத்தது வரை"
+      }
+    },
+    "until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அடுத்த தொழுகை வரை"
+      }
+    },
+    "📍 %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %@"
+      }
+    },
+    "📍 %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "📍 %1$@ · %2$@"
+      }
+    },
+    "🔔 Alert tones": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🔔 எச்சரிக்கை ஒலிகள்"
+      }
+    },
+    "🕌 Adhaan": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕌 பாங்கு"
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "adhaan.name.fajrRecording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஃபஜ்ர் பாங்கு %@"
+      }
+    },
+    "adhaan.name.recording": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பாங்கு %@"
+      }
+    },
+    "adhaan.name.silent": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அமைதி"
+      }
+    },
+    "adhaan.name.tone_breeze": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மென்காற்று"
+      }
+    },
+    "adhaan.name.tone_glass": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கண்ணாடி மணி"
+      }
+    },
+    "adhaan.name.tone_hero": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஹீரோ"
+      }
+    },
+    "adhaan.name.tone_ping": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மென் ஒலி"
+      }
+    },
+    "adhaan.name.tone_tink": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இலேசான மணியோசை"
+      }
+    },
+    "appearance.dark": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருள்"
+      }
+    },
+    "appearance.light": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒளி"
+      }
+    },
+    "appearance.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சாதனம்"
+      }
+    },
+    "asr.method.hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஹனஃபி"
+      }
+    },
+    "asr.method.standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நிலையானது (ஷாஃபிஈ/மாலிகி/ஹன்பலி)"
+      }
+    },
+    "calc.method.egypt.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எகிப்திய பொது நில அளவை ஆணையம்"
+      }
+    },
+    "calc.method.egypt.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எகிப்து"
+      }
+    },
+    "calc.method.isna.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வட அமெரிக்க இஸ்லாமிய சங்கம் (ISNA)"
+      }
+    },
+    "calc.method.isna.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ISNA"
+      }
+    },
+    "calc.method.jafari.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஜஃபரி (ஈரானுக்கு வெளியே ஷீஆ)"
+      }
+    },
+    "calc.method.jafari.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஜஃபரி"
+      }
+    },
+    "calc.method.karachi.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கராச்சி இஸ்லாமிய அறிவியல் பல்கலைக்கழகம்"
+      }
+    },
+    "calc.method.karachi.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கராச்சி"
+      }
+    },
+    "calc.method.mwl.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முஸ்லிம் உலக லீக்"
+      }
+    },
+    "calc.method.mwl.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "MWL"
+      }
+    },
+    "calc.method.tehran.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தெஹ்ரான் பல்கலைக்கழகப் புவி இயற்பியல் நிறுவனம்"
+      }
+    },
+    "calc.method.tehran.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தெஹ்ரான்"
+      }
+    },
+    "calc.method.ummAlQura.name": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உம்முல் குரா பல்கலைக்கழகம், மக்கா"
+      }
+    },
+    "calc.method.ummAlQura.short": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உம்முல் குரா"
+      }
+    },
+    "calc.recommendedFor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ பகுதிக்குப் பரிந்துரைக்கப்படுகிறது"
+      }
+    },
+    "error.citiesDatabaseCorrupted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நகரங்களின் தரவுத்தளம் சிதைந்துள்ளது: %@. செயலியை மீண்டும் நிறுவவும்."
+      }
+    },
+    "error.citiesDatabaseLoadFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நகரங்களின் தரவுத்தளத்தை ஏற்ற முடியவில்லை: %@"
+      }
+    },
+    "error.citiesDatabaseNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நகரங்களின் தரவுத்தளம் கிடைக்கவில்லை. செயலியை மீண்டும் நிறுவவும் அல்லது ஆதரவைத் தொடர்புகொள்ளவும்."
+      }
+    },
+    "error.hijriConversionFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ தேதியை ஹிஜ்ரி நாட்காட்டிக்கு மாற்ற முடியவில்லை"
+      }
+    },
+    "error.invalidAdjustment": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ நிமிடத் தொழுகை நேரச் சீரமைப்பு அனுமதிக்கப்பட்ட வரம்புக்கு வெளியே உள்ளது (%2$@ முதல் %3$@ வரை)"
+      }
+    },
+    "error.invalidCalculationMethod": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "'%@' என்ற கணக்கீட்டு முறை அடையாளம் காணப்படவில்லை"
+      }
+    },
+    "error.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தவறான ஆயத்தொலைவுகள்: அகலாங்கு %1$@° (-90 முதல் 90 வரை இருக்க வேண்டும்), நெடுக்காங்கு %2$@° (-180 முதல் 180 வரை இருக்க வேண்டும்)"
+      }
+    },
+    "error.invalidDate": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தவறான தேதி: %@"
+      }
+    },
+    "error.invalidPrayerTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ நேரக் கணக்கீடு தவறானது: %2$@"
+      }
+    },
+    "error.invalidQiblahAngle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தவறான கிப்லா கோணம்: %@° (0-360 இருக்க வேண்டும்)"
+      }
+    },
+    "error.invalidTimezone": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "'%@' என்ற நேர மண்டலம் செல்லாதது"
+      }
+    },
+    "error.locationServicesDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிட அணுகல் மறுக்கப்பட்டது. System Settings > Privacy & Security > Location Services என்பதில் இருப்பிடச் சேவைகளை இயக்கவும்."
+      }
+    },
+    "error.locationServicesFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடத்தைப் பெற முடியவில்லை: %@"
+      }
+    },
+    "error.locationServicesRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இந்தச் சாதனத்தில் இருப்பிடச் சேவைகள் கட்டுப்படுத்தப்பட்டுள்ளன. பெற்றோர் கட்டுப்பாடுகள் அல்லது சாதன மேலாண்மை அமைப்புகளைச் சரிபார்க்கவும்."
+      }
+    },
+    "error.prayerTimeCalculationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தொழுகை நேரக் கணக்கீடு தோல்வியடைந்தது: %@"
+      }
+    },
+    "error.reason.citiesDatabase": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "செயலியின் நகரங்கள் தரவுத்தளம் இல்லை அல்லது சிதைந்துள்ளது."
+      }
+    },
+    "error.reason.locationPermission": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உங்கள் தற்போதைய இருப்பிடத்துக்குத் துல்லியமான தொழுகை நேரங்களைக் கணக்கிட இருப்பிட அனுமதி தேவை."
+      }
+    },
+    "error.recovery.invalidCoordinates": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "பட்டியலிலிருந்து சரியான நகரத்தைத் தேர்ந்தெடுக்கவும் அல்லது உங்கள் GPS இருப்பிடத்தைச் சரிபார்க்கவும்."
+      }
+    },
+    "error.recovery.locationDenied": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "System Settings-ஐத் திறந்து, Privacy & Security > Location Services என்பதற்குச் சென்று, Iqamah-க்கு இருப்பிட அணுகலை இயக்கவும்."
+      }
+    },
+    "error.recovery.locationRestricted": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடச் சேவைகளை இயக்க உங்கள் சாதன நிர்வாகியைத் தொடர்புகொள்ளவும்."
+      }
+    },
+    "error.recovery.reinstall": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "செயலியை மீண்டும் நிறுவ முயலவும். சிக்கல் தொடர்ந்தால் ஆதரவைத் தொடர்புகொள்ளவும்."
+      }
+    },
+    "error.resourceNotFound": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தேவையான வளம் '%@' கிடைக்கவில்லை"
+      }
+    },
+    "error.serviceInitializationFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ சேவையைத் தொடங்க முடியவில்லை. செயலியை மீண்டும் தொடங்கவும்."
+      }
+    },
+    "error.settingsPersistenceFailed": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அமைப்புகளைச் சேமிக்க முடியவில்லை: %@"
+      }
+    },
+    "error.unexpectedError": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எதிர்பாராத பிழை ஏற்பட்டது: %@"
+      }
+    },
+    "fasting.label.iftar": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இஃப்தார்"
+      }
+    },
+    "fasting.label.suhoor": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸஹர்"
+      }
+    },
+    "fasting.prohibited.eidAlAdha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஹஜ்ஜுப் பெருநாள்"
+      }
+    },
+    "fasting.prohibited.eidAlFitr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நோன்புப் பெருநாள்"
+      }
+    },
+    "fasting.prohibited.tashriq11": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "11 துல்ஹஜ் (தஷ்ரீக்)"
+      }
+    },
+    "fasting.prohibited.tashriq12": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "12 துல்ஹஜ் (தஷ்ரீக்)"
+      }
+    },
+    "fasting.prohibited.tashriq13": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "13 துல்ஹஜ் (தஷ்ரீக்)"
+      }
+    },
+    "hilal.visibility.A": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "எளிதில் தென்படும்"
+      }
+    },
+    "hilal.visibility.B": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நல்ல சூழலில் தென்படும்"
+      }
+    },
+    "hilal.visibility.C": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஒளியியல் கருவி தேவைப்படலாம்"
+      }
+    },
+    "hilal.visibility.D": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தென்படாது"
+      }
+    },
+    "notification.fasting.iftar.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இஃப்தாருக்கு இன்னும் %lld நிமி."
+      }
+    },
+    "notification.fasting.iftar.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இஃப்தாருக்கு இன்னும் %1$lld நிமி. — மஃக்ரிப் %2$@"
+      }
+    },
+    "notification.fasting.iftar.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ இஃப்தார் நெருங்குகிறது"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "முதல் ஸஹர் இன்றிரவு தொடங்குகிறது"
+      }
+    },
+    "notification.fasting.ramadanTomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🌙 ரமலான் நாளை தொடங்குகிறது"
+      }
+    },
+    "notification.fasting.suhoor.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸஹர் முடிய இன்னும் %lld நிமி."
+      }
+    },
+    "notification.fasting.suhoor.bodyWithTime": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸஹர் முடிய இன்னும் %1$lld நிமி. — ஃபஜ்ர் %2$@"
+      }
+    },
+    "notification.fasting.suhoor.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ ஸஹர் நினைவூட்டல்"
+      }
+    },
+    "notification.fasting.tomorrow.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸஹர் ஏற்பாடுகள் இன்றிரவு தொடங்கும்"
+      }
+    },
+    "notification.fasting.tomorrow.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "🕗 நாளை நோன்பு"
+      }
+    },
+    "notification.hilal.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சூரிய அஸ்தமனத்திலிருந்து ~30 நிமிடங்கள் கழித்துப் பிறையைத் தேடிப் பாருங்கள்."
+      }
+    },
+    "notification.hilal.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இன்றிரவு பிறை கண்காணிப்பு"
+      }
+    },
+    "notification.prayerTime.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ நேரம் வந்துவிட்டது"
+      }
+    },
+    "notification.prayerTime.watchTitle": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%@ நேரம்"
+      }
+    },
+    "prayer.asr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அஸர்"
+      }
+    },
+    "prayer.dhuhr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "லுஹர்"
+      }
+    },
+    "prayer.duha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ளுஹா"
+      }
+    },
+    "prayer.fajr": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஃபஜ்ர்"
+      }
+    },
+    "prayer.isha": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இஷா"
+      }
+    },
+    "prayer.maghrib": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மஃக்ரிப்"
+      }
+    },
+    "prayer.sunrise": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சூரிய உதயம்"
+      }
+    },
+    "prayer.tahajjud": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தஹஜ்ஜுத்"
+      }
+    },
+    "settings.language.system": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "சாதன மொழி"
+      }
+    },
+    "settings.language.title": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மொழி"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "%@: %@%lldm": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@: %2$@%3$lldநி"
+      }
+    },
+    "24-hour time": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "24 மணி நேர வடிவம்"
+      }
+    },
+    "All Cities": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அனைத்து நகரங்கள்"
+      }
+    },
+    "Configure triggers + reminders on iPhone or Mac": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "iPhone அல்லது Mac-இல் தூண்டுதல்களையும் நினைவூட்டல்களையும் அமைக்கவும்"
+      }
+    },
+    "Current Location": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தற்போதைய இருப்பிடம்"
+      }
+    },
+    "Enable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இயக்கு"
+      }
+    },
+    "Hanafi": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஹனஃபி"
+      }
+    },
+    "Heading unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "திசை கிடைக்கவில்லை"
+      }
+    },
+    "Location needed\nfor Qibla": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "கிப்லாவுக்கு\nஇருப்பிடம் தேவை"
+      }
+    },
+    "Notifications": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அறிவிப்புகள்"
+      }
+    },
+    "Prayer Times": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தொழுகை நேரங்கள்"
+      }
+    },
+    "Prayer haptics": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "தொழுகை அதிர்வு"
+      }
+    },
+    "Set City Manually": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நகரத்தைக் கைமுறையாக அமை"
+      }
+    },
+    "Standard": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நிலையானது"
+      }
+    },
+    "Sunnah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "ஸுன்னத்"
+      }
+    },
+    "Update via GPS": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "GPS மூலம் புதுப்பி"
+      }
+    },
+    "Updating…": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "புதுப்பிக்கப்படுகிறது…"
+      }
+    },
+    "You appear to be in %@, ~%@ from %@. Switch?": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நீங்கள் %1$@ பகுதியில் இருப்பது போல் தெரிகிறது; %3$@ நகரிலிருந்து ~%2$@ தொலைவு. மாற்றவா?"
+      }
+    },
+    "watch.location.notSet": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "அமைக்கப்படவில்லை"
+      }
+    },
+    "watch.locationSetup.detecting": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உங்கள் இருப்பிடம் கண்டறியப்படுகிறது…"
+      }
+    },
+    "watch.locationSetup.enableInSettings": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Watch அமைப்புகளில் இருப்பிடத்தை இயக்கவும்"
+      }
+    },
+    "watch.locationSetup.timedOut": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடத்தைக் கண்டறிய முடியவில்லை — நகரத்தைத் தேர்ந்தெடுக்க அமைப்புகளைத் திறக்கவும்."
+      }
+    },
+    "watch.locationSetup.unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இருப்பிடம் கிடைக்கவில்லை — மீண்டும் முயல தட்டவும்"
+      }
+    },
+    "watch.qibla.distance": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "மக்கா · %.0f கி.மீ."
+      }
+    },
+    "watch.qibla.face": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$.0f° %2$@ நோக்கி"
+      }
+    },
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "நீங்கள் கிப்லாவை நோக்கி உள்ளீர்கள் ✓"
+      }
+    },
+    "watch.qibla.turnLeft": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இடப்புறம் %.0f° திரும்பு"
+      }
+    },
+    "watch.qibla.turnRight": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "வலப்புறம் %.0f° திரும்பு"
+      }
+    }
+  },
+  "IqamahLiveActivity/Localizable.xcstrings": {
+    "Open Iqamah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Iqamah-ஐத் திற"
+      }
+    },
+    "at %@ · %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ · %2$@"
+      }
+    }
+  },
+  "IqamahWatchWidget/Localizable.xcstrings": {
+    "%@ at %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$@ %2$@"
+      }
+    },
+    "Next prayer countdown on your watch face.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உங்கள் கடிகாரத் திரையில் அடுத்த தொழுகைக்கான நேரக்கணக்கு."
+      }
+    },
+    "complication.countdown.hoursMinutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%1$lldம %2$lldநி"
+      }
+    },
+    "complication.countdown.minutes": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "%lldநி"
+      }
+    },
+    "complication.countdown.now": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "இப்போது"
+      }
+    }
+  },
+  "IqamahWidget/Localizable.xcstrings": {
+    "Next prayer countdown for your location.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "உங்கள் இருப்பிடத்தின் அடுத்த தொழுகைக்கான நேரக்கணக்கு."
+      }
+    },
+    "widget.prayer.dhuhrShort": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "லுஹர்"
+      }
+    }
+  }
+}

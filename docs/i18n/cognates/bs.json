@@ -1,5 +1,10 @@
 {
-  "_about": "Latin-script words that are legitimately identical to the English source in this language (cognates, loanwords, proper names). Schema and rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist. Each entry needs a reason a reviewer can check.",
-  "values": [],
+  "_about": "Latin-script words legitimately identical to the English source in this language. Rules: docs/i18n/WAVE_PROCEDURE.md section Cognate allowlist.",
+  "values": [
+    {
+      "value": "minute",
+      "reason": "Bosnian plural 'minute' (2-4 minuta, 'few' form) is spelled exactly like the English word."
+    }
+  ],
   "keys": []
 }

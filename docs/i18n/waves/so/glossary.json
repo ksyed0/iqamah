@@ -1,0 +1,351 @@
+{
+  "fajr": {
+    "term": "Subax",
+    "alt": [
+      "Subaxda"
+    ],
+    "note": "Somali convention is Subax (Salaadda Subax); Fajr is also understood. Doubt: none for usage, 'Fajr' loanword also common."
+  },
+  "sunrise": {
+    "term": "Qorrax-soo-bax",
+    "alt": [
+      "Shuruuq"
+    ],
+    "note": "Descriptive 'sun-rising'; spelling (qorrax / qorax, hyphenation) not standardised in prayer timetables. Unsure."
+  },
+  "dhuhr": {
+    "term": "Duhur",
+    "alt": [
+      "Dhuhr"
+    ],
+    "note": "Established Somali form Duhur (Salaadda Duhur)."
+  },
+  "asr": {
+    "term": "Casar",
+    "alt": [
+      "Asr"
+    ],
+    "note": "Established Somali form Casar (c = ayn)."
+  },
+  "maghrib": {
+    "term": "Maqrib",
+    "alt": [
+      "Maghrib"
+    ],
+    "note": "Established Somali form Maqrib (q for gh). Used also as the short arc label."
+  },
+  "isha": {
+    "term": "Cishaa",
+    "alt": [
+      "Cisha'"
+    ],
+    "note": "Reviewer: Cishaa follows the Arabic long final a (ishaa') the way this glossary writes every other loan (Caashuuraa, Ramadaan, Shawaal) and is unambiguous in running text. Cishe is attested colloquially but was dropped from the alts so the gate flags any leftover copy. Native check still needed."
+  },
+  "tahajjud": {
+    "term": "Tahajjud",
+    "alt": [
+      "Tahajud"
+    ],
+    "note": "Transliterated; descriptive alternative Salaadda Habeenka (used in the subtitle)."
+  },
+  "duha": {
+    "term": "Duxa",
+    "alt": [
+      "Duha"
+    ],
+    "note": "Duxa (x = ha). Doubt: alt spelling Dhuha."
+  },
+  "qibla": {
+    "term": "Qibla",
+    "alt": [
+      "Qiblada"
+    ],
+    "note": "Qiblada with the definite article is the usual running form."
+  },
+  "adhan": {
+    "term": "Aadaan",
+    "alt": [
+      "Aadaanka"
+    ],
+    "note": "Aadaan / Aadaanka; some write Adaan."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand kept Latin. Somali word for the second call is Iqaamo."
+  },
+  "suhoor": {
+    "term": "Suxuur",
+    "alt": [
+      "Suhuur"
+    ],
+    "note": "Suxuur; also 'Sahuur' in some spellings."
+  },
+  "iftar": {
+    "term": "Iftar",
+    "alt": [
+      "Afur"
+    ],
+    "note": "Iftar kept; Somalis also say Afur (everyday word for the fast-breaking meal)."
+  },
+  "ramadan": {
+    "term": "Ramadaan",
+    "alt": [
+      "Ramadan"
+    ],
+    "note": "Ramadaan (long a)."
+  },
+  "hilal": {
+    "term": "Hilaal",
+    "alt": [
+      "Hilaalka"
+    ],
+    "note": "Hilaal; 'Hilal Watch' rendered Eegista Hilaalka (looking out for the Hilal). Descriptive, not an established feature name."
+  },
+  "crescent": {
+    "term": "Hilaal",
+    "alt": [
+      "Hilaalka"
+    ],
+    "note": "Same word as Hilal; Somali has no common separate word for the crescent shape in this context. Unsure."
+  },
+  "moon-sighting": {
+    "term": "Arkidda Hilaalka",
+    "alt": [
+      "Arkidda"
+    ],
+    "note": "Arkidda Hilaalka (seeing of the Hilal). Alternative: Eegista Dayaxa. Not an established phrase."
+  },
+  "hijri": {
+    "term": "Hijri",
+    "alt": [
+      "Xijri"
+    ],
+    "note": "Hijri kept; Somali spelling also Xijri."
+  },
+  "sunnah": {
+    "term": "Sunnada",
+    "alt": [
+      "Sunno"
+    ],
+    "note": "Sunnada (the Sunnah) / sunno ah (as adjective). Both forms used."
+  },
+  "makkah": {
+    "term": "Makka",
+    "alt": [
+      "Makkah"
+    ],
+    "note": "Makka is the Somali name."
+  },
+  "ayyam-al-beed": {
+    "term": "Maalmaha Cad",
+    "alt": [
+      "Ayyaamul Biid"
+    ],
+    "note": "Maalmaha Cad is the literal 'white days'; Arabic-form Ayyaamul Biid also heard. Unsure which is more common."
+  },
+  "arafah": {
+    "term": "Carafo",
+    "alt": [
+      "Carafa",
+      "Carafah"
+    ],
+    "note": "Carafo is the usual Somali form (Maalinta Carafo)."
+  },
+  "eid": {
+    "term": "Ciid",
+    "alt": [],
+    "note": "Ciid."
+  },
+  "eid-al-fitr": {
+    "term": "Ciidul Fitri",
+    "alt": [
+      "Ciidul Fidri"
+    ],
+    "note": "Ciidul Fitri; also written Ciid-ul-Fidri."
+  },
+  "eid-al-adha": {
+    "term": "Ciidul Adxa",
+    "alt": [
+      "Ciidul Adxaa"
+    ],
+    "note": "Ciidul Adxa / Ciidul Adxaa."
+  },
+  "tashriq": {
+    "term": "Tashriiq",
+    "alt": [
+      "Tashriq"
+    ],
+    "note": "Transliteration; no established Somali term known."
+  },
+  "ashura": {
+    "term": "Caashuuraa",
+    "alt": [
+      "Caashuura"
+    ],
+    "note": "Caashuuraa."
+  },
+  "tasua": {
+    "term": "Taasuuca",
+    "alt": [
+      "Tasuuca"
+    ],
+    "note": "Transliteration; unsure of an established Somali spelling."
+  },
+  "laylat-al-baraah": {
+    "term": "Habeenka Baraa'ah",
+    "alt": [
+      "Habeenka Nus Shacbaan"
+    ],
+    "note": "Reviewer: alt fixed (typo Nuss, and Shacbaan spelling). Term itself not judged; see review.md."
+  },
+  "mabath": {
+    "term": "Mabcathka Nabiga",
+    "alt": [
+      "Mabcath"
+    ],
+    "note": "Transliteration of Mab'ath plus 'the Prophet'. Many Somalis associate 27 Rajab with Isra iyo Micraaj; translated literally per the source. Owner to confirm."
+  },
+  "shawwal": {
+    "term": "Shawaal",
+    "alt": [
+      "Showaal"
+    ],
+    "note": "Shawaal."
+  },
+  "muharram": {
+    "term": "Muxarram",
+    "alt": [
+      "Muharram"
+    ],
+    "note": "Muxarram."
+  },
+  "shaban": {
+    "term": "Shacbaan",
+    "alt": [],
+    "note": "Reviewer: sh for the Arabic shin, as in Shawaal, Shiico, Shaafici, Tashriiq. Sacbaan dropped so only one spelling is used (glossary rule 3)."
+  },
+  "rajab": {
+    "term": "Rajab",
+    "alt": [],
+    "note": "Rajab."
+  },
+  "dhul-hijjah": {
+    "term": "Dhul-Xijjo",
+    "alt": [
+      "Dhul-Xijja",
+      "Dhul Xijjo"
+    ],
+    "note": "Dhul-Xijjo / Dhul-Xijja; spelling not verified."
+  },
+  "calc-mwl": {
+    "term": "Rabitada Caalamka Islaamka",
+    "alt": [
+      "MWL"
+    ],
+    "note": "Arabic name Rabitat al-Alam al-Islami rendered into Somali; acronym MWL accepted."
+  },
+  "calc-isna": {
+    "term": "Ururka Islaamka ee Waqooyiga Ameerika",
+    "alt": [
+      "ISNA"
+    ],
+    "note": "Translated descriptively; acronym ISNA kept."
+  },
+  "calc-egypt": {
+    "term": "Masar",
+    "alt": [
+      "Misraa"
+    ],
+    "note": "Masar = Egypt in Somali. Authority name rendered Hay'adda Guud ee Sahanka Masar."
+  },
+  "calc-umm-al-qura": {
+    "term": "Umm al-Qura",
+    "alt": [
+      "Umul Qura"
+    ],
+    "note": "Proper name kept."
+  },
+  "calc-karachi": {
+    "term": "Karachi",
+    "alt": [
+      "Karaaji"
+    ],
+    "note": "Reviewer: Karaaci writes the ch of Karachi with c (ayn), which is wrong in Somali orthography. Karachi is allowlisted in untranslatable.json for Latin scripts; Karaaji is the phonetic Somali alternative."
+  },
+  "calc-tehran": {
+    "term": "Tehran",
+    "alt": [
+      "Tehraan"
+    ],
+    "note": "Tehran; Somali also Tehraan."
+  },
+  "calc-jafari": {
+    "term": "Jacfari",
+    "alt": [
+      "Jafari"
+    ],
+    "note": "Jacfari."
+  },
+  "asr-standard": {
+    "term": "Caadi",
+    "alt": [],
+    "note": "'Standard' translated by meaning (caadi = usual/standard). Not a brand."
+  },
+  "asr-hanafi": {
+    "term": "Xanafi",
+    "alt": [
+      "Hanafi"
+    ],
+    "note": "Xanafi (x = ha)."
+  },
+  "shafii": {
+    "term": "Shaafici",
+    "alt": [
+      "Shafi'i"
+    ],
+    "note": "Shaafici."
+  },
+  "maliki": {
+    "term": "Maaliki",
+    "alt": [
+      "Maliki"
+    ],
+    "note": "Maaliki."
+  },
+  "hanbali": {
+    "term": "Xanbali",
+    "alt": [
+      "Hanbali"
+    ],
+    "note": "Xanbali."
+  },
+  "kaaba": {
+    "term": "Kacbada",
+    "alt": [
+      "Kacbah"
+    ],
+    "note": "Kacbada (the Ka'bah)."
+  },
+  "shia": {
+    "term": "Shiico",
+    "alt": [
+      "Shia"
+    ],
+    "note": "Shiico (Somali adjective/noun for Shia)."
+  },
+  "sunni": {
+    "term": "Sunni",
+    "alt": [
+      "Suni"
+    ],
+    "note": "Sunni / Suni."
+  },
+  "live-activity": {
+    "term": "Live Activity",
+    "alt": [
+      "Live Activities"
+    ],
+    "note": "Apple has no Somali localisation; English product name kept (see cognates)."
+  }
+}

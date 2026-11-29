@@ -1,0 +1,176 @@
+{
+ "iqamah/Localizable.xcstrings": {
+  "About Iqamah": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "دربارهٔ Iqamah"
+   }
+  },
+  "menu.about": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "دربارهٔ Iqamah"
+   }
+  },
+  "Adhaan muted — tap to unmute": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "اذان بی‌صدا است — برای فعال‌سازی صدا ضربه بزنید"
+   }
+  },
+  "Approve in Login Items": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "تأیید در Login Items"
+   }
+  },
+  "Asr Method": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "روش محاسبهٔ عصر"
+   }
+  },
+  "Decrease %@ by 1 minute": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "کاهش زمان %@ به اندازهٔ 1 دقیقه"
+   }
+  },
+  "Increase %@ by 1 minute": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "افزایش زمان %@ به اندازهٔ 1 دقیقه"
+   }
+  },
+  "Export Hilal Map": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "خروجی گرفتن از نقشهٔ هلال"
+   }
+  },
+  "Iftar at": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "وقت افطار"
+   }
+  },
+  "Iftar lead time: %lld min": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "یادآوری پیش از افطار: %lld دقیقه"
+   }
+  },
+  "Suhoor lead time: %lld min": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "یادآوری پیش از پایان سحری: %lld دقیقه"
+   }
+  },
+  "Select Your Location": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "موقعیت خود را انتخاب کنید"
+   }
+  },
+  "Sunrise at %@": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "طلوع آفتاب ساعت %@"
+   }
+  },
+  "prayerRow.a11y.atTime": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%1$@ ساعت %2$@"
+   }
+  },
+  "until %@ at %@": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "تا %1$@ ساعت %2$@"
+   }
+  },
+  "until next": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "تا نماز بعدی"
+   }
+  },
+  "Unmute all adhaan sounds": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "فعال‌سازی صدای همهٔ اذان‌ها"
+   }
+  },
+  "e.g. 1:30 PM": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "مثلاً 1:30 ب.ظ."
+   }
+  },
+  "hilal.criterion.odeh": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "عوده"
+   }
+  },
+  "settings.launchAtLogin.approvalInfo": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "برنامهٔ Iqamah درخواست اجرا هنگام ورود به سیستم دارد. لطفاً در System Settings → General → Login Items تأیید کنید."
+   }
+  },
+  "settings.launchAtLogin.error": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "فعال‌سازی اجرا هنگام ورود ممکن نشد: %@. برای فعال کردن Iqamah، System Settings → General → Login Items را باز کنید."
+   }
+  },
+  "Her Majesty's Nautical Almanac Office refinement of Yallop. Same q-value formula with a simplified 4-category scheme reflecting modern photometric estimates.": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "نسخهٔ اصلاح‌شدهٔ یالوپ از سوی دفتر سالنامهٔ دریایی علیاحضرت (HMNAO). همان فرمول مقدار q، با طرحی ساده‌شده شامل 4 دسته که برآوردهای نورسنجی امروزی را منعکس می‌کند."
+   }
+  }
+ },
+ "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+  "prayer.fajr": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "صبح"
+   }
+  },
+  "calc.method.tehran.name": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "مؤسسهٔ ژئوفیزیک دانشگاه تهران"
+   }
+  },
+  "error.invalidQiblahAngle": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "زاویهٔ نامعتبر قبله: %@° (باید از 0 تا 360 باشد)"
+   }
+  },
+  "error.locationServicesDenied": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "دسترسی به موقعیت مکانی رد شده است. لطفاً خدمات مکان را در System Settings > Privacy & Security > Location Services فعال کنید."
+   }
+  },
+  "error.recovery.locationDenied": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "لطفاً System Settings را باز کنید، به Privacy & Security > Location Services بروید و دسترسی موقعیت مکانی را برای Iqamah فعال کنید."
+   }
+  }
+ },
+ "IqamahWatchWidget/Localizable.xcstrings": {
+  "%@ at %@": {
+   "stringUnit": {
+    "state": "translated",
+    "value": "%1$@ ساعت %2$@"
+   }
+  }
+ }
+}

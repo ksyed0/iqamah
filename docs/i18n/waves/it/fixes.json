@@ -1,0 +1,102 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "Crescent visibility follows a characteristic S-shaped band across the globe. Near the equator, the crescent is easier to see due to a more vertical ecliptic. At high latitudes, the crescent is often below the horizon or at a shallow angle, making sighting difficult even when geometrically elongated.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "La visibilità della falce segue una caratteristica fascia a forma di S sul globo. Vicino all’equatore la falce si vede più facilmente perché l’eclittica è più verticale. Alle latitudini elevate la falce si trova spesso sotto l’orizzonte o forma con esso un angolo ridotto, il che rende difficile l’avvistamento anche in presenza di una buona elongazione geometrica."
+      }
+    },
+    "29th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sera del 29"
+      }
+    },
+    "30th Evening": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sera del 30"
+      }
+    },
+    "hilal.evening.d29": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sera del 29"
+      }
+    },
+    "hilal.evening.d30": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sera del 30"
+      }
+    },
+    "On launch, check your current location and offer to switch cities if you've moved.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "All’apertura, l’app controlla la posizione attuale e propone di cambiare città se ti trovi in un altro luogo."
+      }
+    },
+    "On launch, check your current location and prompt to switch cities if you've moved more than 25 kilometers from your saved city.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "All’apertura, l’app controlla la posizione attuale e propone di cambiare città se ti trovi a più di 25 chilometri dalla città salvata."
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Silenzia l’adhan di questa preghiera"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Riattiva l’adhan di questa preghiera"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tempo rimanente fino a %1$@: %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tempo rimanente fino alla prossima preghiera"
+      }
+    },
+    "until next": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "alla prossima preghiera"
+      }
+    },
+    "Shows prayer countdown in Dynamic Island and on the lock screen all day": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mostra il conto alla rovescia della preghiera nella Dynamic Island e nella schermata di blocco per tutto il giorno"
+      }
+    },
+    "qiblah.panel.makkah": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Mecca al-Mukarramah"
+      }
+    },
+    "qiblah.panel.to": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Verso"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "watch.qibla.facing": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sei in direzione della Qibla ✓"
+      }
+    }
+  }
+}

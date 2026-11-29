@@ -4,9 +4,9 @@ These are the open items that need the owner's call, as of 2026-11-28. Each has 
 
 | # | Decision | Blocks | Recommendation |
 |---|---|---|---|
-| 1 | Beta visibility for system-language users (F7) | Shipping `ar` to develop/main; every wave | One-time notice, or a note on the System row |
-| 2 | Brand in Arabic: Latin "Iqamah" or إقامة | Arabic glossary sign-off; later RTL waves | Keep Latin "Iqamah" |
-| 3 | Run the translation waves (Task 16), and in what order, at what cost | US-0087 | Approve W1 only, after 1 and 2 |
+| 1 | Beta visibility for system-language users (F7) | — | **DECIDED 2026-11-29:** preview notice (one-time notice + Beta mark on the System row); implemented |
+| 2 | Brand in Arabic: Latin "Iqamah" or إقامة | — | **DECIDED 2026-11-29:** show "Iqamah · إقامة" in standalone titles for all languages; implemented |
+| 3 | Run the translation waves (Task 16), and in what order, at what cost | — | **DECIDED 2026-11-29:** all waves W1-W4 (29 languages); done, see `docs/i18n/WAVE_RESULTS.md` |
 | 4 | UI-test time budgets TC-0099/0109/0116/0122 (BUG-0072) | Closing EPIC-0015 | Re-baseline the per-suite budgets; split the visionOS-compat suite out of the iPhone nightly |
 | 5 | Minimum OS unchanged | — | Confirm; revisit when install-base data exists |
 | 6 | Commit trailers (Opus vs Sonnet) | Clean history before push | Accept as is |

@@ -1,0 +1,92 @@
+{
+  "iqamah/Localizable.xcstrings": {
+    "Calc'd": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hitungan"
+      }
+    },
+    "Calc'd → adj → Final": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Hitungan → peny. → Akhir"
+      }
+    },
+    "Friday alone is discouraged. Consider adding Thursday or Saturday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Berpuasa pada hari Jumat saja dimakruhkan. Pertimbangkan untuk menambah hari Kamis atau Sabtu."
+      }
+    },
+    "Saturday alone is discouraged. Consider adding Friday.": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Berpuasa pada hari Sabtu saja dimakruhkan. Pertimbangkan untuk menambah hari Jumat."
+      }
+    },
+    "Keep current": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pertahankan"
+      }
+    },
+    "Live Activity (Dynamic Island)": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aktivitas Langsung (Dynamic Island)"
+      }
+    },
+    "Mute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Bisukan azan salat ini"
+      }
+    },
+    "Unmute this prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Aktifkan suara azan salat ini"
+      }
+    },
+    "Time until %@: %@": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sisa waktu menuju %1$@: %2$@"
+      }
+    },
+    "Time until next prayer": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Sisa waktu menuju salat berikutnya"
+      }
+    },
+    "hilal.share.text": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Pantau Hilal · %1$@ · mudah terlihat di %2$@ wilayah bumi · via Iqamah"
+      }
+    },
+    "settings.launchAtLogin.error": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Tidak dapat mengaktifkan Buka saat Masuk: %@. Coba buka Pengaturan Sistem → Umum → Item Masuk untuk mengaktifkan Iqamah."
+      }
+    }
+  },
+  "Packages/IqamahCore/Sources/IqamahCore/Resources/Localizable.xcstrings": {
+    "notification.prayerTime.body": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Telah masuk waktu %@"
+      }
+    }
+  },
+  "IqamahWatch/Localizable.xcstrings": {
+    "Heading unavailable": {
+      "stringUnit": {
+        "state": "translated",
+        "value": "Arah kompas tidak tersedia"
+      }
+    }
+  }
+}

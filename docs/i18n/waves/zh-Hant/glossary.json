@@ -1,0 +1,394 @@
+{
+  "fajr": {
+    "term": "晨禮",
+    "alt": [
+      "法吉爾",
+      "晨拜"
+    ],
+    "note": "Taiwan/Chinese-Muslim 禮 series (晨禮 晌禮 晡禮 昏禮 宵禮); transliteration 法吉爾 kept as alt."
+  },
+  "sunrise": {
+    "term": "日出",
+    "alt": [],
+    "note": "Not a prayer; plain word."
+  },
+  "dhuhr": {
+    "term": "晌禮",
+    "alt": [
+      "晌拜",
+      "主河爾"
+    ],
+    "note": "禮 series."
+  },
+  "asr": {
+    "term": "晡禮",
+    "alt": [
+      "晡拜",
+      "底格爾"
+    ],
+    "note": "禮 series."
+  },
+  "maghrib": {
+    "term": "昏禮",
+    "alt": [
+      "昏拜",
+      "沙目"
+    ],
+    "note": "禮 series; 2 characters, already short for the arc label."
+  },
+  "isha": {
+    "term": "宵禮",
+    "alt": [
+      "宵拜",
+      "虎夫灘"
+    ],
+    "note": "禮 series."
+  },
+  "tahajjud": {
+    "term": "夜間拜",
+    "alt": [
+      "夜間禮拜",
+      "夜禮",
+      "塔哈直德"
+    ],
+    "note": "No settled Taiwan form known; descriptive 夜間拜. Please confirm with a native speaker."
+  },
+  "duha": {
+    "term": "上午拜",
+    "alt": [
+      "上午禮拜",
+      "前晌拜",
+      "朵哈"
+    ],
+    "note": "No settled form known; descriptive. Please confirm."
+  },
+  "qibla": {
+    "term": "朝向",
+    "alt": [
+      "禮拜朝向",
+      "克爾白方向"
+    ],
+    "note": "朝向 for short labels, 禮拜朝向 where bare 朝向 could read as generic orientation."
+  },
+  "adhan": {
+    "term": "宣禮",
+    "alt": [
+      "邦克",
+      "喚禮"
+    ],
+    "note": "Established Chinese-Muslim term; 邦克 is the older Hui word."
+  },
+  "iqamah": {
+    "term": "Iqamah",
+    "alt": [],
+    "note": "Brand name, kept in Latin."
+  },
+  "suhoor": {
+    "term": "封齋飯",
+    "alt": [
+      "封齋",
+      "賽哈里"
+    ],
+    "note": "封齋 used for the cut-off time ('封齋截止')."
+  },
+  "iftar": {
+    "term": "開齋",
+    "alt": [
+      "開齋飯"
+    ],
+    "note": ""
+  },
+  "ramadan": {
+    "term": "齋月",
+    "alt": [
+      "萊麥丹",
+      "賴買丹",
+      "拉瑪丹"
+    ],
+    "note": "齋月 is the common Taiwan/Chinese-Muslim name."
+  },
+  "hilal": {
+    "term": "新月",
+    "alt": [
+      "月牙"
+    ],
+    "note": "Feature name 新月觀測 (Hilal Watch)."
+  },
+  "crescent": {
+    "term": "眉月",
+    "alt": [
+      "新月",
+      "月牙",
+      "殘月",
+      "彎月"
+    ],
+    "note": "Moon-phase names use 眉月/殘月; running text uses 新月 for the sighted crescent."
+  },
+  "moon-sighting": {
+    "term": "新月觀測",
+    "alt": [
+      "觀測新月",
+      "觀月",
+      "望月"
+    ],
+    "note": ""
+  },
+  "hijri": {
+    "term": "伊斯蘭曆",
+    "alt": [
+      "希吉來曆",
+      "回曆",
+      "希吉拉曆"
+    ],
+    "note": "Older Taiwan usage 回曆 not used."
+  },
+  "sunnah": {
+    "term": "聖行",
+    "alt": [
+      "遜奈",
+      "遜納"
+    ],
+    "note": ""
+  },
+  "makkah": {
+    "term": "麥加",
+    "alt": [],
+    "note": "Taiwan standard 麥加."
+  },
+  "ayyam-al-beed": {
+    "term": "白日齋",
+    "alt": [
+      "月中三日齋",
+      "月中齋",
+      "白日"
+    ],
+    "note": "No settled Chinese name; descriptive. Please confirm."
+  },
+  "arafah": {
+    "term": "阿拉法特日",
+    "alt": [
+      "阿拉法日",
+      "阿拉法特"
+    ],
+    "note": ""
+  },
+  "eid": {
+    "term": "節日",
+    "alt": [
+      "開齋節",
+      "古爾邦節",
+      "爾德"
+    ],
+    "note": "Generic entry; the two festivals are 開齋節 and 古爾邦節."
+  },
+  "eid-al-fitr": {
+    "term": "開齋節",
+    "alt": [
+      "爾德節",
+      "爾德·菲圖爾"
+    ],
+    "note": ""
+  },
+  "eid-al-adha": {
+    "term": "古爾邦節",
+    "alt": [
+      "宰牲節",
+      "爾德·艾祖哈"
+    ],
+    "note": ""
+  },
+  "tashriq": {
+    "term": "塔什里克日",
+    "alt": [
+      "泰什里格",
+      "塔什里克"
+    ],
+    "note": "Transliteration; no settled form known."
+  },
+  "ashura": {
+    "term": "阿舒拉日",
+    "alt": [
+      "阿舒拉",
+      "阿術拉"
+    ],
+    "note": ""
+  },
+  "tasua": {
+    "term": "塔蘇阿日",
+    "alt": [
+      "塔蘇阿"
+    ],
+    "note": "Transliteration only."
+  },
+  "laylat-al-baraah": {
+    "term": "拜拉特夜",
+    "alt": [
+      "拜拉特之夜",
+      "白拉特夜",
+      "拜拉提夜"
+    ],
+    "note": ""
+  },
+  "mabath": {
+    "term": "先知受命日",
+    "alt": [
+      "穆聖受命日",
+      "受命日"
+    ],
+    "note": "Neutral 先知; 穆聖 is a Hui honorific."
+  },
+  "shawwal": {
+    "term": "閃瓦魯月",
+    "alt": [
+      "閃瓦魯",
+      "紹瓦爾"
+    ],
+    "note": "Month names follow the Chinese Islamic tradition; 齋月 for Ramadan."
+  },
+  "muharram": {
+    "term": "穆哈蘭姆月",
+    "alt": [
+      "穆哈蘭姆",
+      "穆哈拉姆"
+    ],
+    "note": ""
+  },
+  "shaban": {
+    "term": "舍爾邦月",
+    "alt": [
+      "舍爾邦",
+      "沙班"
+    ],
+    "note": ""
+  },
+  "rajab": {
+    "term": "賴哲卜月",
+    "alt": [
+      "賴哲卜",
+      "拉哲卜"
+    ],
+    "note": ""
+  },
+  "dhul-hijjah": {
+    "term": "都爾黑哲月",
+    "alt": [
+      "都爾黑哲",
+      "祖勒希哲"
+    ],
+    "note": ""
+  },
+  "calc-mwl": {
+    "term": "世界穆斯林聯盟",
+    "alt": [
+      "MWL",
+      "穆斯林世界聯盟"
+    ],
+    "note": ""
+  },
+  "calc-isna": {
+    "term": "北美伊斯蘭協會",
+    "alt": [
+      "ISNA",
+      "北美伊斯蘭學會"
+    ],
+    "note": ""
+  },
+  "calc-egypt": {
+    "term": "埃及",
+    "alt": [
+      "埃及測量總署",
+      "埃及大地測量總署"
+    ],
+    "note": "Official name rendered descriptively."
+  },
+  "calc-umm-al-qura": {
+    "term": "烏姆古拉",
+    "alt": [
+      "烏姆古拉大學",
+      "烏姆庫拉"
+    ],
+    "note": "No established Chinese name; transliteration."
+  },
+  "calc-karachi": {
+    "term": "卡拉奇",
+    "alt": [],
+    "note": ""
+  },
+  "calc-tehran": {
+    "term": "德黑蘭",
+    "alt": [],
+    "note": ""
+  },
+  "calc-jafari": {
+    "term": "賈法里",
+    "alt": [
+      "加法里",
+      "賈法爾"
+    ],
+    "note": ""
+  },
+  "asr-standard": {
+    "term": "標準",
+    "alt": [],
+    "note": ""
+  },
+  "asr-hanafi": {
+    "term": "哈乃斐",
+    "alt": [
+      "哈奈菲",
+      "哈納菲"
+    ],
+    "note": ""
+  },
+  "shafii": {
+    "term": "沙斐儀",
+    "alt": [
+      "沙菲儀",
+      "沙斐儀派"
+    ],
+    "note": ""
+  },
+  "maliki": {
+    "term": "馬立克",
+    "alt": [
+      "馬利克",
+      "馬立克派"
+    ],
+    "note": ""
+  },
+  "hanbali": {
+    "term": "罕百里",
+    "alt": [
+      "罕百里派",
+      "罕伯里"
+    ],
+    "note": ""
+  },
+  "kaaba": {
+    "term": "克爾白",
+    "alt": [
+      "天房",
+      "卡巴"
+    ],
+    "note": "克爾白 (天房) both in Taiwan Muslim use."
+  },
+  "shia": {
+    "term": "什葉派",
+    "alt": [
+      "什葉"
+    ],
+    "note": ""
+  },
+  "sunni": {
+    "term": "遜尼派",
+    "alt": [
+      "遜尼"
+    ],
+    "note": ""
+  },
+  "live-activity": {
+    "term": "即時動態",
+    "alt": [],
+    "note": "Apple zh-TW name for Live Activities; not verified against .lproj."
+  }
+}
