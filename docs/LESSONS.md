@@ -77,6 +77,18 @@ Encodes bug fixes and hard-won lessons as permanent rules. Every AI mistake shou
 - **Brand in two scripts is an owner decision, not a Step 0 regression.** **"Always list every place the brand is displayed as a standalone title before changing it, and use the `Brand` type (Latin first, so the paragraph stays left-to-right) only there; never in running sentences, notifications, accessibility labels, widgets or the watch."** *Learned when:* the owner chose to show "Iqamah · إقامة" in every language (2026-11-29). English-effective users therefore now see the added Arabic name in the main header (`BrandTitle`), the About title and the macOS menu header. That is the one deliberate exception to "English users see no change". VoiceOver still reads only "Iqamah".
 - **Display names that are persisted need a stable id.** **"Always keep the persisted English `displayName` and the stable `id` as they are, and localize the name at display time from the id (`Adhaan.localizedName(language:)`); never replace a stored name with a translated one."** *Learned when:* BUG-0086. `Adhaan` is `Codable` and the selected adhaan is saved with its English name, so translating the stored value would have changed saved settings and equality. Fixed with `localizedName`/`localizedShortName`, tested against the old English literals.
 
+### **Simulator & Device Verification**
+
+- **Stale install.** **"Always install the app from the same DerivedData path `xcodebuild` just built before judging a layout by hand; never trust an older `simctl install`."** *Learned when:* the Duo showed the old 62% split after the fix because the app launched by hand was an older install, while the UI test (built fresh) showed the new frames. The test's printed frames settled it.
+- **No app group in unsigned simulator builds.** **"Always sign (or run from Xcode) before checking a widget with real data; never conclude a widget is broken from the placeholder an unsigned simulator build shows."** *Learned when:* with `CODE_SIGNING_ALLOWED=NO` and with ad-hoc signing, `codesign -d --entitlements` showed an empty dict, so the widget could not read the app-group city and showed `—` on both the Home and Lock Screen.
+- **Rotation on the Duo.** **"Never rely on `XCUIDevice.orientation` to rotate the iPhone Duo simulator; make the test follow the window the app actually got, and rotate with the simulator's own rotate control."** *Learned when:* `testDuoInnerScreenTwoPanels` failed because the window stayed 951×669 (or 669×951) after the orientation was set.
+- **Live Activity is off by default, and a stale one hides the island.** **"Always launch with `-liveActivityEnabled YES` to see a Live Activity, and uninstall/reinstall the app after changing the extension."** *Learned when:* the island did not appear after a rebuild until the app was uninstalled; an activity from the older binary was being adopted and updated invisibly.
+- **Fixed width caps break with hours.** **"Always test a countdown at both mm:ss and H:MM:SS; never cap its width at the mm:ss size."** *Learned when:* the island timer was capped at 44 pt (compact) and 90 pt (expanded) and truncated or wrapped once an hour or more remained.
+
+### **Working Tree**
+
+- **Checkout discards uncommitted edits.** **"Never run `git checkout <file>` to drop a temporary test hack on a file that also holds uncommitted real edits; commit the real edits first, or remove the hack with an exact edit."** *Learned when:* reverting a temporary capture test with `git checkout` also discarded an uncommitted rename and assertion change in the same file, which had to be reapplied.
+
 ---
 
 ## Self-Annealing Loop (AGENTS.md §7)
@@ -99,4 +111,4 @@ When a bug is resolved after significant debugging:
 
 ---
 
-**Last Updated:** 2026-11-28 (EPIC-0019 Task 18: Testing, Build & Project Files and Localisation lessons; BUG-0074, BUG-0079–0083)
+**Last Updated:** 2026-11-29 (simulator and device verification lessons from the iPad/Duo and Live Activity checks)
