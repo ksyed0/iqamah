@@ -65,6 +65,26 @@ struct SettingsLegacyBlobTests {
         #expect(s.prayerAdjustments[PrayerID.isha.storageKey] == -4)
     }
 
+    /// BUG-0073: a Data-form value (written by an earlier remote apply) must be
+    /// readable by the getters, and an edit must keep the other prayers' values.
+    @Test("Data-form adjustments are read by getAdjustment and survive an edit")
+    func dataFormAdjustmentsReadAndSurviveEdit() throws {
+        let f = try Self.loadFixture()
+        let (d, name) = Self.seededDefaults(f, adjustmentsAsData: true)
+        defer { UserDefaults().removePersistentDomain(forName: name) }
+        let s = SettingsManager(userDefaults: d)
+        #expect(s.getAdjustment(for: .isha) == -4)
+        #expect(s.hasAnyAdjustments())
+
+        s.setAdjustment(7, for: .fajr)
+        #expect(s.getAdjustment(for: .fajr) == 7)
+        for (k, v) in f.prayerAdjustments where k != PrayerID.fajr.storageKey {
+            #expect(s.getAdjustment(for: k) == v)
+        }
+        // Rewritten in dictionary form.
+        #expect(d.dictionary(forKey: "prayerAdjustments") as? [String: Int] != nil)
+    }
+
     @Test("writes through the PrayerID API keep identical legacy keys")
     func roundTripKeepsLegacyKeys() throws {
         let f = try Self.loadFixture()

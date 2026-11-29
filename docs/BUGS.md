@@ -65,7 +65,7 @@ Budgets TC-0099 (macOS < 60 s, unmeasured), TC-0109, TC-0116 and TC-0122 all awa
 
 **Severity:** 🟠 P1 — High. Synced users with per-prayer adjustments see unadjusted prayer times and can lose their settings.
 **Reported:** 2026-11-28. Found in the Task 6 review (pre-existing; not an EPIC-0019 regression).
-**Status:** 🔴 Open
+**Status:** ✅ Fixed (2026-11-28): `applyRemoteValue` now stores the decoded dictionary, and `getAdjustment`/`setAdjustment`/`hasAnyAdjustments` read through `storedAdjustments()`, which also accepts legacy `Data`. Test: `SettingsLegacyBlobTests.dataFormAdjustmentsReadAndSurviveEdit`.
 **Affected platforms:** macOS, iOS, watchOS (shared `SettingsManager` in IqamahCore)
 
 **Evidence** (`Packages/IqamahCore/Sources/IqamahCore/Services/SettingsManager.swift`):

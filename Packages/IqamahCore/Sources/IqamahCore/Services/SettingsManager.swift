@@ -632,7 +632,8 @@ public class SettingsManager: ObservableObject {
             if let data = kvs.data(forKey: key),
                let decoded = try? JSONDecoder().decode([String: Int].self, from: data) {
                 prayerAdjustments = decoded
-                defaults.set(data, forKey: key)
+                // BUG-0073: store the dictionary shape the getters read (not the KVS Data).
+                defaults.set(decoded, forKey: key)
             }
         case Keys.prayerAdhaanIds:
             if let dict = kvs.dictionary(forKey: key) as? [String: String] {
@@ -780,8 +781,21 @@ public class SettingsManager: ObservableObject {
 
     // MARK: - Prayer Time Adjustments
 
+    /// One reader for the persisted adjustments. Accepts the dictionary form and the
+    /// legacy JSON `Data` form (written by earlier remote applies, BUG-0073).
+    private func storedAdjustments() -> [String: Int] {
+        if let dict = defaults.dictionary(forKey: Keys.prayerAdjustments) as? [String: Int] {
+            return dict
+        }
+        if let data = defaults.data(forKey: Keys.prayerAdjustments),
+           let decoded = try? JSONDecoder().decode([String: Int].self, from: data) {
+            return decoded
+        }
+        return [:]
+    }
+
     public func getAdjustment(for prayerName: String) -> Int {
-        let adjustments = defaults.dictionary(forKey: Keys.prayerAdjustments) as? [String: Int] ?? [:]
+        let adjustments = storedAdjustments()
         return adjustments[prayerName] ?? 0
     }
 
@@ -841,7 +855,7 @@ public class SettingsManager: ObservableObject {
     }
 
     public func setAdjustment(_ minutes: Int, for prayerName: String) {
-        var adjustments = defaults.dictionary(forKey: Keys.prayerAdjustments) as? [String: Int] ?? [:]
+        var adjustments = storedAdjustments()
         adjustments[prayerName] = minutes
         defaults.set(adjustments, forKey: Keys.prayerAdjustments)
         prayerAdjustments[prayerName] = minutes
@@ -852,7 +866,7 @@ public class SettingsManager: ObservableObject {
     }
 
     public func hasAnyAdjustments() -> Bool {
-        let adjustments = defaults.dictionary(forKey: Keys.prayerAdjustments) as? [String: Int] ?? [:]
+        let adjustments = storedAdjustments()
         return adjustments.values.contains { $0 != 0 }
     }
 
