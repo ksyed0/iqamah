@@ -14,8 +14,7 @@
         static var nowPanelID: String { "panel-now" }
 
         init(arrangement: PanelArrangement, nowPanel: NowAndDirectionPanel,
-             @ViewBuilder prayerList: () -> PrayerList)
-        {
+             @ViewBuilder prayerList: () -> PrayerList) {
             self.arrangement = arrangement
             self.nowPanel = nowPanel
             self.prayerList = prayerList()

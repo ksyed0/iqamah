@@ -235,7 +235,9 @@
             // 4. Build share payload — image + text fallback
             let shareFormat = L10n.string(
                 "hilal.share.text", language: language, bundle: .main,
-                comment: "Hilal Watch share text (iOS): %1$@ is the evening ('29th Evening'), %2$@ the percentage of the globe where the crescent is easily visible, e.g. '12%'. 'Iqamah' is the app name.")
+                // swiftlint:disable:next line_length
+                comment: "Hilal Watch share text (iOS): %1$@ is the evening ('29th Evening'), %2$@ the percentage of the globe where the crescent is easily visible, e.g. '12%'. 'Iqamah' is the app name."
+            )
             let pctText = String(format: "%.0f%%", Double(aCount) / Double(total) * 100)
             let text = String(format: shareFormat, evening, pctText)
             var items: [Any] = [text]

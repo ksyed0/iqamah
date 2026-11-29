@@ -175,7 +175,9 @@ public struct PrayerTimesTable: View {
 
     /// Only today's table may mark a prayer as next. The two-panel Tomorrow table would otherwise
     /// highlight tomorrow's Fajr all day beside today's real next prayer (i18n Task 13).
-    static func canMarkNext(dayOffset: Int) -> Bool { dayOffset == 0 }
+    static func canMarkNext(dayOffset: Int) -> Bool {
+        dayOffset == 0
+    }
 
     // BUG-0015: use `now` (parent timer) so NEXT badge advances automatically.
     private func isNextPrayer(adjustedTime: Date) -> Bool {
@@ -233,7 +235,7 @@ struct SunriseRow: View {
                     HStack(spacing: 3) {
                         Text(selectedAlert.id == "silent"
                             ? L10n.string("adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
-                                    comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
+                                          comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
                             : selectedAlert.shortName)
                             .font(.caption.weight(.medium))
                             .foregroundStyle(selectedAlert.id == "silent"
@@ -284,7 +286,7 @@ struct SunriseRow: View {
                                 }) {
                                     Text(alert.id == "silent"
                                         ? L10n.string("adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
-                                    comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
+                                                      comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise.")
                                         : alert.shortName)
                                         .font(.caption.weight(.medium))
                                         .foregroundStyle(isSel ? .white : Color.orange)
@@ -397,6 +399,7 @@ struct PrayerTimeRow: View {
         // F5: ", " in English (unchanged), "، " in Arabic. A catalog key rather than
         // ListFormatter, which would turn English into "a, b, and c".
         let separator = L10n.string("a11y.listSeparator", language: language, bundle: .main,
+                                    // swiftlint:disable:next line_length
                                     comment: "Separator between the parts of an assembled VoiceOver label, e.g. 'Fajr at 5:12 AM, muted, next prayer'. Keep the trailing space; use the language's own comma (Arabic '، ').")
         return parts.joined(separator: separator)
     }

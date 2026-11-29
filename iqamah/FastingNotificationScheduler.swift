@@ -45,8 +45,7 @@ final class FastingNotificationScheduler {
 
         let settings = SettingsManager.shared
         let fasting = settings.fastingModeSettings
-        guard fasting.enabled, fasting.notificationsEnabled else { return }
-        guard let coord = settings.activeCoordinate else { return }
+        guard fasting.enabled, fasting.notificationsEnabled, let coord = settings.activeCoordinate else { return }
         let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier) ?? .current
 
         // Lazy authorization — only ask when we actually need it.
@@ -99,10 +98,12 @@ final class FastingNotificationScheduler {
         let language = SettingsManager.shared.appLanguage
         let suhoorText = FastingNotificationPlanner.suhoorReminder(
             trigger: state.trigger, leadMinutes: ctx.fasting.suhoorLeadMinutes,
-            fajrTime: format(times.fajr, tz: ctx.timezone), language: language)
+            fajrTime: format(times.fajr, tz: ctx.timezone), language: language
+        )
         let iftarText = FastingNotificationPlanner.iftarReminder(
             trigger: state.trigger, leadMinutes: ctx.fasting.iftarLeadMinutes,
-            maghribTime: format(times.maghrib, tz: ctx.timezone), language: language)
+            maghribTime: format(times.maghrib, tz: ctx.timezone), language: language
+        )
         if suhoor > ctx.now {
             await schedule(
                 at: suhoor,

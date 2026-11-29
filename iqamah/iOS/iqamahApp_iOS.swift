@@ -152,8 +152,7 @@ struct IqamahiOSApp: App {
     /// BUG-0069: launch-time auto-detect (opt-in). Skips silently if disabled or onboarding incomplete.
     @MainActor
     private func performAutoDetectMoveCheck() {
-        guard settings.hasCompletedSetup, settings.autoDetectOnMove else { return }
-        guard settings.loadCity() != nil else { return }
+        guard settings.hasCompletedSetup, settings.autoDetectOnMove, settings.loadCity() != nil else { return }
         let service = LocationService()
         autoDetectLocationService = service
         Task { @MainActor in
@@ -252,8 +251,7 @@ enum WatchSettingsPayload {
 /// portrait-only. Info.plist lists landscape left/right for iPhone; this narrows it at runtime.
 final class IqamahAppDelegate: NSObject, UIApplicationDelegate {
     func application(_: UIApplication,
-                     supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask
-    {
+                     supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
         // The window's own size; before the first layout pass it can be zero, so fall back to its screen.
         let windowSize = window.map(\.bounds.size).flatMap { $0 == .zero ? nil : $0 }
         return OrientationPolicy.mask(idiom: UIDevice.current.userInterfaceIdiom,

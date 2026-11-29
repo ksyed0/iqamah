@@ -133,23 +133,24 @@
             let isSet = selectedAdhaan.id != "silent"
             return Text(isSet ? selectedAdhaan.shortName : L10n.string(
                 "adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
-                comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer."))
-                .font(.caption.weight(.medium))
-                .foregroundStyle(isSet ? gold : Color.secondary.opacity(0.6))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(
-                    Capsule()
-                        .fill(isSet ? gold.opacity(0.12) : Color.secondary.opacity(0.08))
-                )
-                .overlay(
-                    Capsule()
-                        .strokeBorder(isSet ? gold.opacity(0.30) : Color.secondary.opacity(0.15),
-                                      lineWidth: 0.5)
-                )
-                .accessibilityLabel(adhaanPillAccessibilityLabel(isSet: isSet))
-                // XCUITest identifier (AC-0330, US-0067): adhaan pill vs Sunrise alert pill
-                .accessibilityIdentifier("adhaanPill-\(id.storageKey)\(identifierSuffix)")
+                comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer."
+            ))
+            .font(.caption.weight(.medium))
+            .foregroundStyle(isSet ? gold : Color.secondary.opacity(0.6))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(
+                Capsule()
+                    .fill(isSet ? gold.opacity(0.12) : Color.secondary.opacity(0.08))
+            )
+            .overlay(
+                Capsule()
+                    .strokeBorder(isSet ? gold.opacity(0.30) : Color.secondary.opacity(0.15),
+                                  lineWidth: 0.5)
+            )
+            .accessibilityLabel(adhaanPillAccessibilityLabel(isSet: isSet))
+            // XCUITest identifier (AC-0330, US-0067): adhaan pill vs Sunrise alert pill
+            .accessibilityIdentifier("adhaanPill-\(id.storageKey)\(identifierSuffix)")
         }
 
         // LocalizedStringKey return types keep these literals visible to string extraction.
@@ -165,15 +166,16 @@
             let isSet = selectedAdhaan.id != "silent"
             return Text(isSet ? selectedAdhaan.shortName : L10n.string(
                 "adhaan.option.noAlert", language: LaunchLanguage.current, bundle: .main,
-                comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise."))
-                .font(.caption.weight(.medium))
-                .foregroundStyle(isSet ? Color.orange : Color.orange.opacity(0.5))
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(Capsule().fill(Color.orange.opacity(0.08)))
-                .overlay(Capsule().strokeBorder(Color.orange.opacity(0.20), lineWidth: 0.5))
-                .accessibilityLabel(alertPillAccessibilityLabel(isSet: isSet))
-                .accessibilityIdentifier("alertPill-\(id.storageKey)\(identifierSuffix)")
+                comment: "Sunrise row alert-tone pill: shown when no alert tone is selected for Sunrise."
+            ))
+            .font(.caption.weight(.medium))
+            .foregroundStyle(isSet ? Color.orange : Color.orange.opacity(0.5))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(Capsule().fill(Color.orange.opacity(0.08)))
+            .overlay(Capsule().strokeBorder(Color.orange.opacity(0.20), lineWidth: 0.5))
+            .accessibilityLabel(alertPillAccessibilityLabel(isSet: isSet))
+            .accessibilityIdentifier("alertPill-\(id.storageKey)\(identifierSuffix)")
         }
 
         private var iconName: String {
@@ -295,8 +297,11 @@
 
         private func chipSelectedLabel(_ name: String) -> String {
             String(format: L10n.string(
-                "adhaanChip.a11y.selected", language: LaunchLanguage.current, bundle: .main,
-                comment: "Adhaan chip VoiceOver label when the chip is the current selection: %@ is the adhaan or alert tone name, e.g. 'Makkah, selected'."), name)
+                "adhaanChip.a11y.selected",
+                language: LaunchLanguage.current,
+                bundle: .main,
+                comment: "Adhaan chip VoiceOver label when the chip is the current selection: %@ is the adhaan or alert tone name, e.g. 'Makkah, selected'."
+            ), name)
         }
 
         private func chipSection(
@@ -320,7 +325,8 @@
                             if adhaan.id == "silent" {
                                 return silentLabel ?? L10n.string(
                                     "adhaan.option.noAdhaan", language: LaunchLanguage.current, bundle: .main,
-                                    comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer.")
+                                    comment: "Prayer row adhaan pill: shown when no adhaan sound is selected for this prayer."
+                                )
                             }
                             return adhaan.shortName
                         }()

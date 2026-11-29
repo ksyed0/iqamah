@@ -192,9 +192,8 @@ import SwiftUI
                 guard let nsImage = renderer.nsImage,
                       let tiff = nsImage.tiffRepresentation,
                       let rep = NSBitmapImageRep(data: tiff),
-                      let pngData = rep.representation(using: .png, properties: [:]) else { return }
-
-                guard let desktop = FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask).first else { return }
+                      let pngData = rep.representation(using: .png, properties: [:]),
+                      let desktop = FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask).first else { return }
                 let dir = desktop.appendingPathComponent("IqamahWatchIcons")
                 try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
                 let url = dir.appendingPathComponent("icon_\(variant.rawValue)_1024x1024.png")

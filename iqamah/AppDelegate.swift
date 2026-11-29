@@ -5,6 +5,7 @@ import IqamahCore
 import UserNotifications
 import WidgetKit
 
+// swiftlint:disable:next type_body_length
 class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var statusItem: NSStatusItem?
     var mainWindow: NSWindow?
@@ -318,12 +319,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
             // Validated: a stale, unshipped code reads as "system".
-            let language = LanguageEnvironment.validate(SettingsManager.shared.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
+            let language = LanguageEnvironment.validate(
+                SettingsManager.shared.appLanguage,
+                supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle)
+            )
             content.body = String(
                 format: L10n.string(
                     "notification.prayerTime.body", language: language, bundle: L10n.coreBundle,
-                    comment: "Prayer-time notification body; %@ is the localised prayer name, e.g. 'It is time for Fajr'."),
-                prayer.id.displayName(language: language))
+                    comment: "Prayer-time notification body; %@ is the localised prayer name, e.g. 'It is time for Fajr'."
+                ),
+                prayer.id.displayName(language: language)
+            )
             content.interruptionLevel = .timeSensitive
             let req = UNNotificationRequest(
                 identifier: notificationIdentifier(
@@ -401,7 +407,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let windowItem = NSMenuItem(
             title: L10n.string("menu.openMainWindow", language: language, bundle: .main,
                                comment: "Menu bar status item menu: opens the main prayer-times window."),
-            action: #selector(showWindow), keyEquivalent: "")
+            action: #selector(showWindow), keyEquivalent: ""
+        )
         windowItem.target = self
         windowItem.identifier = NSUserInterfaceItemIdentifier("menuOpenMainWindow")
         menu.addItem(windowItem)
@@ -409,7 +416,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let moonItem = NSMenuItem(
             title: L10n.string("menu.moonSighting", language: language, bundle: .main,
                                comment: "Menu bar status item menu: opens the Hilal Watch (moon sighting) window. Ends with an ellipsis because it opens a window."),
-            action: #selector(openHilalWatch), keyEquivalent: "")
+            action: #selector(openHilalWatch), keyEquivalent: ""
+        )
         moonItem.target = self
         moonItem.identifier = NSUserInterfaceItemIdentifier("menuMoonSighting")
         menu.addItem(moonItem)
@@ -417,7 +425,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let settingsItem = NSMenuItem(
             title: L10n.string("menu.settings", language: language, bundle: .main,
                                comment: "Menu bar status item menu: opens the Settings sheet (Cmd-,)."),
-            action: #selector(openSettingsFromMenu), keyEquivalent: ",")
+            action: #selector(openSettingsFromMenu), keyEquivalent: ","
+        )
         settingsItem.keyEquivalentModifierMask = .command
         settingsItem.target = self
         settingsItem.identifier = NSUserInterfaceItemIdentifier("menuSettings")
@@ -426,7 +435,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let aboutItem = NSMenuItem(
             title: L10n.string("menu.about", language: language, bundle: .main,
                                comment: "Menu bar status item menu: opens the About sheet. 'Iqamah' is the app name; do not translate it."),
-            action: #selector(openAboutFromMenu), keyEquivalent: "")
+            action: #selector(openAboutFromMenu), keyEquivalent: ""
+        )
         aboutItem.target = self
         aboutItem.identifier = NSUserInterfaceItemIdentifier("menuAbout")
         menu.addItem(aboutItem)
@@ -436,7 +446,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let quitItem = NSMenuItem(
             title: L10n.string("menu.quit", language: language, bundle: .main,
                                comment: "Menu bar status item menu: quits the app (Cmd-Q). 'Iqamah' is the app name; do not translate it."),
-            action: #selector(quitApp), keyEquivalent: "q")
+            action: #selector(quitApp), keyEquivalent: "q"
+        )
         quitItem.keyEquivalentModifierMask = .command
         quitItem.target = self
         quitItem.identifier = NSUserInterfaceItemIdentifier("menuQuit")
@@ -576,12 +587,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
 // MARK: - BUG-0069 auto-detect (extracted to keep AppDelegate under type_body_length)
 
+@MainActor
 extension AppDelegate {
-    @MainActor
     func performAutoDetectMoveCheck() {
         let settings = SettingsManager.shared
-        guard settings.hasCompletedSetup, settings.autoDetectOnMove else { return }
-        guard settings.loadCity() != nil else { return }
+        guard settings.hasCompletedSetup, settings.autoDetectOnMove, settings.loadCity() != nil else { return }
 
         let service = LocationService()
         autoDetectLocationService = service

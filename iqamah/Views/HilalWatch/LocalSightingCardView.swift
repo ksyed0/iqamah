@@ -15,12 +15,27 @@ struct LocalSightingCardView: View {
             }
             Divider()
             Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 4) {
-                row("ARCL", value: values.arcl, unit: "°", desc: L10n.string("hilal.sighting.arcl", language: LaunchLanguage.current, bundle: .main,
-                                                                     comment: "Hilal Watch local sighting card: description of ARCL, the arc of light (Moon-Sun elongation)."))
-                row("ARCV", value: values.arcv, unit: "°", desc: L10n.string("hilal.sighting.arcv", language: LaunchLanguage.current, bundle: .main,
-                                                                     comment: "Hilal Watch local sighting card: description of ARCV, the arc of vision (Moon-Sun altitude difference)."))
-                row("W", value: values.widthArcmin, unit: "′", desc: L10n.string("hilal.sighting.width", language: LaunchLanguage.current, bundle: .main,
-                                                                            comment: "Hilal Watch local sighting card: description of W, the crescent width in arcminutes."))
+                row(
+                    "ARCL",
+                    value: values.arcl,
+                    unit: "°",
+                    desc: L10n.string("hilal.sighting.arcl", language: LaunchLanguage.current, bundle: .main,
+                                      comment: "Hilal Watch local sighting card: description of ARCL, the arc of light (Moon-Sun elongation).")
+                )
+                row(
+                    "ARCV",
+                    value: values.arcv,
+                    unit: "°",
+                    desc: L10n.string("hilal.sighting.arcv", language: LaunchLanguage.current, bundle: .main,
+                                      comment: "Hilal Watch local sighting card: description of ARCV, the arc of vision (Moon-Sun altitude difference).")
+                )
+                row(
+                    "W",
+                    value: values.widthArcmin,
+                    unit: "′",
+                    desc: L10n.string("hilal.sighting.width", language: LaunchLanguage.current, bundle: .main,
+                                      comment: "Hilal Watch local sighting card: description of W, the crescent width in arcminutes.")
+                )
                 row(criterionValueLabel, value: values.criterionValue, unit: "", desc: criterionName)
             }
             visibilityScaleBar

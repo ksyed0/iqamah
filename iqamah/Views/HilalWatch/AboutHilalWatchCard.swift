@@ -12,16 +12,16 @@ struct AboutHilalWatchCard: View {
         // On iPhone, keep the existing 400×500 to avoid overflowing the screen.
         let cardWidth: CGFloat = {
             #if os(iOS)
-                return hSizeClass == .regular ? 640 : 400
+                hSizeClass == .regular ? 640 : 400
             #else
-                return 400
+                400
             #endif
         }()
         let cardHeight: CGFloat = {
             #if os(iOS)
-                return hSizeClass == .regular ? 740 : 500
+                hSizeClass == .regular ? 740 : 500
             #else
-                return 500
+                500
             #endif
         }()
         ScrollView {

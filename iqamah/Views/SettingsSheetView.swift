@@ -6,9 +6,10 @@ import SwiftUI
 import CoreLocation
 import IqamahCore
 
-/// Non-destructive settings sheet (US-0020).
-/// All changes are held in local draft state until the user taps Save.
-/// Cancel discards without touching UserDefaults or prayer adjustments.
+// Non-destructive settings sheet (US-0020).
+// All changes are held in local draft state until the user taps Save.
+// Cancel discards without touching UserDefaults or prayer adjustments.
+// swiftlint:disable:next type_body_length
 struct SettingsSheetView: View {
     // MARK: - Inputs
 
@@ -187,7 +188,10 @@ struct SettingsSheetView: View {
                         selectedCountry = db.country(forCode: nearestCity.countryCode)
                         if !userOverrodeMethod {
                             selectedMethod = CalculationMethod.suggested(forCountryCode: nearestCity.countryCode)
-                            recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: nearestCity.countryCode, language: LaunchLanguage.current)
+                            recommendationLabel = CalculationMethod.recommendationLabel(
+                                forCountryCode: nearestCity.countryCode,
+                                language: LaunchLanguage.current
+                            )
                         }
                     }
                     // Create and cache GPS city so it appears in the dropdown
@@ -232,7 +236,8 @@ struct SettingsSheetView: View {
                     isDetectingLocation = false
                     detectedLocationInfo = L10n.string(
                         "settings.location.unavailable", language: LaunchLanguage.current, bundle: .main,
-                        comment: "Settings > Location: inline status after GPS detection failed; the user should pick a city from the list.")
+                        comment: "Settings > Location: inline status after GPS detection failed; the user should pick a city from the list."
+                    )
                 }
             }
         }
@@ -340,7 +345,6 @@ struct SettingsSheetView: View {
         }
     }
 
-
     // Calculated prayer times using current draft city/method/asr
     private var previewTimes: PrayerTimes? {
         guard let city = selectedCity,
@@ -375,7 +379,9 @@ struct SettingsSheetView: View {
     private var settingsForm: some View {
         Form {
             Section { locationSection } header: { Label("Location", systemImage: "location.fill") }
-            Section { calculationSection } header: { Label("Calculation", systemImage: "function").accessibilityIdentifier("settingsCalculationHeader") }
+            Section { calculationSection } header: {
+                Label("Calculation", systemImage: "function").accessibilityIdentifier("settingsCalculationHeader")
+            }
             Section { displaySection } header: { Label("Display", systemImage: "display") }
             Section {
                 LanguageSettingsSection(selection: $selectedLanguage, settings: settings)
@@ -430,7 +436,10 @@ struct SettingsSheetView: View {
                     if !userOverrodeMethod {
                         selectedMethod = CalculationMethod.suggested(forCountryCode: country.code)
                     }
-                    recommendationLabel = CalculationMethod.recommendationLabel(forCountryCode: country.code, language: LaunchLanguage.current)
+                    recommendationLabel = CalculationMethod.recommendationLabel(
+                        forCountryCode: country.code,
+                        language: LaunchLanguage.current
+                    )
                 }
         #else
             VStack(alignment: .leading, spacing: 0) {
@@ -547,7 +556,8 @@ private extension SettingsSheetView {
                         loginItemInfo = L10n.string(
                             "settings.launchAtLogin.approvalInfo", language: LaunchLanguage.current,
                             bundle: .main,
-                            comment: "macOS Settings > Launch at Login: alert message when macOS needs the user to approve the login item. Keep the System Settings path as macOS names it.")
+                            comment: "macOS Settings > Launch at Login: alert message when macOS needs the user to approve the login item. Keep the System Settings path as macOS names it."
+                        )
                     }
                     // Leave toggle ON regardless of approval state.
                 } else {
@@ -557,7 +567,8 @@ private extension SettingsSheetView {
                 print("SMAppService register failed: \(error)")
                 let format = L10n.string(
                     "settings.launchAtLogin.error", language: LaunchLanguage.current, bundle: .main,
-                    comment: "macOS Settings > Launch at Login: alert message when registering the login item failed; %@ is the system error description.")
+                    comment: "macOS Settings > Launch at Login: alert message when registering the login item failed; %@ is the system error description."
+                )
                 loginItemError = String(format: format, error.localizedDescription)
                 launchAtLogin = !enabled
             }

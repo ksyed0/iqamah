@@ -45,13 +45,13 @@
         func requestAuthorizationIfNeeded() async -> Bool {
             switch await center.currentAuthorizationStatus() {
             case .notDetermined:
-                return await (try? center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+                await (try? center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
             case .authorized, .provisional, .ephemeral:
-                return true
+                true
             case .denied:
-                return false
+                false
             @unknown default:
-                return false
+                false
             }
         }
 
@@ -80,12 +80,11 @@
             let now = Date()
 
             for dayOffset in 0 ..< 7 {
-                guard let day = calendar.date(byAdding: .day, value: dayOffset, to: now) else { continue }
-                guard let times = try? calc.calculate(for: day) else { continue }
+                guard let day = calendar.date(byAdding: .day, value: dayOffset, to: now),
+                      let times = try? calc.calculate(for: day) else { continue }
 
                 for prayer in times.prayers {
-                    guard settings.isPrayerEnabled(prayer.id) else { continue }
-                    guard prayer.time > now else { continue } // skip times already past today
+                    guard settings.isPrayerEnabled(prayer.id), prayer.time > now else { continue } // skip times already past today
                     let request = makeRequest(prayer: prayer.id, time: prayer.time, day: day, settings: settings)
                     try? await center.add(request)
                 }
@@ -122,12 +121,17 @@
             let content = UNMutableNotificationContent()
             content.title = "Iqamah"
             // Validated like the Live Activity and fasting paths: a stale, unshipped code reads as "system".
-            let language = LanguageEnvironment.validate(settings.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
+            let language = LanguageEnvironment.validate(
+                settings.appLanguage,
+                supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle)
+            )
             content.body = String(
                 format: L10n.string(
                     "notification.prayerTime.body", language: language, bundle: L10n.coreBundle,
-                    comment: "Prayer-time notification body; %@ is the localised prayer name, e.g. 'It is time for Fajr'."),
-                prayer.displayName(language: language))
+                    comment: "Prayer-time notification body; %@ is the localised prayer name, e.g. 'It is time for Fajr'."
+                ),
+                prayer.displayName(language: language)
+            )
             content.sound = resolveSound(for: prayer, settings: settings)
             // userInfo keeps the legacy English name: the tap handler only checks presence,
             // and older builds / pending payloads on-device still carry this shape.
@@ -181,8 +185,7 @@
 
             let settings = SettingsManager.shared
             let fasting = settings.fastingModeSettings
-            guard fasting.enabled, fasting.notificationsEnabled else { return }
-            guard let coord = settings.activeCoordinate else { return }
+            guard fasting.enabled, fasting.notificationsEnabled, let coord = settings.activeCoordinate else { return }
             let timezone = TimeZone(identifier: settings.activeTimezoneIdentifier) ?? .current
             guard await requestAuthorizationIfNeeded() else { return }
 
@@ -230,11 +233,16 @@
             guard state.isActive, let times = try? ctx.calculator.calculate(for: day) else { return }
             let suhoor = FastingNotificationPlanner.suhoorFireDate(fajr: times.fajr, settings: ctx.fasting)
             let iftar = FastingNotificationPlanner.iftarFireDate(maghrib: times.maghrib, settings: ctx.fasting)
-            let language = LanguageEnvironment.validate(SettingsManager.shared.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
+            let language = LanguageEnvironment.validate(
+                SettingsManager.shared.appLanguage,
+                supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle)
+            )
             let suhoorText = FastingNotificationPlanner.suhoorReminder(
-                trigger: state.trigger, leadMinutes: ctx.fasting.suhoorLeadMinutes, language: language)
+                trigger: state.trigger, leadMinutes: ctx.fasting.suhoorLeadMinutes, language: language
+            )
             let iftarText = FastingNotificationPlanner.iftarReminder(
-                trigger: state.trigger, leadMinutes: ctx.fasting.iftarLeadMinutes, language: language)
+                trigger: state.trigger, leadMinutes: ctx.fasting.iftarLeadMinutes, language: language
+            )
             if suhoor > ctx.now {
                 await scheduleFasting(
                     at: suhoor,
@@ -262,7 +270,10 @@
             guard let plan = FastingNotificationPlanner.dayBefore(
                 tomorrow: tomorrow, tomorrowState: tState, settings: ctx.fasting,
                 hijriCalendar: ctx.hijriCalendar, timezone: ctx.timezone,
-                language: LanguageEnvironment.validate(SettingsManager.shared.appLanguage, supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle))
+                language: LanguageEnvironment.validate(
+                    SettingsManager.shared.appLanguage,
+                    supported: AppLocale.supportedLanguages(bundle: L10n.coreBundle)
+                )
             ), plan.fireDate > ctx.now else { return }
             await scheduleFasting(at: plan.fireDate, title: plan.title, body: plan.body, identifier: plan.identifier)
         }

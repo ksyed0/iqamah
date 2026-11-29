@@ -69,7 +69,9 @@
         static func classify(_ size: CGSize, _ t: Thresholds) -> PanelArrangement {
             let w = size.width, h = size.height
             guard w >= t.minWidth else { return .single }
-            if w >= t.sideMinWidth, w >= t.sideAspect * h, h >= t.sideMinHeight { return .sideBySide }
+            if w >= t.sideMinWidth, w >= t.sideAspect * h, h >= t.sideMinHeight {
+                return .sideBySide
+            }
             return h >= t.stackMinHeight ? .stacked : .single
         }
     }

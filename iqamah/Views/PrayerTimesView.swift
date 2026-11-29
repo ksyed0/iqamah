@@ -4,6 +4,7 @@ import CoreLocation
 import Combine
 import IqamahCore
 
+// swiftlint:disable:next type_body_length
 struct PrayerTimesView: View {
     let city: City
     let calculationMethod: CalculationMethod
@@ -107,7 +108,11 @@ struct PrayerTimesView: View {
                         if settingsStore.showSunnahTimes, let nextFajr = tomorrowPrayerTimes?.fajr {
                             SunnahSection(
                                 sunnahTimes: times.sunnahTimes(nextFajr: nextFajr),
-                                formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime, language: LaunchLanguage.current)
+                                formatter: PrayerTimes.timeFormatter(
+                                    for: tz,
+                                    use24Hour: settingsStore.use24HourTime,
+                                    language: LaunchLanguage.current
+                                )
                             )
                             .padding(.horizontal, 12)
                             .padding(.bottom, 16)
@@ -252,7 +257,7 @@ struct PrayerTimesView: View {
                             accessibilityLabel: "Open settings",
                             keyboardShortcut: ","
                         ) { showSettings = true }
-                        .accessibilityIdentifier("settingsButton")
+                            .accessibilityIdentifier("settingsButton")
                         topBarIconButton(
                             systemImage: "info.circle",
                             label: "About",
@@ -336,7 +341,11 @@ struct PrayerTimesView: View {
                 if settingsStore.showSunnahTimes, let nextFajr = tomorrowPrayerTimes?.fajr {
                     SunnahSection(
                         sunnahTimes: prayerTimes.sunnahTimes(nextFajr: nextFajr),
-                        formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime, language: LaunchLanguage.current)
+                        formatter: PrayerTimes.timeFormatter(
+                            for: tz,
+                            use24Hour: settingsStore.use24HourTime,
+                            language: LaunchLanguage.current
+                        )
                     )
                     .padding(.horizontal, 24)
                     .padding(.bottom, 16)
@@ -646,7 +655,6 @@ struct PrayerTimesView: View {
             .accessibilityIdentifier(arrangement.accessibilityID)
         }
 
-        @ViewBuilder
         func prayerListPanel(times: PrayerTimes, timezone tz: TimeZone, twoColumns: Bool) -> some View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -664,7 +672,11 @@ struct PrayerTimesView: View {
                     if settingsStore.showSunnahTimes, let nextFajr = tomorrowPrayerTimes?.fajr {
                         SunnahSection(
                             sunnahTimes: times.sunnahTimes(nextFajr: nextFajr),
-                            formatter: PrayerTimes.timeFormatter(for: tz, use24Hour: settingsStore.use24HourTime, language: LaunchLanguage.current)
+                            formatter: PrayerTimes.timeFormatter(
+                                for: tz,
+                                use24Hour: settingsStore.use24HourTime,
+                                language: LaunchLanguage.current
+                            )
                         )
                         .padding(.horizontal, 12)
                         .padding(.bottom, 16)

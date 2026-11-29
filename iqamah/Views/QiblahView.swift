@@ -388,8 +388,7 @@ public struct QiblahCompassView: View {
             let kaabahSize = r * 0.36
             let kaabahR = r * 0.925
             Image("KaabahIcon")
-                .resizable()
-                .aspectRatio(contentMode: .fit)
+                .resizable().scaledToFit()
                 .frame(width: kaabahSize, height: kaabahSize)
                 .drawingGroup()
                 .clipShape(Circle())
@@ -491,8 +490,7 @@ struct PrayerMatIcon: View {
     var size: CGFloat = 20
     var body: some View {
         Image("PrayerMat")
-            .resizable()
-            .aspectRatio(contentMode: .fit)
+            .resizable().scaledToFit()
             .frame(width: size * 0.65, height: size)
     }
 }
