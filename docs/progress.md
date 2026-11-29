@@ -431,3 +431,17 @@ no run triggered. Record the run URL here after the owner pushes and both legs a
 - **New gate:** `scripts/check_workflow_properties.py` runs in the CI `Catalog gates` job and checks TC-0117…0121 statically.
 - **Failed:** TC-0109 and TC-0116 exceeded their time budgets. Logged as BUG-0072.
 - **Pending owner push:** nightly/CI runtime is unverified (no push), as is TC-0120's forced-failure summary and TC-0122's wall-clock.
+
+## Session 2026-11-29: i18n waves, iPad/Duo polish, version 1.8.0
+
+- **i18n (PR #161, #162):** the foundation, Arabic pilot, two-panel layout and XCUITest suites merged in #161 (squash `a633e26`). #162 (squash `8abc390`) added 29 more languages, all Beta, each reviewed by a different model with mechanical catalog gates; the preview notice; the Latin + Arabic brand title; BUG-0086 (adhaan names, errors, pill labels localized); and the locale-aware uppercasing fix. Results and open questions are in `docs/i18n/WAVE_RESULTS.md`. No native review has happened.
+- **iPad / Duo layout (PR #163, squash `a18c362`):**
+  - the stacked panel split was 50/50 and clipped the Sunnah rows; Panel 1 now sizes to its content within 45–62% of the height;
+  - Panel 2 keeps at least 380 pt (Panel 1 keeps at least 35%), so the Duo inner portrait compass went from about 110 pt to about 200 pt;
+  - new iPad UI tests (share bounds, scroll to Sunnah, tab round trip) and a unit-test suite for the split;
+  - the Duo inner, outer and half-open tests now run with simulator posture control (AC-0435 verified).
+- **Live Activity / Dynamic Island (in #163):** the compact island timer was cut to `2:11…` and the expanded one wrapped to two lines whenever an hour or more remained. Fixed in `IqamahLiveActivity/PrayerLiveActivityView.swift`. The Live Activity was verified on the Duo outer and inner lock screens and on the iPhone 17 island.
+- **Widgets:** the Home Screen widget (Duo) and the Lock Screen widget (iPhone 17) add and render only the no-data placeholder, because unsigned simulator builds carry no app-group entitlement. Real-data rendering is unverified (AC-0436 stays open).
+- **Version:** 1.6.0 (15) → 1.8.0 (16) in the 14 app targets; the four test targets stay at 1.0. There was no 1.7 release. Not submitted.
+- **Still open:** native review of every language and owner decisions 4–10; macOS UI runner (hangs locally); visionOS two-panel window; BUG-0084 device pass; widgets with real data.
+
