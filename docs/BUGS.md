@@ -4,9 +4,9 @@ All bugs and defects tracked here with BUG-XXXX identifiers and status.
 
 ---
 
-**Total Active Bugs:** 11 (as of 2026-11-28)
+**Total Active Bugs:** 10 (as of 2026-11-28)
 **Critical:** 0
-**High:** 1 (BUG-0073)
+**High:** 0 (BUG-0073 fixed 2026-11-28)
 **Medium:** 3 (BUG-0074, BUG-0082, BUG-0084)
 **Low:** 7 (BUG-0072, BUG-0075, BUG-0076, BUG-0077, BUG-0078, BUG-0085, BUG-0086)
 
