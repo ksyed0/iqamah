@@ -443,5 +443,10 @@ no run triggered. Record the run URL here after the owner pushes and both legs a
 - **Live Activity / Dynamic Island (in #163):** the compact island timer was cut to `2:11…` and the expanded one wrapped to two lines whenever an hour or more remained. Fixed in `IqamahLiveActivity/PrayerLiveActivityView.swift`. The Live Activity was verified on the Duo outer and inner lock screens and on the iPhone 17 island.
 - **Widgets:** the Home Screen widget (Duo) and the Lock Screen widget (iPhone 17) add and render only the no-data placeholder, because unsigned simulator builds carry no app-group entitlement. Real-data rendering is unverified (AC-0436 stays open).
 - **Version:** 1.6.0 (15) → 1.8.0 (16) in the 14 app targets; the four test targets stay at 1.0. There was no 1.7 release. Not submitted.
-- **Still open:** native review of every language and owner decisions 4–10; macOS UI runner (hangs locally); visionOS two-panel window; BUG-0084 device pass; widgets with real data.
+- **Still open:** native review of every language and owner decisions 4–10; macOS UI runner (needs Developer mode and Automation Mode enabled on this Mac, see BUGS); BUG-0084 device pass; widgets with real data.
+
+### Follow-up 2026-11-29 (branch `fix/island-visionos-macos-ui-hang`)
+- **Dynamic Island:** the expanded leading Hijri date no longer truncates; it shrinks to 60% instead (`PrayerLiveActivityView.swift`). Checked on the iPhone 17 island: "19 Jumada al-Thani 1448" shows in full.
+- **visionOS compat window:** viewed on the Apple Vision Pro simulator (`--uitesting`); side-by-side two panels, nothing clipped. No code change.
+- **macOS UI runner:** reproduced the hang and traced it to disabled Developer mode / Automation Mode on this Mac. Needs an admin password, so it is a manual step for the owner.
 
