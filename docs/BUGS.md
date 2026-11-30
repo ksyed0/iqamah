@@ -195,13 +195,13 @@ RELEASE_PLAN.md EPIC-0018 and ENHANCEMENTS.md ENH-0021 were corrected on 2026-11
    - TC-0122 wall-clock;
    - simulator availability on `macos-15` (iPad mini, iPad Pro 11);
    - `TEST_RUNNER_CI` forwarding.
-2. **macOS UI runner:** `iqamahUITests` hangs before connecting on the development machine. TC-0092–TC-0099 and the macOS RTL/ar tests have never executed. The macOS restart prompt (AC-0427) is unverified.
+2. **macOS UI runner:** `iqamahUITests` fails locally with "The test runner hung before establishing connection". Cause found 2026-11-29: this Mac has Developer mode and Automation Mode both disabled (`DevToolsSecurity -status`, `automationmodetool`), and enabling them needs an administrator password. Fix on the Mac, not in the repo: `sudo DevToolsSecurity -enable`, then `sudo automationmodetool enable-automation-mode-without-authentication`, then re-run with the nightly's flags (see LESSONS). The shared `iqamah` scheme also marks the target `skipped = "YES"` by design, so locally run `python3 scripts/enable_scheme_testable.py iqamah iqamahUITests` first and `git checkout` the scheme afterwards. TC-0092–TC-0099 and the macOS RTL/ar tests still have not run here. The macOS restart prompt (AC-0427) is unverified.
 3. **iPhone Duo inner screen / half-open:** posture control was not granted, so `testDuoInnerScreenTwoPanels` has never run. Also unverified:
    - "no black bars";
    - inner-screen rotation;
    - widget/LA on both screens (AC-0435, AC-0436).
 4. **Older OS runtimes:** no iOS 26.x/18/17 runtimes are installed; a download needs approval (AC-0413).
-5. **visionOS:** the two-panel layout in the compat window has not been viewed. Path 2 is unbuilt (BUG-0074).
+5. **visionOS:** the compat window was viewed on the Apple Vision Pro simulator on 2026-11-29 and shows the side-by-side two-panel layout with the compass uncropped (no change needed). Path 2 is still unbuilt (BUG-0074).
 6. **Arabic surfaces not seen at runtime:**
    - macOS popover, status item and banner;
    - watch header;

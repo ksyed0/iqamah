@@ -229,11 +229,15 @@
         var body: some View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
-                    CrescentView(phase: context.state.moonPhase, size: 18)
+                    CrescentView(phase: context.state.moonPhase, size: 16)
+                    // The leading region is squeezed by the camera cutout and the 28 pt timer on the
+                    // other side, so a long Hijri date ("29 Jumada al-Akhirah 1448") was truncated.
+                    // Shrink to fit instead of cutting it off.
                     Text(context.state.hijriDateString)
                         .font(.system(size: 10))
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                 }
                 Text(context.attributes.cityName)
                     .font(.system(size: 10))
