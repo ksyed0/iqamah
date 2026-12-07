@@ -88,6 +88,8 @@
                     Text(hijriDateLabel)
                         .font(.subheadline.weight(.medium))
                         .lineLimit(1)
+                        // Shrinks instead of truncating the year on narrow phones ("27 Jumada al-Thani 14…").
+                        .minimumScaleFactor(0.7)
                         .accessibilityIdentifier("hijriDateLabel")
 
                     Text(isHilalWatchEvening

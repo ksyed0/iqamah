@@ -403,6 +403,25 @@ struct SettingsSheetView: View {
                 Section { calculationSection } header: {
                     Label("Calculation", systemImage: "function").accessibilityIdentifier("settingsCalculationHeader")
                 }
+            }
+            if tab == nil || tab == .display {
+                Section { displaySection } header: { Label("Display", systemImage: "display") }
+                Section {
+                    LanguageSettingsSection(selection: $selectedLanguage, settings: settings)
+                } header: {
+                    Label(L10n.string("settings.language.title", language: LaunchLanguage.current, bundle: L10n.coreBundle,
+                                      comment: "Settings: label of the in-app language picker."),
+                          systemImage: "globe")
+                }
+            }
+            if tab == nil || tab == .fasting {
+                FastingModeSection(settings: SettingsManager.shared)
+            }
+            if tab == nil || tab == .hilal {
+                Section { HilalWatchSettingsSection() } header: { Label("Hilal Watch", systemImage: "moon.haze.fill") }
+            }
+            // Last on iOS (the original order); directly after Calculation on the Mac tab.
+            if tab == nil || tab == .calculation {
                 Section {
                     adjustmentsSection
                 } header: {
@@ -420,22 +439,6 @@ struct SettingsSheetView: View {
                             .foregroundStyle(.tertiary)
                     }
                 }
-            }
-            if tab == nil || tab == .display {
-                Section { displaySection } header: { Label("Display", systemImage: "display") }
-                Section {
-                    LanguageSettingsSection(selection: $selectedLanguage, settings: settings)
-                } header: {
-                    Label(L10n.string("settings.language.title", language: LaunchLanguage.current, bundle: L10n.coreBundle,
-                                      comment: "Settings: label of the in-app language picker."),
-                          systemImage: "globe")
-                }
-            }
-            if tab == nil || tab == .fasting {
-                FastingModeSection(settings: SettingsManager.shared)
-            }
-            if tab == nil || tab == .hilal {
-                Section { HilalWatchSettingsSection() } header: { Label("Hilal Watch", systemImage: "moon.haze.fill") }
             }
         }
         .formStyle(.grouped)
