@@ -213,61 +213,62 @@ struct PrayerTimesView: View {
 
     private var macOSBody: some View {
         VStack(spacing: 0) {
-            // ── Primary header: brand + location + actions ───────────
-            // ViewThatFits keeps the city beside the brand when there is room and drops it
-            // under the brand when the window is narrow, Display Size is large, or a
-            // translation is long, so the title never collides with the action buttons.
-            ViewThatFits(in: .horizontal) {
-                headerRow(cityBesideBrand: true)
-                headerRow(cityBesideBrand: false)
-            }
-            .padding(.horizontal, 22)
-            #if os(macOS)
-                // Clears the traffic-light controls of the hidden-title-bar window. Measured on
-                // macOS 27: the window centres its content vertically, so only about half of this
-                // inset shows up as space above the icon (56 -> icon starts ~30 pt below the top).
-                .padding(.top, 56)
-            #else
-                .padding(.top, 16)
-            #endif
-            .padding(.bottom, 10)
-            .background { Rectangle().fill(.ultraThinMaterial) }
-
-            // Moon phase preview + Hilal Watch entry
-            HStack(spacing: 12) {
-                MoonPhaseView(phase: currentMoonPhase, size: 56)
-                    .accessibilityLabel(moonPhaseAccessibilityLabel)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(hijriDateLabel).font(.subheadline)
-                        .accessibilityIdentifier("hijriDateLabel")
-                    Text(isHilalWatchEvening
-                        ? L10n.string("main.hilalWatchTonight", language: LaunchLanguage.current, bundle: .main,
-                                      comment: "Main window moon row subtitle: tonight is a Hilal Watch (new crescent sighting) evening.")
-                        : moonPhaseSubtitle)
-                        .font(.caption)
-                        .foregroundStyle(isHilalWatchEvening ? .orange : .secondary)
+            // One continuous band (header, moon row, date) with a single bottom hairline, so the
+            // top of the window has no stepped material edges.
+            VStack(spacing: 0) {
+                // ── Primary header: brand + location + actions ───────────
+                // ViewThatFits keeps the city beside the brand when there is room and drops it
+                // under the brand when the window is narrow, Display Size is large, or a
+                // translation is long, so the title never collides with the action buttons.
+                ViewThatFits(in: .horizontal) {
+                    headerRow(cityBesideBrand: true)
+                    headerRow(cityBesideBrand: false)
                 }
-                Spacer()
-                Button("Hilal Watch ›") { openHilalWatch() }
-                    .buttonStyle(.borderless)
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(Color.appGold)
-                    // XCUITest identifier (AC-0322, US-0066)
-                    .accessibilityIdentifier("hilalWatchButton")
+                .padding(.horizontal, 22)
+                #if os(macOS)
+                    // Clears the traffic-light controls of the hidden-title-bar window. Measured on
+                    // macOS 27: the window centres its content vertically, so only about half of this
+                    // inset shows up as space above the icon (56 -> icon starts ~30 pt below the top).
+                    .padding(.top, 56)
+                #else
+                    .padding(.top, 16)
+                #endif
+                .padding(.bottom, 10)
+
+                // Moon phase preview + Hilal Watch entry
+                HStack(spacing: 12) {
+                    MoonPhaseView(phase: currentMoonPhase, size: 56)
+                        .accessibilityLabel(moonPhaseAccessibilityLabel)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(hijriDateLabel).font(.subheadline)
+                            .accessibilityIdentifier("hijriDateLabel")
+                        Text(isHilalWatchEvening
+                            ? L10n.string("main.hilalWatchTonight", language: LaunchLanguage.current, bundle: .main,
+                                          comment: "Main window moon row subtitle: tonight is a Hilal Watch (new crescent sighting) evening.")
+                            : moonPhaseSubtitle)
+                            .font(.caption)
+                            .foregroundStyle(isHilalWatchEvening ? .orange : .secondary)
+                    }
+                    Spacer()
+                    Button("Hilal Watch ›") { openHilalWatch() }
+                        .buttonStyle(.borderless)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Color.appGold)
+                        // XCUITest identifier (AC-0322, US-0066)
+                        .accessibilityIdentifier("hilalWatchButton")
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+
+                // Date display — Gregorian only, now cleaner
+                Text(currentDate.formattedGregorianDate(language: LaunchLanguage.current))
+                    .accessibilityIdentifier("gregorianDateLabel")
+                    .font(.subheadline.bold())
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: .infinity)
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
             .background { Rectangle().fill(.ultraThinMaterial) }
-
-            Divider()
-
-            // Date display — Gregorian only, now cleaner
-            Text(currentDate.formattedGregorianDate(language: LaunchLanguage.current))
-                .accessibilityIdentifier("gregorianDateLabel")
-                .font(.subheadline.bold())
-                .padding(.vertical, 12)
-                .frame(maxWidth: .infinity)
-                .background { Rectangle().fill(.ultraThinMaterial.opacity(0.6)) }
+            .overlay(alignment: .bottom) { Divider() }
 
             // Prayer times table — pass the shared expandedRowID so the adhaan
             // picker can open/close on macOS (was using .constant(nil) default).
