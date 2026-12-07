@@ -39,7 +39,7 @@ struct LocationSetupView: View {
                     .multilineTextAlignment(.center)
                     .font(.subheadline)
 
-                // ── GPS status (US-0026) ────────────────────────────
+                // ── GPS status (US-0026): primary card ──────────────
                 if locationService.isLoading {
                     HStack(spacing: 8) {
                         ProgressView().controlSize(.small)
@@ -47,31 +47,33 @@ struct LocationSetupView: View {
                             .font(.subheadline)
                             .foregroundColor(.secondary)
                     }
-                    .padding(.vertical, 4)
+                    .frame(maxWidth: 340, minHeight: 56)
+                    .background(locationCardBackground)
                 } else if showDetectedBadge {
                     let locality = SettingsManager.shared.gpsLocality
                     let coord = rawGPSCoordinate
-                    HStack(spacing: 6) {
+                    HStack(spacing: 12) {
                         Image(systemName: "location.fill")
-                            .font(.subheadline)
+                            .font(.title3)
                             .foregroundColor(.accentColor)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text(locality.isEmpty ? "Location detected" : "📍 \(locality)")
-                                .font(.subheadline.weight(.medium))
-                                .foregroundColor(.accentColor)
+                            .frame(width: 28)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(locality.isEmpty ? "Location detected" : locality)
+                                .font(.headline)
                             if let c = coord {
                                 Text(String(format: "%.4f°%@, %.4f°%@",
                                             abs(c.latitude), c.latitude >= 0 ? "N" : "S",
                                             abs(c.longitude), c.longitude >= 0 ? "E" : "W"))
-                                    .font(.caption2)
-                                    .foregroundColor(.accentColor.opacity(0.7))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
                             }
                         }
+                        Spacer(minLength: 0)
                     }
                     .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(Color.accentColor.opacity(0.10))
-                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    .padding(.vertical, 10)
+                    .frame(maxWidth: 340)
+                    .background(locationCardBackground)
                     .transition(.scale(scale: 0.8).combined(with: .opacity))
                 } else if let error = locationService.locationError {
                     VStack(spacing: 8) {
@@ -89,11 +91,11 @@ struct LocationSetupView: View {
                     .padding(.vertical, 4)
                 }
 
-                // ── Country / City pickers ──────────────────────────
+                // ── Country / City pickers: one grouped card ─────────
                 if let database {
-                    VStack(alignment: .leading, spacing: 14) {
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text("Country").font(.headline)
+                    VStack(alignment: .leading, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Country").font(.subheadline.weight(.semibold))
                             Picker("Country", selection: $selectedCountry) {
                                 Text("Select a country").tag(nil as Country?)
                                 ForEach(database.countries.sorted { $0.name < $1.name }) { country in
@@ -105,8 +107,8 @@ struct LocationSetupView: View {
                         }
 
                         if selectedCountry != nil {
-                            VStack(alignment: .leading, spacing: 6) {
-                                Text("City").font(.headline)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("City").font(.subheadline.weight(.semibold))
                                 Picker("City", selection: $selectedCity) {
                                     Text("Select a city").tag(nil as City?)
                                     // BUG-0069: surface the GPS-detected (and CLGeocoder-refined)
@@ -131,7 +133,9 @@ struct LocationSetupView: View {
                             }
                         }
                     }
-                    .frame(maxWidth: 300)
+                    .padding(14)
+                    .frame(maxWidth: 340)
+                    .background(locationCardBackground)
                 }
             }
             .padding(.horizontal, 32)
@@ -221,6 +225,21 @@ struct LocationSetupView: View {
                     withAnimation { showDetectedBadge = false }
                 }
             }
+        }
+    }
+
+    /// Rounded card used for the GPS result and the pickers. Material adapts to light and dark;
+    /// Liquid Glass on macOS 26+.
+    @ViewBuilder private var locationCardBackground: some View {
+        if #available(macOS 26.0, iOS 26.0, *) {
+            Color.clear.glassEffect(.regular, in: .rect(cornerRadius: 12))
+        } else {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(.regularMaterial)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.5)
+                )
         }
     }
 

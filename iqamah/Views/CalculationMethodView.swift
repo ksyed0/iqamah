@@ -9,6 +9,16 @@ struct CalculationMethodView: View {
     let onConfirm: () -> Void
     let onBack: () -> Void // US-0027
 
+    /// "Fajr 15.0° · Isha 15.0°". Isha is omitted for methods with a fixed interval (angle 0).
+    private var anglesLine: String {
+        let language = LaunchLanguage.current
+        var parts = [String(format: "%@ %.1f°", PrayerID.fajr.displayName(language: language), selectedMethod.fajrAngle)]
+        if selectedMethod.ishaAngle > 0 {
+            parts.append(String(format: "%@ %.1f°", PrayerID.isha.displayName(language: language), selectedMethod.ishaAngle))
+        }
+        return parts.joined(separator: " · ")
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             // ── Step indicator (US-0027) ────────────────────────────
@@ -39,6 +49,10 @@ struct CalculationMethodView: View {
                             }
                         }
                         .labelsHidden()
+                        // Fajr / Isha angles for the chosen method (prayer names are localized).
+                        Text(verbatim: anglesLine)
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(.secondary)
                     }
 
                     Divider()

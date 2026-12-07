@@ -6,6 +6,21 @@ import SwiftUI
 import CoreLocation
 import IqamahCore
 
+/// Settings tabs on macOS. Titles are the existing section titles.
+private enum SettingsTab: CaseIterable {
+    case location, calculation, display, fasting, hilal
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .location: "Location"
+        case .calculation: "Calculation"
+        case .display: "Display"
+        case .fasting: "Fasting Mode"
+        case .hilal: "Hilal Watch"
+        }
+    }
+}
+
 // Non-destructive settings sheet (US-0020).
 // All changes are held in local draft state until the user taps Save.
 // Cancel discards without touching UserDefaults or prayer adjustments.
@@ -54,6 +69,8 @@ struct SettingsSheetView: View {
 
     // US-0031: track whether the user has manually changed the method
     @State private var userOverrodeMethod = false
+    /// macOS tab selection (the iOS form is one scroll).
+    @State private var selectedTab: SettingsTab = .location
     @State private var recommendationLabel: String? = nil
 
     // MARK: - Derived
@@ -376,38 +393,49 @@ struct SettingsSheetView: View {
         }
     }
 
-    private var settingsForm: some View {
+    /// macOS shows one tab at a time; iOS (`nil`) keeps the single long form.
+    private func settingsForm(tab: SettingsTab?) -> some View {
         Form {
-            Section { locationSection } header: { Label("Location", systemImage: "location.fill") }
-            Section { calculationSection } header: {
-                Label("Calculation", systemImage: "function").accessibilityIdentifier("settingsCalculationHeader")
+            if tab == nil || tab == .location {
+                Section { locationSection } header: { Label("Location", systemImage: "location.fill") }
             }
-            Section { displaySection } header: { Label("Display", systemImage: "display") }
-            Section {
-                LanguageSettingsSection(selection: $selectedLanguage, settings: settings)
-            } header: {
-                Label(L10n.string("settings.language.title", language: LaunchLanguage.current, bundle: L10n.coreBundle,
-                                  comment: "Settings: label of the in-app language picker."),
-                      systemImage: "globe")
-            }
-            FastingModeSection(settings: SettingsManager.shared)
-            Section { HilalWatchSettingsSection() } header: { Label("Hilal Watch", systemImage: "moon.haze.fill") }
-            Section {
-                adjustmentsSection
-            } header: {
-                Label("Adjustments", systemImage: "timer")
-            } footer: {
-                HStack {
-                    Button("Reset all adjustments") {
-                        SettingsManager.shared.resetAdjustments()
-                    }
-                    .foregroundStyle(.red)
-                    .font(.footnote)
-                    Spacer()
-                    Text("Calc'd → adj → Final")
-                        .font(.caption2)
-                        .foregroundStyle(.tertiary)
+            if tab == nil || tab == .calculation {
+                Section { calculationSection } header: {
+                    Label("Calculation", systemImage: "function").accessibilityIdentifier("settingsCalculationHeader")
                 }
+                Section {
+                    adjustmentsSection
+                } header: {
+                    Label("Adjustments", systemImage: "timer")
+                } footer: {
+                    HStack {
+                        Button("Reset all adjustments") {
+                            SettingsManager.shared.resetAdjustments()
+                        }
+                        .foregroundStyle(.red)
+                        .font(.footnote)
+                        Spacer()
+                        Text("Calc'd → adj → Final")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                    }
+                }
+            }
+            if tab == nil || tab == .display {
+                Section { displaySection } header: { Label("Display", systemImage: "display") }
+                Section {
+                    LanguageSettingsSection(selection: $selectedLanguage, settings: settings)
+                } header: {
+                    Label(L10n.string("settings.language.title", language: LaunchLanguage.current, bundle: L10n.coreBundle,
+                                      comment: "Settings: label of the in-app language picker."),
+                          systemImage: "globe")
+                }
+            }
+            if tab == nil || tab == .fasting {
+                FastingModeSection(settings: SettingsManager.shared)
+            }
+            if tab == nil || tab == .hilal {
+                Section { HilalWatchSettingsSection() } header: { Label("Hilal Watch", systemImage: "moon.haze.fill") }
             }
         }
         .formStyle(.grouped)
@@ -417,7 +445,7 @@ struct SettingsSheetView: View {
         #if os(iOS)
             // On iOS the Form is its own scroll container. Wrapping it in a ScrollView collapses
             // it to zero height. Render the Form directly as the navigation content instead.
-            settingsForm
+            settingsForm(tab: nil)
                 .navigationTitle("Settings")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -453,8 +481,20 @@ struct SettingsSheetView: View {
                 .padding(.top, 28)
                 .padding(.bottom, 20)
 
+                // Tabs reuse the existing section titles, so no new strings need translating.
+                Picker("", selection: $selectedTab) {
+                    ForEach(SettingsTab.allCases, id: \.self) { tab in
+                        Text(tab.title).tag(tab)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .controlSize(.small)
+                .padding(.horizontal, 28)
+                .padding(.bottom, 8)
+
                 ScrollView {
-                    settingsForm
+                    settingsForm(tab: selectedTab)
                 }
 
                 // ── Action buttons ───────────────────────────────────────
@@ -480,7 +520,7 @@ struct SettingsSheetView: View {
                 .padding(.horizontal, 28)
                 .padding(.vertical, 20)
             }
-            .frame(width: 480, height: min((NSScreen.main?.visibleFrame.height ?? 900) - 80, 820))
+            .frame(width: 580, height: min((NSScreen.main?.visibleFrame.height ?? 900) - 80, 680))
             .background {
                 Rectangle().fill(.regularMaterial)
             }

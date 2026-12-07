@@ -170,12 +170,12 @@ struct MenuBarPopoverView: View {
                 .frame(width: 44, alignment: .center)
             Color.clear.frame(width: 12) // trailing pad
         }
-        .font(.system(size: 9, weight: .bold))
+        .font(.system(size: 11, weight: .semibold))
         .textCase(.uppercase)
         .tracking(0.6)
         .foregroundStyle(.secondary)
         .padding(.horizontal, 16)
-        .padding(.vertical, 4)
+        .padding(.vertical, 6)
         .overlay(alignment: .bottom) { Divider().opacity(0.4) }
     }
 
@@ -357,11 +357,11 @@ struct PopoverSunriseRow: View {
             Color.clear.frame(width: 28 + 8 + 16)
             Text(PrayerID.sunrise.displayName(language: LaunchLanguage.current))
                 .font(.system(size: 11))
-                .foregroundStyle(.quaternary)
+                .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(timeString)
                 .font(.system(size: 12))
-                .foregroundStyle(.quaternary)
+                .foregroundStyle(.secondary)
                 .monospacedDigit()
                 .frame(width: 72 + 1 + 20 + 28 + 12, alignment: .trailing)
                 .padding(.trailing, 12)
