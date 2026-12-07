@@ -566,7 +566,10 @@ private extension SettingsSheetView {
                gpsCity.countryCode == currentCity.countryCode {
                 selectedCity = gpsCity
             } else {
-                selectedCity = currentCity
+                // Picker tags are catalog values; a city whose coordinates differ slightly from the
+                // catalog entry would match no tag and show blank, so prefer the catalog's copy.
+                selectedCity = db.cities(forCountryCode: currentCity.countryCode)
+                    .first { $0.name == currentCity.name } ?? currentCity
             }
         }
         // Restore GPS detection info banner if present

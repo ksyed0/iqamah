@@ -125,6 +125,12 @@
                             RoundedRectangle(cornerRadius: 10, style: .continuous)
                                 .strokeBorder(gold.opacity(0.20), lineWidth: 1)
                         )
+                } else if #available(iOS 26.0, *) {
+                    // Liquid Glass on iOS 26+; older systems keep the plain list look.
+                    Color.clear.glassEffect(.regular, in: .rect(cornerRadius: 10))
+                } else {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(.ultraThinMaterial)
                 }
             }
         }

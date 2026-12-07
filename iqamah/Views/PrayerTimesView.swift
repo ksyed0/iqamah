@@ -83,7 +83,6 @@ struct PrayerTimesView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     primaryHeader.id(ScrollAnchor.header)
-                    secondaryToolbarAboutOnly
                     if let times = prayerTimes {
                         let tz = TimeZone(identifier: city.timezone) ?? .current
                         heroCard(times: times, timezone: tz).id(ScrollAnchor.hero)
@@ -157,7 +156,7 @@ struct PrayerTimesView: View {
 
         private var primaryHeader: some View {
             HStack(spacing: 12) {
-                if let uiImg = UIImage(named: "AppIcon") {
+                if let uiImg = Self.appIconImage {
                     Image(uiImage: uiImg)
                         .resizable()
                         .frame(width: 48, height: 48)
@@ -188,6 +187,13 @@ struct PrayerTimesView: View {
                         .symbolRenderingMode(.hierarchical)
                 }
                 .buttonStyle(.plain)
+                Button(action: { showAbout = true }) {
+                    Image(systemName: "info.circle")
+                        .font(.title3)
+                        .foregroundColor(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("About")
             }
             .padding(.horizontal, 16)
             .padding(.top, 12)
@@ -195,16 +201,14 @@ struct PrayerTimesView: View {
             .background { Rectangle().fill(.ultraThinMaterial) }
         }
 
-        private var secondaryToolbarAboutOnly: some View {
-            HStack(spacing: 0) {
-                SecondaryToolbarButton(
-                    label: "About",
-                    systemImage: "info.circle",
-                    action: { showAbout = true }
-                )
-                Spacer()
-            }
-            .background { Rectangle().fill(.ultraThinMaterial) }
+        /// The asset-catalog app icon is not reachable via `UIImage(named: "AppIcon")`; resolve the
+        /// compiled icon file through Info.plist's CFBundleIcons instead.
+        static var appIconImage: UIImage? {
+            guard let icons = Bundle.main.infoDictionary?["CFBundleIcons"] as? [String: Any],
+                  let primary = icons["CFBundlePrimaryIcon"] as? [String: Any],
+                  let files = primary["CFBundleIconFiles"] as? [String],
+                  let name = files.last else { return UIImage(named: "AppIcon") }
+            return UIImage(named: name)
         }
 
     #endif
@@ -726,7 +730,6 @@ private extension PrayerTimesView {
             let listWidth = arrangement == .sideBySide ? width / 2 : width
             VStack(spacing: 0) {
                 primaryHeader
-                secondaryToolbarAboutOnly
                 if let times = prayerTimes {
                     TwoPanelPrayerLayout(
                         arrangement: arrangement,
