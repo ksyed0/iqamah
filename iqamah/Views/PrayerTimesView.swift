@@ -4,7 +4,6 @@ import CoreLocation
 import Combine
 import IqamahCore
 
-// swiftlint:disable:next type_body_length
 struct PrayerTimesView: View {
     let city: City
     let calculationMethod: CalculationMethod
@@ -214,76 +213,23 @@ struct PrayerTimesView: View {
 
     private var macOSBody: some View {
         VStack(spacing: 0) {
-            // ── Primary header: brand + location + mute only ─────────
-            HStack(spacing: 12) {
-                #if os(macOS)
-                    Image(nsImage: NSApplication.shared.applicationIconImage)
-                        .resizable()
-                        .frame(width: 64, height: 64)
-                        .shadow(color: Color.primary.opacity(0.10), radius: 3, x: 0, y: 1)
-                #endif
-                BrandTitle(size: titleFontSize)
-                    .foregroundStyle(LinearGradient(
-                        colors: [Color.appGoldDim, Color(red: 0.85, green: 0.65, blue: 0.13)],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    ))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(displayCityName)
-                        .font(.title3.weight(.semibold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.85)
-                        .accessibilityIdentifier("locationLabel")
-                    Text(calculationMethod.shortName(language: LaunchLanguage.current))
-                        .font(.caption.weight(.medium))
-                        .foregroundColor(.secondary)
-                        .lineLimit(1)
-                }
-                Spacer()
-                // ── Qiblah / Settings / About — in header on macOS ──
-                #if os(macOS)
-                    HStack(spacing: 16) {
-                        topBarIconButton(
-                            systemImage: "location.north.line.fill",
-                            label: "Qiblah",
-                            help: "Qiblah direction",
-                            accessibilityLabel: "Show Qiblah direction"
-                        ) { showQiblah = true }
-                        topBarIconButton(
-                            systemImage: "gearshape",
-                            label: "Settings",
-                            help: "Settings",
-                            accessibilityLabel: "Open settings",
-                            keyboardShortcut: ","
-                        ) { showSettings = true }
-                            .accessibilityIdentifier("settingsButton")
-                        topBarIconButton(
-                            systemImage: "info.circle",
-                            label: "About",
-                            help: "About Iqamah",
-                            accessibilityLabel: "About Iqamah"
-                        ) { showAbout = true }
-                    }
-                    .padding(.trailing, 8)
-                #endif
-                // Mute button
-                Button(action: { AdhaaanPlayer.shared.toggleMute() }) {
-                    VStack(spacing: 2) {
-                        Image(systemName: AdhaaanPlayer.shared.isMuted
-                            ? "speaker.slash.fill" : "speaker.wave.2.fill")
-                            .font(.title3)
-                            .foregroundColor(AdhaaanPlayer.shared.isMuted ? .secondary : .accentColor)
-                            .symbolRenderingMode(.hierarchical)
-                        #if os(macOS)
-                            Text(AdhaaanPlayer.shared.isMuted ? "Unmute" : "Mute").font(.caption2)
-                        #endif
-                    }
-                }
-                .buttonStyle(.plain)
-                .help(AdhaaanPlayer.shared.isMuted ? "Unmute Adhaan" : "Mute Adhaan")
-                .accessibilityLabel(AdhaaanPlayer.shared.isMuted ? "Adhaan muted — tap to unmute" : "Adhaan on — tap to mute")
+            // ── Primary header: brand + location + actions ───────────
+            // ViewThatFits keeps the city beside the brand when there is room and drops it
+            // under the brand when the window is narrow, Display Size is large, or a
+            // translation is long, so the title never collides with the action buttons.
+            ViewThatFits(in: .horizontal) {
+                headerRow(cityBesideBrand: true)
+                headerRow(cityBesideBrand: false)
             }
             .padding(.horizontal, 22)
-            .padding(.top, 16)
+            #if os(macOS)
+                // Clears the traffic-light controls of the hidden-title-bar window. Measured on
+                // macOS 27: the window centres its content vertically, so only about half of this
+                // inset shows up as space above the icon (56 -> icon starts ~30 pt below the top).
+                .padding(.top, 56)
+            #else
+                .padding(.top, 16)
+            #endif
             .padding(.bottom, 10)
             .background { Rectangle().fill(.ultraThinMaterial) }
 
@@ -540,6 +486,118 @@ struct PrayerTimesView: View {
     }
 }
 
+// MARK: - PrayerTimesView+Header
+
+private extension PrayerTimesView {
+    /// One header row. `cityBesideBrand == false` stacks the city and method under the brand.
+    func headerRow(cityBesideBrand: Bool) -> some View {
+        HStack(spacing: 14) {
+            #if os(macOS)
+                Image(nsImage: NSApplication.shared.applicationIconImage)
+                    .resizable()
+                    .frame(width: 44, height: 44)
+                    .shadow(color: Color.primary.opacity(0.10), radius: 3, x: 0, y: 1)
+            #endif
+            if cityBesideBrand {
+                headerBrand
+                Divider().frame(height: 28)
+                headerCity(stacked: false)
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    headerBrand
+                    headerCity(stacked: true)
+                }
+            }
+            Spacer(minLength: 12)
+            headerActions
+        }
+    }
+
+    /// Brand title is never compressed: layout gives way around it instead.
+    var headerBrand: some View {
+        BrandTitle(size: titleFontSize)
+            .foregroundStyle(LinearGradient(
+                colors: [Color.appGoldDim, Color(red: 0.85, green: 0.65, blue: 0.13)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+            ))
+            .fixedSize(horizontal: true, vertical: false)
+            .layoutPriority(2)
+    }
+
+    @ViewBuilder
+    func headerCity(stacked: Bool) -> some View {
+        let method = Text(calculationMethod.shortName(language: LaunchLanguage.current))
+            .font(.caption.weight(.medium))
+            .foregroundColor(.secondary)
+            .lineLimit(1)
+        let city = Text(displayCityName)
+            .font(stacked ? .subheadline.weight(.semibold) : .title3.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
+            .accessibilityIdentifier("locationLabel")
+        if stacked {
+            HStack(spacing: 6) { city; method }
+        } else {
+            VStack(alignment: .leading, spacing: 2) { city; method }
+        }
+    }
+
+    @ViewBuilder
+    var headerActions: some View {
+        #if os(macOS)
+            HStack(spacing: 0) {
+                topBarIconButton(
+                    systemImage: "location.north.line.fill",
+                    label: "Qiblah",
+                    help: "Qiblah direction",
+                    accessibilityLabel: "Show Qiblah direction"
+                ) { showQiblah = true }
+                topBarIconButton(
+                    systemImage: "gearshape",
+                    label: "Settings",
+                    help: "Settings",
+                    accessibilityLabel: "Open settings",
+                    keyboardShortcut: ","
+                ) { showSettings = true }
+                    .accessibilityIdentifier("settingsButton")
+                topBarIconButton(
+                    systemImage: "info.circle",
+                    label: "About",
+                    help: "About Iqamah",
+                    accessibilityLabel: "About Iqamah"
+                ) { showAbout = true }
+                Divider().frame(height: 28).padding(.horizontal, 2)
+                muteButton
+            }
+            .padding(4)
+            .modifier(HeaderActionGroupBackground())
+        #else
+            muteButton
+        #endif
+    }
+
+    var muteButton: some View {
+        let muted = AdhaaanPlayer.shared.isMuted
+        return Button(action: { AdhaaanPlayer.shared.toggleMute() }) {
+            #if os(macOS)
+                HeaderIconLabel(
+                    systemImage: muted ? "speaker.slash.fill" : "speaker.wave.2.fill",
+                    label: muted ? "Unmute" : "Mute",
+                    tint: muted ? .secondary : .accentColor
+                )
+            #else
+                Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                    .font(.title3)
+                    .foregroundColor(muted ? .secondary : .accentColor)
+                    .symbolRenderingMode(.hierarchical)
+            #endif
+        }
+        .buttonStyle(.plain)
+        .help(muted ? "Unmute Adhaan" : "Mute Adhaan")
+        .accessibilityLabel(muted ? "Adhaan muted — tap to unmute" : "Adhaan on — tap to mute")
+    }
+}
+
 // MARK: - PrayerTimesView+TopBar (macOS only)
 
 #if os(macOS)
@@ -554,10 +612,7 @@ struct PrayerTimesView: View {
             action: @escaping () -> Void
         ) -> some View {
             let button = Button(action: action) {
-                VStack(spacing: 2) {
-                    Image(systemName: systemImage).font(.title3)
-                    Text(label).font(.caption2)
-                }
+                HeaderIconLabel(systemImage: systemImage, label: label, tint: .primary)
             }
             .buttonStyle(.plain)
             .help(help)
@@ -566,6 +621,47 @@ struct PrayerTimesView: View {
                 button.keyboardShortcut(key, modifiers: .command)
             } else {
                 button
+            }
+        }
+    }
+
+    /// Fixed-size icon + one-line caption so every header action aligns and never wraps.
+    private struct HeaderIconLabel: View {
+        let systemImage: String
+        let label: LocalizedStringKey
+        let tint: Color
+
+        var body: some View {
+            VStack(spacing: 2) {
+                Image(systemName: systemImage)
+                    .font(.title3)
+                    .frame(width: 24, height: 24)
+                Text(label)
+                    .font(.caption2)
+                    .lineLimit(1)
+                    .fixedSize()
+            }
+            .foregroundStyle(tint)
+            .frame(minWidth: 52, minHeight: 46)
+            .contentShape(Rectangle())
+        }
+    }
+
+    /// Liquid Glass on macOS 26+, regular material with a hairline on earlier systems.
+    /// Both adapt to light and dark automatically.
+    private struct HeaderActionGroupBackground: ViewModifier {
+        func body(content: Content) -> some View {
+            if #available(macOS 26.0, *) {
+                GlassEffectContainer {
+                    content.glassEffect(.regular, in: .rect(cornerRadius: 16))
+                }
+            } else {
+                content
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5)
+                    )
             }
         }
     }
