@@ -237,7 +237,7 @@ struct PrayerTimesView: View {
                 #else
                     .padding(.top, 16)
                 #endif
-                .padding(.bottom, 10)
+                    .padding(.bottom, 10)
 
                 // Moon phase preview + Hilal Watch entry
                 HStack(spacing: 12) {
@@ -547,7 +547,6 @@ private extension PrayerTimesView {
         }
     }
 
-    @ViewBuilder
     var headerActions: some View {
         #if os(macOS)
             HStack(spacing: 0) {
