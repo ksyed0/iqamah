@@ -4,7 +4,6 @@ import CoreLocation
 import Combine
 import IqamahCore
 
-// swiftlint:disable:next type_body_length
 struct PrayerTimesView: View {
     let city: City
     let calculationMethod: CalculationMethod
@@ -84,7 +83,6 @@ struct PrayerTimesView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     primaryHeader.id(ScrollAnchor.header)
-                    secondaryToolbarAboutOnly
                     if let times = prayerTimes {
                         let tz = TimeZone(identifier: city.timezone) ?? .current
                         heroCard(times: times, timezone: tz).id(ScrollAnchor.hero)
@@ -158,7 +156,7 @@ struct PrayerTimesView: View {
 
         private var primaryHeader: some View {
             HStack(spacing: 12) {
-                if let uiImg = UIImage(named: "AppIcon") {
+                if let uiImg = Self.appIconImage {
                     Image(uiImage: uiImg)
                         .resizable()
                         .frame(width: 48, height: 48)
@@ -189,6 +187,13 @@ struct PrayerTimesView: View {
                         .symbolRenderingMode(.hierarchical)
                 }
                 .buttonStyle(.plain)
+                Button(action: { showAbout = true }) {
+                    Image(systemName: "info.circle")
+                        .font(.title3)
+                        .foregroundColor(.secondary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("About")
             }
             .padding(.horizontal, 16)
             .padding(.top, 12)
@@ -196,16 +201,14 @@ struct PrayerTimesView: View {
             .background { Rectangle().fill(.ultraThinMaterial) }
         }
 
-        private var secondaryToolbarAboutOnly: some View {
-            HStack(spacing: 0) {
-                SecondaryToolbarButton(
-                    label: "About",
-                    systemImage: "info.circle",
-                    action: { showAbout = true }
-                )
-                Spacer()
-            }
-            .background { Rectangle().fill(.ultraThinMaterial) }
+        /// The asset-catalog app icon is not reachable via `UIImage(named: "AppIcon")`; resolve the
+        /// compiled icon file through Info.plist's CFBundleIcons instead.
+        static var appIconImage: UIImage? {
+            guard let icons = Bundle.main.infoDictionary?["CFBundleIcons"] as? [String: Any],
+                  let primary = icons["CFBundlePrimaryIcon"] as? [String: Any],
+                  let files = primary["CFBundleIconFiles"] as? [String],
+                  let name = files.last else { return UIImage(named: "AppIcon") }
+            return UIImage(named: name)
         }
 
     #endif
@@ -214,114 +217,62 @@ struct PrayerTimesView: View {
 
     private var macOSBody: some View {
         VStack(spacing: 0) {
-            // ── Primary header: brand + location + mute only ─────────
-            HStack(spacing: 12) {
+            // One continuous band (header, moon row, date) with a single bottom hairline, so the
+            // top of the window has no stepped material edges.
+            VStack(spacing: 0) {
+                // ── Primary header: brand + location + actions ───────────
+                // ViewThatFits keeps the city beside the brand when there is room and drops it
+                // under the brand when the window is narrow, Display Size is large, or a
+                // translation is long, so the title never collides with the action buttons.
+                ViewThatFits(in: .horizontal) {
+                    headerRow(cityBesideBrand: true)
+                    headerRow(cityBesideBrand: false)
+                }
+                .padding(.horizontal, 22)
                 #if os(macOS)
-                    Image(nsImage: NSApplication.shared.applicationIconImage)
-                        .resizable()
-                        .frame(width: 64, height: 64)
-                        .shadow(color: Color.primary.opacity(0.10), radius: 3, x: 0, y: 1)
+                    // Clears the traffic-light controls of the hidden-title-bar window. Measured on
+                    // macOS 27: the window centres its content vertically, so only about half of this
+                    // inset shows up as space above the icon (56 -> icon starts ~30 pt below the top).
+                    .padding(.top, 56)
+                #else
+                    .padding(.top, 16)
                 #endif
-                BrandTitle(size: titleFontSize)
-                    .foregroundStyle(LinearGradient(
-                        colors: [Color.appGoldDim, Color(red: 0.85, green: 0.65, blue: 0.13)],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    ))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(displayCityName)
-                        .font(.title3.weight(.semibold))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.85)
-                        .accessibilityIdentifier("locationLabel")
-                    Text(calculationMethod.shortName(language: LaunchLanguage.current))
+                    .padding(.bottom, 10)
+
+                // Moon phase preview + Hilal Watch entry
+                HStack(spacing: 12) {
+                    MoonPhaseView(phase: currentMoonPhase, size: 56)
+                        .accessibilityLabel(moonPhaseAccessibilityLabel)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(hijriDateLabel).font(.subheadline)
+                            .accessibilityIdentifier("hijriDateLabel")
+                        Text(isHilalWatchEvening
+                            ? L10n.string("main.hilalWatchTonight", language: LaunchLanguage.current, bundle: .main,
+                                          comment: "Main window moon row subtitle: tonight is a Hilal Watch (new crescent sighting) evening.")
+                            : moonPhaseSubtitle)
+                            .font(.caption)
+                            .foregroundStyle(isHilalWatchEvening ? .orange : .secondary)
+                    }
+                    Spacer()
+                    Button("Hilal Watch ›") { openHilalWatch() }
+                        .buttonStyle(.borderless)
                         .font(.caption.weight(.medium))
-                        .foregroundColor(.secondary)
-                        .lineLimit(1)
+                        .foregroundStyle(Color.appGold)
+                        // XCUITest identifier (AC-0322, US-0066)
+                        .accessibilityIdentifier("hilalWatchButton")
                 }
-                Spacer()
-                // ── Qiblah / Settings / About — in header on macOS ──
-                #if os(macOS)
-                    HStack(spacing: 16) {
-                        topBarIconButton(
-                            systemImage: "location.north.line.fill",
-                            label: "Qiblah",
-                            help: "Qiblah direction",
-                            accessibilityLabel: "Show Qiblah direction"
-                        ) { showQiblah = true }
-                        topBarIconButton(
-                            systemImage: "gearshape",
-                            label: "Settings",
-                            help: "Settings",
-                            accessibilityLabel: "Open settings",
-                            keyboardShortcut: ","
-                        ) { showSettings = true }
-                            .accessibilityIdentifier("settingsButton")
-                        topBarIconButton(
-                            systemImage: "info.circle",
-                            label: "About",
-                            help: "About Iqamah",
-                            accessibilityLabel: "About Iqamah"
-                        ) { showAbout = true }
-                    }
-                    .padding(.trailing, 8)
-                #endif
-                // Mute button
-                Button(action: { AdhaaanPlayer.shared.toggleMute() }) {
-                    VStack(spacing: 2) {
-                        Image(systemName: AdhaaanPlayer.shared.isMuted
-                            ? "speaker.slash.fill" : "speaker.wave.2.fill")
-                            .font(.title3)
-                            .foregroundColor(AdhaaanPlayer.shared.isMuted ? .secondary : .accentColor)
-                            .symbolRenderingMode(.hierarchical)
-                        #if os(macOS)
-                            Text(AdhaaanPlayer.shared.isMuted ? "Unmute" : "Mute").font(.caption2)
-                        #endif
-                    }
-                }
-                .buttonStyle(.plain)
-                .help(AdhaaanPlayer.shared.isMuted ? "Unmute Adhaan" : "Mute Adhaan")
-                .accessibilityLabel(AdhaaanPlayer.shared.isMuted ? "Adhaan muted — tap to unmute" : "Adhaan on — tap to mute")
+                .padding(.horizontal, 16)
+                .padding(.vertical, 8)
+
+                // Date display — Gregorian only, now cleaner
+                Text(currentDate.formattedGregorianDate(language: LaunchLanguage.current))
+                    .accessibilityIdentifier("gregorianDateLabel")
+                    .font(.subheadline.bold())
+                    .padding(.vertical, 12)
+                    .frame(maxWidth: .infinity)
             }
-            .padding(.horizontal, 22)
-            .padding(.top, 16)
-            .padding(.bottom, 10)
             .background { Rectangle().fill(.ultraThinMaterial) }
-
-            // Moon phase preview + Hilal Watch entry
-            HStack(spacing: 12) {
-                MoonPhaseView(phase: currentMoonPhase, size: 56)
-                    .accessibilityLabel(moonPhaseAccessibilityLabel)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(hijriDateLabel).font(.subheadline)
-                        .accessibilityIdentifier("hijriDateLabel")
-                    Text(isHilalWatchEvening
-                        ? L10n.string("main.hilalWatchTonight", language: LaunchLanguage.current, bundle: .main,
-                                      comment: "Main window moon row subtitle: tonight is a Hilal Watch (new crescent sighting) evening.")
-                        : moonPhaseSubtitle)
-                        .font(.caption)
-                        .foregroundStyle(isHilalWatchEvening ? .orange : .secondary)
-                }
-                Spacer()
-                Button("Hilal Watch ›") { openHilalWatch() }
-                    .buttonStyle(.borderless)
-                    .font(.caption.weight(.medium))
-                    .foregroundStyle(Color.appGold)
-                    // XCUITest identifier (AC-0322, US-0066)
-                    .accessibilityIdentifier("hilalWatchButton")
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
-            .background { Rectangle().fill(.ultraThinMaterial) }
-
-            Divider()
-
-            // Date display — Gregorian only, now cleaner
-            Text(currentDate.formattedGregorianDate(language: LaunchLanguage.current))
-                .accessibilityIdentifier("gregorianDateLabel")
-                .font(.subheadline.bold())
-                .padding(.vertical, 12)
-                .frame(maxWidth: .infinity)
-                .background { Rectangle().fill(.ultraThinMaterial.opacity(0.6)) }
+            .overlay(alignment: .bottom) { Divider() }
 
             // Prayer times table — pass the shared expandedRowID so the adhaan
             // picker can open/close on macOS (was using .constant(nil) default).
@@ -540,6 +491,117 @@ struct PrayerTimesView: View {
     }
 }
 
+// MARK: - PrayerTimesView+Header
+
+private extension PrayerTimesView {
+    /// One header row. `cityBesideBrand == false` stacks the city and method under the brand.
+    func headerRow(cityBesideBrand: Bool) -> some View {
+        HStack(spacing: 14) {
+            #if os(macOS)
+                Image(nsImage: NSApplication.shared.applicationIconImage)
+                    .resizable()
+                    .frame(width: 44, height: 44)
+                    .shadow(color: Color.primary.opacity(0.10), radius: 3, x: 0, y: 1)
+            #endif
+            if cityBesideBrand {
+                headerBrand
+                Divider().frame(height: 28)
+                headerCity(stacked: false)
+            } else {
+                VStack(alignment: .leading, spacing: 2) {
+                    headerBrand
+                    headerCity(stacked: true)
+                }
+            }
+            Spacer(minLength: 12)
+            headerActions
+        }
+    }
+
+    /// Brand title is never compressed: layout gives way around it instead.
+    var headerBrand: some View {
+        BrandTitle(size: titleFontSize)
+            .foregroundStyle(LinearGradient(
+                colors: [Color.appGoldDim, Color(red: 0.85, green: 0.65, blue: 0.13)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+            ))
+            .fixedSize(horizontal: true, vertical: false)
+            .layoutPriority(2)
+    }
+
+    @ViewBuilder
+    func headerCity(stacked: Bool) -> some View {
+        let method = Text(calculationMethod.shortName(language: LaunchLanguage.current))
+            .font(.caption.weight(.medium))
+            .foregroundColor(.secondary)
+            .lineLimit(1)
+        let city = Text(displayCityName)
+            .font(stacked ? .subheadline.weight(.semibold) : .title3.weight(.semibold))
+            .lineLimit(1)
+            .minimumScaleFactor(0.85)
+            .accessibilityIdentifier("locationLabel")
+        if stacked {
+            HStack(spacing: 6) { city; method }
+        } else {
+            VStack(alignment: .leading, spacing: 2) { city; method }
+        }
+    }
+
+    var headerActions: some View {
+        #if os(macOS)
+            HStack(spacing: 0) {
+                topBarIconButton(
+                    systemImage: "location.north.line.fill",
+                    label: "Qiblah",
+                    help: "Qiblah direction",
+                    accessibilityLabel: "Show Qiblah direction"
+                ) { showQiblah = true }
+                topBarIconButton(
+                    systemImage: "gearshape",
+                    label: "Settings",
+                    help: "Settings",
+                    accessibilityLabel: "Open settings",
+                    keyboardShortcut: ","
+                ) { showSettings = true }
+                    .accessibilityIdentifier("settingsButton")
+                topBarIconButton(
+                    systemImage: "info.circle",
+                    label: "About",
+                    help: "About Iqamah",
+                    accessibilityLabel: "About Iqamah"
+                ) { showAbout = true }
+                Divider().frame(height: 28).padding(.horizontal, 2)
+                muteButton
+            }
+            .padding(4)
+            .modifier(HeaderActionGroupBackground())
+        #else
+            muteButton
+        #endif
+    }
+
+    var muteButton: some View {
+        let muted = AdhaaanPlayer.shared.isMuted
+        return Button(action: { AdhaaanPlayer.shared.toggleMute() }) {
+            #if os(macOS)
+                HeaderIconLabel(
+                    systemImage: muted ? "speaker.slash.fill" : "speaker.wave.2.fill",
+                    label: muted ? "Unmute" : "Mute",
+                    tint: muted ? .secondary : .accentColor
+                )
+            #else
+                Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                    .font(.title3)
+                    .foregroundColor(muted ? .secondary : .accentColor)
+                    .symbolRenderingMode(.hierarchical)
+            #endif
+        }
+        .buttonStyle(.plain)
+        .help(muted ? "Unmute Adhaan" : "Mute Adhaan")
+        .accessibilityLabel(muted ? "Adhaan muted — tap to unmute" : "Adhaan on — tap to mute")
+    }
+}
+
 // MARK: - PrayerTimesView+TopBar (macOS only)
 
 #if os(macOS)
@@ -554,10 +616,7 @@ struct PrayerTimesView: View {
             action: @escaping () -> Void
         ) -> some View {
             let button = Button(action: action) {
-                VStack(spacing: 2) {
-                    Image(systemName: systemImage).font(.title3)
-                    Text(label).font(.caption2)
-                }
+                HeaderIconLabel(systemImage: systemImage, label: label, tint: .primary)
             }
             .buttonStyle(.plain)
             .help(help)
@@ -566,6 +625,47 @@ struct PrayerTimesView: View {
                 button.keyboardShortcut(key, modifiers: .command)
             } else {
                 button
+            }
+        }
+    }
+
+    /// Fixed-size icon + one-line caption so every header action aligns and never wraps.
+    private struct HeaderIconLabel: View {
+        let systemImage: String
+        let label: LocalizedStringKey
+        let tint: Color
+
+        var body: some View {
+            VStack(spacing: 2) {
+                Image(systemName: systemImage)
+                    .font(.title3)
+                    .frame(width: 24, height: 24)
+                Text(label)
+                    .font(.caption2)
+                    .lineLimit(1)
+                    .fixedSize()
+            }
+            .foregroundStyle(tint)
+            .frame(minWidth: 52, minHeight: 46)
+            .contentShape(Rectangle())
+        }
+    }
+
+    /// Liquid Glass on macOS 26+, regular material with a hairline on earlier systems.
+    /// Both adapt to light and dark automatically.
+    private struct HeaderActionGroupBackground: ViewModifier {
+        func body(content: Content) -> some View {
+            if #available(macOS 26.0, *) {
+                GlassEffectContainer {
+                    content.glassEffect(.regular, in: .rect(cornerRadius: 16))
+                }
+            } else {
+                content
+                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5)
+                    )
             }
         }
     }
@@ -629,7 +729,6 @@ struct PrayerTimesView: View {
             let listWidth = arrangement == .sideBySide ? width / 2 : width
             VStack(spacing: 0) {
                 primaryHeader
-                secondaryToolbarAboutOnly
                 if let times = prayerTimes {
                     TwoPanelPrayerLayout(
                         arrangement: arrangement,

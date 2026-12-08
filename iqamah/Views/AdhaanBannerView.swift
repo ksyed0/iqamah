@@ -27,9 +27,9 @@ struct AdhaanBannerView: View {
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text("TIME FOR PRAYER")
-                        .font(.system(size: 10, weight: .semibold))
+                        .font(.system(size: 11, weight: .semibold))
                         .tracking(0.8)
-                        .foregroundColor(Color.appGold.opacity(0.75))
+                        .foregroundColor(Color.appGold.opacity(0.95))
 
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Text(prayerID.displayName(language: LaunchLanguage.current))
@@ -52,21 +52,22 @@ struct AdhaanBannerView: View {
                         Text(player.isPlaying
                             ? "\(adhaanDisplayName) · playing"
                             : "\(adhaanDisplayName) · finished")
-                            .font(.system(size: 11))
-                            .foregroundColor(Color.appGold.opacity(0.6))
+                            .font(.system(size: 12))
+                            .foregroundColor(Color.appGold.opacity(0.8))
                     }
-                }
 
-                if player.audioFailed {
-                    HStack(spacing: 4) {
-                        Image(systemName: "exclamationmark.triangle.fill")
-                            .font(.caption2)
-                            .foregroundStyle(Color.yellow.opacity(0.85))
-                        Text("Audio unavailable")
-                            .font(.caption2)
-                            .foregroundStyle(Color.yellow.opacity(0.85))
+                    // Own line: an inline message squeezed the top row on narrow banners.
+                    if player.audioFailed {
+                        HStack(spacing: 4) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .font(.caption2)
+                                .foregroundStyle(Color.yellow.opacity(0.9))
+                            Text("Audio unavailable")
+                                .font(.caption)
+                                .foregroundStyle(Color.yellow.opacity(0.9))
+                        }
+                        .transition(.opacity)
                     }
-                    .transition(.opacity)
                 }
 
                 Spacer(minLength: 0)
@@ -83,42 +84,30 @@ struct AdhaanBannerView: View {
                     .help("Open Spatial Adhan")
                 #endif
 
-                // Stop / Close button
+                // Stop / Close: a labelled pill (the label was a 9 pt caption under a bare circle).
                 Button(action: player.isPlaying ? onStop : onClose) {
-                    ZStack {
-                        Circle()
-                            .fill(player.isPlaying
-                                ? Color.red.opacity(0.18)
-                                : Color.white.opacity(0.08))
-                            .frame(width: 52, height: 52)
-                        Circle()
-                            .strokeBorder(player.isPlaying
-                                ? Color.red.opacity(0.55)
-                                : Color.white.opacity(0.22),
-                                lineWidth: 1.5)
-                            .frame(width: 52, height: 52)
-
-                        if player.isPlaying {
-                            RoundedRectangle(cornerRadius: 4, style: .continuous)
-                                .fill(Color.red)
-                                .frame(width: 18, height: 18)
-                        } else {
-                            Text("✕")
-                                .font(.system(size: 17, weight: .light))
-                                .foregroundColor(.white.opacity(0.7))
-                        }
+                    HStack(spacing: 6) {
+                        Image(systemName: player.isPlaying ? "stop.fill" : "xmark")
+                            .font(.system(size: 12, weight: .semibold))
+                        Text(player.isPlaying ? "STOP" : "CLOSE")
+                            .font(.system(size: 12, weight: .semibold))
+                            .tracking(0.5)
                     }
+                    .foregroundColor(.white.opacity(0.95))
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .background(
+                        Capsule().fill(player.isPlaying ? Color.red.opacity(0.28) : Color.white.opacity(0.12))
+                    )
+                    .overlay(
+                        Capsule().strokeBorder(
+                            player.isPlaying ? Color.red.opacity(0.7) : Color.white.opacity(0.3),
+                            lineWidth: 1
+                        )
+                    )
                 }
                 .buttonStyle(.plain)
                 .help(player.isPlaying ? "Stop adhaan" : "Dismiss")
-                .overlay(alignment: .bottom) {
-                    Text(player.isPlaying ? "STOP" : "CLOSE")
-                        .font(.system(size: 9, weight: .semibold))
-                        .foregroundColor(.white.opacity(0.38))
-                        .tracking(0.5)
-                        .offset(y: 14)
-                }
-                .padding(.trailing, 4)
             }
             .padding(.horizontal, 20)
             .padding(.top, 18)

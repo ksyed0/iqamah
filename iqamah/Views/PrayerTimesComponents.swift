@@ -413,6 +413,9 @@ struct PrayerTimeRow: View {
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .strokeBorder(effectiveGold.opacity(0.25), lineWidth: 1)
                 )
+        } else if #available(macOS 26.0, iOS 26.0, *) {
+            // Liquid Glass on current systems; the material below is the fallback.
+            Color.clear.glassEffect(.regular, in: .rect(cornerRadius: 10))
         } else {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(.ultraThinMaterial)
@@ -433,9 +436,9 @@ struct PrayerTimeRow: View {
                     : selectedAdhaan.localizedShortName(language: LaunchLanguage.current))
                     .font(.caption.weight(.medium))
                     .foregroundStyle(selectedAdhaan.id == "silent"
-                        ? Color.secondary.opacity(0.5)
+                        ? Color.secondary
                         : (isPrayerMuted
-                            ? Color.secondary.opacity(0.4)
+                            ? Color.secondary.opacity(0.6)
                             : effectiveGold.opacity(0.85)))
                     .lineLimit(1)
                     .strikethrough(
@@ -451,18 +454,18 @@ struct PrayerTimeRow: View {
             .background(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .fill(selectedAdhaan.id == "silent"
-                        ? Color.secondary.opacity(0.07)
+                        ? Color.secondary.opacity(0.10)
                         : (isPrayerMuted
-                            ? Color.secondary.opacity(0.05)
+                            ? Color.secondary.opacity(0.07)
                             : effectiveGold.opacity(colorScheme == .dark ? 0.10 : 0.12)))
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .strokeBorder(
                         selectedAdhaan.id == "silent"
-                            ? Color.secondary.opacity(0.15)
+                            ? Color.secondary.opacity(0.30)
                             : (isPrayerMuted
-                                ? Color.secondary.opacity(0.10)
+                                ? Color.secondary.opacity(0.18)
                                 : effectiveGold.opacity(0.22)),
                         lineWidth: 0.5
                     )

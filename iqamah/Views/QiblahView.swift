@@ -162,26 +162,61 @@ struct QiblahView: View {
             }
         }
 
-        private func infoPanelRow(label: String, value: String, detail: String) -> some View {
-            VStack(alignment: .leading, spacing: 3) {
-                Text(label)
-                    .textCase(.uppercase) // environment locale: Turkish/Azerbaijani i -> İ
-                    .font(.system(size: 9, weight: .semibold))
-                    .foregroundStyle(.secondary)
-                    .tracking(0.5)
-                Text(value)
-                    .font(.title3.bold())
-                    .foregroundStyle(Color.appGoldDim)
-                Text(detail)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("\(label): \(value), \(detail)")
-        }
     #endif
 
+    private func infoPanelRow(label: String, value: String, detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(label)
+                .textCase(.uppercase) // environment locale: Turkish/Azerbaijani i -> İ
+                .font(.system(size: 9, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .tracking(0.5)
+            Text(value)
+                .font(.title3.bold())
+                .foregroundStyle(Color.appGoldDim)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(detail)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(label): \(value), \(detail)")
+    }
+
     #if os(macOS)
+        /// Bearing / From / To, the same three facts the iPad panel shows.
+        private var macOSInfoRow: some View {
+            let language = LaunchLanguage.current
+            return HStack(alignment: .top, spacing: 0) {
+                infoPanelRow(
+                    label: L10n.string("qiblah.panel.bearing", language: language, bundle: .main,
+                                       comment: "Qiblah info panel (iPad/wide): label above the compass bearing in degrees. Shown uppercased."),
+                    value: String(format: "%.1f°", qiblahBearing),
+                    detail: cardinalDirection
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+                infoPanelRow(
+                    label: L10n.string("qiblah.panel.from", language: language, bundle: .main,
+                                       comment: "Qiblah info panel: label above the user's city (the starting point). Shown uppercased."),
+                    value: cityName.isEmpty ? "—" : cityName,
+                    detail: String(format: "%.2f°N · %.2f°E", latitude, longitude)
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+                infoPanelRow(
+                    label: L10n.string("qiblah.panel.to", language: language, bundle: .main,
+                                       comment: "Qiblah info panel: label above the destination (Makkah). Shown uppercased."),
+                    value: L10n.string("qiblah.panel.makkah", language: language, bundle: .main,
+                                       comment: "Qiblah info panel: the destination city's honorific name, Makkah al-Mukarramah (Mecca the Honoured)."),
+                    detail: "21.42°N · 39.83°E"
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding(.horizontal, 24)
+            .padding(.vertical, 10)
+            .background(Color.primary.opacity(0.05))
+        }
+
         private var macOSQibla: some View {
             VStack(spacing: 0) {
                 Text("Qiblah Direction")
@@ -204,6 +239,7 @@ struct QiblahView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                macOSInfoRow
                 Button("Done") { dismiss() }
                     .buttonStyle(.borderedProminent)
                     .tint(Color.appGold)
@@ -211,7 +247,7 @@ struct QiblahView: View {
                     .padding(.bottom, 24)
                     .padding(.top, 8)
             }
-            .frame(minWidth: 380, minHeight: 480)
+            .frame(minWidth: 460, minHeight: 500)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background { Rectangle().fill(.regularMaterial) }
         }

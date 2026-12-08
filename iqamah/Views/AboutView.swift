@@ -12,61 +12,28 @@ struct AboutView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // ── Hero image ───────────────────────────────────────────
-            GeometryReader { geo in
-                ZStack(alignment: .bottom) {
-                    if let image = loadSplashImage() {
-                        image
-                            .resizable().scaledToFill()
-                            .frame(width: geo.size.width, height: geo.size.height)
-                            .clipped()
-                    } else {
-                        LinearGradient(
-                            colors: [Color(red: 0.05, green: 0.05, blue: 0.15),
-                                     Color(red: 0.10, green: 0.08, blue: 0.20)],
-                            startPoint: .top, endPoint: .bottom
-                        )
-                    }
-
-                    // Gradient fade for text legibility
-                    LinearGradient(
-                        colors: [.clear, Color.black.opacity(0.7)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-
-                    // App name overlay
-                    VStack(spacing: 4) {
-                        Text(Brand.displayName)
-                            .font(.system(size: 36, weight: .bold, design: .serif))
-                            .foregroundStyle(
-                                LinearGradient(
-                                    colors: [Color.appGoldDim,
-                                             Color(red: 0.80, green: 0.60, blue: 0.10)],
-                                    startPoint: .top, endPoint: .bottom
-                                )
-                            )
-                            .shadow(color: .black.opacity(0.6), radius: 4, x: 0, y: 2)
-
-                        Text(Brand.arabicName)
-                            .font(.system(size: 18, weight: .medium, design: .serif))
-                            .foregroundColor(Color.appGold.opacity(0.85))
-                            .shadow(color: .black.opacity(0.5), radius: 3)
-                    }
-                    .padding(.bottom, 20)
-                }
-            }
-            .frame(height: 200)
-
-            // ── Content ──────────────────────────────────────────────
-            VStack(spacing: 20) {
-                // Version
+            // ── Header: app icon, brand, version ─────────────────────
+            VStack(spacing: 8) {
+                #if os(macOS)
+                    Image(nsImage: NSApplication.shared.applicationIconImage)
+                        .resizable()
+                        .frame(width: 72, height: 72)
+                        .shadow(color: Color.primary.opacity(0.15), radius: 4, x: 0, y: 2)
+                #endif
+                BrandTitle(size: 30)
+                    .foregroundStyle(LinearGradient(
+                        colors: [Color.appGoldDim, Color(red: 0.85, green: 0.65, blue: 0.13)],
+                        startPoint: .top, endPoint: .bottom
+                    ))
                 Text("Version \(appVersion)")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
+            }
+            .padding(.top, 36)
+            .padding(.bottom, 4)
 
-                Divider()
-
+            // ── Content ──────────────────────────────────────────────
+            VStack(spacing: 20) {
                 // Author
                 VStack(spacing: 4) {
                     Text("Implemented by")
@@ -77,44 +44,19 @@ struct AboutView: View {
                 }
 
                 // Links — literal URL strings cannot fail to parse
-                HStack(spacing: 20) {
+                HStack(spacing: 10) {
                     Link(destination: URL(string: "https://github.com/ksyed0/iqamah")!) {
-                        HStack(spacing: 5) {
-                            Image(systemName: "chevron.left.forwardslash.chevron.right")
-                                .font(.caption)
-                            Text("GitHub")
-                                .font(.callout)
-                                .underline()
-                        }
-                        .foregroundColor(Color.appGold)
+                        Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                     }
-
-                    Text("·").foregroundColor(.secondary)
-
                     Link(destination: URL(string: "https://www.fablesoft.biz/products/iqamah/support")!) {
-                        HStack(spacing: 5) {
-                            Image(systemName: "questionmark.circle")
-                                .font(.caption)
-                            Text("Support")
-                                .font(.callout)
-                                .underline()
-                        }
-                        .foregroundColor(Color.appGold)
+                        Label("Support", systemImage: "questionmark.circle")
                     }
-
-                    Text("·").foregroundColor(.secondary)
-
                     Link(destination: URL(string: "https://www.fablesoft.biz/products/iqamah/privacy")!) {
-                        HStack(spacing: 5) {
-                            Image(systemName: "lock.shield")
-                                .font(.caption)
-                            Text("Privacy")
-                                .font(.callout)
-                                .underline()
-                        }
-                        .foregroundColor(Color.appGold)
+                        Label("Privacy", systemImage: "lock.shield")
                     }
                 }
+                .buttonStyle(.bordered)
+                .controlSize(.regular)
 
                 Divider()
 
@@ -153,21 +95,5 @@ struct AboutView: View {
         .background {
             Rectangle().fill(.regularMaterial)
         }
-    }
-
-    private func loadSplashImage() -> Image? {
-        #if os(macOS)
-            if let url = Bundle.main.url(forResource: "splash", withExtension: "jpg"),
-               let nsImage = NSImage(contentsOf: url) {
-                return Image(nsImage: nsImage)
-            }
-            return nil
-        #else
-            if let url = Bundle.main.url(forResource: "splash", withExtension: "jpg"),
-               let uiImage = UIImage(contentsOfFile: url.path) {
-                return Image(uiImage: uiImage)
-            }
-            return nil
-        #endif
     }
 }

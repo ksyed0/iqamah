@@ -88,6 +88,8 @@
                     Text(hijriDateLabel)
                         .font(.subheadline.weight(.medium))
                         .lineLimit(1)
+                        // Shrinks instead of truncating the year on narrow phones ("27 Jumada al-Thani 14…").
+                        .minimumScaleFactor(0.7)
                         .accessibilityIdentifier("hijriDateLabel")
 
                     Text(isHilalWatchEvening
@@ -125,7 +127,13 @@
                 }
             }
             .padding(12)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background {
+                if #available(iOS 26.0, *) {
+                    Color.clear.glassEffect(.regular, in: .rect(cornerRadius: 12))
+                } else {
+                    RoundedRectangle(cornerRadius: 12, style: .continuous).fill(.regularMaterial)
+                }
+            }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
         }
