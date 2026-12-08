@@ -88,9 +88,18 @@ Encodes bug fixes and hard-won lessons as permanent rules. Every AI mistake shou
 - **macOS UI tests need Developer mode and a real signature.** **"Always run `DevToolsSecurity -status` first, and sign the macOS test bundle with a real ad-hoc signature; never use `CODE_SIGNING_ALLOWED=NO` for a local run."** *Learned when:* the runner first \"hung before establishing connection\" (Developer mode off), then was killed (linker-only signature). Recipe and flags are in BUGS (macOS UI runner). **Check an admin tool's subcommand spelling against `strings <binary>` before trusting a silent success:** `automationmodetool enable-automation-mode-without-authentication` (wrong) just printed the status four times; the real name is `enable-automationmode-without-authentication`.
 - **Local SwiftFormat is newer than CI.** **"Never run `swiftformat` over a whole file with the local 0.64 binary; CI pins 0.61.1, so it rewrites unrelated lines. Edit by hand and let CI decide."** *Learned when:* the local formatter reported a file as failing and reformatted 38 lines that CI accepts.
 
+- **Picker tags must equal the catalog values.** **"Always bind a `Picker` selection to an element of the list it shows; never to a value built elsewhere that merely has the same name."** *Learned when:* the Settings city picker was blank because `City` is `Hashable` over all fields including latitude/longitude, and the bootstrap Toronto (43.6534, -79.3834) differs from the catalog's. `loadInitialState()` now selects the catalog copy matched by name.
+- **The asset-catalog app icon is not loadable by name on iOS.** **"Always read the icon file name from Info.plist `CFBundleIcons` → `CFBundlePrimaryIcon` → `CFBundleIconFiles`; never call `UIImage(named: "AppIcon")`."** *Learned when:* the iOS header showed no icon in the simulator because that call returns nil.
+- **Simulator control taps are in points.** **"Always convert screenshot pixels to points (iPhone 17 is 402×874) before tapping."** *Learned when:* taps computed from pixel coordinates missed their targets.
+- **The "Location accuracy improved" migration alert covers first-launch screenshots.** **"Always dismiss it with Keep current before judging a layout."** *Learned when:* it hid the header in the first iPhone screenshots.
+- **Verify a material fallback by gating, not by assuming.** **"Always test the pre-iOS 26 branch by temporarily gating `#available(iOS 99.0, *)`, then revert."** *Learned when:* only 27.x simulators were installed, so the `.ultraThinMaterial` / `.regularMaterial` fallback could not otherwise be seen.
+- **macOS 27 hides status items when the menu bar is full.** **"Never conclude the status item is missing from the code before checking menu bar space."** *Learned when:* the Iqamah item was absent on a crowded menu bar.
+- **CI SwiftFormat is strict about `#endif` indentation and `@ViewBuilder`.** **"Always re-indent content that follows an `#endif` inside a modifier chain, and drop `@ViewBuilder` on a computed property that does not need it."** *Learned when:* PR #168 failed SwiftFormat on exactly those two spots (fixed in `5ef54c0`).
+
 ### **Working Tree**
 
 - **Checkout discards uncommitted edits.** **"Never run `git checkout <file>` to drop a temporary test hack on a file that also holds uncommitted real edits; commit the real edits first, or remove the hack with an exact edit."** *Learned when:* reverting a temporary capture test with `git checkout` also discarded an uncommitted rename and assertion change in the same file, which had to be reapplied.
+- **Never `git checkout <remote-ref> --` to peek at another branch.** **"Always use `git show <ref>:<path>` or a worktree; never detach HEAD in the working checkout."** *Learned when:* `git checkout -q origin/develop --` detached HEAD mid-session and needed a recovery checkout and a stash check.
 
 ---
 
@@ -114,4 +123,4 @@ When a bug is resolved after significant debugging:
 
 ---
 
-**Last Updated:** 2026-11-29 (simulator and device verification lessons from the iPad/Duo and Live Activity checks)
+**Last Updated:** 2026-12-07 (iOS layout, icon and picker lessons; macOS 27 menu bar; SwiftFormat; git peek rule). Earlier: 2026-11-29 (simulator and device verification lessons from the iPad/Duo and Live Activity checks)

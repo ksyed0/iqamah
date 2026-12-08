@@ -7,8 +7,8 @@ Detailed release plan defining MVP and subsequent milestones. Contains Epics, Us
 ## Project Overview
 
 **Project:** Iqamah — Multi-Platform Islamic Prayer Times App (macOS · iOS · iPadOS · watchOS · visionOS)
-**Current Version:** 1.8.0 (build 16) — release candidate, not yet submitted
-**App Store Status:** v1.6.0 (build 15) is the latest **released** version, live on the App Store. v1.8.0 is on `develop` and has not been submitted.
+**Current Version:** 1.9.0 (build 17) — release candidate, not yet submitted
+**App Store Status:** v1.6.0 (build 15) is the latest **released** version, live on the App Store. v1.9.0 is on `develop` and has not been submitted.
 
 ---
 
