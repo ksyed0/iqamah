@@ -450,3 +450,16 @@ no run triggered. Record the run URL here after the owner pushes and both legs a
 - **visionOS compat window:** viewed on the Apple Vision Pro simulator (`--uitesting`); side-by-side two panels, nothing clipped. No code change.
 - **macOS UI runner:** reproduced the hang and traced it to disabled Developer mode / Automation Mode on this Mac. Needs an admin password, so it is a manual step for the owner.
 
+## Session 2026-12-07: macOS/iOS layout and Liquid Glass pass (PR #167, #168)
+
+- **PR #167** (squash `41efef5`): corrected the macOS UI runner notes (`automationmodetool` spelling; no window under runner launch).
+- **PR #168** (squash `0583682`): macOS header layout and glass redesign, then the iOS fixes.
+  - iOS: About is now an info button in the header row (the separate About row is gone); the header shows the app icon (read from `CFBundleIcons`); the Settings city picker is no longer blank (selects the catalog copy of the current city).
+  - Glass: prayer rows and the hero card use `.glassEffect` on iOS 26+ and `.ultraThinMaterial` / `.regularMaterial` before that. The fallback was checked by gating `#available(iOS 99.0, *)` (reverted).
+  - Light mode checked on iPhone 17, iPad Pro 13, iPad mini, iPhone Duo and Vision Pro: acceptable.
+  - SwiftFormat fix `5ef54c0`; all 12 CI checks green before merge.
+- **Version:** 1.8.0 (16) → 1.9.0 (17) in the 14 app targets (the four test targets stay at 1.0). Nothing is submitted.
+- **Branch:** `feat/macos-header-layout` deleted locally and on GitHub.
+- **Not verified:** devices and OS below 26; iOS Settings and the fallback in light mode; watch in light mode.
+- **Found:** macOS 27 hides status items when the menu bar is full (noted in BUGS under the macOS UI runner).
+

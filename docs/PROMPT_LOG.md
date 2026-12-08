@@ -23,3 +23,9 @@ All user prompts are logged here with timestamps to create a complete, replayabl
 - Asked to merge PR 162, rerun the iOS unit tests locally, then polish the iPad layout and expand the tests; to show landscape and the iPad mini / iPad Pro 13"; to preview the Duo layouts, check Live Activities, widgets, the Dynamic Island and the lock screen widget, and fix the layout problem; then to bump the version to 1.8, update the session docs, and PR, monitor and merge.
 - Agent response: merged #162 and #163, fixed the stacked-split and Live Activity timer defects, verified the Duo with posture control, bumped to 1.8.0 (16), updated `progress.md`, `LESSONS.md`, `RELEASE_PLAN.md`.
 
+## 2026-12-07
+
+- Asked to fix three iOS issues (About on its own row, missing header icon, blank Settings city picker) and to confirm glass on iOS 26+ with a material fallback; to check light mode on all platforms; then to push, open and merge PRs #167 and #168 once CI passed; then to delete the merged branch and update the session docs.
+- Agent response: fixed the three issues, added glass with a material fallback, checked light mode on five simulators, fixed a SwiftFormat failure, merged #167 and #168, deleted `feat/macos-header-layout`, and updated `progress.md`, `LESSONS.md`, `BUGS.md`, `PROMPT_LOG.md`.
+
+---
