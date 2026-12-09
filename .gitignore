@@ -95,6 +95,12 @@ playground.xcworkspace
 .swiftpm/
 Package.pins
 Package.resolved
+# The Xcode project's resolved pins MUST be committed: Xcode Cloud disables automatic
+# dependency resolution and fails the archive without this file.
+!*.xcodeproj/project.xcworkspace/
+!*.xcodeproj/project.xcworkspace/xcshareddata/
+!*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+!*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
 # Note: Packages/ is NOT ignored — Packages/IqamahCore/ is a local Swift package
 # committed to the repo (source code, not a fetched dependency).
 # *.xcodeproj intentionally NOT ignored — this is an Xcode project, not SPM
