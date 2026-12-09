@@ -96,6 +96,10 @@ Encodes bug fixes and hard-won lessons as permanent rules. Every AI mistake shou
 - **macOS 27 hides status items when the menu bar is full.** **"Never conclude the status item is missing from the code before checking menu bar space."** *Learned when:* the Iqamah item was absent on a crowded menu bar.
 - **CI SwiftFormat is strict about `#endif` indentation and `@ViewBuilder`.** **"Always re-indent content that follows an `#endif` inside a modifier chain, and drop `@ViewBuilder` on a computed property that does not need it."** *Learned when:* PR #168 failed SwiftFormat on exactly those two spots (fixed in `5ef54c0`).
 
+- **Hardcoded `CFBundleVersion` in extension plists breaks uploads.** **"Always read `CFBundleVersion` of every `.app` and `.appex` inside the archive with PlistBuddy before exporting; never trust that a version bump reached every plist."** *Learned when:* the 1.9.0 (17) iOS export failed for the watch app, widget and Live Activity (build 15), and the macOS archive then showed `IqamahWidgetMac.appex` at 15. Plists that use `$(CURRENT_PROJECT_VERSION)` follow the bump; literals do not.
+- **visionOS is iOS compatibility mode here.** **"Never try to archive `iqamah-iOS` for `generic/platform=visionOS`; the iOS archive is what Vision Pro runs."** *Learned when:* the destination was refused as a platform mismatch (target supports only iphoneos, `SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES`).
+- **A TestFlight upload is a one-way step.** **"Never upload from a feature branch; merge the fix to `develop` first, then archive `develop`."** *Learned when:* the fix was verified in a local archive from a branch, then re-archived from `develop` after merge so the uploaded build matches what is on `develop`.
+
 ### **Working Tree**
 
 - **Checkout discards uncommitted edits.** **"Never run `git checkout <file>` to drop a temporary test hack on a file that also holds uncommitted real edits; commit the real edits first, or remove the hack with an exact edit."** *Learned when:* reverting a temporary capture test with `git checkout` also discarded an uncommitted rename and assertion change in the same file, which had to be reapplied.
@@ -123,4 +127,4 @@ When a bug is resolved after significant debugging:
 
 ---
 
-**Last Updated:** 2026-12-07 (iOS layout, icon and picker lessons; macOS 27 menu bar; SwiftFormat; git peek rule). Earlier: 2026-11-29 (simulator and device verification lessons from the iPad/Duo and Live Activity checks)
+**Last Updated:** 2026-12-08 (release lessons: bundle versions, visionOS compat, upload from develop). Earlier: 2026-12-07 (iOS layout, icon and picker lessons; macOS 27 menu bar; SwiftFormat; git peek rule). Earlier: 2026-11-29 (simulator and device verification lessons from the iPad/Duo and Live Activity checks)

@@ -463,3 +463,17 @@ no run triggered. Record the run URL here after the owner pushes and both legs a
 - **Not verified:** devices and OS below 26; iOS Settings and the fallback in light mode; watch in light mode.
 - **Found:** macOS 27 hides status items when the menu bar is full (noted in BUGS under the macOS UI runner).
 
+## Session 2026-12-07/08: 1.9.0 (17) release and TestFlight upload (PR #169–#172)
+
+- **Version:** 1.8.0 (16) → 1.9.0 (17) in the 14 app targets (PR #169, with the layout-session docs).
+- **Upload attempt 1 failed (iOS):** App Store Connect rejected the export with a `CFBundleVersion` mismatch. `IqamahWatch`, `IqamahWidget` and `IqamahLiveActivity` Info.plists hardcoded build 15. Fixed in PR #170 (`$(CURRENT_PROJECT_VERSION)`); `iqamah/iOS/Info.plist` already did this since #134.
+- **iOS uploaded:** archived `develop` at `cf8be22`, scheme `iqamah-iOS`, `generic/platform=iOS`; the export reported "Upload succeeded". The watch app, widget and Live Activity ride in this archive (all 1.9.0 (17)).
+- **macOS archive caught the same bug:** `IqamahWidget/InfoMac.plist` hardcoded 15 (widget at 15 inside an app at 17). Fixed in PR #171; then archived `develop` at `cb7de77`, scheme `iqamah`, and uploaded (export "Upload succeeded").
+- **visionOS: no separate build.** `iqamah-iOS` supports `iphoneos iphonesimulator` with `SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = YES`, so Vision Pro runs the iOS build in compatibility mode. `-destination 'generic/platform=visionOS'` fails with a platform mismatch. App Store Connect still needs the Apple Vision Pro availability toggle (owner step).
+- **Docs:** device test checklist at `docs/app-store/v1.9.0-build17/device-test-checklist.md` (PR #172).
+- **Not verified:** whether either build finished processing in App Store Connect (not signed in; no API key used); anything on a real device; Apple Vision Pro availability.
+- **Recipe used (CLI, automatic cloud signing, Xcode account signed in):**
+  1. `xcodebuild archive -project iqamah.xcodeproj -scheme <iqamah-iOS|iqamah> -configuration Release -destination 'generic/platform=<iOS|macOS>' -archivePath <path> -allowProvisioningUpdates`
+  2. `xcodebuild -exportArchive -archivePath <path> -exportOptionsPlist <plist> -exportPath <dir> -allowProvisioningUpdates`, with a plist of `method=app-store-connect`, `destination=upload`, `teamID=96Y29SP9JR`, `signingStyle=automatic`, `manageAppVersionAndBuildNumber=false`.
+  3. Before exporting, check `CFBundleVersion` of every nested `.app` and `.appex` in the archive with PlistBuddy; they must all match.
+
