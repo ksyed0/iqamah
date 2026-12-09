@@ -28,4 +28,9 @@ All user prompts are logged here with timestamps to create a complete, replayabl
 - Asked to fix three iOS issues (About on its own row, missing header icon, blank Settings city picker) and to confirm glass on iOS 26+ with a material fallback; to check light mode on all platforms; then to push, open and merge PRs #167 and #168 once CI passed; then to delete the merged branch and update the session docs.
 - Agent response: fixed the three issues, added glass with a material fallback, checked light mode on five simulators, fixed a SwiftFormat failure, merged #167 and #168, deleted `feat/macos-header-layout`, and updated `progress.md`, `LESSONS.md`, `BUGS.md`, `PROMPT_LOG.md`.
 
+## 2026-12-07/08 (release)
+
+- Asked to bump to 1.9.0 on develop; create TestFlight releases for all platforms from develop; then whether the visionOS and watchOS builds were submitted; to archive and upload visionOS; what to do next to test on devices; to write a device test checklist and open a docs PR; to delete the merged branches; to check whether the builds finished processing; and to update the session docs, commit, open a docs-only PR and merge it.
+- Agent response: bumped to 1.9.0 (17) (#169); fixed hardcoded build 15 in four Info.plists (#170, #171); archived and uploaded iOS (includes the watch app) and macOS from develop; found there is no separate visionOS build (compat mode); wrote the device checklist (#172); could not check processing (not signed in to App Store Connect); updated `progress.md`, `LESSONS.md`, `PROMPT_LOG.md`, `RELEASE_PLAN.md`.
+
 ---
