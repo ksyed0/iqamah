@@ -23,7 +23,7 @@ public struct CrescentGeometry {
 
 // MARK: - Visibility category
 
-public enum VisibilityCategory: Int, Comparable, CaseIterable {
+public enum VisibilityCategory: Int, Comparable, CaseIterable, Sendable {
     /// Not visible / below horizon
     case D = 1
     /// May need optical aid
