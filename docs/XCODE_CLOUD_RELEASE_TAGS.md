@@ -12,7 +12,7 @@ The workflow lives in App Store Connect / Xcode, not in this repo, so the change
 4. Go to **Start Conditions**.
 5. Click **+** next to **Start Conditions** and add **Tag Changes**.
 6. Select the existing **Branch Changes** condition and delete the whole condition with the **trash icon** at the top right of its pane. Emptying its `develop` entry does not work: Xcode refuses to save a Branch Changes condition with no branch, and "Any Branch" would build on every push. Keep Branch Changes only if you also want builds on a release branch (see the optional step).
-7. Set the tag pattern to match your release tags, for example **Custom** with `v*` (matches `v1.9.0`, `v1.9.1`, …). If Xcode offers "Starts With", use `v`.
+7. Set **Tag** to **Custom Tags**, click **+**, double-click the new entry and enter `prefix:v` so it reads "tags beginning with \"v\"" (matches `v1.9.0`, `v1.9.1`, …). Do **not** enter `v*`: it is stored as `prefix:v*`, a prefix match on the literal text `v*`, so no real tag ever matches and the workflow never starts.
 8. Save the workflow.
 
 Leave the **Actions** (Archive - iOS, Archive - macOS) and any **Post-Actions** (TestFlight delivery) unchanged.
