@@ -607,23 +607,23 @@ extension AppDelegate {
                     autoDetectLocationService = nil
                     return
                 }
-                CLGeocoder().reverseGeocodeLocation(
+                // Async geocode (not the completion-handler form): the handler is a
+                // @Sendable closure, so touching `self` inside it trips Swift 6 concurrency
+                // checking. Awaiting keeps everything on the main actor.
+                let placemarks = try? await CLGeocoder().reverseGeocodeLocation(
                     CLLocation(latitude: coord.latitude, longitude: coord.longitude)
-                ) { placemarks, _ in
-                    let locality = placemarks?.first?.locality
-                        ?? placemarks?.first?.name
-                        ?? ""
-                    DispatchQueue.main.async {
-                        let payload = MoveDetectedPayload(
-                            savedCityName: savedName,
-                            detectedCoordinate: coord,
-                            distanceMeters: distance,
-                            detectedLocality: locality
-                        )
-                        NotificationCenter.default.post(name: .didDetectMove, object: payload)
-                        self.autoDetectLocationService = nil
-                    }
-                }
+                )
+                let locality = placemarks?.first?.locality
+                    ?? placemarks?.first?.name
+                    ?? ""
+                let payload = MoveDetectedPayload(
+                    savedCityName: savedName,
+                    detectedCoordinate: coord,
+                    distanceMeters: distance,
+                    detectedLocality: locality
+                )
+                NotificationCenter.default.post(name: .didDetectMove, object: payload)
+                autoDetectLocationService = nil
             } catch {
                 autoDetectLocationService = nil
             }
