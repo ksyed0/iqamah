@@ -120,7 +120,7 @@ jobs:
             -derivedDataPath DerivedData \
             build \
             CODE_SIGNING_ALLOWED=NO \
-            | xcpretty --color && exit ${PIPESTATUS[0]}
+            2>&1 | tee build-macos.log | xcpretty --color && exit ${PIPESTATUS[0]}
 
       # watchOS only needs one build — use Debug; skip on Release to avoid duplication.
       - name: Build IqamahWatch (Debug only)
@@ -133,7 +133,12 @@ jobs:
             -destination 'generic/platform=watchOS' \
             build \
             CODE_SIGNING_ALLOWED=NO \
-            | xcpretty --color && exit ${PIPESTATUS[0]}
+            2>&1 | tee build-watch.log | xcpretty --color && exit ${PIPESTATUS[0]}
+
+      # xcpretty prints warnings but exits 0, so concurrency warnings used to scroll past unseen
+      # (and only broke the Xcode Cloud archive, which uses a newer compiler). Keep them at zero.
+      - name: Gate on Swift concurrency warnings
+        run: scripts/check_concurrency_warnings.sh build-macos.log build-watch.log
 
       # File-size check runs inline after the Release build — no separate job needed.
       # Budget raised to 150 MB: the macOS app legitimately embeds 5 adhaan MP3s,
